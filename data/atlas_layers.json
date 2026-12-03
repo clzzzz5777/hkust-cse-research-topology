@@ -1,0 +1,1862 @@
+{
+  "schema_version": "1.0",
+  "title": "香港科技大学CSE研究脉络拓扑图",
+  "scope_note": "现有材料的研究样本；8个上层领域是展示归类，20个方向及52个人员条目保留原材料。成果、工具、企业案例和研究课题混合展示，不表示均为基金储备或可投项目。",
+  "counts": {
+    "domains": 8,
+    "directions": 20,
+    "samples": 36,
+    "people_entries": 52,
+    "unique_people": 52
+  },
+  "layers": [
+    {
+      "id": "domains",
+      "title": "技术领域",
+      "count": 8
+    },
+    {
+      "id": "directions",
+      "title": "研究方向",
+      "count": 20
+    },
+    {
+      "id": "samples",
+      "title": "项目与成果",
+      "count": 36
+    }
+  ],
+  "domains": [
+    {
+      "id": "ai",
+      "title": "人工智能与多模态",
+      "full_title": "人工智能与多模态",
+      "short_title": "AI与多模态",
+      "english": "AI / MULTIMODAL",
+      "color": "#7D70AC",
+      "direction_ids": [
+        "01",
+        "04",
+        "11",
+        "12",
+        "14"
+      ],
+      "direction_count": 5,
+      "people_count": 17,
+      "sample_ids": [
+        "mstar",
+        "tool",
+        "smart",
+        "learn",
+        "video",
+        "plan"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "数据与知识工程",
+      "full_title": "数据与知识工程",
+      "short_title": "数据与知识",
+      "english": "DATA / KNOWLEDGE",
+      "color": "#526DB6",
+      "direction_ids": [
+        "06"
+      ],
+      "direction_count": 1,
+      "people_count": 5,
+      "sample_ids": [
+        "gem",
+        "sql",
+        "kg",
+        "space"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "算力、系统与软件",
+      "full_title": "算力、系统与软件",
+      "short_title": "算力与软件",
+      "english": "COMPUTE / SYSTEMS",
+      "color": "#6384B4",
+      "direction_ids": [
+        "02",
+        "05",
+        "09",
+        "10",
+        "15",
+        "16"
+      ],
+      "direction_count": 6,
+      "people_count": 16,
+      "sample_ids": [
+        "sing",
+        "gpu",
+        "castle",
+        "program",
+        "edge",
+        "iot",
+        "trajectory",
+        "coding"
+      ]
+    },
+    {
+      "id": "robot",
+      "title": "空间感知与机器人",
+      "full_title": "空间感知与机器人",
+      "short_title": "空间与机器人",
+      "english": "SPATIAL / ROBOTICS",
+      "color": "#6284B9",
+      "direction_ids": [
+        "08",
+        "13",
+        "17"
+      ],
+      "direction_count": 3,
+      "people_count": 4,
+      "sample_ids": [
+        "fint",
+        "aero",
+        "3d",
+        "reef",
+        "sense"
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "可信计算与人机协作",
+      "full_title": "可信计算与人机协作",
+      "short_title": "可信与人机",
+      "english": "TRUST / HUMAN–AI",
+      "color": "#8074AA",
+      "direction_ids": [
+        "03",
+        "07"
+      ],
+      "direction_count": 2,
+      "people_count": 7,
+      "sample_ids": [
+        "privacy",
+        "agora",
+        "verify",
+        "human"
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "气候与环境预测",
+      "full_title": "气候与环境预测",
+      "short_title": "气候与环境",
+      "english": "CLIMATE / ENVIRONMENT",
+      "color": "#6987B3",
+      "direction_ids": [
+        "18"
+      ],
+      "direction_count": 1,
+      "people_count": 1,
+      "sample_ids": [
+        "rain",
+        "monsoon",
+        "weather"
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "材料与光电器件",
+      "full_title": "材料与光电器件",
+      "short_title": "材料与光电",
+      "english": "MATERIALS / PHOTONICS",
+      "color": "#8A7EB0",
+      "direction_ids": [
+        "20"
+      ],
+      "direction_count": 1,
+      "people_count": 1,
+      "sample_ids": [
+        "defect",
+        "solar",
+        "module"
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "金融与经济决策",
+      "full_title": "金融与经济决策",
+      "short_title": "金融与决策",
+      "english": "FINANCE / DECISIONS",
+      "color": "#7587AE",
+      "direction_ids": [
+        "19"
+      ],
+      "direction_count": 1,
+      "people_count": 1,
+      "sample_ids": [
+        "fire",
+        "trade",
+        "fx"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "id": "01",
+      "domain_id": "ai",
+      "title": "计算机视觉",
+      "full_title": "计算机视觉",
+      "short_title": "计算机视觉",
+      "source_pages": [
+        1
+      ],
+      "people": [
+        {
+          "name_cn": "陈启峰",
+          "name_en": "Qifeng Chen"
+        },
+        {
+          "name_cn": "陈浩",
+          "name_en": "Hao Chen"
+        },
+        {
+          "name_cn": "杨世杰",
+          "name_en": "Sai-Kit Yeung"
+        },
+        {
+          "name_cn": "贾佳亚",
+          "name_en": "Jiaya Jia"
+        },
+        {
+          "name_cn": "权龙",
+          "name_en": "Long Quan"
+        },
+        {
+          "name_cn": "邓智强",
+          "name_en": "Chi-Keung Tang"
+        },
+        {
+          "name_cn": "徐旦",
+          "name_en": "Dan Xu"
+        },
+        {
+          "name_cn": "陈隆",
+          "name_en": "Long Chen"
+        },
+        {
+          "name_cn": "徐英豪",
+          "name_en": "Yinghao Xu"
+        }
+      ],
+      "people_count": 9,
+      "sample_ids": [
+        "mstar",
+        "smart"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "02",
+      "domain_id": "compute",
+      "title": "计算机网络与系统",
+      "full_title": "计算机网络与系统",
+      "short_title": "网络与系统",
+      "source_pages": [
+        1,
+        2
+      ],
+      "people": [
+        {
+          "name_cn": "陈凯",
+          "name_en": "Kai Chen"
+        },
+        {
+          "name_cn": "李默",
+          "name_en": "Mo Li"
+        },
+        {
+          "name_cn": "袁彬航",
+          "name_en": "Binhang Yuan"
+        },
+        {
+          "name_cn": "欧阳小敏",
+          "name_en": "Xiaomin Ouyang"
+        },
+        {
+          "name_cn": "郭嵩",
+          "name_en": "Song Guo"
+        },
+        {
+          "name_cn": "李波",
+          "name_en": "Bo Li"
+        },
+        {
+          "name_cn": "彭卲邦",
+          "name_en": "Brahim Bensaou"
+        },
+        {
+          "name_cn": "王威",
+          "name_en": "Wei Wang"
+        }
+      ],
+      "people_count": 8,
+      "sample_ids": [
+        "sing",
+        "gpu",
+        "iot"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "03",
+      "domain_id": "trust",
+      "title": "计算机安全与隐私",
+      "full_title": "计算机安全与隐私",
+      "short_title": "安全与隐私",
+      "source_pages": [
+        2
+      ],
+      "people": [
+        {
+          "name_cn": "王帅",
+          "name_en": "Shuai Wang"
+        },
+        {
+          "name_cn": null,
+          "name_en": "Dimitris Papadopoulos"
+        },
+        {
+          "name_cn": "周铭洵",
+          "name_en": "Mingxun Zhou"
+        }
+      ],
+      "people_count": 3,
+      "sample_ids": [
+        "privacy",
+        "agora",
+        "verify"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "04",
+      "domain_id": "ai",
+      "title": "自然语言处理",
+      "full_title": "自然语言处理",
+      "short_title": "自然语言处理",
+      "source_pages": [
+        2,
+        3
+      ],
+      "people": [
+        {
+          "name_cn": "何俊贤",
+          "name_en": "Junxian He"
+        },
+        {
+          "name_cn": "宋阳秋",
+          "name_en": "Yangqiu Song"
+        },
+        {
+          "name_cn": "冯一人",
+          "name_en": "Yi R. Fung"
+        }
+      ],
+      "people_count": 3,
+      "sample_ids": [
+        "tool"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "05",
+      "domain_id": "compute",
+      "title": "软件工程",
+      "full_title": "软件工程",
+      "short_title": "软件工程",
+      "source_pages": [
+        3
+      ],
+      "people": [
+        {
+          "name_cn": "张成志",
+          "name_en": "Shing-Chi Cheung"
+        },
+        {
+          "name_cn": "张川",
+          "name_en": "Charles Zhang"
+        },
+        {
+          "name_cn": "沈嘉思",
+          "name_en": "Jiasi Shen"
+        }
+      ],
+      "people_count": 3,
+      "sample_ids": [
+        "castle"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "06",
+      "domain_id": "data",
+      "title": "数据库与数据管理",
+      "full_title": "数据库与数据管理",
+      "short_title": "数据库与数据管理",
+      "source_pages": [
+        3
+      ],
+      "people": [
+        {
+          "name_cn": "易珂",
+          "name_en": "Ke Yi"
+        },
+        {
+          "name_cn": "周晓方",
+          "name_en": "Xiaofang Zhou"
+        },
+        {
+          "name_cn": "黄智荣",
+          "name_en": "Raymond Chi-Wing Wong"
+        },
+        {
+          "name_cn": "陈雷",
+          "name_en": "Lei Chen"
+        },
+        {
+          "name_cn": "罗琼",
+          "name_en": "Qiong Luo"
+        }
+      ],
+      "people_count": 5,
+      "sample_ids": [
+        "gem",
+        "sql",
+        "kg",
+        "space"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "07",
+      "domain_id": "trust",
+      "title": "人机交互与可视化",
+      "full_title": "人机交互与可视化",
+      "short_title": "人机交互可视化",
+      "source_pages": [
+        3,
+        4
+      ],
+      "people": [
+        {
+          "name_cn": "袁林萍",
+          "name_en": "Linping Yuan"
+        },
+        {
+          "name_cn": "屈华民",
+          "name_en": "Huamin Qu"
+        },
+        {
+          "name_cn": "麻晓娟",
+          "name_en": "Xiaojuan Ma"
+        },
+        {
+          "name_cn": null,
+          "name_en": "Arpit Narechania"
+        }
+      ],
+      "people_count": 4,
+      "sample_ids": [
+        "human"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "08",
+      "domain_id": "robot",
+      "title": "移动计算与感知",
+      "full_title": "移动计算与感知",
+      "short_title": "移动计算与感知",
+      "source_pages": [
+        4
+      ],
+      "people": [
+        {
+          "name_cn": "张黔",
+          "name_en": "Qian Zhang"
+        },
+        {
+          "name_cn": "陈双幸",
+          "name_en": "Gary Shueng-Han Chan"
+        }
+      ],
+      "people_count": 2,
+      "sample_ids": [
+        "sense"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "09",
+      "domain_id": "compute",
+      "title": "计算几何与算法",
+      "full_title": "计算几何与算法",
+      "short_title": "计算几何与算法",
+      "source_pages": [
+        4
+      ],
+      "people": [
+        {
+          "name_cn": "郑绍荣",
+          "name_en": "Siu-Wing Cheng"
+        },
+        {
+          "name_cn": "安雅信",
+          "name_en": "Sunil Arya"
+        }
+      ],
+      "people_count": 2,
+      "sample_ids": [
+        "trajectory"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类",
+      "mapping_note": "基础方法方向，为保持8个展示领域暂放在算力与软件层板；不是科研组织归属或应用关系判断。"
+    },
+    {
+      "id": "10",
+      "domain_id": "compute",
+      "title": "编码与信息论",
+      "full_title": "编码与信息论",
+      "short_title": "编码与信息论",
+      "source_pages": [
+        4,
+        5
+      ],
+      "people": [
+        {
+          "name_cn": "丁存生",
+          "name_en": "Cunsheng Ding"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "coding"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类",
+      "mapping_note": "基础方法方向，为保持8个展示领域暂放在算力与软件层板；不是科研组织归属或应用关系判断。"
+    },
+    {
+      "id": "11",
+      "domain_id": "ai",
+      "title": "机器学习理论与优化",
+      "full_title": "机器学习理论与优化",
+      "short_title": "机器学习与优化",
+      "source_pages": [
+        5
+      ],
+      "people": [
+        {
+          "name_cn": "郭天佑",
+          "name_en": "James Tin-Yau Kwok"
+        },
+        {
+          "name_cn": "张连文",
+          "name_en": "Nevin Lianwen Zhang"
+        },
+        {
+          "name_cn": "张子函",
+          "name_en": "Zihan Zhang"
+        }
+      ],
+      "people_count": 3,
+      "sample_ids": [
+        "learn"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "12",
+      "domain_id": "ai",
+      "title": "知识表示与规划",
+      "full_title": "知识表示与规划",
+      "short_title": "知识表示与规划",
+      "source_pages": [
+        5
+      ],
+      "people": [
+        {
+          "name_cn": "林方真",
+          "name_en": "Fangzhen Lin"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "plan"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "13",
+      "domain_id": "robot",
+      "title": "计算机图形学",
+      "full_title": "计算机图形学",
+      "short_title": "计算机图形学",
+      "source_pages": [
+        5
+      ],
+      "people": [
+        {
+          "name_cn": "辛达德",
+          "name_en": "Pedro Sander"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "3d"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "14",
+      "domain_id": "ai",
+      "title": "音频与多模态生成",
+      "full_title": "音频与多模态生成",
+      "short_title": "音频与多模态",
+      "source_pages": [
+        5
+      ],
+      "people": [
+        {
+          "name_cn": "郭毅可",
+          "name_en": "Yike Guo"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "video"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "15",
+      "domain_id": "compute",
+      "title": "计算机体系结构",
+      "full_title": "计算机体系结构",
+      "short_title": "计算机体系结构",
+      "source_pages": [
+        6
+      ],
+      "people": [
+        {
+          "name_cn": "李朝鉴",
+          "name_en": "Chaojian Li"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "edge"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "16",
+      "domain_id": "compute",
+      "title": "编程语言与编译器",
+      "full_title": "编程语言与编译器",
+      "short_title": "语言与编译器",
+      "source_pages": [
+        6
+      ],
+      "people": [
+        {
+          "name_cn": null,
+          "name_en": "Lionel Parreaux"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "program"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "17",
+      "domain_id": "robot",
+      "title": "机器人与自主系统",
+      "full_title": "机器人与自主系统",
+      "short_title": "机器人与自主系统",
+      "source_pages": [
+        6
+      ],
+      "people": [
+        {
+          "name_cn": "张福民",
+          "name_en": "Fumin Zhang"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "fint",
+        "aero",
+        "reef"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "18",
+      "domain_id": "climate",
+      "title": "水文气象与气候预测",
+      "full_title": "水文气象与气候预测",
+      "short_title": "水文气象与预测",
+      "source_pages": [
+        6
+      ],
+      "people": [
+        {
+          "name_cn": "陆萌茜",
+          "name_en": "Mengqian Lu"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "rain",
+        "monsoon",
+        "weather"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "19",
+      "domain_id": "finance",
+      "title": "资产定价与行为金融",
+      "full_title": "资产定价与行为金融",
+      "short_title": "资产定价与金融",
+      "source_pages": [
+        6
+      ],
+      "people": [
+        {
+          "name_cn": "楼栋",
+          "name_en": "Dong Lou"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "fire",
+        "trade",
+        "fx"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    },
+    {
+      "id": "20",
+      "domain_id": "materials",
+      "title": "钙钛矿半导体与光电器件",
+      "full_title": "钙钛矿半导体与光电器件",
+      "short_title": "钙钛矿与光电器件",
+      "source_pages": [
+        7
+      ],
+      "people": [
+        {
+          "name_cn": "周圆圆",
+          "name_en": "Yuanyuan Zhou"
+        }
+      ],
+      "people_count": 1,
+      "sample_ids": [
+        "defect",
+        "solar",
+        "module"
+      ],
+      "mapping_basis": "原始研究方向保留；上层领域为图谱展示归类"
+    }
+  ],
+  "samples": [
+    {
+      "id": "mstar",
+      "domain_id": "ai",
+      "primary_direction_id": "01",
+      "secondary_direction_ids": [],
+      "full_title": "mSTAR",
+      "title": "mSTAR",
+      "short_title": "mSTAR",
+      "technical_subtitle": "多模态病理基础模型",
+      "source_text": "计算机视觉 · 医学智能；mSTAR；多模态病理基础模型；陈浩等 · Nature Communications [3]",
+      "related_people_text": "陈浩等 · Nature Communications [3]",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1][3]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。",
+      "source_urls": [
+        "https://doi.org/10.1038/s41467-025-66220-x"
+      ]
+    },
+    {
+      "id": "tool",
+      "domain_id": "ai",
+      "primary_direction_id": "04",
+      "secondary_direction_ids": [],
+      "full_title": "Toolathlon",
+      "title": "Toolathlon",
+      "short_title": "Toolathlon",
+      "technical_subtitle": "智能体任务评测",
+      "source_text": "自然语言处理；Toolathlon；智能体任务评测；何俊贤相关学生团队",
+      "related_people_text": "何俊贤相关学生团队",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "smart",
+      "domain_id": "ai",
+      "primary_direction_id": "01",
+      "secondary_direction_ids": [],
+      "full_title": "SmartPath / SmartCare",
+      "title": "SmartPath / SmartCare",
+      "short_title": "SmartPath / SmartCare",
+      "technical_subtitle": "数字病理 · 问诊辅助",
+      "source_text": "陈浩条目：EmergingX 开发数字病理工具 SmartPath；SmartCare 研究问诊对话整理病历与医生问诊练习工具。",
+      "related_people_text": "陈浩条目 · 工具与具名研究",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "learn",
+      "domain_id": "ai",
+      "primary_direction_id": "11",
+      "secondary_direction_ids": [],
+      "full_title": "有限试错决策学习",
+      "title": "有限试错决策学习",
+      "short_title": "有限试错学习",
+      "technical_subtitle": "学习理论 · 优化",
+      "source_text": "机器学习理论与优化；有限试错决策学习；张子函",
+      "related_people_text": "张子函",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "video",
+      "domain_id": "ai",
+      "primary_direction_id": "14",
+      "secondary_direction_ids": [
+        "01"
+      ],
+      "full_title": "可控视频与情绪音频生成",
+      "title": "可控视频与情绪音频生成",
+      "short_title": "视频与情绪音频",
+      "technical_subtitle": "多模态生成",
+      "source_text": "音频与多模态生成；可控视频与情绪音频生成；陈启峰 · 郭毅可相关研究",
+      "related_people_text": "陈启峰 · 郭毅可相关研究",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "将陈启峰的视频生成与郭毅可的情绪音频研究作为同一展示主题；不表示联合项目。"
+    },
+    {
+      "id": "plan",
+      "domain_id": "ai",
+      "primary_direction_id": "12",
+      "secondary_direction_ids": [
+        "17"
+      ],
+      "full_title": "订单与机器人路径联合规划",
+      "title": "订单与机器人路径联合规划",
+      "short_title": "订单与路径规划",
+      "technical_subtitle": "知识表示 · 规划",
+      "source_text": "知识表示与规划；订单与机器人路径联合规划；林方真",
+      "related_people_text": "林方真",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "主归类为原材料的知识表示与规划；机器人为研究内容交叉。"
+    },
+    {
+      "id": "gem",
+      "domain_id": "data",
+      "primary_direction_id": "06",
+      "secondary_direction_ids": [],
+      "full_title": "GEM",
+      "title": "GEM",
+      "short_title": "GEM",
+      "technical_subtitle": "原生多向量图索引",
+      "source_text": "数据库与数据管理；GEM；原生多向量图索引；周晓方等 · SIGMOD 2026 录用信息 [2]",
+      "related_people_text": "周晓方等 · SIGMOD 2026 录用信息 [2]",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1][2]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。",
+      "source_urls": [
+        "https://arxiv.org/abs/2603.20336"
+      ]
+    },
+    {
+      "id": "sql",
+      "domain_id": "data",
+      "primary_direction_id": "06",
+      "secondary_direction_ids": [
+        "03"
+      ],
+      "full_title": "SQL 优化与增量计算原型",
+      "title": "SQL 优化与增量计算原型",
+      "short_title": "SQL优化原型",
+      "technical_subtitle": "查询原型 · 差分隐私",
+      "source_text": "易珂条目：团队原型覆盖 SQL 查询优化、增量计算和差分隐私。",
+      "related_people_text": "易珂",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "易珂条目明确包含差分隐私原型，故标出安全与隐私交叉。"
+    },
+    {
+      "id": "kg",
+      "domain_id": "data",
+      "primary_direction_id": "06",
+      "secondary_direction_ids": [
+        "04"
+      ],
+      "full_title": "异构信息整合与知识图谱",
+      "title": "异构信息整合与知识图谱",
+      "short_title": "知识图谱整合",
+      "technical_subtitle": "文本 · 异构数据",
+      "source_text": "宋阳秋条目：从文本建立可查询知识图谱，让语言模型理解信息使用边界；陈雷条目涉及异构信息整合。",
+      "related_people_text": "陈雷 · 宋阳秋相关研究",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "原材料中陈雷的数据整合与宋阳秋的文本知识图谱汇总展示；不表示联合项目。"
+    },
+    {
+      "id": "space",
+      "domain_id": "data",
+      "primary_direction_id": "06",
+      "secondary_direction_ids": [],
+      "full_title": "地点、时间与空间关系建模",
+      "title": "地点、时间与空间关系建模",
+      "short_title": "时空关系建模",
+      "technical_subtitle": "地点 · 时间 · 场景",
+      "source_text": "时空数据 · 场景理解；地点、时间与空间关系建模；周晓方",
+      "related_people_text": "周晓方",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "sing",
+      "domain_id": "compute",
+      "primary_direction_id": "02",
+      "secondary_direction_ids": [],
+      "full_title": "SING Cloud",
+      "title": "SING Cloud",
+      "short_title": "SING Cloud",
+      "technical_subtitle": "企业私有 GPU 集群",
+      "source_text": "陈凯条目：博士毕业生 Kaiqiang Xu 创办 SING Cloud，将校园共享 GPU 集群经验用于企业私有集群。",
+      "related_people_text": "陈凯博士毕业生 Kaiqiang Xu 创办",
+      "named": true,
+      "type": "company",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "gpu",
+      "domain_id": "compute",
+      "primary_direction_id": "02",
+      "secondary_direction_ids": [
+        "18"
+      ],
+      "full_title": "异构 GPU 协同训练与推理",
+      "title": "异构 GPU 协同训练与推理",
+      "short_title": "异构GPU协同",
+      "technical_subtitle": "训练 · 推理 · 气象大模型",
+      "source_text": "袁彬航条目：研究不同型号 GPU 如何共同训练和运行大模型，也研究大模型处理气象数据时的可靠性。",
+      "related_people_text": "袁彬航",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "袁彬航同时研究异构GPU和气象数据大模型，不表示与陆萌茜存在合作。"
+    },
+    {
+      "id": "castle",
+      "domain_id": "compute",
+      "primary_direction_id": "05",
+      "secondary_direction_ids": [],
+      "full_title": "CASTLE",
+      "title": "CASTLE",
+      "short_title": "CASTLE",
+      "technical_subtitle": "自动测试 · 代码翻译",
+      "source_text": "张成志条目：CASTLE 团队研究自动化软件测试、跨语言代码翻译，以及从版本历史发现致错修改。",
+      "related_people_text": "张成志 · 团队研究",
+      "named": false,
+      "type": "topic_named",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "program",
+      "domain_id": "compute",
+      "primary_direction_id": "16",
+      "secondary_direction_ids": [],
+      "full_title": "可组合程序与正确性检查",
+      "title": "可组合程序与正确性检查",
+      "short_title": "程序正确性",
+      "technical_subtitle": "编程语言 · 编译优化",
+      "source_text": "编程语言与编译器；可组合程序与正确性检查；Lionel Parreaux",
+      "related_people_text": "Lionel Parreaux",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "edge",
+      "domain_id": "compute",
+      "primary_direction_id": "15",
+      "secondary_direction_ids": [
+        "01",
+        "17"
+      ],
+      "full_title": "端侧受限算力计算",
+      "title": "端侧受限算力计算",
+      "short_title": "端侧受限算力",
+      "technical_subtitle": "三维视觉 · 机器人计算",
+      "source_text": "李朝鉴条目：三维视觉和机器人系统怎样在有限显存、算力和能耗下完成整项任务。",
+      "related_people_text": "李朝鉴",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "李朝鉴条目明确包含有限算力下的三维视觉与机器人系统。"
+    },
+    {
+      "id": "iot",
+      "domain_id": "compute",
+      "primary_direction_id": "02",
+      "secondary_direction_ids": [],
+      "full_title": "Better IoT Solutions",
+      "title": "Better IoT Solutions",
+      "short_title": "Better IoT Solutions",
+      "technical_subtitle": "团队成员创业案例",
+      "source_text": "李默条目：Better IoT Solutions 由李默团队的前成员创办。",
+      "related_people_text": "李默团队前成员创办",
+      "named": true,
+      "type": "company",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "fint",
+      "domain_id": "robot",
+      "primary_direction_id": "17",
+      "secondary_direction_ids": [],
+      "full_title": "FINT",
+      "title": "FINT",
+      "short_title": "FINT",
+      "technical_subtitle": "窄隧道自主飞行",
+      "source_text": "机器人与自主系统；FINT；窄隧道自主飞行；沈劭劼等 · IEEE T-RO [4]",
+      "related_people_text": "沈劭劼等 · IEEE T-RO [4]",
+      "named": true,
+      "type": "named",
+      "source_refs": "[4]",
+      "mapping_note": "补充的官方项目样本，相关人员为沈劭劼等；不因归入机器人方向而归属于张福民团队。",
+      "source_urls": [
+        "https://github.com/HKUST-Aerial-Robotics/FINT"
+      ]
+    },
+    {
+      "id": "aero",
+      "domain_id": "robot",
+      "primary_direction_id": "17",
+      "secondary_direction_ids": [
+        "02"
+      ],
+      "full_title": "AeroRelief",
+      "title": "AeroRelief",
+      "short_title": "AeroRelief",
+      "technical_subtitle": "无人机急救投送",
+      "source_text": "李默条目：AeroRelief 学生团队试验用无人机向郊野求助者递送急救物资。",
+      "related_people_text": "李默条目 · 学生团队项目",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1]",
+      "mapping_note": "按技术内容主归类为机器人，原始来源是李默的网络与系统条目；学生团队项目。"
+    },
+    {
+      "id": "3d",
+      "domain_id": "robot",
+      "primary_direction_id": "13",
+      "secondary_direction_ids": [
+        "01"
+      ],
+      "full_title": "三维重建与新视角生成",
+      "title": "三维重建与新视角生成",
+      "short_title": "三维重建新视角",
+      "technical_subtitle": "计算机视觉 · 空间感知",
+      "source_text": "计算机图形学 · 视觉；三维重建与新视角生成；权龙 · 徐旦 · 辛达德相关研究",
+      "related_people_text": "权龙 · 徐旦 · 辛达德相关研究",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "把权龙、徐旦的视觉研究与辛达德的图形学研究汇总为展示主题；不表示联合项目。"
+    },
+    {
+      "id": "reef",
+      "domain_id": "robot",
+      "primary_direction_id": "17",
+      "secondary_direction_ids": [],
+      "full_title": "礁区水下机器人连续观测",
+      "title": "礁区水下机器人连续观测",
+      "short_title": "礁区水下机器人",
+      "technical_subtitle": "长期连续观测",
+      "source_text": "机器人与自主系统；礁区水下机器人连续观测；张福民",
+      "related_people_text": "张福民",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "sense",
+      "domain_id": "robot",
+      "primary_direction_id": "08",
+      "secondary_direction_ids": [],
+      "full_title": "微弱信号生理与材料感知",
+      "title": "微弱信号生理与材料感知",
+      "short_title": "微弱信号感知",
+      "technical_subtitle": "生理信号 · 材料特征",
+      "source_text": "移动计算与感知；微弱信号生理与材料感知；张黔",
+      "related_people_text": "张黔",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "privacy",
+      "domain_id": "trust",
+      "primary_direction_id": "03",
+      "secondary_direction_ids": [],
+      "full_title": "密察科技",
+      "title": "密察科技",
+      "short_title": "密察科技",
+      "technical_subtitle": "隐私保护分析",
+      "source_text": "王帅和他指导的博士毕业生共同创办密察科技，研究保护原始数据前提下的分析。",
+      "related_people_text": "王帅及其博士毕业生 · 企业案例",
+      "named": true,
+      "type": "company",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "agora",
+      "domain_id": "trust",
+      "primary_direction_id": "03",
+      "secondary_direction_ids": [
+        "19"
+      ],
+      "full_title": "Agora OS",
+      "title": "Agora OS",
+      "short_title": "Agora OS",
+      "technical_subtitle": "金融智能体风控 · 寻找试点",
+      "source_text": "王帅条目：Agora OS 团队在寻找试点，检验金融智能体执行交易时如何控制风险。",
+      "related_people_text": "王帅条目 · 寻找试点的方案线索",
+      "named": true,
+      "type": "named",
+      "source_refs": "[1]",
+      "mapping_note": "金融智能体风控方案线索，寻找试点；金融是应用交叉，不表示与楼栋团队合作。",
+      "status_text": "寻找试点"
+    },
+    {
+      "id": "verify",
+      "domain_id": "trust",
+      "primary_direction_id": "03",
+      "secondary_direction_ids": [],
+      "full_title": "原始数据保密的结果验证",
+      "title": "原始数据保密的结果验证",
+      "short_title": "保密结果验证",
+      "technical_subtitle": "可验证计算",
+      "source_text": "密码学 · 可验证计算；原始数据保密的结果验证；Dimitris Papadopoulos",
+      "related_people_text": "Dimitris Papadopoulos",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "human",
+      "domain_id": "trust",
+      "primary_direction_id": "07",
+      "secondary_direction_ids": [],
+      "full_title": "AI 纠错与分析过程可视化",
+      "title": "AI 纠错与分析过程可视化",
+      "short_title": "AI纠错可视化",
+      "technical_subtitle": "人机协作 · 生成式 AI",
+      "source_text": "人机交互与可视化；AI 纠错与分析过程可视化；袁林萍 · 屈华民相关研究",
+      "related_people_text": "袁林萍 · 屈华民相关研究",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "原材料显示人机交互与生成式AI交叉；不强制归到某一个具体AI原始研究方向。",
+      "extra_domain_ids": [
+        "ai"
+      ]
+    },
+    {
+      "id": "rain",
+      "domain_id": "climate",
+      "primary_direction_id": "18",
+      "secondary_direction_ids": [],
+      "full_title": "暴雨水汽来源追踪",
+      "title": "暴雨水汽来源追踪",
+      "short_title": "暴雨水汽溯源",
+      "technical_subtitle": "水汽来源 · 降水过程",
+      "source_text": "暴雨水汽来源追踪；水汽来源与降水过程；相关研究人员：陆萌茜",
+      "related_people_text": "相关研究人员：陆萌茜",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "monsoon",
+      "domain_id": "climate",
+      "primary_direction_id": "18",
+      "secondary_direction_ids": [],
+      "full_title": "东亚季风与极端天气",
+      "title": "东亚季风与极端天气",
+      "short_title": "季风极端天气",
+      "technical_subtitle": "东亚季风 · 气候风险",
+      "source_text": "东亚季风与极端天气；气候过程与极端风险；相关研究人员：陆萌茜",
+      "related_people_text": "相关研究人员：陆萌茜",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "weather",
+      "domain_id": "climate",
+      "primary_direction_id": "18",
+      "secondary_direction_ids": [],
+      "full_title": "数周尺度降雨与高温预报",
+      "title": "数周尺度降雨与高温预报",
+      "short_title": "数周天气预报",
+      "technical_subtitle": "降雨 · 高温 · 延伸期",
+      "source_text": "数周尺度降雨与高温预报；面向延伸期的预测研究；相关研究人员：陆萌茜",
+      "related_people_text": "相关研究人员：陆萌茜",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "defect",
+      "domain_id": "materials",
+      "primary_direction_id": "20",
+      "secondary_direction_ids": [],
+      "full_title": "钙钛矿薄膜微观缺陷研究",
+      "title": "钙钛矿薄膜微观缺陷研究",
+      "short_title": "钙钛矿缺陷",
+      "technical_subtitle": "材料结构 · 器件性能",
+      "source_text": "钙钛矿薄膜微观缺陷研究；材料缺陷与器件性能；相关研究人员：周圆圆",
+      "related_people_text": "相关研究人员：周圆圆",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "solar",
+      "domain_id": "materials",
+      "primary_direction_id": "20",
+      "secondary_direction_ids": [],
+      "full_title": "太阳能电池衰减机制",
+      "title": "太阳能电池衰减机制",
+      "short_title": "太阳能电池衰减",
+      "technical_subtitle": "缺陷 · 稳定性",
+      "source_text": "太阳能电池衰减机制；缺陷与器件稳定性的关系；相关研究人员：周圆圆",
+      "related_people_text": "相关研究人员：周圆圆",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "module",
+      "domain_id": "materials",
+      "primary_direction_id": "20",
+      "secondary_direction_ids": [],
+      "full_title": "大面积组件效率保持",
+      "title": "大面积组件效率保持",
+      "short_title": "大面积组件效率",
+      "technical_subtitle": "由小样品到大面积组件",
+      "source_text": "大面积组件效率保持；由小样品走向大面积组件；相关研究人员：周圆圆",
+      "related_people_text": "相关研究人员：周圆圆",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "fire",
+      "domain_id": "finance",
+      "primary_direction_id": "19",
+      "secondary_direction_ids": [],
+      "full_title": "被迫卖出与股债定价",
+      "title": "被迫卖出与股债定价",
+      "short_title": "被迫卖出定价",
+      "technical_subtitle": "股债定价",
+      "source_text": "被迫卖出与股债定价；持仓行为与价格形成；相关研究人员：楼栋",
+      "related_people_text": "相关研究人员：楼栋",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "trade",
+      "domain_id": "finance",
+      "primary_direction_id": "19",
+      "secondary_direction_ids": [],
+      "full_title": "集中交易与资产价格",
+      "title": "集中交易与资产价格",
+      "short_title": "集中交易与价格",
+      "technical_subtitle": "交易行为",
+      "source_text": "集中交易与资产价格；交易行为对市场价格的影响；相关研究人员：楼栋",
+      "related_people_text": "相关研究人员：楼栋",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "fx",
+      "domain_id": "finance",
+      "primary_direction_id": "19",
+      "secondary_direction_ids": [],
+      "full_title": "汇率对冲与价格影响",
+      "title": "汇率对冲与价格影响",
+      "short_title": "汇率对冲影响",
+      "technical_subtitle": "汇率风险",
+      "source_text": "汇率对冲与价格影响；汇率风险与资产价格研究；相关研究人员：楼栋",
+      "related_people_text": "相关研究人员：楼栋",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "按原材料所述技术主题对应研究方向。"
+    },
+    {
+      "id": "trajectory",
+      "domain_id": "compute",
+      "primary_direction_id": "09",
+      "secondary_direction_ids": [],
+      "full_title": "轨迹压缩与可证误差界",
+      "title": "轨迹压缩与可证误差界",
+      "short_title": "轨迹压缩误差界",
+      "technical_subtitle": "计算几何 · 郑绍荣",
+      "source_text": "计算几何与算法；轨迹压缩与误差界；计算几何 · 郑绍荣；郑绍荣课题",
+      "related_people_text": "郑绍荣课题",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "原始方向为计算几何与算法；仅为三层展示暂归入算力与软件领域。"
+    },
+    {
+      "id": "coding",
+      "domain_id": "compute",
+      "primary_direction_id": "10",
+      "secondary_direction_ids": [],
+      "full_title": "纠错能力与冗余边界",
+      "title": "纠错能力与冗余边界",
+      "short_title": "纠错与冗余边界",
+      "technical_subtitle": "编码理论 · 丁存生",
+      "source_text": "编码与信息论；纠错能力与冗余边界；编码理论 · 丁存生；丁存生课题",
+      "related_people_text": "丁存生课题",
+      "named": false,
+      "type": "topic",
+      "source_refs": "[1]",
+      "mapping_note": "原始方向为编码与信息论；仅为三层展示暂归入算力与软件领域。"
+    }
+  ],
+  "links": [
+    {
+      "source": "ai",
+      "source_layer": "domains",
+      "target": "01",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "02",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "trust",
+      "source_layer": "domains",
+      "target": "03",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "ai",
+      "source_layer": "domains",
+      "target": "04",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "05",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "data",
+      "source_layer": "domains",
+      "target": "06",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "trust",
+      "source_layer": "domains",
+      "target": "07",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "robot",
+      "source_layer": "domains",
+      "target": "08",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "09",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "10",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "ai",
+      "source_layer": "domains",
+      "target": "11",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "ai",
+      "source_layer": "domains",
+      "target": "12",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "robot",
+      "source_layer": "domains",
+      "target": "13",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "ai",
+      "source_layer": "domains",
+      "target": "14",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "15",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "compute",
+      "source_layer": "domains",
+      "target": "16",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "robot",
+      "source_layer": "domains",
+      "target": "17",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "climate",
+      "source_layer": "domains",
+      "target": "18",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "finance",
+      "source_layer": "domains",
+      "target": "19",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "materials",
+      "source_layer": "domains",
+      "target": "20",
+      "target_layer": "directions",
+      "relation": "display_classification"
+    },
+    {
+      "source": "01",
+      "source_layer": "directions",
+      "target": "mstar",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "04",
+      "source_layer": "directions",
+      "target": "tool",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "01",
+      "source_layer": "directions",
+      "target": "smart",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "11",
+      "source_layer": "directions",
+      "target": "learn",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "14",
+      "source_layer": "directions",
+      "target": "video",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "01",
+      "source_layer": "directions",
+      "target": "video",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "将陈启峰的视频生成与郭毅可的情绪音频研究作为同一展示主题；不表示联合项目。"
+    },
+    {
+      "source": "12",
+      "source_layer": "directions",
+      "target": "plan",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "17",
+      "source_layer": "directions",
+      "target": "plan",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "主归类为原材料的知识表示与规划；机器人为研究内容交叉。"
+    },
+    {
+      "source": "06",
+      "source_layer": "directions",
+      "target": "gem",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "06",
+      "source_layer": "directions",
+      "target": "sql",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "03",
+      "source_layer": "directions",
+      "target": "sql",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "易珂条目明确包含差分隐私原型，故标出安全与隐私交叉。"
+    },
+    {
+      "source": "06",
+      "source_layer": "directions",
+      "target": "kg",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "04",
+      "source_layer": "directions",
+      "target": "kg",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "原材料中陈雷的数据整合与宋阳秋的文本知识图谱汇总展示；不表示联合项目。"
+    },
+    {
+      "source": "06",
+      "source_layer": "directions",
+      "target": "space",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "02",
+      "source_layer": "directions",
+      "target": "sing",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "02",
+      "source_layer": "directions",
+      "target": "gpu",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "18",
+      "source_layer": "directions",
+      "target": "gpu",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "袁彬航同时研究异构GPU和气象数据大模型，不表示与陆萌茜存在合作。"
+    },
+    {
+      "source": "05",
+      "source_layer": "directions",
+      "target": "castle",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "16",
+      "source_layer": "directions",
+      "target": "program",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "15",
+      "source_layer": "directions",
+      "target": "edge",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "01",
+      "source_layer": "directions",
+      "target": "edge",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "李朝鉴条目明确包含有限算力下的三维视觉与机器人系统。"
+    },
+    {
+      "source": "17",
+      "source_layer": "directions",
+      "target": "edge",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "李朝鉴条目明确包含有限算力下的三维视觉与机器人系统。"
+    },
+    {
+      "source": "02",
+      "source_layer": "directions",
+      "target": "iot",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "17",
+      "source_layer": "directions",
+      "target": "fint",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "17",
+      "source_layer": "directions",
+      "target": "aero",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "02",
+      "source_layer": "directions",
+      "target": "aero",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "按技术内容主归类为机器人，原始来源是李默的网络与系统条目；学生团队项目。"
+    },
+    {
+      "source": "13",
+      "source_layer": "directions",
+      "target": "3d",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "01",
+      "source_layer": "directions",
+      "target": "3d",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "把权龙、徐旦的视觉研究与辛达德的图形学研究汇总为展示主题；不表示联合项目。"
+    },
+    {
+      "source": "17",
+      "source_layer": "directions",
+      "target": "reef",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "08",
+      "source_layer": "directions",
+      "target": "sense",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "03",
+      "source_layer": "directions",
+      "target": "privacy",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "03",
+      "source_layer": "directions",
+      "target": "agora",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "19",
+      "source_layer": "directions",
+      "target": "agora",
+      "target_layer": "samples",
+      "relation": "research_content_overlap",
+      "note": "金融智能体风控方案线索，寻找试点；金融是应用交叉，不表示与楼栋团队合作。"
+    },
+    {
+      "source": "03",
+      "source_layer": "directions",
+      "target": "verify",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "07",
+      "source_layer": "directions",
+      "target": "human",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "18",
+      "source_layer": "directions",
+      "target": "rain",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "18",
+      "source_layer": "directions",
+      "target": "monsoon",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "18",
+      "source_layer": "directions",
+      "target": "weather",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "20",
+      "source_layer": "directions",
+      "target": "defect",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "20",
+      "source_layer": "directions",
+      "target": "solar",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "20",
+      "source_layer": "directions",
+      "target": "module",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "19",
+      "source_layer": "directions",
+      "target": "fire",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "19",
+      "source_layer": "directions",
+      "target": "trade",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "19",
+      "source_layer": "directions",
+      "target": "fx",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "09",
+      "source_layer": "directions",
+      "target": "trajectory",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    },
+    {
+      "source": "10",
+      "source_layer": "directions",
+      "target": "coding",
+      "target_layer": "samples",
+      "relation": "primary_research_topic"
+    }
+  ],
+  "relationship_note": "项目只继承其技术方向分类，不自动继承该方向索引中所有教授；相关人员应使用每个样本自己的related_people_text。跨方向连线代表材料中的研究内容交叉，不表示合作。",
+  "source_files": [
+    "tmp/atlas_full_roster.json",
+    "tmp/build_network_minimal.py",
+    "tmp/build_ordered_atlas.py",
+    "tmp/hkust_atlas_dec02/cse_verified.txt"
+  ]
+}

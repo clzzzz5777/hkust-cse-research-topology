@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111d">
+<meta name="description" content="在三维研究图谱中探索香港科技大学 CSE 研究方向、相关研究人员与成果，按来源查阅研究资料。">
+<title>香港科技大学 CSE 研究脉络拓扑图</title>
+<link rel="stylesheet" href="shell.css"><link id="scene-css" rel="stylesheet" href="scene.css">
+</head>
+<body>
+<div id="atlas-shell">
+<header class="mast">
+ <div class="identity"><svg class="emblem" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="m20 2 16 9-16 9-16-9z" fill="#b9d3ff"/><path d="m4 15 16 9 16-9v5l-16 9-16-9z" fill="#819ff2"/><path d="m4 24 16 9 16-9v5l-16 9-16-9z" fill="#827dbc"/></svg>
+ <div><div class="mast-kicker" lang="en">HKUST <i></i> RESEARCH ATLAS</div><h1>香港科技大学 CSE 研究脉络拓扑图</h1></div></div>
+ <div class="mast-actions"><button id="search-open" class="search-open" aria-haspopup="dialog" title="搜索领域、方向、人员或成果"><span data-icon="search"></span><span>搜索图谱</span><kbd>⌘ K</kbd></button>
+ <button id="fullscreen" class="symbol-button" aria-label="全屏" title="全屏"><span data-icon="fullscreen"></span></button></div>
+</header>
+<main id="atlas-main">
+ <nav class="pathbar" aria-label="探索路径"><button id="back" class="back-control" title="返回上一级" aria-label="返回上一级" disabled><span data-icon="back"></span></button><div id="crumbs"></div><span class="path-spacer"></span><button id="renderer-info" type="button" title="查看 WebGL 恢复方式" hidden>兼容视图</button><div id="scope-stats"></div><button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button></nav>
+ <div id="viewport"><canvas id="stage" aria-label="三维研究图谱场景"></canvas><div id="labels"></div></div>
+ <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
+ <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
+</main>
+<footer class="dock">
+ <div class="demo-tools"><button id="demo" class="demo-button"><span id="demo-icon" data-icon="play"></span><span id="demo-label">播放演示</span></button><button id="replay" class="symbol-button" title="重新播放演示" aria-label="重新播放演示" hidden><span data-icon="restart"></span></button></div>
+ <div class="view-tools"><button id="all" class="tool" aria-pressed="false" title="展开全图"><span data-icon="network"></span><span>展开全图</span></button><button id="reset" class="tool" title="恢复当前分支的默认视角"><span data-icon="target"></span><span>重置视角</span></button>
+ <button id="legend-open" class="tool" aria-expanded="false" title="图例与关系"><span data-icon="legend"></span><span>图例</span></button><button id="export" class="tool" title="导出当前视图为高清 PNG"><span data-icon="download"></span><span>导出图片</span></button></div>
+ <div id="gesture-hint"><span data-icon="orbit"></span>拖动旋转<span class="hint-dot">·</span>滚轮缩放<span class="hint-dot">·</span>右键平移</div>
+</footer>
+<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="domain-shape"></i>技术领域<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>项目 / 成果</div><div class="edge-key"><i></i>归属或原材料记录的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
+<div id="modal-shade" class="shade" hidden></div>
+<section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索领域、方向、人员或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-meta" class="small-label"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
+<section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
+<div id="toast" role="status" hidden></div>
+</div>
+<script src="atlas-data.js"></script><script src="engine.js"></script><script src="export.js"></script><script src="layout.js"></script><script src="scene.js"></script><script src="shell.js"></script>
+</body></html>

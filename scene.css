@@ -1,0 +1,27 @@
+/* Labels stay in screen space; the corresponding instruments and plinths live in 3D. */
+#viewport{background:radial-gradient(ellipse at 52% 42%,#152337 0%,#0e1928 44%,#0a111c 87%)}
+#stage{touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#labels,#leaders{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#leaders{z-index:1}
+#labels{z-index:2}
+.label-leader{stroke:#8babc4;stroke-width:.72px;opacity:.7}
+#labels .node-tag{position:absolute;top:0;left:0;display:flex;align-items:flex-start;flex-direction:column;min-width:0;min-height:0;line-height:1.24;box-sizing:border-box;pointer-events:auto;background:none;border:0;color:#e3eef8;font-family:inherit;text-align:left;white-space:nowrap;padding:2px 4px 3px 5px;border-radius:4px;text-shadow:0 1px 3px #08101c,0 0 6px #08101c;cursor:pointer;touch-action:none}
+#labels .tag-title,#labels .tag-line{max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag-title{font-size:clamp(14px,1.14vw,20px);font-weight:650;letter-spacing:.025em}
+.tag-line{font-size:clamp(11px,.89vw,15px);color:#c0d0de;margin-top:2px;line-height:1.33}
+.tag-domain .tag-line-1,.tag-direction .tag-line-2{color:#d9d0ef}
+.tag-domain .tag-line-0,.tag-direction .tag-line-1{color:#adc9d3}
+#labels .tag-count{font:500 clamp(9px,.72vw,12px)/1.3 var(--mono,monospace);letter-spacing:.035em;color:#97a8bb;margin-top:3px}
+#labels .tag-cluster{align-items:center;text-align:center}
+.tag-cluster .tag-title{font-weight:500;font-size:clamp(10px,.88vw,15px);color:#c3d4e6}
+.tag-cluster .tag-line{font-size:clamp(9px,.7vw,12px);color:#92a4bd}
+.tag-path .tag-title{font-size:clamp(15px,1.28vw,22px)}
+.tag-person .tag-title,.tag-project .tag-title{font-size:clamp(14px,1.06vw,18px)}
+.tag-person .tag-title{color:#c4e6df}
+.tag-project .tag-title{color:#dfd5f2}
+#labels .is-selected{background:#1c2d42;box-shadow:inset 2px 0 0 var(--accent);padding-left:7px}
+#labels .node-tag:hover,#labels .node-tag:focus-visible{background:#213246;outline:1px solid #7292b0;color:white}
+.layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#9cb3c5;letter-spacing:.12em;font:600 clamp(9px,.79vw,13px)/1.1 var(--mono,monospace);text-shadow:0 2px 4px #08101c}
+@media(max-width:700px){.tag-title{font-size:13px}.tag-line{font-size:10px;margin-top:0}.tag-cluster .tag-title{font-size:9px}.tag-cluster .tag-line{display:none}.tag-person .tag-title,.tag-project .tag-title{font-size:12px}.layer-note{font-size:9px}.tag-path .tag-title{font-size:14px}#labels .tag-count{font-size:9px;margin-top:0}#labels .tight .tag-line{font-size:9px}#labels .tight.tag-person .tag-line-0{display:none}}
+#labels .tag-lod .tag-title{font-weight:520;font-size:12px}
