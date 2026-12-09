@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e19">
-<meta name="description" content="在交互式三维研究星图中探索香港科技大学 CSE 研究方向、相关研究人员与成果，按来源查阅研究资料。">
+<meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
 <style>
 :root {
@@ -47,35 +47,11 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #atlas-main{position:relative;flex:1;min-height:0;display:flex;isolation:isolate;background:#071521}
 .chart-column{min-width:0;min-height:0;position:relative;flex:1;display:flex;flex-direction:column}
 #direction-index{display:flex;flex-direction:column;flex:none;width:clamp(230px,19vw,282px);margin:14px 12px 15px 20px;background:linear-gradient(160deg,#122532,#0d1c29 70%);border:1px solid #2b424e;border-radius:12px;box-shadow:0 4px 24px #01081424;z-index:7;padding:16px clamp(13px,1.12vw,19px) 0}
-.index-heading,.index-columns,.index-filter,.direction-choice,.index-search{display:flex;align-items:center}
+.index-heading{display:flex;align-items:center}
 .index-heading{justify-content:space-between;margin:0 1px 11px}
 .index-heading h2{font-size:20px;letter-spacing:.045em;font-weight:640;margin:0}
 .index-heading .symbol-button{width:27px;height:27px;color:#8da5ae}
-.index-heading svg,.index-search svg{width:16px;height:16px}
-.index-filter{gap:8px;flex:none;height:33px;border:1px solid #344b56;border-radius:4px;background:#101f2b;padding:0 10px;color:#9ab9c0}
-.index-filter:focus-within{border-color:var(--aqua)}
-.index-filter svg{width:15px;height:15px}
-.index-filter input{min-width:0;width:100%;padding:5px 0;outline:none;border:0;background:none;color:var(--text);font-size:13px}
-.index-filter input::placeholder{color:#8ba4af}
-.index-columns{justify-content:space-between;margin:13px 1px 5px;color:#9db1b8;font-size:11px;letter-spacing:.055em}
-#direction-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#334651 transparent;padding:1px 2px 3px 0}
-#direction-list::-webkit-scrollbar{width:5px}
-#direction-list::-webkit-scrollbar-track{background:transparent}
-#direction-list::-webkit-scrollbar-thumb{border-radius:4px;background:#354b57}
-.direction-choice{position:relative;width:100%;text-align:left;gap:10px;min-height:clamp(35px,4.15vh,43px);padding:6px 7px;color:#d5dfe5;border-radius:5px;font-size:clamp(14px,1.02vw,16px);font-weight:560;line-height:1.3}
-.direction-choice:hover,.direction-choice.direction-hot,.direction-choice:focus-visible{background:#192c37;color:#f3f7f8}
-.direction-choice.direction-preview:not(.direction-hot){background:#1b303d}
-.direction-preview .direction-dot{box-shadow:0 0 0 2px #17303d,0 0 0 3px var(--direction-color)}
-.direction-choice[aria-current=true]{background:#254352;color:#f1f8fa}
-.direction-choice[aria-current=true]:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:var(--direction-color);border-radius:2px}
-.direction-choice:focus-visible{outline:1px solid #92c2c4;outline-offset:-1px}
-.direction-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--direction-color)}
-.direction-name{min-width:0;flex:1}
-.direction-size{color:#adbec6;font:500 12px/1.2 var(--mono);min-width:16px;text-align:right;font-variant-numeric:tabular-nums}
-.index-empty{margin:15px 3px;color:var(--quiet);font-size:12px}
-.index-search{border-top:1px solid #2a4049;margin-top:5px;flex:none;width:100%;height:41px;gap:8px;padding:0 3px;text-align:left;font-size:12px;color:#adc8ca}
-.index-search span:last-child{margin-left:auto;color:#90a7ae}
-.index-search:hover{color:#e6d2af}
+.index-heading svg{width:16px;height:16px}
 #index-scrim{position:absolute;inset:0;background:#03091382;z-index:6}
 #atlas-main.index-visible #index-open{display:none}
 
@@ -147,12 +123,6 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .shade{position:absolute;inset:0;background:#0307108c;z-index:12}
 .floating{z-index:13;position:absolute;border-radius:8px}
 .popover-heading h2{font-size:16px;margin:0}
-.fields{left:clamp(12px,2.1vw,34px);top:calc(var(--path-h) + 4px);padding:10px;width:min(290px,calc(100% - 20px));max-height:calc(100% - var(--path-h) - 15px);overflow:auto}
-.fields .popover-heading{padding:0 5px 6px 9px}.fields .popover-heading h2{font-size:14px}
-.field-choice{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border-radius:4px;padding:10px 9px;font-size:13px;min-height:35px}
-.field-dot{display:block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--field)}
-.field-choice small{color:var(--quiet);margin-left:auto;white-space:nowrap;font-size:11px}
-.field-choice:hover,.field-choice[aria-current=true],.field-choice:focus-visible{background:#21313d}
 .about,.search-dialog{left:50%;transform:translateX(-50%);top:clamp(68px,12vh,125px);width:min(93vw,540px)}
 .about{max-height:75%;overflow:auto;padding:17px 21px 24px}
 .about .popover-heading{margin-bottom:10px}.about h3{margin:16px 0 4px}
@@ -187,10 +157,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 @media (max-width:820px){
   .mini-key{display:none}
   #direction-index{position:absolute;left:0;top:0;bottom:0;width:min(305px,86vw);max-height:100%;margin:0;border-radius:0 10px 10px 0;padding:13px 16px 0;box-shadow:9px 0 32px #02060d52}
-  .direction-choice{min-height:34px;font-size:14px}
   .index-heading .symbol-button{width:32px;height:32px}
-  .index-filter{height:38px}.index-filter input{font-size:16px}
-  .index-columns{font-size:11px}.index-search{height:45px}
 }
 @media (max-width:700px){
   :root{--mast-h:59px;--path-h:38px;--dock-h:50px}
@@ -198,7 +165,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
   .mast h1{font-size:clamp(13px,3.35vw,18px);letter-spacing:.012em;margin-top:4px}.mast-kicker{display:none}#scope-stats{font-size:9px;letter-spacing:0;margin:4px 0 0}
   .mast-actions{gap:3px}.search-open{width:31px;min-width:0;height:31px;justify-content:center;padding:0}
   .search-open span:nth-child(2),.search-open kbd{display:none}#fullscreen{width:31px;height:31px}
-  .pathbar{padding:0 7px;gap:3px}.domain-menu{gap:3px}.domain-menu [data-icon]{display:none}.mini-key{display:none}.back-control{width:20px;margin:0}.about-button{width:23px}
+  .pathbar{padding:0 7px;gap:3px}.mini-key{display:none}.back-control{width:20px;margin:0}.about-button{width:23px}
   .fields-open{height:30px;padding:0 6px;font-size:11px;gap:4px}
   #crumbs{gap:3px}#crumbs button{max-width:23vw;font-size:11px}
   #renderer-info{padding:2px 4px;white-space:nowrap;letter-spacing:0}
@@ -212,14 +179,124 @@ button:not(:disabled):active{filter:brightness(1.15)}
   .detail{position:absolute;top:auto;left:6px;right:6px;bottom:5px;width:auto;height:min(43%,320px);border-radius:8px}
   .detail-scroll{padding:9px 13px 14px}.detail-top{position:sticky;top:0;background:#121b28}.detail-top .symbol-button{width:27px;height:27px}
   #detail-content h2{font-size:19px;margin:4px 0}.detail-key{grid-template-columns:auto 1fr}
-  .legend{right:9px}.search-dialog,.about{top:66px}.fields{left:8px}
+  .legend{right:9px}.search-dialog,.about{top:66px}
 }
 @media (max-width:360px){.mast{padding:0 7px}.tool{width:29px}.dock{padding-left:5px;padding-right:5px}.demo-tools .symbol-button{width:20px}#renderer-info{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 .page-focus .mast{height:36px;padding:0 9px}
-.page-focus #scope-stats,.page-focus .mast-kicker,.page-focus #scope-stats,.page-focus .emblem{display:none}
+.page-focus #scope-stats,.page-focus .mast-kicker,.page-focus .emblem{display:none}
 .page-focus .mast h1{font-size:13px;margin:0}
 .page-focus .mast-actions button{height:26px}
+#search-kinds{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:11px 12px 0}
+#search-kinds button,#mobile-views button{color:#aebfc9;font-size:12px;padding:5px 9px;border:1px solid transparent;border-radius:4px;line-height:1.3}
+#search-kinds button[aria-pressed=true],#mobile-views button[aria-pressed=true]{border-color:#486773;background:#213a46;color:#d7ece9}
+#search-kinds button:hover,#mobile-views button:hover{background:#1e3440;color:#edf5f5}
+#search-kinds+.small-label{padding-top:9px}
+.search-reason{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.45}
+.record-path{color:#b9d2d3;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+#direction-source{flex:none;padding:4px 7px;color:#a6c5c9;font-size:11px;text-decoration:none;border-left:1px solid var(--line)}
+#direction-source:hover{text-decoration:underline}
+#mobile-views{display:none}
+@media (max-width:820px){
+  #mobile-views{display:inline-flex;align-items:center;flex:none;gap:1px;padding:1px;border:1px solid #32434c;border-radius:5px}
+  #mobile-views button{padding:4px 6px;font-size:11px}
+  #direction-source{font-size:0;padding:3px 5px;border:0}
+  #direction-source::after{content:"↗";color:#a6c5c9;font:15px/1.3 system-ui}
+}
+@media (max-width:700px){
+  #crumbs:has(button:nth-of-type(3))>button:not(:first-of-type):not(:last-of-type),#crumbs:has(button:nth-of-type(3))>.slash~.slash{display:none}
+  #crumbs button{max-width:25vw}
+  #search-kinds{gap:0;padding:7px 8px 0}
+  #search-kinds button{padding:6px 7px}
+  .search-dialog{max-height:calc(100dvh - 78px);display:flex;flex-direction:column;overflow:hidden}
+  #results{min-height:0}
+}
+
+</style><style>
+/* The index keeps its own scroll area, independent of the WebGL camera and inspector. */
+#browse-root{min-height:0;flex:1;display:flex;flex-direction:column;overflow:hidden;--browse-line:#314552;--browse-dim:#a6b8bf;--browse-ink:#e0e9ec}
+#browse-root [hidden]{display:none!important}
+#browse-root .browse-tabs{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:3px;padding:3px;margin:1px 0 12px;border:1px solid #314754;border-radius:7px;background:#091720}
+#browse-root .browse-tab{min-width:0;padding:8px 2px;color:#a5b6c0;font-size:13px;font-weight:530;border-radius:4px;line-height:1.3}
+#browse-root .browse-tab[aria-selected=true]{background:#29404c;color:#fff1d9;box-shadow:inset 0 0 0 1px #55646a}
+#browse-root .browse-tab:hover:not([aria-selected=true]){color:#e4edf0;background:#172a36}
+#browse-root .browse-panel{min-height:0;flex:1;display:flex;flex-direction:column}
+#browse-root .browse-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;pointer-events:none}
+#browse-root .browse-icon svg{width:15px;height:15px}
+#browse-root .browse-search{display:flex;align-items:center;gap:7px;padding:0 8px 0 10px;min-height:35px;background:#0c1b26;border:1px solid #344a56;border-radius:5px;color:#93aeb9}
+#browse-root .browse-search:focus-within{border-color:#9dcac9}
+#browse-root .browse-search input{flex:1;min-width:0;width:100%;background:none;border:none;outline:none;color:var(--browse-ink);font-size:13px;line-height:1.35;padding:7px 0}
+#browse-root .browse-search input::-webkit-search-cancel-button{display:none}
+#browse-root .browse-search input::placeholder{color:#92a8b4;opacity:1}
+#browse-root .browse-clear-query{display:grid;place-items:center;width:22px;height:23px;padding:0;color:#afc0c6}
+#browse-root .browse-clear-query svg{width:13px;height:13px}
+#browse-root .browse-facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding-top:10px}
+#browse-root .browse-facet{min-width:0;display:grid;gap:3px}
+#browse-root .browse-facet span{font-size:10px;color:#9db1ba}
+#browse-root .browse-facet select{width:100%;min-width:0;color:#cedce1;background-color:#132531;border:1px solid #344b57;border-radius:4px;font-family:inherit;font-size:12px;line-height:1.25;padding:5px 17px 5px 6px;text-overflow:ellipsis;height:28px}
+#browse-root .browse-facet:has(#browse-project-type){grid-column:1/-1;grid-template-columns:51px minmax(0,1fr);align-items:center}
+#browse-root .browse-facet select:focus-visible{outline:1px solid var(--aqua,#9cd4d0);outline-offset:1px}
+#browse-root .browse-scope{grid-column:1/-1;justify-self:start;max-width:100%;display:inline-flex;align-items:center;gap:5px;border-radius:3px;color:#c1dbde;border:1px solid #37505b;background:#192e3a;padding:3px 7px;font-size:11px}
+#browse-root .browse-scope svg{width:12px;height:12px}
+#browse-root .browse-status{margin:11px 0 5px;min-height:18px;display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:11px;color:#aabdc4}
+#browse-root .browse-clear{display:inline-flex;align-items:center;gap:3px;color:#a8d1cc;font-size:11px;padding:2px 0 2px 5px}
+#browse-root .browse-clear svg{width:12px;height:12px}
+#browse-root .browse-list{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#38505c transparent;padding:0 3px 12px 0}
+#browse-root .browse-list::-webkit-scrollbar{width:5px}
+#browse-root .browse-list::-webkit-scrollbar-thumb{background:#38505c;border-radius:4px}
+#browse-root .browse-list::-webkit-scrollbar-track{background:none}
+#browse-root .browse-branch+.browse-branch{border-top:1px solid #263a46}
+#browse-root .browse-tree-row{display:flex;align-items:center;gap:9px;width:100%;min-width:0;text-align:left;padding:10px 6px;border-radius:4px;color:var(--browse-ink)}
+#browse-root .browse-tree-mark{display:block;flex:none;background:var(--branch);width:8px;height:8px;border-radius:50%}
+#browse-root .browse-level-discipline .browse-tree-mark{width:10px;height:10px;border:1px solid var(--branch);background:transparent;position:relative}
+#browse-root .browse-level-discipline .browse-tree-mark:after{content:"";position:absolute;inset:2px;background:var(--branch);border-radius:50%}
+#browse-root .browse-tree-label{display:grid;gap:4px;flex:1;min-width:0}
+#browse-root .browse-row-title{font-size:14px;line-height:1.38;font-weight:595;overflow-wrap:anywhere}
+#browse-root .browse-row-note{color:var(--browse-dim);font-size:11px;line-height:1.35;font-weight:400}
+#browse-root .browse-tree-row>.browse-icon{color:#839ca8}
+#browse-root .browse-tree-row>.browse-icon svg{width:12px;height:12px;transition:transform .16s}
+#browse-root .browse-tree-row[aria-expanded=true]>.browse-icon svg{transform:rotate(90deg)}
+#browse-root .browse-children{margin:0 0 6px 10px;border-left:1px solid #364c55;padding:0 0 0 7px}
+#browse-root .browse-level-section{padding:7px 5px;gap:7px}
+#browse-root .browse-level-section .browse-tree-mark{width:5px;height:5px;border-radius:1px;opacity:.85}
+#browse-root .browse-level-section .browse-row-title{font-size:13px;font-weight:570}
+#browse-root .browse-level-section .browse-tree-label{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+#browse-root .browse-level-section .browse-row-note{font-size:10px}
+#browse-root .browse-level-direction{padding:7px 7px 7px 18px;gap:7px}
+#browse-root .browse-level-direction .browse-tree-mark{width:5px;height:5px;border:1px solid var(--branch);background:transparent}
+#browse-root .browse-level-direction .browse-tree-label{gap:2px}
+#browse-root .browse-level-direction .browse-row-title{font-size:13px;font-weight:500}
+#browse-root .browse-level-direction .browse-row-note{font-size:10px}
+#browse-root .browse-tree-row:hover,#browse-root .browse-tree-row:focus-visible,#browse-root .browse-tree-row.browse-hover{background:#1e3441}
+#browse-root .browse-tree-row[aria-current=true]{background:#233d49}
+#browse-root .browse-tree-row[aria-current=true] .browse-row-title{color:#f8faf7}
+#browse-root .browse-card{display:grid;gap:5px;text-align:left;width:100%;color:var(--browse-ink);padding:12px 7px 12px 8px;border-radius:4px}
+#browse-root .browse-card+.browse-card{border-top:1px solid #2b3f4a}
+#browse-root .browse-card:hover,#browse-root .browse-card:focus-visible{background:#1b313e}
+#browse-root .browse-card[aria-current=true]{box-shadow:inset 2px 0 var(--branch);background:#213a46}
+#browse-root .browse-card-heading{display:flex;gap:7px;justify-content:space-between;align-items:center}
+#browse-root .browse-card-name{font-size:15px;font-weight:625;line-height:1.35;overflow-wrap:anywhere}
+#browse-root .browse-card-heading .browse-icon{color:#7d9ca9}
+#browse-root .browse-card-heading svg{width:12px;height:12px}
+#browse-root .browse-card-alias{font-size:11px;color:#adbfca;line-height:1.2}
+#browse-root .browse-card-desc{font-size:12px;line-height:1.55;color:#bcceD5;overflow-wrap:anywhere}
+#browse-root .browse-card-type{justify-self:start;color:#c6d6dc;font-size:10px;line-height:1.35;padding:2px 5px;border:1px solid #3c5060;border-radius:3px;background:#192c39}
+#browse-root .browse-card-context{color:#9cb8bd;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#browse-root .browse-card-topics{color:#d0dedb;font-size:12px;line-height:1.55}
+#browse-root .browse-card-facts{display:grid;grid-template-columns:27px minmax(0,1fr);gap:2px 4px;color:#bacdd3;font-size:11px;line-height:1.45}
+#browse-root .browse-card-facts small{font-size:10px;color:#97adb8;padding-top:1px}
+#browse-root .browse-fact-value{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#browse-root .browse-outside{margin:2px 0 5px;padding:4px 5px;background:#1c3039;color:#cedad4;font-size:11px;line-height:1.5}
+#browse-root .browse-empty{display:grid;gap:7px;padding:16px 4px;color:#a9bcc5;font-size:12px;line-height:1.6}
+#browse-root .browse-empty strong{color:#d8e3e7;font-weight:550;font-size:13px}
+#browse-root .browse-list button:focus-visible{outline:1px solid #9cd4d0;outline-offset:-1px}
+@media(max-width:820px){
+  #browse-root .browse-search input{font-size:16px}
+  #browse-root .browse-tab{min-height:36px}
+  #browse-root .browse-tree-row{min-height:42px}
+  #browse-root .browse-facet select{min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){#browse-root .browse-tree-row>.browse-icon svg{transition:none}}
 
 </style><style>
 /* Labels and fine leaders share the same camera projection as their orbit markers. */
@@ -264,6 +341,16 @@ button:not(:disabled):active{filter:brightness(1.15)}
   #labels .tag-orbit .tag-title,#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
   .tag-line{font-size:10px}
 }
+/* The atlas taxonomy sits on the outer rim. Inner labels retain entity colors. */
+#labels .tag-discipline{border-radius:4px;border-color:color-mix(in srgb,var(--accent) 37%,#132330);background:#0b1d2beb;padding:4px 8px;color:var(--accent)}
+#labels .tag-discipline .tag-title{font-size:clamp(12px,1.05vw,16px);letter-spacing:.035em;font-weight:620}
+#labels .tag-section{border-color:#3b5363;background:#0c2030f2;color:#d5e6e9;padding:3px 6px}
+#labels .tag-section .tag-title{font-size:clamp(11px,.91vw,14px);font-weight:540}
+#labels .tag-discipline.is-featured,#labels .tag-section.is-featured{border-color:var(--accent);color:#f0f5f5}
+@media(max-width:700px){
+  #labels .tag-discipline,#labels .tag-section{padding:2px 4px}
+  #labels .tag-discipline .tag-title{font-size:11px}
+}
 
 </style>
 </head>
@@ -285,28 +372,21 @@ button:not(:disabled):active{filter:brightness(1.15)}
   </div>
 </header>
 <main id="atlas-main">
-  <aside id="direction-index" aria-label="研究方向索引">
-    <div class="index-heading"><h2>研究方向</h2><button id="index-close" class="symbol-button" aria-label="收起研究方向索引" title="收起方向索引"><span data-icon="collapse"></span></button></div>
-    <label class="index-filter"><span data-icon="search"></span><input id="direction-filter" type="search" aria-label="筛选研究方向" placeholder="筛选研究方向" autocomplete="off"></label>
-    <div class="index-columns"><span id="direction-count" aria-live="polite">全部方向</span><span>研究人员</span></div>
-    <div id="direction-list" aria-label="按原资料顺序排列的研究方向"></div>
-    <button id="index-search" class="index-search"><span data-icon="lookup"></span>查找人员与成果<span data-icon="forward"></span></button>
+  <aside id="direction-index" aria-label="学科、教授与项目检索">
+    <div class="index-heading"><h2>研究索引</h2><button id="index-close" class="symbol-button" aria-label="收起研究索引" title="收起研究索引"><span data-icon="collapse"></span></button></div>
+    <div id="browse-root"></div>
   </aside>
-  <button id="index-scrim" tabindex="-1" aria-label="关闭研究方向索引" hidden></button>
+  <button id="index-scrim" tabindex="-1" aria-label="关闭研究索引" hidden></button>
   <section class="chart-column" aria-label="研究星图">
   <nav class="pathbar" aria-label="探索路径">
-    <button id="index-open" class="fields-open" aria-label="打开研究方向索引" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>方向索引</span></button>
-    <button id="fields-open" class="fields-open domain-menu" aria-haspopup="true" aria-controls="fields" aria-expanded="false"><span data-icon="fields"></span><span>领域</span><span class="caret">⌄</span></button>
+    <button id="index-open" class="fields-open" aria-label="打开学科、教授与项目索引" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>研究索引</span></button>
     <button id="back" class="back-control" title="返回上一级" aria-label="返回上一级" disabled><span data-icon="back"></span></button>
-    <div id="crumbs"></div><span class="path-spacer"></span>
+    <div id="crumbs"></div><a id="direction-source" target="_blank" rel="noopener noreferrer" title="查看原站的研究方向" hidden>原站 ↗</a><span class="path-spacer"></span>
+    <div id="mobile-views" aria-label="切换视图"><button data-browse-view="people">教授</button><button data-browse-view="projects">项目</button></div>
     <button id="renderer-info" type="button" title="查看 WebGL 恢复方式" hidden>兼容视图</button>
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div></div>
-  <section id="fields" class="floating fields" aria-label="研究领域" hidden>
-    <div class="popover-heading"><h2>研究领域</h2><button data-dismiss="fields" class="symbol-button" aria-label="关闭领域目录"><span data-icon="close"></span></button></div>
-    <div id="field-list"></div>
-  </section>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
   </section>
@@ -331,7 +411,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 </footer>
 <section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="direction-shape"></i>研究方向<i class="person-shape"></i>研究人员</div><div class="legend-line"><i class="application-shape"></i>应用场景<i class="project-shape"></i>课题与项目</div><p class="student-key"><i></i>金色菱形标出材料明确的学生团队项目</p><div class="edge-key"><i></i>归属或原材料记录的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
 <div id="modal-shade" class="shade" hidden></div>
-<section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索方向、人员、应用或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-meta" class="small-label"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
+<section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索研究问题、教授或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-kinds" aria-label="筛选搜索类型"></div><div id="search-meta" class="small-label" aria-live="polite"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
@@ -675,6 +755,749 @@ window.ATLAS_APPLICATIONS = [
 ];
 
 </script><script>
+// The two upper levels are editorial. The source index below preserves original headings and membership.
+window.ATLAS_TAXONOMY = {
+  groups: [
+    {
+      id: "disc-ai",
+      title: "人工智能与机器学习",
+      shortTitle: "人工智能",
+      english: "Artificial Intelligence and Machine Learning",
+      color: "#BCB0F3",
+      description: "研究机器如何理解语言、生成不同形式的内容，以及如何从数据学习并制定行动。",
+      sections: [
+        {"id": "branch-ai-language", "title": "语言与多模态", "directionIds": ["04", "14"]},
+        {"id": "branch-ai-decision", "title": "学习与决策", "directionIds": ["11", "12"]}
+      ]
+    },
+    {
+      id: "disc-perception",
+      title: "视觉、交互与机器人",
+      shortTitle: "视觉与交互",
+      english: "Vision, Interaction and Robotics",
+      color: "#89CDCD",
+      description: "从图像和信号中感知环境，呈现场景，研究人与系统的交互，以及机器人的自主行动。",
+      sections: [
+        {"id": "branch-perception-vision", "title": "视觉与图形计算", "directionIds": ["01", "13"]},
+        {"id": "branch-perception-interaction", "title": "人机交互与移动感知", "directionIds": ["07", "08"]},
+        {"id": "branch-perception-autonomy", "title": "自主机器人", "directionIds": ["17"]}
+      ]
+    },
+    {
+      id: "disc-systems",
+      title: "计算系统与软件",
+      shortTitle: "系统与软件",
+      english: "Computer Systems and Software",
+      color: "#8BB8F0",
+      description: "研究处理器、网络与计算系统如何运行，以及怎样编写、编译、测试和维护软件。",
+      sections: [
+        {"id": "branch-systems-infrastructure", "title": "网络与计算架构", "directionIds": ["02", "15"]},
+        {"id": "branch-systems-programming", "title": "软件与程序语言", "directionIds": ["05", "16"]}
+      ]
+    },
+    {
+      id: "disc-data",
+      title: "数据管理与安全",
+      shortTitle: "数据与安全",
+      english: "Data Management and Security",
+      color: "#8CD5B9",
+      description: "研究如何组织和查询数据，以及如何保护系统、隐私与计算结果。",
+      sections: [
+        {"id": "branch-data-query", "title": "数据存储与查询", "directionIds": ["06"]},
+        {"id": "branch-data-security", "title": "安全与隐私保护", "directionIds": ["03"]}
+      ]
+    },
+    {
+      id: "disc-theory",
+      title: "计算理论与算法",
+      shortTitle: "理论与算法",
+      english: "Theory of Computation and Algorithms",
+      color: "#DDD0A2",
+      description: "分析几何问题的计算代价与误差，以及信息编码能够达到的纠错界限。",
+      sections: [
+        {"id": "branch-theory-geometry", "title": "几何算法", "directionIds": ["09"]},
+        {"id": "branch-theory-information", "title": "信息与编码", "directionIds": ["10"]}
+      ]
+    },
+    {
+      id: "disc-climate",
+      title: "气候与环境科学",
+      shortTitle: "气候科学",
+      english: "Climate and Environmental Science",
+      color: "#8EBFC7",
+      description: "追踪大气水汽，研究季风、极端天气以及延伸期气候预测。",
+      sections: [
+        {"id": "branch-climate-hydrology", "title": "水循环与极端天气", "directionIds": ["18"]}
+      ]
+    },
+    {
+      id: "disc-finance",
+      title: "金融学",
+      shortTitle: "金融学",
+      english: "Finance",
+      color: "#EBA9B2",
+      description: "从持仓、交易和对冲行为研究股票、债券等资产的价格形成。",
+      sections: [
+        {"id": "branch-finance-markets", "title": "金融市场与投资行为", "directionIds": ["19"]}
+      ]
+    },
+    {
+      id: "disc-materials",
+      title: "材料与光电工程",
+      shortTitle: "材料与光电",
+      english: "Materials and Optoelectronics",
+      color: "#D5ACED",
+      description: "研究钙钛矿材料的微观缺陷、太阳能电池的稳定性和大面积光伏组件。",
+      sections: [
+        {"id": "branch-materials-photovoltaics", "title": "光伏材料与器件", "directionIds": ["20"]}
+      ]
+    }
+  ],
+  source: {"title": "HKUST-CSE 研究脉络", "url": "https://yehongxu1.github.io/hkust-cse-research-atlas/", "scope": "香港科技大学 · CSE 及其他院系", "checkedAt": "2026-12-09", "directionCount": 20, "peopleCount": 52},
+  note: "原站首页把 CSE 和其他院系的教师编在同一份目录中。以下学科及分支用于浏览；方向名称与人员归属按原站首页各表保留。",
+  sourceDirections: [
+    {
+      id: "01",
+      title: "计算机视觉",
+      english: "Computer Vision",
+      aliases: ["CV", "视觉识别"],
+      sourceAnchor: "page-root-root--doxjpUOGkhY5DDHPd3ZjMbCJeMd",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpUOGkhY5DDHPd3ZjMbCJeMd",
+      peopleIds: ["person-qifeng-chen", "person-hao-chen", "person-sai-kit-yeung", "person-jiaya-jia", "person-long-quan", "person-chi-keung-tang", "person-dan-xu", "person-long-chen", "person-yinghao-xu"],
+      peopleCount: 9,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "02",
+      title: "计算机网络与系统",
+      english: "Computer Networks and Systems",
+      aliases: ["networking", "网络系统"],
+      sourceAnchor: "page-root-root--doxjp1JL51mA5RLcWGOJqUV4qVx",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjp1JL51mA5RLcWGOJqUV4qVx",
+      peopleIds: ["person-kai-chen", "person-mo-li", "person-binhang-yuan", "person-xiaomin-ouyang", "person-song-guo", "person-bo-li", "person-brahim-bensaou", "person-wei-wang"],
+      peopleCount: 8,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "03",
+      title: "计算机安全与隐私",
+      english: "Computer Security and Privacy",
+      aliases: ["cybersecurity", "信息安全"],
+      sourceAnchor: "page-root-root--doxjpd78BVrQKVvtWIvn8FT9ACh",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpd78BVrQKVvtWIvn8FT9ACh",
+      peopleIds: ["person-shuai-wang", "person-dimitris-papadopoulos", "person-mingxun-zhou"],
+      peopleCount: 3,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "04",
+      title: "自然语言处理",
+      english: "Natural Language Processing",
+      aliases: ["NLP", "语言处理"],
+      sourceAnchor: "page-root-root--doxjpcwDCLyOyCNwp8qC4cJpcig",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpcwDCLyOyCNwp8qC4cJpcig",
+      peopleIds: ["person-junxian-he", "person-yangqiu-song", "person-yi-r-fung"],
+      peopleCount: 3,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "05",
+      title: "软件工程",
+      english: "Software Engineering",
+      aliases: ["SE", "软件测试"],
+      sourceAnchor: "page-root-root--doxjpLGyxEo4n1boul7iJEODUxJ",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpLGyxEo4n1boul7iJEODUxJ",
+      peopleIds: ["person-shing-chi-cheung", "person-charles-zhang", "person-jiasi-shen"],
+      peopleCount: 3,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "06",
+      title: "数据库与数据管理",
+      english: "Databases and Data Management",
+      aliases: ["DB", "DBMS", "数据库系统"],
+      sourceAnchor: "page-root-root--doxjpkJt9hzUkcjnPNQdTuj7wIb",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpkJt9hzUkcjnPNQdTuj7wIb",
+      peopleIds: ["person-ke-yi", "person-xiaofang-zhou", "person-raymond-chi-wing-wong", "person-lei-chen", "person-qiong-luo"],
+      peopleCount: 5,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "07",
+      title: "人机交互与可视化",
+      english: "Human–Computer Interaction and Visualization",
+      aliases: ["HCI", "可视分析"],
+      sourceAnchor: "page-root-root--doxjpSsy4SxdRAAjLF3IX933A7b",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpSsy4SxdRAAjLF3IX933A7b",
+      peopleIds: ["person-linping-yuan", "person-huamin-qu", "person-xiaojuan-ma", "person-arpit-narechania"],
+      peopleCount: 4,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "08",
+      title: "移动计算与感知",
+      english: "Mobile Computing and Sensing",
+      aliases: ["移动感知", "移动设备"],
+      sourceAnchor: "page-root-root--doxjpaHgheCDO37LNT6bEbGHrjc",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpaHgheCDO37LNT6bEbGHrjc",
+      peopleIds: ["person-qian-zhang", "person-gary-shueng-han-chan"],
+      peopleCount: 2,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "09",
+      title: "计算几何与算法",
+      english: "Computational Geometry and Algorithms",
+      aliases: ["计算几何", "几何算法"],
+      sourceAnchor: "page-root-root--doxjpfUlN5rEGZQ98lQYuW4hBEd",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpfUlN5rEGZQ98lQYuW4hBEd",
+      peopleIds: ["person-siu-wing-cheng", "person-sunil-arya"],
+      peopleCount: 2,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "10",
+      title: "编码与信息论",
+      english: "Coding and Information Theory",
+      aliases: ["编码理论", "纠错码"],
+      sourceAnchor: "page-root-root--doxjprODGZ9ghWIlSJC1OVnzdCb",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjprODGZ9ghWIlSJC1OVnzdCb",
+      peopleIds: ["person-cunsheng-ding"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "11",
+      title: "机器学习理论与优化",
+      english: "Machine Learning Theory and Optimization",
+      aliases: ["ML", "机器学习"],
+      sourceAnchor: "page-root-root--doxjpIHPtirWVBHyG6wbdRCTEbc",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpIHPtirWVBHyG6wbdRCTEbc",
+      peopleIds: ["person-james-tin-yau-kwok", "person-nevin-lianwen-zhang", "person-zihan-zhang"],
+      peopleCount: 3,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "12",
+      title: "知识表示与规划",
+      english: "Knowledge Representation and Planning",
+      aliases: ["KR", "知识表示"],
+      sourceAnchor: "page-root-root--doxjpvSUqUcxfPflrVFJTFBre5g",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpvSUqUcxfPflrVFJTFBre5g",
+      peopleIds: ["person-fangzhen-lin"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "13",
+      title: "计算机图形学",
+      english: "Computer Graphics",
+      aliases: ["CG", "图形学"],
+      sourceAnchor: "page-root-root--doxjpNmLg9z3x83HbGBQiulgRjb",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpNmLg9z3x83HbGBQiulgRjb",
+      peopleIds: ["person-pedro-sander"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "14",
+      title: "音频与多模态生成",
+      english: "Audio and Multimodal Generation",
+      aliases: ["多模态", "音频生成"],
+      sourceAnchor: "page-root-root--doxjpvmcZ9QHh88ruizZXiu9tNc",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpvmcZ9QHh88ruizZXiu9tNc",
+      peopleIds: ["person-yike-guo"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "15",
+      title: "计算机体系结构",
+      english: "Computer Architecture",
+      aliases: ["体系结构", "计算机架构"],
+      sourceAnchor: "page-root-root--doxjpCEJ89pq0ll1qxTTLrIcRPg",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpCEJ89pq0ll1qxTTLrIcRPg",
+      peopleIds: ["person-chaojian-li"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "16",
+      title: "编程语言与编译器",
+      english: "Programming Languages and Compilers",
+      aliases: ["PL", "编程语言", "编译器"],
+      sourceAnchor: "page-root-root--doxjpb1goPcdKJrz4fS57SX4DLb",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpb1goPcdKJrz4fS57SX4DLb",
+      peopleIds: ["person-lionel-parreaux"],
+      peopleCount: 1,
+      scopeNote: "原站教师索引。"
+    },
+    {
+      id: "17",
+      title: "机器人与自主系统",
+      english: "Robotics and Autonomous Systems",
+      aliases: ["robotics", "机器人"],
+      sourceAnchor: "page-root-root--doxjp8enZU8Sq6QcXTN4H3WMcUa",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjp8enZU8Sq6QcXTN4H3WMcUa",
+      peopleIds: ["person-fumin-zhang"],
+      peopleCount: 1,
+      scopeNote: "原站跨院系条目。张福民的资料页列出电子及计算机工程学系、机械及航空航天工程学系、海洋科学系。"
+    },
+    {
+      id: "18",
+      title: "水文气象与气候预测",
+      english: "Hydrometeorology and Climate Prediction",
+      aliases: ["hydrology", "meteorology", "水文气象"],
+      sourceAnchor: "page-root-root--doxjpVAlyl6UHMe8Tn7G6ckuJvb",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpVAlyl6UHMe8Tn7G6ckuJvb",
+      peopleIds: ["person-mengqian-lu"],
+      peopleCount: 1,
+      scopeNote: "原站跨院系条目。陆萌茜的资料页列出土木与环境工程系、海洋科学系、金融学系。"
+    },
+    {
+      id: "19",
+      title: "资产定价与行为金融",
+      english: "Asset Pricing and Behavioral Finance",
+      aliases: ["behavioral finance", "行为金融"],
+      sourceAnchor: "page-root-root--doxjpMIPUO4mE62uUm7a2gtkdLh",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpMIPUO4mE62uUm7a2gtkdLh",
+      peopleIds: ["person-dong-lou"],
+      peopleCount: 1,
+      scopeNote: "原站跨院系条目。楼栋的资料页列出金融学系。"
+    },
+    {
+      id: "20",
+      title: "钙钛矿半导体与光电器件",
+      english: "Perovskite Semiconductors and Optoelectronic Devices",
+      aliases: ["perovskites", "钙钛矿", "光电器件"],
+      sourceAnchor: "page-root-root--doxjpPTUy9KDIgpYyZHGWd1d9Yg",
+      sourceUrl: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-root-root--doxjpPTUy9KDIgpYyZHGWd1d9Yg",
+      peopleIds: ["person-yuanyuan-zhou"],
+      peopleCount: 1,
+      scopeNote: "原站跨院系条目。周圆圆的资料页列出材料系、化学及生物工程学系。"
+    }
+  ],
+  facultyTopics: {
+    "person-qifeng-chen": {
+      keywords: ["计算摄影", "图像编辑", "视频生成", "自动驾驶感知"],
+      summary: "研究如何按指令修改图像或视频，以及机器如何凭视觉辨识驾驶环境。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-qifeng-main"
+    },
+    "person-hao-chen": {
+      keywords: ["数字病理", "医学影像", "肿瘤影像", "手术视频"],
+      summary: "研究从病理切片和医学影像中定位病变，并让医生能复核模型所用的依据。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-hao-main"
+    },
+    "person-sai-kit-yeung": {
+      keywords: ["水下影像", "珊瑚监测", "全景定位", "三维场景编辑"],
+      summary: "用视觉数据观测海洋生物，也研究相机在全景场景中的定位与场景编辑。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-yeung-main"
+    },
+    "person-jiaya-jia": {
+      keywords: ["图像理解", "可控编辑", "视频生成", "视觉语言模型"],
+      summary: "研究如何将语言指令对应到画面中的对象，使模型能修改指定区域或生成视频。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-jia-main"
+    },
+    "person-long-quan": {
+      keywords: ["多视角几何", "三维重建", "物体编辑", "空间关系"],
+      summary: "由照片和视频恢复物体与场景的形状，研究重建模型的局部编辑。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-quan-main"
+    },
+    "person-chi-keung-tang": {
+      keywords: ["视频追踪", "三维运动", "图像配准", "精细分割"],
+      summary: "研究镜头和物体都在运动时，如何在多帧画面中找准对应的对象与位置。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-cktang-main"
+    },
+    "person-dan-xu": {
+      keywords: ["动态场景", "三维重建", "新视角合成", "开放类别识别"],
+      summary: "研究从有限的移动视角恢复场景，并生成原相机没有拍到的画面。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-danxu-main"
+    },
+    "person-long-chen": {
+      keywords: ["视觉关系", "多模态推理", "跨模态检索", "可控生成"],
+      summary: "研究模型能否正确理解画面中对象的关系，并以此检索、生成或调整内容。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-longchen-main"
+    },
+    "person-yinghao-xu": {
+      keywords: ["三维视觉", "空间记忆", "视频世界模型", "机器人控制"],
+      summary: "研究模型如何记住相机经过的空间，并预测不同机器人动作带来的画面变化。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-justimyhxu-main"
+    },
+    "person-kai-chen": {
+      keywords: ["数据中心网络", "分布式训练", "GPU 集群", "拥塞控制"],
+      summary: "研究多台服务器训练模型时的数据传输、共享 GPU 的任务排队和网络拥塞。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-kai-main"
+    },
+    "person-mo-li": {
+      keywords: ["低功耗物联网", "无线感知", "活动识别", "低空通信"],
+      summary: "研究传感器和移动设备的通信与行为识别，以及低空服务所需的网络覆盖。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-mo-main"
+    },
+    "person-binhang-yuan": {
+      keywords: ["异构 GPU", "分布式训练", "大模型推理", "气象数据"],
+      summary: "研究如何组合不同型号的 GPU 执行模型任务，也分析模型处理气象资料的可靠性。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-binhang-main"
+    },
+    "person-xiaomin-ouyang": {
+      keywords: ["移动感知", "传感器融合", "动作识别", "端侧信号处理"],
+      summary: "研究用手机和穿戴设备的多路信号，在观测缺失或受干扰时辨认人的活动。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-ouyang-main"
+    },
+    "person-song-guo": {
+      keywords: ["边缘计算", "协同训练", "大模型推理", "在轨计算"],
+      summary: "研究设备算力和通信条件不同的情况下，怎样协作训练、部署和运行模型。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-songguo-main"
+    },
+    "person-bo-li": {
+      keywords: ["分布式训练", "跨机构学习", "边缘视频", "网络传输"],
+      summary: "研究多机和跨机构训练中的通信开销，以及边缘设备怎样处理和传送视频。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-bli-main"
+    },
+    "person-brahim-bensaou": {
+      keywords: ["数据中心网络", "拥塞控制", "请求调度", "内容网络"],
+      summary: "研究服务器集中发送数据时的排队问题，尤其关注短请求的等待时间。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-csbb-main"
+    },
+    "person-wei-wang": {
+      keywords: ["GPU 资源调度", "在线推理", "分布式训练", "云函数"],
+      summary: "研究共享算力时任务在哪里等待，以及怎样给推理、训练和云函数调度资源。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-weiwa-main"
+    },
+    "person-shuai-wang": {
+      keywords: ["隐私计算", "结果验证", "模型权限", "智能体风控"],
+      summary: "研究在原始数据受保护时怎样核对分析结果，也关注模型权限和交易智能体的风险监测。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-shuai-main"
+    },
+    "person-dimitris-papadopoulos": {
+      keywords: ["零知识证明", "可验证计算", "模型验证", "数据库隐私"],
+      summary: "研究怎样让第三方核对计算或查询结果，同时控制证明开销和数据披露。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-dipapado-main"
+    },
+    "person-mingxun-zhou": {
+      keywords: ["隐私检索", "数据匹配", "身份验证", "匿名数据收集"],
+      summary: "研究如何在查询、匹配和验证过程中减少中介看到的个人信息。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-mingxunz-main"
+    },
+    "person-junxian-he": {
+      keywords: ["智能体评测", "语言模型推理", "答案核验", "工具调用"],
+      summary: "研究怎样检验智能体的多步操作是否真正完成任务，以及语言模型推理的成本和可靠性。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-junxian-main"
+    },
+    "person-yangqiu-song": {
+      keywords: ["知识图谱", "语言模型", "隐私判断", "知识检索"],
+      summary: "研究从文本构建可检索的知识，以及语言模型如何判断哪些信息可以使用。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-yqsong-main"
+    },
+    "person-yi-r-fung": {
+      keywords: ["多模态推理", "长任务评测", "视觉证据", "语言理解"],
+      summary: "研究模型如何综合文字、画面和声音完成多步任务，并定位推理出错的环节。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-yrfung-main"
+    },
+    "person-shing-chi-cheung": {
+      keywords: ["自动化测试", "代码翻译", "软件变更", "错误定位"],
+      summary: "研究怎样产生有效测试、验证跨语言翻译，并从版本变化中找出致错修改。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-cheung-main"
+    },
+    "person-charles-zhang": {
+      keywords: ["程序分析", "数据依赖", "并发程序", "二进制分析"],
+      summary: "研究如何从源代码或编译产物中还原数据流和线程之间的等待关系。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-charlesz-main"
+    },
+    "person-jiasi-shen": {
+      keywords: ["软件迁移", "编译优化", "程序验证", "代码生成"],
+      summary: "研究在迁移或改写现有软件时，怎样检查新程序是否保留原有行为。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-sjs-main"
+    },
+    "person-ke-yi": {
+      keywords: ["查询优化", "增量计算", "差分隐私", "实时统计"],
+      summary: "围绕数据库查询与统计，研究怎样减少重复计算，并控制发布结果时的数据泄露。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-keyi-main"
+    },
+    "person-xiaofang-zhou": {
+      keywords: ["向量数据库", "多向量检索", "大模型推理", "空间基础模型"],
+      summary: "研究向量库中的相似检索、大模型推理的开销，以及空间模型对位置和时间的理解。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-zxf-main"
+    },
+    "person-raymond-chi-wing-wong": {
+      keywords: ["交互式查询", "偏好学习", "推荐系统", "数据可视化"],
+      summary: "研究如何利用简短询问和用户选择，找准用户想看的数据或推荐结果。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-raywong-main"
+    },
+    "person-lei-chen": {
+      keywords: ["异构数据", "知识图谱", "问答检索", "图计算"],
+      summary: "研究把分散、表述不一的数据整合成可以查询和验证的知识。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-leichen-main"
+    },
+    "person-qiong-luo": {
+      keywords: ["图数据查询", "科学数据", "结构比对", "分布式计算"],
+      summary: "研究如何在图和科学数据中减少无效搜索，以及分布式处理时不必要的传输。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-luo-main"
+    },
+    "person-linping-yuan": {
+      keywords: ["空间可视化", "沉浸式创作", "人机交互", "生成式 AI 纠错"],
+      summary: "研究空间数据的展示和沉浸式创作，以及用户怎样纠正生成式系统对任务的误解。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-linping-main"
+    },
+    "person-huamin-qu": {
+      keywords: ["数据可视化", "学习分析", "制造排产", "分析过程核验"],
+      summary: "研究如何把学习、协作和分析过程呈现出来，让参与者能检查关键判断。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-huamin-main"
+    },
+    "person-xiaojuan-ma": {
+      keywords: ["人机协作", "意图理解", "机器人交互", "协作对话"],
+      summary: "研究智能系统如何理解人的意图，并在对话、协作或机器人操作中恰当地参与。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-mxj-main"
+    },
+    "person-arpit-narechania": {
+      keywords: ["证据核查", "分析记录", "可视分析", "自然语言界面"],
+      summary: "研究人怎样复核 AI 给出的依据，并在交互式数据分析中找回判断过程。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-arpit-main"
+    },
+    "person-qian-zhang": {
+      keywords: ["可穿戴感知", "健康监测", "光谱检测", "低功耗无线"],
+      summary: "研究用日常设备捕捉声音和反射等微弱信号，以观测生理状态或材料特征。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-qianzh-main"
+    },
+    "person-gary-shueng-han-chan": {
+      keywords: ["室内定位", "移动视觉", "导航", "人流分析"],
+      summary: "研究手机如何在室内定位和导航，并在有限的端侧算力下处理视觉信息。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-gchan-main"
+    },
+    "person-siu-wing-cheng": {
+      keywords: ["计算几何", "轨迹简化", "误差界", "稀疏信号"],
+      summary: "研究运动轨迹的比较与压缩，分析降低计算量后可以保证的精度。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-scheng-main"
+    },
+    "person-sunil-arya": {
+      keywords: ["计算几何", "凸体近似", "几何分类", "距离度量"],
+      summary: "研究几何形状可以近似得多简洁，以及距离定义如何影响点集的划分。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-arya-main"
+    },
+    "person-cunsheng-ding": {
+      keywords: ["纠错码", "循环码", "编码界限", "组合设计"],
+      summary: "研究码长与冗余对纠错能力的约束，以及怎样构造满足条件的编码。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-cding-main"
+    },
+    "person-james-tin-yau-kwok": {
+      keywords: ["多目标学习", "时间序列", "优化", "知识检索"],
+      summary: "研究多目标之间如何取舍，以及在多变量观测与外部知识条件下进行预测。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-jamesk-main"
+    },
+    "person-nevin-lianwen-zhang": {
+      keywords: ["潜变量模型", "聚类", "跨数据适应", "视觉推理"],
+      summary: "研究怎样从未标注的数据中发现结构，并检验模型能否适用于新的数据。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-lzhang-main"
+    },
+    "person-zihan-zhang": {
+      keywords: ["决策学习", "试错成本", "部署约束", "计算预算"],
+      summary: "研究试错机会或部署次数有限时，策略学习能够取得怎样的保证。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-zihanz-main"
+    },
+    "person-fangzhen-lin": {
+      keywords: ["知识表示", "自动规划", "机器人调度", "不确定性推理"],
+      summary: "研究在信息不足时怎样制定计划，以及如何同时分派仓库订单和安排机器人路线。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-flin-main"
+    },
+    "person-pedro-sander": {
+      keywords: ["三维重建", "新视角合成", "动态场景", "三维布局"],
+      summary: "研究利用少量素材重建动态场景，并从新的视角或时间重放画面。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-psander-main"
+    },
+    "person-yike-guo": {
+      keywords: ["声音生成", "多模态模型", "创作控制", "视觉问答"],
+      summary: "研究创作者怎样控制生成的声音，以及如何核查多模态模型对画面的判断。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-yikeguo-main"
+    },
+    "person-chaojian-li": {
+      keywords: ["计算机架构", "端侧计算", "三维渲染", "AI 加速器"],
+      summary: "研究在显存、算力和能耗约束下运行三维视觉与机器人任务的体系结构。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-chaojian-main"
+    },
+    "person-lionel-parreaux": {
+      keywords: ["程序语言", "类型检查", "函数式编程", "编译优化"],
+      summary: "研究如何检查组合程序的正确性，并降低函数式程序在运行时的资源开销。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-parreaux-main"
+    },
+    "person-fumin-zhang": {
+      keywords: ["水下机器人", "海洋观测", "多机协同", "灵巧操作"],
+      summary: "研究礁区长期观测、低空多机协作，以及机器人对柔性物体的操作。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-fumin-main"
+    },
+    "person-mengqian-lu": {
+      keywords: ["水汽输送", "东亚季风", "极端天气", "延伸期预报"],
+      summary: "研究暴雨水汽的来源、季风与极端事件的联系，以及数周尺度的降雨和高温预报。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-mengqian-main"
+    },
+    "person-dong-lou": {
+      keywords: ["资产定价", "行为金融", "持仓交易", "汇率对冲"],
+      summary: "分析真实持仓和市场交易，研究集中交易、被迫卖出及对冲与证券价格之间的联系。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-donglou-main"
+    },
+    "person-yuanyuan-zhou": {
+      keywords: ["钙钛矿", "薄膜缺陷", "光伏组件", "电池稳定性"],
+      summary: "研究薄膜微观缺陷怎样影响太阳能电池的衰减，以及组件放大后的效率保持。",
+      url: "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-yuanyuan-main"
+    }
+  }
+};
+
+</script><script>
+/* Shared catalogue and search index. Editorial groupings live alongside the original IDs. */
+(() => {
+  'use strict';
+  const atlas=window.LAYER_ATLAS, taxonomy=window.ATLAS_TAXONOMY;
+  if(!atlas || !taxonomy || !Array.isArray(window.ATLAS_APPLICATIONS)) return;
+
+  const groups=[], sections=[], byDirection=new Map();
+  for(const raw of taxonomy.groups){
+    const aliases=[...(raw.aliases||[])];
+    if(raw.id==='disc-ai') aliases.push('AI','ML');
+    const group={...raw,aliases,kind:'discipline',disciplineId:raw.id,sections:[],directionIds:[],subtitle:raw.description||''};
+    groups.push(group);
+    for(const rawSection of raw.sections){
+      const section={color:group.color,...rawSection,kind:'section',disciplineId:group.id,subtitle:rawSection.description||''};
+      sections.push(section);
+      group.sections.push(section);
+      group.directionIds.push(...section.directionIds);
+      for(const id of section.directionIds) byDirection.set(id,{group,section});
+    }
+  }
+  const entries=[...groups,...sections,...atlas.nodes,...window.ATLAS_APPLICATIONS];
+  const records=new Map(entries.map(n=>[n.id,n]));
+  const sourceDirections=new Map((taxonomy.sourceDirections||[]).map(d=>[d.id,d]));
+  const names=n=>[n.title,n.shortTitle,n.nameCn,n.nameEn,n.english,...(n.aliases||[])];
+
+  // All related-name matches resolve to an explicit edge, an application's cited outputs,
+  // or a direction's recorded classification. Text similarity never creates a graph edge.
+  const adjacent=new Map();
+  function connect(a,b,label){
+    if(!adjacent.has(a)) adjacent.set(a,[]);
+    adjacent.get(a).push({node:records.get(b),label});
+  }
+  for(const edge of atlas.relations){
+    if(edge.type==='person-project'){
+      connect(edge.from,edge.to,'相关成果');connect(edge.to,edge.from,edge.label||'相关人员');
+    }else if(edge.type==='indexed-person'){
+      connect(edge.from,edge.to,'方向收录教师');
+    }else if(edge.type==='primary' || edge.type==='secondary'){
+      connect(edge.from,edge.to,edge.type==='primary'?'方向收录成果':'交叉方向成果');
+    }
+  }
+  for(const app of window.ATLAS_APPLICATIONS){
+    for(const id of app.projectIds){
+      connect(app.id,id,'场景依据');connect(id,app.id,'应用场景');
+    }
+  }
+
+  const studentResearch='学生团队科研 · 评测工具';
+  const projectWords=new Map([
+    ['学生团队项目',['学生项目','学生创业线索','student project']],
+    [studentResearch,['学生科研','学生团队科研','评测工具','student research']],
+    ['毕业生创办企业',['校友企业','毕业生企业','校友创业','产业','alumni company']],
+    ['团队前成员创办企业',['前成员企业','团队衍生企业','产业','spin-off']],
+    ['企业案例',['企业','产业','company']],
+    ['研究论文 · 图索引',['论文','研究成果','paper']],
+    ['系统研究论文与开源代码',['论文','开源','研究成果','open source']],
+    ['研究原型',['原型','prototype']]
+  ]);
+
+  const plain=value=>String(value??'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  const joined=value=>plain(value).replace(/[^\p{L}\p{N}]+/gu,'');
+  function makeField(value,weight,label){
+    if(!value) return null;
+    const raw=String(value).trim(), text=joined(raw);
+    if(!text) return null;
+    return {raw,text,weight,label,words:plain(raw).match(/[a-z0-9]+/g)||[]};
+  }
+
+  function indexed(node){
+    const fields=[], seen=new Set();
+    function add(values,weight,label){
+      for(const value of Array.isArray(values)?values:[values]){
+        const f=makeField(value,weight,label);
+        if(!f) continue;
+        const key=f.weight+'|'+f.label+'|'+f.text;
+        if(!seen.has(key)){fields.push(f);seen.add(key);}
+      }
+    }
+    add(node.title,0,'名称');
+    add(names(node).slice(1),2,'别名');
+    if(node.kind==='person' && node.nameEn){
+      const parts=node.nameEn.trim().split(/\s+/);
+      if(parts.length>=2) add([parts.at(-1),...parts.slice(0,-1)].join(' '),2,'英文姓名');
+    }
+    const sourceDir=sourceDirections.get(node.id);
+    if(sourceDir) add([sourceDir.english,...(sourceDir.aliases||[])],2,'方向译名');
+    const faculty=taxonomy.facultyTopics?.[node.id];
+    if(faculty){
+      add(faculty.keywords||[],2,'原站研究主题');
+      add(faculty.summary,5,'原站研究简介');
+    }
+    add([node.category,node.identity,node.subtitle,node.description],4,'条目资料');
+    if(node.kind==='project') add(projectWords.get(node.category)||[],3,'成果类型');
+    add([node.summary,node.institution,node.affiliation,node.team,node.stage],7,'条目资料');
+
+    for(const dirId of node.directionIds||[]){
+      const dir=records.get(dirId), path=byDirection.get(dirId);
+      if(dir && dir!==node){
+        const original=sourceDirections.get(dirId);
+        add([...names(dir),original?.english,...(original?.aliases||[])],10,'关联方向 · '+dir.title);
+      }
+      if(path && node.kind!=='discipline' && node.kind!=='domain'){
+        if(path.group!==node) add(names(path.group),11,'学科 · '+path.group.title);
+        if(path.section!==node) add(names(path.section),11,'技术分支 · '+path.section.title);
+      }
+    }
+    for(const ref of adjacent.get(node.id)||[]){
+      if(ref.node) add(names(ref.node),12,ref.label+' · '+ref.node.title);
+    }
+    return {node,fields};
+  }
+  const rows=entries.map(indexed);
+  function rank(term,field){
+    if(field.text===term) return field.weight;
+    // Match Latin terms at a word boundary. For example GEM must not match “management”.
+    if(/^[a-z0-9]+$/.test(term)){
+      if(field.words.includes(term)) return field.weight+1;
+      if(term.length>2 && (field.text.startsWith(term)||field.words.some(w=>w.startsWith(term)))) return field.weight+2;
+      return Infinity;
+    }
+    return field.text.startsWith(term)?field.weight+1:field.text.includes(term)?field.weight+2:Infinity;
+  }
+  function match(terms,whole,row){
+    let score=0, reason='', weakest=-1;
+    for(const term of terms){
+      let best=Infinity,chosen;
+      for(const field of row.fields){
+        const r=rank(term,field);
+        if(r<best){best=r;chosen=field;if(r===0) break;}
+      }
+      if(!chosen) return null;
+      score+=best;
+      if(best>weakest){weakest=best;reason=chosen.label.includes(' · ')?chosen.label:chosen.label+' · '+chosen.raw;}
+    }
+    if(row.fields[0]?.text===whole){score=-2;reason='';}
+    else if(row.fields.some(f=>f.weight===2 && f.text===whole)) score=-1;
+    return {node:row.node,reason,score};
+  }
+  const toSet=x=>x==null?null:new Set(typeof x==='string'?[x]:x);
+  function search(query='',options={}){
+    const kinds=toSet(options.kinds),ids=toSet(options.ids);
+    const terms=plain(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const whole=joined(query),result=[];
+    for(const row of rows){
+      if(ids&&!ids.has(row.node.id)) continue;
+      if(kinds?!kinds.has(row.node.kind):row.node.kind==='domain') continue;
+      const hit=terms.length?match(terms,whole,row):{node:row.node,reason:'',score:0};
+      if(hit) result.push(hit);
+    }
+    return result.sort((a,b)=>a.score-b.score).map(({node,reason})=>({node,reason}));
+  }
+
+  window.AtlasIndex={entries,records,groups,sections,byDirection,search};
+})();
+
+</script><script>
 (function(){
   'use strict';
   const FAR=250, TAU=2*Math.PI, TILE=128, COLS=8, EXTENT=3.2;
@@ -765,6 +1588,12 @@ window.ATLAS_APPLICATIONS = [
       const dust=c.createRadialGradient(0,0,0,0,0,r*1.65);
       dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
       circle(c,0,0,r*1.65,dust);c.restore();return;
+    }
+    if(kind==='discipline'||kind==='section'){
+      // An indexed rim marker is distinct from a spherical research entity.
+      circle(c,0,0,r*.93,'#0d1d2d',css(tone,.97),kind==='discipline'?3.1:2.1);
+      circle(c,0,0,r*(active ? .49 : .32),css(light));
+      c.restore();return;
     }
     if(kind==='hub'){
       const halo=c.createRadialGradient(0,0,r*.2,0,0,r*EXTENT);
@@ -965,7 +1794,7 @@ window.ATLAS_APPLICATIONS = [
       return {x:FAR*this.eye[0]+d[0]*t,y:worldY,z:FAR*this.eye[2]+d[2]*t};
     }
     build(scene){
-      const seen=new Map();this.bodies=[];this.strokes=[];
+      const seen=new Map();this.bodies=[];this.strokes=[];this.bandTargets=[];
       this.visibleDust=[];
       for(const star of this.dust){
         const p=this.project(star.x,star.y,star.z);
@@ -1027,10 +1856,19 @@ window.ATLAS_APPLICATIONS = [
       const outer=rings[rings.length-1];if(outer.length<3)return;
       const total=outer.length,focus=guide.focus;
       const inset=outer.map(v=>between(center,v,1.065));
-      ring(inset,ringTone,.69,focus ? .13:.20);
+      if(!guide.bands?.length)ring(inset,ringTone,.69,focus ? .13:.20);
       for(let i=0;i<total;i+=2){
         const major=i%10===0;
         line([between(center,outer[i],1.065),between(center,outer[i],major?1.085:1.074)],major?gold:ringTone,major ? .90:.72,major ? .47:.30);
+      }
+      for(const band of guide.bands||[]){
+        const hover=band.id===this.scene.hoverId,active=band.active||hover;
+        const tone=parseColor(band.color),large=band.kind==='discipline';
+        const width=large?(active?3.35:2.45):(active?2.1:1.55);
+        const alpha=active ? .91 : band.muted ? .19 : large ? .66 : .58;
+        line(band.points,tone,width,alpha);
+        if(active)line(band.points,tone,width+3,.09);
+        this.bandTargets.push({id:band.id,points:band.points.map(v=>this.project(v.x,v.y,v.z))});
       }
       for(const d of guide.directions||[]){
         if(!d.point)continue;
@@ -1174,6 +2012,17 @@ window.ATLAS_APPLICATIONS = [
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}
+      }
+      if(bestScore<1e5){
+        let nearest=touch?7.5:4.5;
+        for(const band of this.bandTargets||[]){
+          for(let i=1;i<band.points.length;i++){
+            const a=band.points[i-1],b=band.points[i],vx=b.x-a.x,vy=b.y-a.y;
+            const t=clamp(((x-a.x)*vx+(y-a.y)*vy)/(vx*vx+vy*vy||1),0,1);
+            const distance=Math.hypot(x-a.x-t*vx,y-a.y-t*vy);
+            if(distance<nearest){nearest=distance;best=band.id;}
+          }
+        }
       }
       return best;
     }
@@ -1554,14 +2403,41 @@ window.ATLAS_APPLICATIONS = [
 
 </script><script>
 'use strict';
-/* The central hub is a navigation landmark. Only records with source IDs become stars. */
+/* Scientific records live on four shared orbits. Editable browse categories live on the rim. */
 window.createAtlasLayout = function ({engine,nodes,children,parents,related,links,appearance}) {
   const TAU = Math.PI * 2;
   const records = [...nodes.values()];
-  const directions = records.filter(n => n.kind === 'direction').sort((a,b) => a.id.localeCompare(b.id,'en',{numeric:true}));
-  const sectors = new Map(directions.map((direction,index) => [direction.id, index]));
+  const originals = records.filter(n => n.kind === 'direction').sort((a,b) => a.id.localeCompare(b.id,'en',{numeric:true}));
+  const groups=[], grouped=new Set(), disciplines=new Map(), sections=new Map();
+  for(const definition of window.ATLAS_TAXONOMY?.groups||[]){
+    const group={...definition,sections:[],directionIds:[]};
+    for(const s of definition.sections){
+      const directionIds=s.directionIds.filter(id=>nodes.get(id)?.kind==='direction'&&!grouped.has(id));
+      if(!directionIds.length)continue;
+      for(const id of directionIds)grouped.add(id);
+      const section={...s,directionIds,group};
+      group.directionIds.push(...directionIds);group.sections.push(section);sections.set(s.id,section);
+    }
+    if(group.directionIds.length){groups.push(group);disciplines.set(group.id,group);}
+  }
+  const directions=[...groups.flatMap(g=>g.directionIds.map(id=>nodes.get(id))),...originals.filter(d=>!grouped.has(d.id))];
+  const sectors = new Map(directions.map((d,i)=>[d.id,i]));
   const layerRatio = {direction:.40,person:.62,application:.81,project:1};
-  const step = TAU / Math.max(1,directions.length);
+  // A small allowance per broad field gives single-direction fields a readable arc.
+  const unit=TAU/Math.max(1,directions.length+.80*groups.length);
+  let cursor=groups.length?-(groups[0].directionIds.length+.80)*unit/2:-unit/2;
+  const cells=new Map();
+  for(const group of groups){
+    const width=(group.directionIds.length+.8)*unit/group.directionIds.length;
+    group.start=cursor;
+    for(const section of group.sections){
+      section.start=cursor;
+      for(const id of section.directionIds){cells.set(id,{angle:cursor+width/2,width,group,section});cursor+=width;}
+      section.end=cursor;
+    }
+    group.end=cursor;
+  }
+  for(const d of directions)if(!cells.has(d.id)){cells.set(d.id,{angle:cursor+unit/2,width:unit});cursor+=unit;}
   const branches = new Map(directions.map(d => [d.id,{direction:[d],person:[],application:[],project:[]}]));
 
   function sectorOf(n) {
@@ -1587,7 +2463,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function focusFor(state) {
     const selected=nodes.get(state.selectedId);
     const scope=new Set(),direct=new Set();
-    const focused=state.directionId ? directions.filter(d=>d.id===state.directionId) : directions.filter(d=>state.domainId&&domainsOf.get(d.id)===state.domainId);
+    const section=sections.get(state.sectionId),group=disciplines.get(state.disciplineId)||section?.group;
+    const focused=state.directionId ? directions.filter(d=>d.id===state.directionId) : section ? section.directionIds.map(id=>nodes.get(id)) :
+      group ? group.directionIds.map(id=>nodes.get(id)) : directions.filter(d=>state.domainId&&domainsOf.get(d.id)===state.domainId);
     for(const d of focused){
       scope.add(d.id);
       for(const entry of children(d.id,'indexed-person','primary',...(state.cross?['secondary']:[]))){
@@ -1606,20 +2484,47 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         for(const dir of parents(work.id,'primary',...(state.cross?['secondary']:[]))){direct.add(dir.id);scope.add(dir.id);}
       }
     }
-    return {scope,direct,selected,focused:Boolean(state.domainId||state.directionId||selected)};
+    return {scope,direct,selected,group,section,focused:Boolean(group||section||state.domainId||state.directionId||selected)};
   }
 
-  return function arrange(state,box) {
+  return function arrange(route,box) {
     const {width:w,height:h,left,top}=box, narrow=w<560, short=h<420;
     const radius=Math.min(w*.45,h*.43), vertical=.93;
     const cx=left+w*.5,cy=top+h*.5;
     const position=new Map(),tags=[],edges=[];
-    const {scope,direct,selected,focused}=focusFor(state);
+    const modeKind=route.browseMode==='people'?'person':route.browseMode==='projects'?'project':null;
+    // The directory has already applied its complete filter. An older navigation path
+    // is kept for Back, but must not reduce the directory's results a second time.
+    const state=modeKind&&!route.selectedId?{...route,domainId:null,disciplineId:null,sectionId:null,directionId:null}:route;
+    const {scope,direct,selected,group,section,focused}=focusFor(state);
+    // One source-backed branch makes the first screen readable as a research map.
+    // Small screens keep the eight discipline labels first.
+    const showExample=!modeKind&&!focused&&!state.all&&w>=700&&h>=430;
+    const modeMatches=n=>modeKind===n.kind && (!state.visibleResultIds || state.visibleResultIds.has(n.id));
     const focusIndex=sectors.get(state.directionId);
+    const focusCell=cells.get(state.directionId);
     const focusBranch=branches.get(state.directionId);
     const ringScale=(narrow||short) ? .82 : 1;
     const primarySector=focusIndex ?? directions.findIndex(d=>scope.has(d.id));
     const contextIds=new Set([7,14].map(n=>directions[(primarySector+n)%directions.length]?.id));
+    const modeLabels=new Set(),matchedFields=new Set();
+    if(modeKind&&!selected){
+      // Choose a few named examples across the visible fields; every matching star can be picked.
+      const buckets=new Map();
+      for(const d of directions){
+        const members=branches.get(d.id)[modeKind].filter(n=>modeMatches(n)&&(!focused||scope.has(n.id)));
+        const key=cells.get(d.id).group?.id||d.id;
+        if(members.length)matchedFields.add(key);
+        if(!buckets.has(key))buckets.set(key,[]);
+        const reps=modeKind==='person'?d.representativePersonIds:d.representativeProjectIds;
+        const score=n=>Number(n.category==='学生团队项目')*4+Number(reps?.includes(n.id))*2+Number(n.status==='verified');
+        buckets.get(key).push(...members.sort((a,b)=>score(b)-score(a)));
+      }
+      const max=narrow||short?5:9;
+      for(let i=0;i<max && modeLabels.size<max;i++)for(const pool of buckets.values()){
+        if(pool[i]&&modeLabels.size<max)modeLabels.add(pool[i].id);
+      }
+    }
 
     function at(px,py,depth) {
       // Intersect this viewing ray with a view-depth plane. Relative Z remains physical
@@ -1634,23 +2539,27 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const depth=(-sy*radius*.345+sx*radius*.065)*100/w+lift;
       return at(cx+sx*radius,cy+sy*radius*vertical,depth);
     }
-    const orbitalGuide={center:at(cx,cy,0),rings:[],directions:[],focus:focused};
+    const orbitalGuide={center:at(cx,cy,0),rings:[],directions:[],bands:[],focus:focused};
     for(const ratio of Object.values(layerRatio)){
       orbitalGuide.rings.push(Array.from({length:120},(_,i)=>polar(TAU*i/120,ratio)));
     }
-    // Each ring is laid out in original direction order. The focused sector opens to a
-    // wider arc on that same ring; neighbouring sectors yield smoothly and retain order.
-    function sectorAngles(kind,index,count) {
-      if(kind==='direction')return {center:index*step,span:0};
+    // Zoom the selected direction's fan inside its own discipline. Other disciplines stay fixed.
+    function sectorAngles(kind,cell,count) {
+      const {angle:center,width}=cell;
+      if(kind==='direction')return {center,span:0};
       const size=focusBranch?.[kind].length || 0;
-      const expansion=focusIndex!==undefined && size>1 ? Math.min(.57,(size-1)*(narrow ? .135 : .095)) : 0;
-      const center=index*step;
-      const span=step*(count<=2 ? .49 : count<=4 ? .63 : .77);
-      if(!expansion)return {center,span};
-      if(index===focusIndex)return {center,span:(step+2*expansion)*.89};
-      const delta=Math.atan2(Math.sin(center-focusIndex*step),Math.cos(center-focusIndex*step));
-      const falloff=(Math.PI-Math.abs(delta))/(Math.PI-step/2);
-      return {center:center+Math.sign(delta)*expansion*falloff,span:span*(1-expansion/(Math.PI-step/2))};
+      const span=width*(count<=2 ? .49 : count<=4 ? .63 : .77);
+      if(!focusCell||cell.group!==focusCell.group||size<=1)return {center,span};
+      const start=focusCell.angle-focusCell.width/2,end=focusCell.angle+focusCell.width/2;
+      const lower=focusCell.group?.start??(cursor-TAU),upper=focusCell.group?.end??cursor;
+      const desired=Math.min(1.18,(size-1)*(narrow ? .24 : .21));
+      const before=Math.max(0,start-lower),after=Math.max(0,upper-end);
+      const spread=Math.min(desired,(before+after)*.67);
+      if(spread<1e-6)return {center,span};
+      const left=Math.min(before*.67,Math.max(spread*.5,spread-after*.67)),right=spread-left;
+      if(cell===focusCell)return {center:(start-left+end+right)/2,span:(focusCell.width+spread)*.89};
+      if(center<start){const scale=1-left/before;return {center:lower+(center-lower)*scale,span:span*scale};}
+      const scale=1-right/after;return {center:upper-(upper-center)*scale,span:span*scale};
     }
     function nameAlignment(kind,angle) {
       const x=Math.sin(angle),y=-Math.cos(angle);
@@ -1659,26 +2568,59 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       return x<0?'left':'side';
     }
     function labelFor(n,degree) {
-      const picked=n.id===selected?.id, previewItem=!focused && preview.has(n.id);
+      const picked=n.id===selected?.id, previewItem=showExample && preview.has(n.id);
       if(n.kind==='direction'){
         if(picked||n.id===state.directionId)return {style:'orbit',priority:115};
         if(previewItem)return {style:'orbit',priority:98};
-        if(scope.has(n.id))return {style:'orbit',priority:80};
-        if(state.all || (focused?contextIds:overviewLabels).has(n.id))return {style:'orbit',priority:focused?30:56};
+        if(scope.has(n.id))return {style:'orbit',priority:direct.has(n.id)?100:84};
+        if(state.all || (!groups.length&&(focused?contextIds:overviewLabels).has(n.id)))return {style:'orbit',priority:focused?30:56};
         return {style:'lod',priority:27};
       }
       if(picked)return {style:n.kind,priority:125};
       if(direct.has(n.id))return {style:n.kind,priority:94};
+      if(modeKind&&!selected){
+        if(modeLabels.has(n.id))return {style:'cluster',priority:92};
+        return modeMatches(n)?{style:'lod',priority:33}:null;
+      }
       if(state.directionId && scope.has(n.id))return {style:n.kind,priority:degree===1?87:77};
       if(focused && scope.has(n.id) && n.kind==='project' && n.category==='学生团队项目')return {style:'cluster',priority:63};
       if(previewItem)return {style:'cluster',priority:n.kind==='project'?101:n.kind==='person'?97:96};
       if(state.all)return {style:'lod',priority:n.kind==='project'?25:n.kind==='application'?20:15};
       return null;
     }
+    function band(definition,kind,ratio,color,active,muted,style,priority){
+      const n=nodes.get(definition.id),middle=(definition.start+definition.end)/2;
+      if(!n)return;
+      const gap=Math.min(.023,(definition.end-definition.start)*.055);
+      const start=definition.start+gap,length=definition.end-start-gap,steps=Math.max(6,Math.ceil(length*27));
+      const points=Array.from({length:steps+1},(_,i)=>polar(start+length*i/steps,ratio));
+      orbitalGuide.bands.push({id:n.id,kind,points,color,active,muted});
+      position.set(n.id,{id:n.id,kind,...polar(middle,ratio),size:(kind==='discipline'?3.8:2.7)*ringScale*100/w,color,active,muted,navigation:true});
+      let align=nameAlignment('direction',middle);
+      if(narrow&&Math.abs(Math.sin(middle))>.72)align=Math.sin(middle)>0?'left':'side';
+      if(kind==='section')align=Math.cos(middle)>0?'above':'below';
+      if(style)tags.push({id:n.id,n,style,priority,align,maxW:narrow?Math.min(w*.39,138):190});
+    }
+    const currentGroup=group||focusCell?.group;
+    for(const field of groups){
+      const chosen=field===currentGroup;
+      const limited=modeKind&&!selected&&state.visibleResultIds!=null;
+      const marked=chosen||(limited&&matchedFields.has(field.id));
+      const show=chosen || (!focused&&!modeKind) || (!focused&&modeKind&&!narrow);
+      band(field,'discipline',1.069,field.color,marked,(focused||limited)&&!marked,
+        show?'discipline':'lod',chosen?102:modeKind?51:105);
+      if(chosen){
+        for(const sub of field.sections){
+          const active=sub===section||sub===focusCell?.section;
+          const visible=!state.directionId&&!selected||active;
+          band(sub,'section',.918,field.color,active,!visible,visible?'section':'lod',active?104:91);
+        }
+      }
+    }
     for(const d of directions){
-      const branch=branches.get(d.id),sector=sectors.get(d.id);
+      const branch=branches.get(d.id),sector=sectors.get(d.id),cell=cells.get(d.id);
       for(const [kind,members] of Object.entries(branch)){
-        const {center,span}=sectorAngles(kind,sector,members.length);
+        const {center,span}=sectorAngles(kind,cell,members.length);
         members.forEach((n,i)=>{
           const fraction=members.length<=1?0:(i/(members.length-1)-.5);
           const angle=center+span*fraction;
@@ -1687,13 +2629,16 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           const lane=crowded ? (members.length>=7 ? ((i%3)-1)*(narrow||short ? .047 : .028) : ((i%2)-.5)*(narrow||short ? .064 : .036)) : 0;
           const lift=kind==='direction' ? .7 : kind==='person' ? -.40 : kind==='application' ? .45 : 1.05;
           const point=polar(angle,layerRatio[kind]+lane,lift);
-          const previewItem=!focused&&preview.has(n.id);
-          const active=previewItem || (focused && (selected ? direct.has(n.id)||n.id===state.directionId:scope.has(n.id)));
-          const muted=focused&&!scope.has(n.id);
+          const previewItem=!groups.length&&!modeKind&&!focused&&preview.has(n.id);
+          const modeTarget=modeMatches(n)&&(!focused||scope.has(n.id));
+          const active=previewItem || (selected?direct.has(n.id)||n.id===state.directionId : modeKind?modeTarget : focused&&scope.has(n.id));
+          const rosterContext=selected&&modeKind&&modeMatches(n)&&!active;
+          const muted=selected?!active&&!rosterContext&&(!scope.has(n.id)||!!modeKind):modeKind?!modeTarget : focused&&!scope.has(n.id);
           const isStudent=kind==='project'&&n.category==='学生团队项目';
-          const r=(kind==='direction'?5.8:kind==='person'?2.95:kind==='application'?3.1:isStudent?5.1:3.85)*ringScale;
-          const color=appearance(kind,n.id);
-          position.set(n.id,{id:n.id,kind,...point,size:(r+(active?(kind==='direction'?1.4:.95):0))*100/w,color,muted,active,studentProject:isStudent});
+          const r=(kind==='direction'?5.8:kind==='person'?2.95:kind==='application'?3.1:isStudent?5.1:3.85)*ringScale+(modeTarget&&!selected?.id?1:0);
+          const color=kind==='direction'&&cell.group?cell.group.color:appearance(kind,n.id);
+          position.set(n.id,{id:n.id,kind,...point,size:(r+(active?(kind==='direction'?1.4:.95):0))*100/w,color,muted,active,
+            opacity:rosterContext ? .60 : 1,studentProject:isStudent});
           if(kind==='direction')orbitalGuide.directions.push({id:n.id,point,color,active,muted});
           const label=labelFor(n,members.length);
           let align=nameAlignment(kind,angle);
@@ -1707,7 +2652,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(!position.has(e.from)||!position.has(e.to))continue;
       if(e.type==='secondary'&&!state.cross)continue;
       const a=position.get(e.from),b=position.get(e.to);
-      const sampleEdge=!focused && preview.has(e.from)&&preview.has(e.to);
+      const sampleEdge=showExample && preview.has(e.from)&&preview.has(e.to);
       const active=sampleEdge||(focused && (selected ? e.from===selected.id||e.to===selected.id || direct.has(e.from)&&direct.has(e.to) : scope.has(e.from)&&scope.has(e.to)));
       const localGuide=guideEdges.has(e.from+'/'+e.to),toggledCross=state.cross && e.type==='secondary';
       const inScope=focused && scope.has(e.from)&&scope.has(e.to);
@@ -1727,7 +2672,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
 (() => {
   'use strict';
   const data = window.LAYER_ATLAS, viewport = document.querySelector('#viewport');
-  if (!data || !Array.isArray(window.ATLAS_APPLICATIONS) || !viewport || !window.LayerEngine || !window.createAtlasLayout) {
+  if (!data || !window.AtlasIndex || !Array.isArray(window.ATLAS_APPLICATIONS) || !viewport || !window.LayerEngine || !window.createAtlasLayout) {
     window.atlasStartupIssue = '图谱数据或三维引擎加载失败。请刷新页面，或使用完整的本地源码包重新打开。';
     if (viewport) viewport.textContent = window.atlasStartupIssue;
     return;
@@ -1735,7 +2680,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const canvas = document.querySelector('#stage'), labels = document.querySelector('#labels');
   const engine = new window.LayerEngine(canvas);
   const applications = window.ATLAS_APPLICATIONS;
-  const nodes = new Map([...data.nodes,...applications].map(n => [n.id, n]));
+  const catalog=window.AtlasIndex, nodes=catalog.records;
   const byKind = k => data.nodes.filter(n => n.kind === k);
   const domains = byKind('domain'), directions = byKind('direction'), people = byKind('person'), projects = byKind('project');
   const applicationLinks=applications.flatMap(app=>app.evidence.map(e=>({
@@ -1748,11 +2693,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const parents = (id, ...types) => links.filter(e => e.to === id && types.includes(e.type)).map(e => nodes.get(e.from)).filter(Boolean);
   const domainOf = dir => parents(dir, 'contains')[0];
   const directionOf = id => parents(id, 'primary','indexed-person')[0] || parents(id,'secondary')[0] || nodes.get(nodes.get(id)?.directionIds?.[0]);
-  const palette=['#aa91e5','#4fc4af','#e0b766','#88aef2','#df9989','#6dbfe7','#df94b0','#85c9c3','#adabe5','#9fbe80',
-    '#73a8d0','#d5a07c','#8eabed','#d392c1','#6cb2a6','#c4b77c','#76bed1','#91bfa4','#d8a1a6','#c3a3df'];
-  const directionColors=new Map(directions.map((n,i)=>[n.id,palette[i%palette.length]]));
+  const directionColors=new Map(directions.map(n=>[n.id,catalog.byDirection.get(n.id).group.color]));
   const baseCam = () => ({yaw:0,pitch:1.10,zoom:1,panX:0,panY:0});
-  const blank = () => ({domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false});
+  const blank = () => ({browseMode:'discipline',disciplineId:null,sectionId:null,domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false});
+  let visibleResultIds=null,filterFrame=0;
   let state = blank(), camera = baseCam(), detailWidth = 0;
   let firstPaint=true, spinning=false, lastTick=0, beforeTop=null;
   let frameId = 0, activeTransition = null, movingCamera = null, layout = null, liveSolids = [];
@@ -1764,7 +2708,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), ease=t=>1-Math.pow(1-t,3);
   const mix=(a,b,t)=>a+(b-a)*t, lerpPos=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),z:mix(a.z,b.z,t)});
   const title=n=>n?.shortTitle||n?.title||'';
-  const snap=()=>({state:{...state},camera:{...camera}});
+  const snap=()=>({state:{...state},camera:{...camera},browse:window.AtlasBrowse?.snapshot?.()});
   const apiState=()=>({...state,spin:spinning,canBack:previous.length>0,renderer:engine.mode});
   function event(name,detail){window.dispatchEvent(new CustomEvent(name,{detail}));}
   function manual(){if(spinning)setSpin(false);event('atlasmanual',{});}
@@ -1773,6 +2717,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     return {left:0,top:0,width:Math.max(170,w-detailWidth),height:Math.max(130,h-bottomInset)};
   }
   function appearance(kind,id){
+    if(kind==='discipline'||kind==='section')return nodes.get(id)?.color||'#c3b98c';
     if(kind==='person')return '#82b8e9';
     if(kind==='application')return '#56cabd';
     if(kind==='project')return nodes.get(id)?.category==='学生团队项目'?'#f2c77c':'#b4a5e7';
@@ -1799,7 +2744,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     return [];
   }
   const makeLayout=window.createAtlasLayout({engine,nodes,domains,directions,applications,children,parents,related,links,rep,appearance,clamp,mix});
-  function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout(state,box);}
+  function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout({...state,visibleResultIds},box);}
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
@@ -1815,12 +2760,12 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     for(const t of layout.tags){
       const el=document.createElement('button');el.type='button';el.className='node-tag tag-'+t.style+(state.selectedId===t.id?' is-selected':'');
       el.dataset.id=t.id;el.dataset.kind=t.n.kind;el.style.setProperty('--accent',appearance(t.n.kind,t.id));
-      if(t.preview||state.directionId===t.id)el.classList.add('is-featured');
+      if(t.preview||[state.directionId,state.sectionId,state.disciplineId].includes(t.id))el.classList.add('is-featured');
       if(t.n.kind==='project'&&t.n.category==='学生团队项目')el.classList.add('student-output');
       el.style.maxWidth=Math.max(62,t.style==='lod'?Math.max(105,t.maxW||0):t.maxW||160)+'px';el.setAttribute('aria-label',t.n.title);
       const head=document.createElement('span');head.className='tag-title'; head.textContent=t.style==='domain'&&box.width>=1000?t.n.title:title(t.n);
       el.append(head);
-      const lines=(state.directionId||state.domainId)?describe(t.n,t.style):[];
+      const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
       for(let i=0;i<lines.length;i++){
         const s=document.createElement('span');s.className='tag-line tag-line-'+i;
@@ -1857,7 +2802,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
       else if(t.align==='below'){x-=t.w/2;y+=9}
       else{
-        const radius=n.size*box.width/100*camera.zoom;
+        const radius=(n?.size||0)*box.width/100*camera.zoom;
         const offset=5+clamp(radius,3,18);
         x+=t.align==='left'?-offset-t.w:offset;y-=t.style==='domain'?t.h*.47:t.style==='direction'?t.h*.40:t.h*.45;
       }
@@ -1926,7 +2871,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }else activeTransition=null;
     }
     liveSolids=solids;
-    engine.render({nodes:solids,edges:layout.edges,orbitalGuide:layout.orbitalGuide,hoverId,orbits:state.domainId?'focus':'overview',camera,viewport:box});
+    engine.render({nodes:solids,edges:layout.edges,orbitalGuide:layout.orbitalGuide,hoverId,orbits:state.domainId||state.disciplineId?'focus':'overview',camera,viewport:box});
     labelFrame(solids);canvas.dataset.renderer=engine.mode;
     if(firstPaint){firstPaint=false;performance.mark?.('atlas:first-scene');}
     if(activeTransition||movingCamera||(spinning&&!document.hidden))requestFrame();
@@ -1945,16 +2890,40 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   function signal(){event('atlaschange',apiState());}
   const branchCam=()=>baseCam();
-  function apply(next,{remember=true,cam=null,animate=true}={}){
+  function apply(next,{remember=true,cam=null,animate=true,browse=null}={}){
     if(remember)previous.push(snap());if(previous.length>80)previous.shift();
     spinning=false;beforeTop=null;setHoverDirection(null);
     state={...next}; if(!state.selectedId){detailWidth=0;bottomInset=0;}
-    signal();rebuild(animate);camTo(cam||(state.top?topCamera():branchCam(state)),animate);
+    signal();
+    if(browse)window.AtlasBrowse?.restore?.(browse);
+    rebuild(animate);camTo(cam||(state.top?topCamera():branchCam(state)),animate);
+  }
+  function selectDiscipline(id){return selectGroup(id,'discipline');}
+  function selectSection(id){return selectGroup(id,'section');}
+  function selectGroup(id,kind){
+    const group=nodes.get(id);if(!group||group.kind!==kind)return false;
+    const next={...blank(),browseMode:'discipline',cross:state.cross,
+      disciplineId:kind==='discipline'?id:group.disciplineId,sectionId:kind==='section'?id:null};
+    if(JSON.stringify(next)!==JSON.stringify(state))apply(next);
+    return true;
+  }
+  function setBrowseMode(mode){
+    if(!['discipline','people','projects'].includes(mode)||state.browseMode===mode)return;
+    manual();apply({...state,browseMode:mode,all:false,selectedId:null,top:false});
+  }
+  function setVisibleResults(ids){
+    const next=ids==null?null:new Set(ids);
+    if(next===null&&visibleResultIds===null)return;
+    if(next&&visibleResultIds&&next.size===visibleResultIds.size&&[...next].every(id=>visibleResultIds.has(id)))return;
+    visibleResultIds=next;
+    if(!filterFrame)filterFrame=requestAnimationFrame(()=>{filterFrame=0;if(layout)rebuild(false);});
   }
   function go(id){
     const n=nodes.get(id);if(!n)return false;
-    const next={...state,all:false,top:false};
-    if(n.kind==='domain')Object.assign(next,{domainId:id,directionId:null,selectedId:null});
+    if(n.kind==='discipline')return selectDiscipline(id);
+    if(n.kind==='section')return selectSection(id);
+    const next={...state,all:false,top:false,browseMode:n.kind==='person'?'people':n.kind==='project'?'projects':'discipline'};
+    if(n.kind==='domain')Object.assign(next,{domainId:id,disciplineId:null,sectionId:null,directionId:null,selectedId:null});
     else if(n.kind==='direction')Object.assign(next,{domainId:domainOf(id)?.id,directionId:id,selectedId:null});
     else{
       const sameDir=state.directionId&&(links.some(e=>e.from===state.directionId&&e.to===id)||n.directionIds?.includes(state.directionId));
@@ -1962,23 +2931,20 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(!dir)return false;
       Object.assign(next,{domainId:domainOf(dir.id)?.id,directionId:dir.id,selectedId:id});
     }
+    if(next.directionId){
+      const path=catalog.byDirection.get(next.directionId);
+      next.disciplineId=path.group.id;next.sectionId=path.section.id;
+    }
     if(JSON.stringify(next)===JSON.stringify(state)){camTo(branchCam(state));return true}
-    // A search jump acquires its true ancestors so Back always has a meaningful target.
-    if(!state.domainId&&next.directionId){
-      previous.push(snap());
-      if(next.selectedId)previous.push({state:{...next,selectedId:null},camera:branchCam(next)});
-      apply(next,{remember:false});
-    }else if(next.selectedId&&next.directionId!==state.directionId){
-      previous.push(snap());previous.push({state:{...next,selectedId:null},camera:branchCam(next)});apply(next,{remember:false});
-    }else apply(next);
+    apply(next);
     return true;
   }
-  function back(){if(!previous.length){home();return}const last=previous.pop();apply(last.state,{remember:false,cam:last.camera});}
-  function home(){previous=[];apply({...blank(),cross:state.cross},{remember:false});}
+  function back(){if(!previous.length){home();return}const last=previous.pop();apply(last.state,{remember:false,cam:last.camera,browse:last.browse});}
+  function home(){previous=[];visibleResultIds=null;window.AtlasBrowse?.reset?.();apply({...blank(),cross:state.cross},{remember:false});}
   function closeDetail(){
     if(!state.selectedId)return;
-    const idx=previous.findLastIndex?previous.findLastIndex(item=>item.state.directionId===state.directionId&&!item.state.selectedId):previous.map(item=>item.state.directionId===state.directionId&&!item.state.selectedId).lastIndexOf(true);
-    if(idx>=0){const prior=previous[idx];previous.length=idx;apply(prior.state,{remember:false,cam:prior.camera});}
+    const idx=previous.map(item=>!item.state.selectedId).lastIndexOf(true);
+    if(idx>=0){const prior=previous[idx];previous.length=idx;apply(prior.state,{remember:false,cam:prior.camera,browse:prior.browse});}
     else apply({...state,selectedId:null},{remember:false});
   }
   let bottomInset=0, changeSizePending=false;
@@ -2023,10 +2989,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function resetCamera(){spinning=false;beforeTop=null;state.top=false;signal();camTo(branchCam(state));}
   document.addEventListener('visibilitychange',()=>{lastTick=0;if(!document.hidden)requestFrame()});
   async function exportPNG(){
-    const path=[state.domainId,state.directionId,state.selectedId].map(id=>nodes.get(id)?.title).filter(Boolean).join('  ›  ');
+    const path=[state.disciplineId||state.domainId,state.sectionId,state.directionId,state.selectedId].map(id=>nodes.get(id)?.title).filter(Boolean).join('  ›  ');
     if(frameId)cancelAnimationFrame(frameId);frameId=0;draw(performance.now());
     return window.saveAtlasView({canvas,viewport,labels,title:'香港科技大学 CSE 研究脉络拓扑图',path:path||'全景总览',
-      counts:domains.length+' 个领域 · '+directions.length+' 个方向 · '+people.length+' 个人员条目 · '+projects.length+' 组课题与成果',
+      counts:catalog.groups.length+' 个学科大类 · '+directions.length+' 个原方向 · '+people.length+' 位教师 · '+projects.length+' 组课题与成果',
       detail:state.selectedId?nodes.get(state.selectedId):null,renderCanvas:engine.capture?(w,h)=>engine.capture(w,h):undefined});
   }
   let gesture=null,labelDrag=null,suppressClickUntil=0;
@@ -2073,7 +3039,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     if(g.moved||g.pinch){suppressClickUntil=performance.now()+210;gesture=null;held.clear();return}
     gesture=null;if(e.type==='pointercancel'||e.button!==0)return;
     const bounds=canvas.getBoundingClientRect(), id=engine.pick(e.clientX-bounds.left,e.clientY-bounds.top);
-    if(id==='__hub__')home();else if(id&&layout.position.has(id))go(id);else if(!id&&state.selectedId)closeDetail();
+    if(id==='__hub__')home();else if(id&&nodes.has(id))go(id);else if(!id&&state.selectedId)closeDetail();
   }
   canvas.addEventListener('pointerdown',down);window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -2086,7 +3052,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   });
   viewport.addEventListener('pointerleave',()=>setHoverDirection(null));
   viewport.addEventListener('wheel',e=>{e.preventDefault();manual();movingCamera=null;camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.0012),.27,3.4);requestFrame()},{passive:false});
-  const api={go,back,home,closeDetail,resetCamera,setAll,setCross,setTop,setSpin,setDetailWidth,exportPNG,getState:apiState,
+  const api={go,back,home,closeDetail,resetCamera,setAll,setCross,setTop,setSpin,setDetailWidth,selectDiscipline,selectSection,setBrowseMode,setVisibleResults,exportPNG,getState:apiState,
     getCamera:()=>({...camera}),getRenderer:()=>engine.mode,getDomainColor:id=>appearance('domain',id),
     getDirectionColor:id=>appearance('direction',id),setHoverDirection};
   window.AtlasScene=api;
@@ -2133,22 +3099,22 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const data = window.LAYER_ATLAS;
   $('retry').onclick = () => location.reload();
   function fail(message) { $('error-message').textContent=message; $('scene-error').hidden=false; }
-  if(!data || !Array.isArray(data.nodes) || !data.nodes.length) {
-    fail('研究数据未能加载，请检查 atlas-data.js 后重新打开。'); return;
+  const catalog=window.AtlasIndex, taxonomy=window.ATLAS_TAXONOMY;
+  if(!data?.nodes?.length || !catalog?.search || !taxonomy?.sourceDirections) {
+    fail('研究资料或学科目录未能加载，请刷新页面，或重新打开完整的本地文件包。'); return;
   }
-  const kinds={domain:'技术领域',direction:'研究方向',person:'研究人员',application:'应用场景',project:'课题与成果'};
-  const shortKind={domain:'领域',direction:'方向',person:'人员',application:'应用',project:'成果'};
-  const entries=[...data.nodes,...(window.ATLAS_APPLICATIONS||[])];
-  const records=new Map(entries.map(n=>[n.id,n]));
-  const directions=data.nodes.filter(n=>n.kind==='direction');
+  const kinds={discipline:'学科大类',section:'技术分支',domain:'历史分类',direction:'原站研究方向',person:'教师',application:'应用场景',project:'项目与成果'};
+  const shortKind={discipline:'学科',section:'分支',domain:'分类',direction:'方向',person:'教授',application:'应用',project:'成果'};
+  const {entries,records,byDirection}=catalog;
+  const originalDirections=new Map(taxonomy.sourceDirections.map(dir=>[dir.id,dir]));
   const neighbours = new Map();
   for (const rel of data.relations || []) {
     for(const id of [rel.from,rel.to]) { if(!neighbours.has(id)) neighbours.set(id,[]); neighbours.get(id).push(rel); }
   }
   const counts=Object.fromEntries(Object.keys(kinds).map(kind=>[kind,entries.filter(n=>n.kind===kind).length]));
-  $('scope-stats').textContent=counts.direction+' 个研究方向 · '+counts.person+' 位研究人员 · '+counts.project+' 组课题与成果';
-  const statsSentence=counts.direction+' 个原始研究方向，'+counts.person+' 个人员条目，'+counts.application+' 个应用场景，'+counts.project+' 组研究课题与成果。';
-  let state={domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false,spin:false,canBack:false};
+  $('scope-stats').textContent=counts.discipline+' 个学科大类 · '+counts.direction+' 个原始方向 · '+counts.person+' 位教师 · '+counts.project+' 项课题与成果';
+  const statsSentence='本期收录 '+counts.person+' 位教师、'+counts.project+' 项课题与成果及 '+counts.application+' 个有来源的应用场景。原站的 '+counts.direction+' 个研究方向在星图中归入 '+counts.discipline+' 个学科大类和 '+counts.section+' 个技术分支。';
+  let state={browseMode:'discipline',disciplineId:null,sectionId:null,directionId:null,selectedId:null,all:false,cross:false,top:false,spin:false,canBack:false};
   let toastId = 0;
   function toast(text){ $('toast').textContent=text; $('toast').hidden=false; clearTimeout(toastId); toastId=setTimeout(()=>$('toast').hidden=true,2800); }
   function present(v){ if(v==null||v==='')return ''; if(Array.isArray(v))return v.map(present).filter(Boolean).join('、'); if(typeof v==='object')return v.title||v.label||''; return String(v); }
@@ -2190,6 +3156,39 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     host.append(dl);
   }
   function getTitle(id){ return records.get(id)?.shortTitle || records.get(id)?.title || ''; }
+  function directionPaths(host,n){
+    const ids=new Set([n.primaryDirectionId,...(n.directionIds||[]),...(n.secondaryDirectionIds||[])].filter(id=>byDirection.has(id)));
+    if(!ids.size)return;
+    const section=addSection(host,'学科归属与原站方向');
+    for(const id of ids){
+      const {group,section:branch}=byDirection.get(id),original=originalDirections.get(id);
+      const row=node('div',null,'record-path');
+      row.append(jump(group.id,group.shortTitle||group.title),node('span',' › '),jump(branch.id,branch.title),node('span',' › '),jump(id,records.get(id).title));
+      if(n.secondaryDirectionIds?.includes(id))row.append(node('small','交叉归类'));
+      section.append(row);
+      if(original?.sourceUrl)section.append(link('查看原站「'+original.title+'」方向表 ↗',original.sourceUrl));
+    }
+  }
+  function applicationRecords(out,n){
+    const section=addSection(out,'有资料依据的应用');
+    let found=false;
+    for(const app of window.ATLAS_APPLICATIONS){
+      const items=(app.evidence||[]).filter(e=>e.projectId===n.id);
+      if(!items.length && !app.projectIds.includes(n.id))continue;
+      found=true;
+      const item=node('div',null,'evidence-item');item.append(jump(app.id,app.title+' ↗'));
+      for(const evidence of items){
+        if(evidence.text)item.append(node('p',evidence.text));
+        const refs=(evidence.sourceIndices||[]).map(i=>app.sources?.[i]).filter(Boolean);
+        if(refs.length){
+          const cite=node('details',null,'relation');cite.append(node('summary','查看应用依据（'+refs.length+'）'));
+          sourcesTo(cite,refs);item.append(cite);
+        }
+      }
+      section.append(item);
+    }
+    if(!found)section.append(node('p','本期资料尚未收录具体应用场景。','muted'));
+  }
   function drawDetail(n){
     const out=$('detail-content');out.replaceChildren();
     $('detail-kind').textContent=kinds[n.kind]+'资料';
@@ -2197,16 +3196,20 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const eng=n.englishName||n.nameEn||n.english||n.name_en || (n.kind==='person' && (n.aliases||[]).find(a=>typeof a==='string'&&/[a-z]{2}/i.test(a)));
     if(eng&&eng!==n.title)out.append(node('p',eng));
     const tags=node('div',null,'tagline');
-    const category=present(n.category)||kinds[n.kind];
-    tags.append(node('span',category));
-    const dom=records.get(n.domainId); if(dom)tags.append(node('span',dom.shortTitle||dom.title));
+    tags.append(node('span',present(n.category)||kinds[n.kind]));
     out.append(tags);
     if(n.kind==='project' && n.subtitle && n.subtitle!==n.title)out.append(node('p',n.subtitle));
-    if(n.summary && n.summary!==n.subtitle)out.append(node('p',n.summary));
+    const topics=taxonomy.facultyTopics?.[n.id];
+    if(n.summary && n.summary!==n.subtitle && !topics?.summary)out.append(node('p',n.summary));
+    if(topics){
+      const bio=addSection(out,'研究问题');
+      if(topics.summary)bio.append(node('p',topics.summary));
+      if(topics.keywords?.length)bio.append(node('p',topics.keywords.join(' · '),'muted'));
+      if(href(topics.url))bio.append(link('查看原站教师研究条目 ↗',topics.url));
+    }
     if(n.kind==='application'){
       if(n.subtitle&&n.subtitle!==n.title)out.append(node('p',n.subtitle));
-      const directionsSection=addSection(out,'关联研究方向');
-      for(const id of n.directionIds||[]){const dir=records.get(id);if(dir)directionsSection.append(jump(id,dir.title));}
+      directionPaths(out,n);
       const applicationsSection=addSection(out,'场景依据');
       for(const evidence of n.evidence||[]){
         const project=records.get(evidence.projectId);
@@ -2228,12 +3231,14 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       $('detail').querySelector('.detail-scroll').scrollTop=0;
       return;
     }
+    directionPaths(out,n);
     const linked=neighbours.get(n.id)||[];
     if(n.kind==='project'){
       const descr = addSection(out,'成果资料');
       if(n.team)descr.append(node('p',n.team));
       if(n.roleNote)descr.append(node('p',n.roleNote));
       pairList(descr,[['成果阶段',n.stage],['核验状态',statusNames[n.status]],['原始人员记录',n.relatedPeopleText||n.related_people_text||n.peopleText||'待补充'],['核验日期',n.checkedAt||n.updatedAt||n.lastVerified]]);
+      applicationRecords(out,n);
     }else if(n.kind==='person'){
       pairList(addSection(out,'人员资料'),[['身份 / 职称',n.identity||n.role||n.position||n.affiliationTitle||'待核验'],['所属机构',n.institution||n.affiliation||'待核验'],['身份依据',n.identityStatus||statusNames[n.status]],['核验日期',n.checkedAt||n.updatedAt||n.lastVerified]]);
     }
@@ -2258,14 +3263,22 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   function crumbs(){
     const host=$('crumbs');host.replaceChildren();
-    const steps=new Set([state.domainId,state.directionId,state.selectedId].filter(id=>records.has(id)));
-    const trail=[['','星图全景'],...[...steps].map(id=>[id,getTitle(id)])];
+    const steps=[state.disciplineId,state.sectionId,state.directionId,state.selectedId].filter(id=>records.has(id));
+    const trail=[['','星图全景'],...steps.map(id=>[id,getTitle(id)])];
+    const original=originalDirections.get(state.directionId);
+    const source=$('direction-source');
+    if(source){
+      source.hidden=!original;
+      if(original){source.href=original.sourceUrl;source.title='查看原站的「'+original.title+'」方向表';source.setAttribute('aria-label',source.title);source.target='_blank';source.rel='noopener noreferrer';}
+      else source.removeAttribute('href');
+    }
     trail.forEach(([id,title],idx)=>{
       if(idx)host.append(node('span','›','slash'));
       const b=node('button',title);
       if(id)b.dataset.id=id;else b.dataset.home='';
       if(idx===trail.length-1)b.setAttribute('aria-current','page');
-      b.addEventListener('click',()=>{manual(); if(id){if(id!==state.selectedId)scene()?.go(id);}else scene()?.home();});
+      b.title=id?records.get(id).title:'回到星图全景';
+      b.addEventListener('click',()=>{manual();if(id){if(idx<trail.length-1)scene()?.go(id);}else scene()?.home();});
       host.append(b);
     });
   }
@@ -2281,15 +3294,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     $('all').setAttribute('aria-label',state.all?'收起全图':'展开全图');
     $('top').setAttribute('aria-pressed',String(!!state.top));
     $('spin').setAttribute('aria-pressed',String(!!state.spin));
-    for(const option of $('field-list').children){
-      if(option.dataset.id===state.domainId)option.setAttribute('aria-current','true');
-      else option.removeAttribute('aria-current');
-    }
-    const overviewPreview=!state.domainId&&!state.directionId&&!state.selectedId&&!state.all;
-    for(const option of $('direction-list').querySelectorAll('.direction-choice')){
-      option.classList.toggle('direction-preview',overviewPreview&&option.dataset.id===records.get('gem')?.directionIds?.[0]);
-      if(option.dataset.id===state.directionId)option.setAttribute('aria-current','true');
-      else option.removeAttribute('aria-current');
+    for(const b of document.querySelectorAll('#mobile-views [data-browse-view]')){
+      b.setAttribute('aria-pressed',String(b.dataset.browseView===state.browseMode));
     }
     $('all').querySelector('span:last-child').textContent=state.all?'收起全图':'展开全图';$('cross').checked=!!state.cross;
     const n=records.get(state.selectedId);
@@ -2308,68 +3314,73 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   help.append(node('h3','WebGL 暂不可用'),node('p','当前使用软件投影绘制，仍可展开图谱并查看资料。开启浏览器图形加速后重新加载，即可恢复 WebGL 渲染。'));
   const retryRenderer=node('button','重新加载图谱','link-button');retryRenderer.onclick=()=>location.reload();help.append(retryRenderer);about.append(help);
   about.append(node('p',statsSentence));
-  const scope=typeof data.scope==='string'?data.scope:data.scope?.note;
-  if(scope)about.append(node('p',scope));
-  about.append(node('h3','资料口径'),node('p','《HKUST-CSE 研究脉络》提供方向与人员索引，课题及成果详情保留交接材料的原文和逐条来源。同心环区分方向、人员、应用与成果。每个方向的人数按原材料中收录的不同人员去重统计。'));
-  about.append(node('p','点选成果可查看类别、阶段与原始来源。学生项目以材料中明确记载的身份和参与角色为准。'));
-  const aboutSource=link('打开《HKUST-CSE 研究脉络》在线资料 ↗','https://yehongxu1.github.io/hkust-cse-research-atlas/');about.append(aboutSource);
-  // Search, legend and dataset coverage remain keyboard-accessible without moving the camera.
-  let activeModal=null, oldFocus=null, searchHits=[], cursor=-1, peopleAndWorks=false;
-  for(const field of data.nodes.filter(n=>n.kind==='domain')){
-    const option=node('button',null,'field-choice');
-    option.type='button';option.dataset.id=field.id;
-    const mark=node('i',null,'field-dot');
-    mark.style.setProperty('--field',scene()?.getDomainColor?.(field.id)||field.color||'#93c5d2');
-    const directions=field.counts?.directions??data.nodes.filter(n=>n.kind==='direction'&&n.domainId===field.id).length;
-    const meta=node('small',directions+' 方向');
-    option.append(mark,node('span',field.title),meta);
-    option.onclick=()=>{closePopup(false);openObject(field.id);$('fields-open').focus({preventScroll:true});};
-    $('field-list').append(option);
-  }
+  about.append(node('h3','学科与研究方向'),node('p',taxonomy.note));
+  about.append(node('h3','项目与成果的收录范围'),node('p','课题、论文、工具、企业案例与学生团队项目按材料中的实际类型分列。基金储备、融资与引荐关系需另有记录支持。点选条目可查看角色、阶段与来源。'));
+  const source=taxonomy.source;
+  if(source?.url)about.append(link('打开《'+source.title+'》原站 ↗',source.url),node('p','目录核对日期 · '+source.checkedAt,'muted'));
+  let activeModal=null, oldFocus=null, searchHits=[], cursor=-1, searchKind='all';
+  const searchTypes=[
+    ['all','全部',null],['discipline','学科',['discipline','section']],['direction','方向',['direction']],
+    ['person','教授',['person']],['project','项目 / 成果',['project']],['application','应用',['application']]
+  ];
   function closePopup(restore=true){
     if(!activeModal)return;
     $(activeModal==='search'?'search-dialog':activeModal).hidden=true;
-    $('modal-shade').hidden=true;$('fields-open').setAttribute('aria-expanded','false');$('legend-open').setAttribute('aria-expanded','false');activeModal=null;
+    $('modal-shade').hidden=true;$('legend-open').setAttribute('aria-expanded','false');activeModal=null;
     if(restore&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true});
     oldFocus=null;
   }
-  function popup(id,limitedSearch=false){
+  function popup(id){
     if(activeModal===id){closePopup();return;}closePopup(false);manual();
     oldFocus=document.activeElement;activeModal=id;
     $(id==='search'?'search-dialog':id).hidden=false;
-    $('modal-shade').hidden=['legend','fields'].includes(id);
-    if(id==='fields'){
-      $('fields-open').setAttribute('aria-expanded','true');
-      const list=$('field-list');
-      (list.querySelector('[aria-current]')||list.firstElementChild)?.focus({preventScroll:true});
-    }
+    $('modal-shade').hidden=id==='legend';
     if(id==='search'){
-      peopleAndWorks=limitedSearch;
-      $('search-input').value='';
-      $('search-input').placeholder=peopleAndWorks?'搜索人员姓名或成果名称':'搜索方向、人员、应用或成果';
+      searchKind='all';$('search-input').value='';$('search-input').placeholder='搜索学科、教师、项目或技术关键词';
       results();$('search-input').focus();
     }
-    if(id==='legend'){$('legend-open').setAttribute('aria-expanded','true');}
+    if(id==='legend'){$('legend-open').setAttribute('aria-expanded','true');$('legend').querySelector('button').focus();}
     if(id==='about')$('about').querySelector('button').focus();
   }
-  const fold=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s-]+/g,'');
-  const searchRows=entries.map(n=>({n,title:fold(n.title),aliases:fold([n.shortTitle,...(n.aliases||[]),n.nameEn,n.name_en,n.english,n.subtitle].filter(Boolean).join(' '))}));
+  for(const [key,label] of searchTypes){
+    const button=node('button',label);button.type='button';button.dataset.kind=key;button.setAttribute('aria-pressed',String(key===searchKind));
+    button.onclick=()=>{searchKind=key;results();$('search-input').focus();};$('search-kinds').append(button);
+  }
+  function primaryPath(n){
+    const dir=n.kind==='direction'?n.id:n.primaryDirectionId||n.directionIds?.[0];
+    if(n.kind==='discipline')return '';
+    if(n.kind==='section')return getTitle(n.disciplineId);
+    const path=byDirection.get(dir);
+    return [path?.group.shortTitle||path?.group.title,path?.section.title,n.kind!=='direction'&&getTitle(dir)].filter(Boolean).join(' › ');
+  }
   function results(){
-    const q=fold($('search-input').value);
-    const candidates=peopleAndWorks?searchRows.filter(r=>r.n.kind==='person'||r.n.kind==='project'):searchRows;
-    const matched=q?candidates.map(r=>({r,weight:r.title===q?0:r.title.startsWith(q)?1:r.title.includes(q)?2:r.aliases.includes(q)?3:9})).filter(e=>e.weight<9).sort((a,b)=>a.weight-b.weight).map(e=>e.r.n):(peopleAndWorks?candidates.map(r=>r.n):directions);
-    searchHits=matched;cursor=-1;$('results').replaceChildren();$('search-meta').textContent=q?('找到 '+matched.length+' 条记录'):peopleAndWorks?'人员与成果 · '+matched.length+' 项':'按研究方向探索';
-    if(!matched.length){$('results').append(node('p','没有匹配记录，请尝试姓名、英文名称或更短的关键词。','empty-search'));return;}
-    matched.forEach((n,i)=>{
-      const b=node('button',null,'search-result');b.dataset.id=n.id;
+    const query=$('search-input').value.trim();
+    for(const b of $('search-kinds').children)b.setAttribute('aria-pressed',String(b.dataset.kind===searchKind));
+    const filter=searchTypes.find(([key])=>key===searchKind)[2];
+    searchHits=catalog.search(query,filter?{kinds:filter}:{});
+    cursor=-1;
+    const list=$('results');list.replaceChildren();list.scrollTop=0;
+    $('search-meta').textContent=(query?'匹配记录':'可浏览记录')+' · '+searchHits.length;
+    if(!searchHits.length){list.append(node('p','未找到匹配记录。试试英文姓名、技术关键词，或切换到全部类型。','empty-search'));return;}
+    const fragment=document.createDocumentFragment();
+    searchHits.forEach(({node:n,reason},i)=>{
+      const b=node('button',null,'search-result');b.type='button';b.dataset.id=n.id;
       b.append(node('span',shortKind[n.kind],'kind-pill'));
       const t=node('span',null,'search-text');t.append(node('strong',n.title));
-      const dir=n.primaryDirectionId||n.directionIds?.[0];
-      const ctx=[n.kind!=='domain'&&getTitle(n.domainId),['project','person','application'].includes(n.kind)&&getTitle(dir),n.kind==='domain'&&n.english].filter(Boolean).join(' › ');
-      if(ctx)t.append(node('small',ctx));b.append(t);b.onclick=()=>choose(i);$('results').append(b);
+      const ctx=primaryPath(n);
+      if(reason)t.append(node('small',reason,'search-reason'));
+      if(ctx)t.append(node('small',ctx));
+      b.append(t);b.onclick=()=>choose(i);fragment.append(b);
     });
+    list.append(fragment);
   }
-  function choose(i){ const n=searchHits[i];if(!n)return;closePopup(false);openObject(n.id); }
+  function choose(i){
+    const hit=searchHits[i];if(!hit)return;
+    closePopup(false);
+    if(mobileIndex.matches)setIndex(false);
+    openObject(hit.node.id);
+    $('search-open').focus({preventScroll:true});
+  }
   function selectResult(delta){
     if(!searchHits.length)return;cursor=Math.max(0,Math.min(searchHits.length-1,cursor<0?(delta>0?0:searchHits.length-1):cursor+delta));
     [...$('results').children].forEach((r,i)=>r.classList.toggle('active',i===cursor));$('results').children[cursor]?.scrollIntoView({block:'nearest'});
@@ -2382,65 +3393,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     $('index-open').setAttribute('aria-expanded',String(open));
     $('direction-index').hidden=!open;
     $('index-scrim').hidden=!mobileIndex.matches||!open;
-    if(focus)(open?$('direction-filter'):$('index-open')).focus({preventScroll:true});
+    if(focus){if(open)window.AtlasBrowse?.focusSearch();else $('index-open').focus({preventScroll:true});}
     requestAnimationFrame(reserve);
   }
   function syncIndex(){setIndex(mobileIndex.matches?mobileIndexOpen:desktopIndexOpen);}
+  window.AtlasShellIndex={open:()=>setIndex(true),close:()=>setIndex(false,true)};
   $('index-open').onclick=()=>{closePopup(false);setIndex(true,true);};
   $('index-close').onclick=$('index-scrim').onclick=()=>setIndex(false,true);
-  mobileIndex.addEventListener('change',syncIndex);
-  let rowHover=null;
-  function highlightRow(id){
-    if(rowHover===id)return;
-    rowHover=id;
-    for(const row of $('direction-list').querySelectorAll('button'))row.classList.toggle('direction-hot',row.dataset.id===id);
+  for(const button of document.querySelectorAll('#mobile-views [data-browse-view]')){
+    button.onclick=()=>{closePopup(false);manual();setIndex(true);window.AtlasBrowse?.setMode(button.dataset.browseView);window.AtlasBrowse?.focusSearch();};
   }
-  window.addEventListener('atlashover',e=>highlightRow(e.detail?.directionId||null));
-  const rowEntries=directions.map(dir=>{
-    const ids=new Set((neighbours.get(dir.id)||[]).filter(rel=>rel.type==='indexed-person').map(rel=>rel.from===dir.id?rel.to:rel.from).filter(id=>records.get(id)?.kind==='person'));
-    const row=node('button',null,'direction-choice');row.type='button';row.dataset.id=dir.id;
-    row.style.setProperty('--direction-color',scene()?.getDirectionColor?.(dir.id)||records.get(dir.domainId)?.color||'#83bfc8');
-    row.setAttribute('aria-label',dir.title+'，'+ids.size+' 位研究人员');
-    row.title=dir.title+' · '+ids.size+' 位研究人员';
-    row.append(node('i',null,'direction-dot'),node('span',dir.title,'direction-name'),node('span',String(ids.size),'direction-size'));
-    const hover=()=>{highlightRow(dir.id);scene()?.setHoverDirection?.(dir.id);};
-    const leave=()=>{highlightRow(null);scene()?.setHoverDirection?.(null);};
-    row.addEventListener('pointerenter',hover);row.addEventListener('pointerleave',leave);
-    row.addEventListener('focus',hover);row.addEventListener('blur',leave);
-    row.onclick=()=>{
-      leave();openObject(dir.id);
-      if(mobileIndex.matches)setIndex(false,true);
-    };
-    $('direction-list').append(row);
-    return {row,keywords:fold([dir.title,dir.shortTitle,...(dir.aliases||[]),records.get(dir.domainId)?.title].filter(Boolean).join(' '))};
-  });
-  const noDirections=node('p','没有匹配的研究方向。','index-empty');$('direction-list').append(noDirections);
-  function filterDirections(){
-    const q=fold($('direction-filter').value);let shown=0;
-    for(const {row,keywords} of rowEntries){row.hidden=!!q&&!keywords.includes(q);if(!row.hidden)shown++;}
-    noDirections.hidden=shown>0;
-    $('direction-count').textContent=(q?'匹配方向':'全部方向')+' · '+shown;
-  }
-  $('direction-filter').addEventListener('input',filterDirections);
-  $('direction-filter').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='Enter'){
-    const first=$('direction-list').querySelector('button:not([hidden])');if(first){e.preventDefault();if(e.key==='Enter')first.click();else first.focus();}
-  }});
-  $('direction-list').addEventListener('keydown',e=>{
-    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
-    const visible=[...$('direction-list').querySelectorAll('button:not([hidden])')];
-    const i=visible.indexOf(document.activeElement);if(i<0)return;
-    const at=e.key==='Home'?0:e.key==='End'?visible.length-1:Math.min(visible.length-1,Math.max(0,i+(e.key==='ArrowDown'?1:-1)));
-    e.preventDefault();visible[at].focus();
-  });
-  $('index-search').onclick=()=>{if(mobileIndex.matches)setIndex(false);popup('search',true);};
-  filterDirections();syncIndex();
-  $('fields-open').onclick=()=>popup('fields');
+  mobileIndex.addEventListener('change',syncIndex);syncIndex();
   $('renderer-info').onclick=()=>popup('about');
   $('search-open').onclick=()=>popup('search');$('about-open').onclick=()=>popup('about');$('legend-open').onclick=()=>popup('legend');
   document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>closePopup());
   $('modal-shade').onclick=()=>closePopup();
   document.addEventListener('pointerdown',e=>{
-    if(!['legend','fields'].includes(activeModal))return;
+    if(activeModal!=='legend')return;
     if(!$(activeModal).contains(e.target)&&!$(activeModal+'-open').contains(e.target))closePopup(false);
   });
   $('search-input').addEventListener('input',results);
@@ -2448,7 +3417,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(activeModal!=='search')popup('search');else $('search-input').focus();return;}
     if(e.key==='Escape'&&!activeModal&&mobileIndex.matches&&mobileIndexOpen){setIndex(false,true);e.preventDefault();return;}
     if(e.key==='Escape'&&activeModal){closePopup();e.preventDefault();return;}
-    if(activeModal==='search'&&['ArrowDown','ArrowUp','Enter'].includes(e.key)&&e.target===$('search-input')){
+    if(activeModal==='search'&&!e.isComposing&&e.keyCode!==229&&['ArrowDown','ArrowUp','Enter'].includes(e.key)&&e.target===$('search-input')){
       e.preventDefault();if(e.key==='Enter')choose(cursor<0?0:cursor);else selectResult(e.key==='ArrowDown'?1:-1);
     }
     if(e.key==='Tab'&&['about','search'].includes(activeModal)){
@@ -2495,13 +3464,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   let demoMode='idle',elapsed=0,startAt=0,timer=0,nextStep=0;
   const demo=data.demo||{};
   function demoFrames(){
-    let project=records.get(demo.projectId),direction=records.get(demo.directionId),domain=records.get(demo.domainId);
-    if(!project||!direction||!domain){
-      project=data.nodes.find(n=>n.kind==='project'&&n.directionIds?.some(id=>records.has(id)));
-      direction=records.get(project?.primaryDirectionId||project?.directionIds?.[0]);domain=records.get(direction?.domainId);
+    const project=records.get(demo.projectId) || entries.find(n=>n.kind==='project'&&byDirection.has(n.primaryDirectionId));
+    const dir=records.get(project?.primaryDirectionId||project?.directionIds?.[0]);
+    const path=byDirection.get(dir?.id);
+    if(!path||!project)return [];
+    const role=(neighbours.get(project.id)||[]).find(r=>r.type==='person-project');
+    const person=role&&records.get(role.from===project.id?role.to:role.from);
+    const stops=[path.group.id,path.section.id,dir.id];
+    if(person?.kind==='person')stops.push(person.id);
+    stops.push(project.id);
+    const frames=[[0,()=>scene()?.home()]];
+    let at=3100;
+    for(const id of stops){
+      frames.push([at,()=>scene()?.go(id)]);
+      at+=['person','project'].includes(records.get(id).kind)?5800:3900;
     }
-    if(!project||!direction||!domain)return [];
-    return [[0,()=>scene().home()],[4300,()=>scene().go(domain.id)],[8600,()=>scene().go(direction.id)],[13400,()=>scene().go(project.id)],[19500,()=>scene().home()],[22900,()=>{demoMode='ended';demoUI();}]];
+    frames.push([at,()=>scene()?.home()],[at+1800,()=>{demoMode='ended';demoUI();}]);
+    return frames;
   }
   const frames=demoFrames();
   function demoUI(){
@@ -2535,6 +3514,419 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   $('replay').onclick=()=>play(true);
   refresh(scene()?.getState?.()||{});demoUI();
   window.addEventListener('load',()=>{if(!scene())fail('三维程序未能启动。请检查本地文件是否完整，或刷新页面重试。');else refresh(scene()?.getState?.()||{});});
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('browse-root');
+  if (!root) return;
+
+  const data = window.LAYER_ATLAS, taxonomy = window.ATLAS_TAXONOMY, index = window.AtlasIndex;
+  if (!data?.nodes || !Array.isArray(taxonomy?.groups) || !index?.search) {
+    root.textContent = '研究索引未能加载，请刷新页面重试。';
+    return;
+  }
+  const groups = taxonomy.groups;
+  const records = new Map(data.nodes.map(record => [record.id, record]));
+  const people = data.nodes.filter(record => record.kind === 'person');
+  const projects = data.nodes.filter(record => record.kind === 'project');
+  const directions = data.nodes.filter(record => record.kind === 'direction');
+  const groupsById = new Map(groups.map(group => [group.id, group]));
+  const sectionsById = new Map();
+  const membership = new Map();
+  for (const group of groups) {
+    for (const section of group.sections) {
+      sectionsById.set(section.id, {group, section});
+      for (const id of section.directionIds) membership.set(id, {group, section});
+    }
+  }
+
+  // Display facets preserve the distinctions made by the record's original category.
+  const types = [
+    ['student-project', '学生团队项目', category => category === '学生团队项目'],
+    ['student-research', '学生参与科研', category => category.includes('学生团队科研')],
+    ['alumni-company', '毕业生创办企业', category => category.includes('毕业生创办')],
+    ['former-company', '团队前成员创办企业', category => category.includes('前成员创办')],
+    ['company-case', '企业案例', category => category === '企业案例'],
+    ['paper', '论文与研究成果', category => /论文|研究成果/.test(category)],
+    ['prototype', '研究原型与工具', category => /工具|原型/.test(category)],
+    ['research', '研究课题与主题', category => /课题|研究主题/.test(category)],
+    ['lead', '方案线索', category => category === '方案线索'],
+    ['other', '其他记录', () => true]
+  ];
+  const categoryOf = new Map(projects.map(n => [n.id, types.find(([, , matches]) => matches(n.category || ''))[0]]));
+  const directionIds = new Map(data.nodes.map(n => [n.id, new Set([...(n.directionIds || []), ...(n.secondaryDirectionIds || []), n.primaryDirectionId].filter(Boolean))]));
+  const peopleFor = new Map(directions.map(n => [n.id, new Set()]));
+  const worksFor = new Map(directions.map(n => [n.id, new Set()]));
+  for (const relation of data.relations || []) {
+    if (relation.type === 'indexed-person') peopleFor.get(relation.from)?.add(relation.to);
+    if (relation.type === 'primary') worksFor.get(relation.from)?.add(relation.to);
+  }
+
+  const scene = () => window.AtlasScene;
+  const modes = {discipline:'学科', people:'教授', projects:'项目 / 成果'};
+  const emptyRoster = () => ({query:'', group:'', section:'', direction:'', type:'', custom:false, scroll:0});
+  let mode = 'discipline';
+  let state = scene()?.getState?.() || {};
+  let tree = {query:'', opened:new Set(), sections:new Set(), scroll:0};
+  let rosters = {people:emptyRoster(), projects:emptyRoster()};
+  let visibleKey = '';
+  let selectionKey = '';
+  let restoring = false;
+
+  function element(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function button(className, text) {
+    const el = element('button', className, text); el.type = 'button'; return el;
+  }
+  function symbol(name) {
+    const path = {
+      find:'<circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.2 15.2 4.5 4.5"/>',
+      close:'<path d="m6 6 12 12M18 6 6 18"/>',
+      next:'<path d="m9 5 7 7-7 7"/>',
+      clear:'<path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/>'
+    }[name];
+    const el = element('span', 'browse-icon');
+    el.setAttribute('aria-hidden','true');
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+    return el;
+  }
+  const tabs = element('div', 'browse-tabs');
+  tabs.setAttribute('role','tablist'); tabs.setAttribute('aria-label','浏览方式');
+  const tabButtons = new Map();
+  for (const [id, label] of Object.entries(modes)) {
+    const tab = button('browse-tab', label);
+    tab.id = 'browse-tab-'+id; tab.dataset.mode = id; tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls','browse-panel');
+    tab.addEventListener('click', () => setMode(id));
+    tab.addEventListener('keydown', event => {
+      const keys = Object.keys(modes), at = keys.indexOf(id);
+      let next;
+      if (event.key === 'ArrowRight') next = keys[(at + 1) % keys.length];
+      if (event.key === 'ArrowLeft') next = keys[(at + keys.length - 1) % keys.length];
+      if (event.key === 'Home') next = keys[0];
+      if (event.key === 'End') next = keys[keys.length - 1];
+      if (next) { event.preventDefault(); setMode(next); tabButtons.get(next).focus(); }
+    });
+    tabs.append(tab); tabButtons.set(id,tab);
+  }
+  const panel = element('div', 'browse-panel'); panel.id = 'browse-panel'; panel.setAttribute('role','tabpanel');
+  const searchBox = element('div','browse-search');
+  const query = element('input'); query.type = 'search'; query.id = 'browse-query'; query.autocomplete = 'off';
+  const clearQuery = button('browse-clear-query'); clearQuery.setAttribute('aria-label','清空搜索词'); clearQuery.append(symbol('close'));
+  searchBox.append(symbol('find'), query, clearQuery);
+  const facets = element('div','browse-facets');
+  const status = element('div','browse-status');
+  const summary = element('span'); summary.id = 'browse-count'; summary.setAttribute('aria-live','polite');
+  const clearAll = button('browse-clear'); clearAll.append(symbol('clear'),document.createTextNode('清除筛选'));
+  status.append(summary,clearAll);
+  const list = element('div','browse-list'); list.id = 'browse-list'; list.setAttribute('aria-label','浏览结果');
+  const outside = element('p','browse-outside'); outside.hidden = true;
+  panel.append(searchBox,facets,status,outside,list); root.replaceChildren(tabs,panel);
+
+  const current = () => mode === 'discipline' ? tree : rosters[mode];
+  const allGroupDirections = group => group.sections.flatMap(section => section.directionIds);
+  const closeMobile = () => {
+    if (matchMedia('(max-width:820px)').matches) window.AtlasShellIndex?.close?.();
+  };
+  function publishVisible(ids) {
+    const key = ids == null ? 'all' : 'ids:'+ids.join('|');
+    if (key === visibleKey) return;
+    visibleKey = key;
+    scene()?.setVisibleResults?.(ids);
+  }
+  function syncScroll() { current().scroll = list.scrollTop; }
+  list.addEventListener('scroll',syncScroll,{passive:true});
+  function setQuery(value) {
+    window.dispatchEvent(new CustomEvent('atlasmanual'));
+    current().query = value; current().scroll = 0;
+    if (mode !== 'discipline') rosters[mode].custom = true;
+    render();
+  }
+  query.addEventListener('input', () => setQuery(query.value));
+  query.addEventListener('keydown',event=>{
+    if (!['Enter','ArrowDown'].includes(event.key) || event.isComposing) return;
+    const first = list.querySelector('button');
+    if (!first) return;
+    event.preventDefault();
+    if (event.key==='Enter' && mode!=='discipline') first.click(); else first.focus();
+  });
+  clearQuery.addEventListener('click', () => { setQuery(''); query.focus(); });
+  clearAll.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('atlasmanual'));
+    if (mode === 'discipline') { tree.query = ''; tree.scroll = 0; }
+    else { rosters[mode] = emptyRoster(); rosters[mode].custom = true; }
+    render();
+  });
+  function scopeFromScene(roster) {
+    if (roster.custom) return;
+    const branch = membership.get(state.directionId);
+    roster.group = branch?.group.id || (groupsById.has(state.disciplineId) ? state.disciplineId : '');
+    roster.section = branch?.section.id || (sectionsById.has(state.sectionId) ? state.sectionId : '');
+    roster.direction = records.get(state.directionId)?.kind === 'direction' ? state.directionId : '';
+  }
+  function setMode(value) {
+    if (!modes[value] || value === mode) return;
+    // Scene history captures the previous mode's live filters before emitting atlaschange.
+    if (scene()?.setBrowseMode) scene().setBrowseMode(value);
+    if (mode !== value) {syncScroll();mode=value;if (mode!=='discipline') scopeFromScene(rosters[mode]);render();}
+  }
+  function selectNode(id) {
+    window.dispatchEvent(new CustomEvent('atlasmanual'));
+    scene()?.go(id);
+    closeMobile();
+  }
+  function renderHeader() {
+    for (const [id, tab] of tabButtons) {
+      tab.setAttribute('aria-selected',String(id === mode)); tab.tabIndex = id === mode ? 0 : -1;
+    }
+    panel.setAttribute('aria-labelledby','browse-tab-'+mode);
+    const label = {discipline:'筛选学科与研究方向', people:'搜索教授姓名、英文名或方向', projects:'搜索成果、团队或应用场景'}[mode];
+    query.setAttribute('aria-label',label); query.placeholder = label;
+    if (query.value !== current().query) query.value = current().query;
+    clearQuery.hidden = !query.value;
+  }
+  function emptyList() {
+    const content = element('div','browse-empty');
+    content.append(element('strong','',mode === 'discipline' ? '没有匹配的学科或方向' : '没有符合条件的记录'),element('span','','可缩短关键词或清除筛选。'));
+    list.append(content);
+  }
+
+  function treeButton(id, title, note, color, level, expanded, active, activate) {
+    const row = button('browse-tree-row browse-level-'+level);
+    row.dataset.nodeId = id; row.style.setProperty('--branch',color || '#8bbcc5');
+    const mark = element('i','browse-tree-mark'); mark.setAttribute('aria-hidden','true');
+    const text = element('span','browse-tree-label');
+    text.append(element('span','browse-row-title',title));
+    if (note) text.append(element('small','browse-row-note',note));
+    row.append(mark,text);
+    if (expanded != null) {
+      row.setAttribute('aria-expanded',String(expanded)); row.append(symbol('next'));
+    }
+    if (active) row.setAttribute('aria-current','true');
+    row.addEventListener('click',activate);
+    if (level === 'direction') {
+      const enter = () => scene()?.setHoverDirection?.(id);
+      const leave = () => scene()?.setHoverDirection?.(null);
+      row.addEventListener('pointerenter',enter); row.addEventListener('pointerleave',leave);
+      row.addEventListener('focus',enter); row.addEventListener('blur',leave);
+    }
+    return row;
+  }
+  function toggleBranch(group, section) {
+    const id = section?.id || group.id;
+    const opened = section ? tree.sections : tree.opened;
+    const activeId = section ? state.sectionId : state.disciplineId;
+    const origin = list.querySelector('[data-node-id="'+CSS.escape(id)+'"]');
+    const restoreFocus = document.activeElement === origin;
+    const atBranch = activeId === id && !state.directionId && (section || !state.sectionId);
+    if (atBranch && opened.has(id)) {
+      opened.delete(id);
+    } else {
+      window.dispatchEvent(new CustomEvent('atlasmanual'));
+      if (section) scene()?.selectSection?.(id);
+      else scene()?.selectDiscipline?.(id);
+      tree.opened.add(group.id); opened.add(id);
+    }
+    render();
+    if (restoreFocus) list.querySelector('[data-node-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
+  }
+  function renderTree() {
+    const term = tree.query.trim(), found = term
+      ? new Set(index.search(term,{kinds:['discipline','section','direction']}).map(hit => hit.node.id))
+      : null;
+    let groupCount = 0, directionCount = 0;
+    for (const group of groups) {
+      const groupHit = !found || found.has(group.id);
+      const branches = group.sections.map(section => ({
+        section,
+        ids:section.directionIds.filter(id => records.has(id) && (groupHit || found.has(section.id) || found.has(id)))
+      })).filter(branch => branch.ids.length);
+      if (!branches.length) continue;
+      groupCount++;
+      const ids = branches.flatMap(branch => branch.ids);
+      directionCount += ids.length;
+      const groupOpen = !!term || tree.opened.has(group.id);
+      const unit = element('div','browse-branch');
+      const peopleCount = new Set(ids.flatMap(id => [...(peopleFor.get(id)||[])])).size;
+      unit.append(treeButton(group.id,group.title,ids.length+' 个方向 · '+peopleCount+' 位教师',group.color,'discipline',groupOpen,state.disciplineId === group.id,() => toggleBranch(group)));
+      if (groupOpen) {
+        const branchList = element('div','browse-children');
+        for (const {section,ids:sectionIds} of branches) {
+          const sectionOpen = !!term || tree.sections.has(section.id);
+          branchList.append(treeButton(section.id,section.title,sectionIds.length+' 个方向',group.color,'section',sectionOpen,state.sectionId === section.id,() => toggleBranch(group,section)));
+          if (sectionOpen) {
+            for (const id of sectionIds) {
+              const dir = records.get(id), peopleCount = peopleFor.get(id)?.size || 0, worksCount = worksFor.get(id)?.size || 0;
+              const row = treeButton(id,dir.title,peopleCount+' 位教师 · '+worksCount+' 组课题与成果',group.color,'direction',null,state.directionId === id,() => selectNode(id));
+              branchList.append(row);
+            }
+          }
+        }
+        unit.append(branchList);
+      }
+      list.append(unit);
+    }
+    summary.textContent = groupCount+' 个学科 · '+directionCount+' 个方向';
+    clearAll.hidden = !term;
+    if (!groupCount) emptyList();
+  }
+
+  function addSelect(id, title, options, value, change) {
+    const control = element('label','browse-facet');
+    const label = element('span','',title), select = element('select'); select.id = id;
+    select.setAttribute('aria-label',title);
+    for (const [key,name] of options) {
+      const option = element('option','',name); option.value = key; select.append(option);
+    }
+    select.value = value; select.addEventListener('change',() => change(select.value));
+    control.append(label,select); facets.append(control);
+  }
+  function changeFacet(name,value) {
+    window.dispatchEvent(new CustomEvent('atlasmanual'));
+    const f = rosters[mode]; f.custom = true; f.scroll = 0; f[name] = value;
+    if (name === 'group') { f.section = ''; f.direction = ''; }
+    render();
+    const id = {group:'browse-discipline',direction:'browse-direction',type:'browse-project-type'}[name];
+    if (id) document.getElementById(id)?.focus({preventScroll:true});
+  }
+  function renderFacets(f) {
+    addSelect('browse-discipline','学科',[['','全部学科'],...groups.map(g=>[g.id,g.shortTitle || g.title])],f.group,id=>changeFacet('group',id));
+    const dirs = f.section ? sectionsById.get(f.section)?.section.directionIds || [] : f.group ? allGroupDirections(groupsById.get(f.group)) : directions.map(n=>n.id);
+    addSelect('browse-direction','研究方向',[['','全部方向'],...dirs.filter(id=>records.has(id)).map(id=>[id,records.get(id).title])],f.direction,id=>changeFacet('direction',id));
+    if (mode === 'projects') {
+      const used = new Set(categoryOf.values());
+      addSelect('browse-project-type','条目类型',[['','全部类型'],...types.filter(([id])=>used.has(id)).map(([id,label])=>[id,label])],f.type,id=>changeFacet('type',id));
+    }
+    if (f.section && !f.direction) {
+      const chip = button('browse-scope',sectionsById.get(f.section)?.section.title || '');
+      chip.append(symbol('close')); chip.setAttribute('aria-label','取消分组筛选 '+chip.textContent);
+      chip.onclick = () => changeFacet('section',''); facets.append(chip);
+    }
+  }
+  function matchesFacets(n, f) {
+    if (f.type && mode === 'projects' && categoryOf.get(n.id) !== f.type) return false;
+    const dirs = directionIds.get(n.id);
+    if (f.direction) return dirs?.has(f.direction);
+    if (f.section) return [...(dirs || [])].some(id => membership.get(id)?.section.id === f.section);
+    if (f.group) return [...(dirs || [])].some(id => membership.get(id)?.group.id === f.group);
+    return true;
+  }
+  function recordCard(n, reason, searching) {
+    const isPerson = n.kind === 'person';
+    const row = button('browse-card'); row.dataset.nodeId = n.id;
+    const primary = n.primaryDirectionId || n.directionIds?.[0];
+    row.style.setProperty('--branch',membership.get(primary)?.group.color || '#83b9bf');
+    const top = element('span','browse-card-heading'), title = element('strong','browse-card-name',n.title);
+    top.append(title, symbol('next')); row.append(top);
+    const type = isPerson ? n.identity || n.category || '职称待核验' : n.category || '类型待核验';
+    if (isPerson) {
+      if (n.nameEn && n.nameEn !== n.title) row.append(element('span','browse-card-alias',n.nameEn));
+      row.append(element('span','browse-card-desc',[type,n.institution||n.affiliation].filter(Boolean).join(' · ')));
+      const topics=taxonomy.facultyTopics?.[n.id]?.keywords;
+      if (topics?.length) row.append(element('span','browse-card-topics',topics.slice(0,3).join(' · ')));
+    } else {
+      if (n.subtitle && n.title !== n.subtitle) row.append(element('span','browse-card-desc',n.subtitle));
+      row.append(element('span','browse-card-type',type));
+      const facts=element('span','browse-card-facts');
+      for (const [label,value] of [['团队',n.team||'待补充'],['阶段',n.stage||'待核验']]) {
+        const info=element('span','browse-fact-value',value); info.title=value;
+        facts.append(element('small','',label),info);
+      }
+      row.append(facts);
+    }
+    const relevant = searching && reason && typeof reason === 'string' ? reason : records.get(primary)?.title;
+    if (relevant && relevant !== n.title && relevant !== n.subtitle) row.append(element('span','browse-card-context',relevant));
+    if (state.selectedId === n.id) row.setAttribute('aria-current','true');
+    row.onclick = () => selectNode(n.id);
+    return row;
+  }
+  function renderRoster() {
+    const f = rosters[mode], source = mode === 'people' ? people : projects;
+    renderFacets(f);
+    const hasFilter = !!(f.group || f.section || f.direction || f.type || f.query.trim());
+    const candidates = source.filter(n=>matchesFacets(n,f)).map(n=>n.id);
+    const result = index.search(f.query,{kinds:[mode === 'people' ? 'person' : 'project'],ids:new Set(candidates)});
+    for (const {node,reason} of result) list.append(recordCard(node,reason,!!f.query.trim()));
+    const active=records.get(state.selectedId);
+    if(hasFilter && active?.kind===(mode==='people'?'person':'project') && !result.some(hit=>hit.node.id===active.id)){
+      outside.textContent='当前查看的“'+active.title+'”在筛选范围外。';
+      outside.hidden=false;
+    }
+    summary.textContent = (hasFilter ? result.length+' / '+source.length : String(source.length))+(mode==='people' ? ' 位教师' : ' 组课题与成果');
+    clearAll.hidden = !hasFilter;
+    if (!result.length) emptyList();
+    return hasFilter ? result.map(hit=>hit.node.id) : null;
+  }
+  function render(updatePlot=true) {
+    const targetScroll = current().scroll;
+    renderHeader(); facets.replaceChildren(); list.replaceChildren();outside.hidden=true;
+    facets.hidden = mode === 'discipline';
+    let plotIds = null;
+    if (mode === 'discipline') renderTree(); else plotIds = renderRoster();
+    list.scrollTop = targetScroll;
+    if (updatePlot) publishVisible(plotIds);
+  }
+
+  function applyScene(next) {
+    const previous=state;
+    state = {...state,...next};
+    const child = membership.get(state.directionId);
+    const pathChanged=!selectionKey || state.disciplineId!==previous.disciplineId || state.sectionId!==previous.sectionId || state.directionId!==previous.directionId;
+    if(pathChanged){
+      if (state.disciplineId || child) tree.opened.add(state.disciplineId || child.group.id);
+      if (state.sectionId || child) tree.sections.add(state.sectionId || child.section.id);
+    }
+    const modeChanged=modes[state.browseMode] && state.browseMode !== mode;
+    if (modeChanged) {
+      syncScroll(); mode = state.browseMode;
+    }
+    if (mode !== 'discipline' && !state.selectedId && (modeChanged || pathChanged)) scopeFromScene(rosters[mode]);
+    const key = JSON.stringify([mode,state.disciplineId,state.sectionId,state.directionId,state.selectedId,rosters[mode]?.group,rosters[mode]?.direction]);
+    if (selectionKey === key) return;
+    selectionKey = key;
+    render(!restoring);
+    if (state.selectedId && state.selectedId!==previous.selectedId && list.clientHeight) {
+      list.querySelector('.browse-card[aria-current]')?.scrollIntoView({block:'nearest'});
+    }
+  }
+  window.addEventListener('atlaschange',event=>applyScene(event.detail||{}));
+  window.addEventListener('atlashover',event=>{
+    const id = event.detail?.directionId || '';
+    for (const row of list.querySelectorAll('.browse-level-direction')) row.classList.toggle('browse-hover',row.dataset.nodeId===id);
+  });
+  function snapshot() {
+    syncScroll();
+    return {mode,tree:{query:tree.query,opened:[...tree.opened],sections:[...tree.sections],scroll:tree.scroll},people:{...rosters.people},projects:{...rosters.projects}};
+  }
+  function restore(saved) {
+    if (!saved || !modes[saved.mode]) return;
+    restoring = true;
+    try {
+      mode = saved.mode;
+      const t = saved.tree || {};
+      tree = {query:t.query||'',opened:new Set(t.opened||[]),sections:new Set(t.sections||[]),scroll:t.scroll||0};
+      rosters = {people:{...emptyRoster(),...saved.people},projects:{...emptyRoster(),...saved.projects}};
+      selectionKey = ''; render();
+    } finally {restoring = false;}
+  }
+  function reset() {
+    mode='discipline';tree={query:'',opened:new Set(),sections:new Set(),scroll:0};
+    rosters={people:emptyRoster(),projects:emptyRoster()};
+    selectionKey='';render();
+  }
+  window.AtlasBrowse = {
+    setMode, snapshot, restore, reset, getState:snapshot,
+    focusSearch(){query.focus({preventScroll:true});},
+    open(value){window.AtlasShellIndex?.open?.();if(value)setMode(value);query.focus({preventScroll:true});}
+  };
+  applyScene(state);
 })();
 
 </script>

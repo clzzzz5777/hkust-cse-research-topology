@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e19">
-<meta name="description" content="在交互式三维研究星图中探索香港科技大学 CSE 研究方向、相关研究人员与成果，按来源查阅研究资料。">
+<meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=orbit-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=orbit-20261209">
+<link rel="stylesheet" href="shell.css?v=catalog-20261209"><link rel="stylesheet" href="browse.css?v=catalog-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=catalog-20261209">
 </head>
 <body>
 <div id="atlas-shell">
@@ -26,28 +26,21 @@
   </div>
 </header>
 <main id="atlas-main">
-  <aside id="direction-index" aria-label="研究方向索引">
-    <div class="index-heading"><h2>研究方向</h2><button id="index-close" class="symbol-button" aria-label="收起研究方向索引" title="收起方向索引"><span data-icon="collapse"></span></button></div>
-    <label class="index-filter"><span data-icon="search"></span><input id="direction-filter" type="search" aria-label="筛选研究方向" placeholder="筛选研究方向" autocomplete="off"></label>
-    <div class="index-columns"><span id="direction-count" aria-live="polite">全部方向</span><span>研究人员</span></div>
-    <div id="direction-list" aria-label="按原资料顺序排列的研究方向"></div>
-    <button id="index-search" class="index-search"><span data-icon="lookup"></span>查找人员与成果<span data-icon="forward"></span></button>
+  <aside id="direction-index" aria-label="学科、教授与项目检索">
+    <div class="index-heading"><h2>研究索引</h2><button id="index-close" class="symbol-button" aria-label="收起研究索引" title="收起研究索引"><span data-icon="collapse"></span></button></div>
+    <div id="browse-root"></div>
   </aside>
-  <button id="index-scrim" tabindex="-1" aria-label="关闭研究方向索引" hidden></button>
+  <button id="index-scrim" tabindex="-1" aria-label="关闭研究索引" hidden></button>
   <section class="chart-column" aria-label="研究星图">
   <nav class="pathbar" aria-label="探索路径">
-    <button id="index-open" class="fields-open" aria-label="打开研究方向索引" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>方向索引</span></button>
-    <button id="fields-open" class="fields-open domain-menu" aria-haspopup="true" aria-controls="fields" aria-expanded="false"><span data-icon="fields"></span><span>领域</span><span class="caret">⌄</span></button>
+    <button id="index-open" class="fields-open" aria-label="打开学科、教授与项目索引" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>研究索引</span></button>
     <button id="back" class="back-control" title="返回上一级" aria-label="返回上一级" disabled><span data-icon="back"></span></button>
-    <div id="crumbs"></div><span class="path-spacer"></span>
+    <div id="crumbs"></div><a id="direction-source" target="_blank" rel="noopener noreferrer" title="查看原站的研究方向" hidden>原站 ↗</a><span class="path-spacer"></span>
+    <div id="mobile-views" aria-label="切换视图"><button data-browse-view="people">教授</button><button data-browse-view="projects">项目</button></div>
     <button id="renderer-info" type="button" title="查看 WebGL 恢复方式" hidden>兼容视图</button>
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div></div>
-  <section id="fields" class="floating fields" aria-label="研究领域" hidden>
-    <div class="popover-heading"><h2>研究领域</h2><button data-dismiss="fields" class="symbol-button" aria-label="关闭领域目录"><span data-icon="close"></span></button></div>
-    <div id="field-list"></div>
-  </section>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
   </section>
@@ -72,9 +65,10 @@
 </footer>
 <section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="direction-shape"></i>研究方向<i class="person-shape"></i>研究人员</div><div class="legend-line"><i class="application-shape"></i>应用场景<i class="project-shape"></i>课题与项目</div><p class="student-key"><i></i>金色菱形标出材料明确的学生团队项目</p><div class="edge-key"><i></i>归属或原材料记录的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
 <div id="modal-shade" class="shade" hidden></div>
-<section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索方向、人员、应用或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-meta" class="small-label"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
+<section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索研究问题、教授或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-kinds" aria-label="筛选搜索类型"></div><div id="search-meta" class="small-label" aria-live="polite"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=orbit-20261209"></script><script src="orbit-applications.js?v=orbit-20261209"></script><script src="engine.js?v=orbit-20261209"></script><script src="export.js?v=orbit-20261209"></script><script src="layout.js?v=orbit-20261209"></script><script src="scene.js?v=orbit-20261209"></script><script src="shell.js?v=orbit-20261209"></script>
+<script src="atlas-data.js?v=catalog-20261209"></script><script src="orbit-applications.js?v=catalog-20261209"></script><script src="taxonomy.js?v=catalog-20261209"></script><script src="atlas-index.js?v=catalog-20261209"></script><script src="engine.js?v=catalog-20261209"></script><script src="export.js?v=catalog-20261209"></script><script src="layout.js?v=catalog-20261209"></script><script src="scene.js?v=catalog-20261209"></script><script src="shell.js?v=catalog-20261209"></script>
+<script src="browse.js?v=catalog-20261209"></script>
 </body></html>

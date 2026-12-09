@@ -40,3 +40,13 @@
   #labels .tag-orbit .tag-title,#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
   .tag-line{font-size:10px}
 }
+/* The atlas taxonomy sits on the outer rim. Inner labels retain entity colors. */
+#labels .tag-discipline{border-radius:4px;border-color:color-mix(in srgb,var(--accent) 37%,#132330);background:#0b1d2beb;padding:4px 8px;color:var(--accent)}
+#labels .tag-discipline .tag-title{font-size:clamp(12px,1.05vw,16px);letter-spacing:.035em;font-weight:620}
+#labels .tag-section{border-color:#3b5363;background:#0c2030f2;color:#d5e6e9;padding:3px 6px}
+#labels .tag-section .tag-title{font-size:clamp(11px,.91vw,14px);font-weight:540}
+#labels .tag-discipline.is-featured,#labels .tag-section.is-featured{border-color:var(--accent);color:#f0f5f5}
+@media(max-width:700px){
+  #labels .tag-discipline,#labels .tag-section{padding:2px 4px}
+  #labels .tag-discipline .tag-title{font-size:11px}
+}

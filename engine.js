@@ -89,6 +89,12 @@
       dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
       circle(c,0,0,r*1.65,dust);c.restore();return;
     }
+    if(kind==='discipline'||kind==='section'){
+      // An indexed rim marker is distinct from a spherical research entity.
+      circle(c,0,0,r*.93,'#0d1d2d',css(tone,.97),kind==='discipline'?3.1:2.1);
+      circle(c,0,0,r*(active ? .49 : .32),css(light));
+      c.restore();return;
+    }
     if(kind==='hub'){
       const halo=c.createRadialGradient(0,0,r*.2,0,0,r*EXTENT);
       halo.addColorStop(0,'rgba(255,207,101,.84)');halo.addColorStop(.22,'rgba(248,184,75,.40)');
@@ -288,7 +294,7 @@
       return {x:FAR*this.eye[0]+d[0]*t,y:worldY,z:FAR*this.eye[2]+d[2]*t};
     }
     build(scene){
-      const seen=new Map();this.bodies=[];this.strokes=[];
+      const seen=new Map();this.bodies=[];this.strokes=[];this.bandTargets=[];
       this.visibleDust=[];
       for(const star of this.dust){
         const p=this.project(star.x,star.y,star.z);
@@ -350,10 +356,19 @@
       const outer=rings[rings.length-1];if(outer.length<3)return;
       const total=outer.length,focus=guide.focus;
       const inset=outer.map(v=>between(center,v,1.065));
-      ring(inset,ringTone,.69,focus ? .13:.20);
+      if(!guide.bands?.length)ring(inset,ringTone,.69,focus ? .13:.20);
       for(let i=0;i<total;i+=2){
         const major=i%10===0;
         line([between(center,outer[i],1.065),between(center,outer[i],major?1.085:1.074)],major?gold:ringTone,major ? .90:.72,major ? .47:.30);
+      }
+      for(const band of guide.bands||[]){
+        const hover=band.id===this.scene.hoverId,active=band.active||hover;
+        const tone=parseColor(band.color),large=band.kind==='discipline';
+        const width=large?(active?3.35:2.45):(active?2.1:1.55);
+        const alpha=active ? .91 : band.muted ? .19 : large ? .66 : .58;
+        line(band.points,tone,width,alpha);
+        if(active)line(band.points,tone,width+3,.09);
+        this.bandTargets.push({id:band.id,points:band.points.map(v=>this.project(v.x,v.y,v.z))});
       }
       for(const d of guide.directions||[]){
         if(!d.point)continue;
@@ -497,6 +512,17 @@
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}
+      }
+      if(bestScore<1e5){
+        let nearest=touch?7.5:4.5;
+        for(const band of this.bandTargets||[]){
+          for(let i=1;i<band.points.length;i++){
+            const a=band.points[i-1],b=band.points[i],vx=b.x-a.x,vy=b.y-a.y;
+            const t=clamp(((x-a.x)*vx+(y-a.y)*vy)/(vx*vx+vy*vy||1),0,1);
+            const distance=Math.hypot(x-a.x-t*vx,y-a.y-t*vy);
+            if(distance<nearest){nearest=distance;best=band.id;}
+          }
+        }
       }
       return best;
     }
