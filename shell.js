@@ -8,9 +8,11 @@
     back:'<path d="m14.5 5-7 7 7 7"/>', info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-9v.1"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',play:'<path d="m7.5 4.5 12 7.5-12 7.5z" fill="currentColor" stroke="none"/>',
     pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',restart:'<path d="M4 9a8 8 0 1 1 .5 7M4 4v5h5"/>',
-    network:'<path d="M12 7v4M5 16v-4h14v4M3 16h4v4H3zm7-13h4v4h-4zm7 13h4v4h-4z"/>',
+    network:'<path d="m6.3 7.6 9 2.6-4.2 7.3-4.8-9.9m4.8 9.9 8.2 1.2"/><circle cx="5" cy="7" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="10" cy="18" r="2"/>',
+    fields:'<circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/><path d="M10 6h10M10 12h8M10 18h9"/>',
+    zenith:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m10 7h-3M12 22v-3M2 12h3"/>' ,
     target:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/>',
-    legend:'<path d="m12 3 9 5-9 5-9-5zm-8 9 8 4.5 8-4.5m-16 5 8 4.5 8-4.5"/>',
+    legend:'<circle cx="5" cy="7" r="2"/><path d="M11 7h10M11 17h10m-16-3 3 3-3 3-3-3z"/>',
     download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
     orbit:'<ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="3.4"/>'
   };
@@ -47,7 +49,7 @@
   }
   setCounts();
   const statsSentence = counts.domain+' 个展示领域，'+counts.direction+' 个原始研究方向，'+counts.person+' 个人员条目，'+counts.project+' 组研究课题与成果。';
-  let state={domainId:null,directionId:null,selectedId:null,all:false,cross:false,canBack:false};
+  let state={domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false,spin:false,canBack:false};
   let toastId = 0;
   function toast(text){ $('toast').textContent=text; $('toast').hidden=false; clearTimeout(toastId); toastId=setTimeout(()=>$('toast').hidden=true,2800); }
   function present(v){ if(v==null||v==='')return ''; if(Array.isArray(v))return v.map(present).filter(Boolean).join('、'); if(typeof v==='object')return v.title||v.label||''; return String(v); }
@@ -130,9 +132,10 @@
   }
   function crumbs(){
     const host=$('crumbs');host.replaceChildren();
-    const trail=[['','全景'],...[state.domainId,state.directionId,state.selectedId].filter(x=>x&&records.has(x)).map(id=>[id,getTitle(id)])];
-    const used=new Set();trail.forEach(([id,title],idx)=>{
-      if(used.has(id))return;used.add(id); if(idx)host.append(node('span','›','slash'));
+    const steps=new Set([state.domainId,state.directionId,state.selectedId].filter(id=>records.has(id)));
+    const trail=[['','星图全景'],...[...steps].map(id=>[id,getTitle(id)])];
+    trail.forEach(([id,title],idx)=>{
+      if(idx)host.append(node('span','›','slash'));
       const b=node('button',title);
       if(id)b.dataset.id=id;else b.dataset.home='';
       if(idx===trail.length-1)b.setAttribute('aria-current','page');
@@ -149,6 +152,13 @@
   function refresh(newState={}){
     state={...state,...newState};rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;
     $('all').setAttribute('aria-pressed',String(!!state.all));
+    $('all').setAttribute('aria-label',state.all?'收起全图':'展开全图');
+    $('top').setAttribute('aria-pressed',String(!!state.top));
+    $('spin').setAttribute('aria-pressed',String(!!state.spin));
+    for(const option of $('field-list').children){
+      if(option.dataset.id===state.domainId)option.setAttribute('aria-current','true');
+      else option.removeAttribute('aria-current');
+    }
     $('all').querySelector('span:last-child').textContent=state.all?'收起全图':'展开全图';$('cross').checked=!!state.cross;
     const n=records.get(state.selectedId);
     const id=n && ['person','project'].includes(n.kind)?n.id:null;
@@ -168,15 +178,26 @@
   about.append(node('p',statsSentence));
   const scope=typeof data.scope==='string'?data.scope:data.scope?.note;
   if(scope)about.append(node('p',scope));
-  about.append(node('h3','资料口径'),node('p','《HKUST-CSE 研究脉络》提供方向与人员索引，课题及成果详情保留交接材料的原文和逐条来源。层板高度只表示图谱层级。'));
+  about.append(node('h3','资料口径'),node('p','《HKUST-CSE 研究脉络》提供方向与人员索引，课题及成果详情保留交接材料的原文和逐条来源。星团按技术领域分组，空间距离用于区分分支。'));
   about.append(node('p','人员与成果的连线表示材料记载的具体关系，选中节点后可展开核对关系依据。'));
   const aboutSource=link('打开《HKUST-CSE 研究脉络》在线资料 ↗','https://yehongxu1.github.io/hkust-cse-research-atlas/');about.append(aboutSource);
   // Search, legend and dataset coverage remain keyboard-accessible without moving the camera.
   let activeModal=null, oldFocus=null, searchHits=[], cursor=-1;
+  for(const field of data.nodes.filter(n=>n.kind==='domain')){
+    const option=node('button',null,'field-choice');
+    option.type='button';option.dataset.id=field.id;
+    const mark=node('i',null,'field-dot');
+    mark.style.setProperty('--field',scene()?.getDomainColor(field.id)||field.color||'#93c5d2');
+    const directions=field.counts?.directions??data.nodes.filter(n=>n.kind==='direction'&&n.domainId===field.id).length;
+    const meta=node('small',directions+' 方向');
+    option.append(mark,node('span',field.title),meta);
+    option.onclick=()=>{closePopup(false);openObject(field.id);$('fields-open').focus({preventScroll:true});};
+    $('field-list').append(option);
+  }
   function closePopup(restore=true){
     if(!activeModal)return;
     $(activeModal==='search'?'search-dialog':activeModal).hidden=true;
-    $('modal-shade').hidden=true;$('legend-open').setAttribute('aria-expanded','false');activeModal=null;
+    $('modal-shade').hidden=true;$('fields-open').setAttribute('aria-expanded','false');$('legend-open').setAttribute('aria-expanded','false');activeModal=null;
     if(restore&&oldFocus?.isConnected)oldFocus.focus({preventScroll:true});
     oldFocus=null;
   }
@@ -184,7 +205,12 @@
     if(activeModal===id){closePopup();return;}closePopup(false);manual();
     oldFocus=document.activeElement;activeModal=id;
     $(id==='search'?'search-dialog':id).hidden=false;
-    $('modal-shade').hidden=id==='legend';
+    $('modal-shade').hidden=['legend','fields'].includes(id);
+    if(id==='fields'){
+      $('fields-open').setAttribute('aria-expanded','true');
+      const list=$('field-list');
+      (list.querySelector('[aria-current]')||list.firstElementChild)?.focus({preventScroll:true});
+    }
     if(id==='search'){$('search-input').value=''; results();$('search-input').focus();}
     if(id==='legend'){$('legend-open').setAttribute('aria-expanded','true');}
     if(id==='about')$('about').querySelector('button').focus();
@@ -210,11 +236,15 @@
     if(!searchHits.length)return;cursor=Math.max(0,Math.min(searchHits.length-1,cursor<0?(delta>0?0:searchHits.length-1):cursor+delta));
     [...$('results').children].forEach((r,i)=>r.classList.toggle('active',i===cursor));$('results').children[cursor]?.scrollIntoView({block:'nearest'});
   }
+  $('fields-open').onclick=()=>popup('fields');
   $('renderer-info').onclick=()=>popup('about');
   $('search-open').onclick=()=>popup('search');$('about-open').onclick=()=>popup('about');$('legend-open').onclick=()=>popup('legend');
   document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>closePopup());
   $('modal-shade').onclick=()=>closePopup();
-  document.addEventListener('pointerdown',e=>{if(activeModal==='legend'&&!$('legend').contains(e.target)&&!$('legend-open').contains(e.target))closePopup(false);});
+  document.addEventListener('pointerdown',e=>{
+    if(!['legend','fields'].includes(activeModal))return;
+    if(!$(activeModal).contains(e.target)&&!$(activeModal+'-open').contains(e.target))closePopup(false);
+  });
   $('search-input').addEventListener('input',results);
   document.addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(activeModal!=='search')popup('search');else $('search-input').focus();return;}
@@ -235,11 +265,19 @@
   $('back').onclick=()=>{manual();scene()?.back();};
   $('reset').onclick=()=>{manual();scene()?.resetCamera();};
   $('all').onclick=()=>{manual();scene()?.setAll(!state.all);};
+  $('top').onclick=()=>{manual();scene()?.setTop(!state.top);};
+  $('spin').onclick=()=>{manual();scene()?.setSpin(!state.spin);};
   $('cross').onchange=()=>{manual();scene()?.setCross($('cross').checked);};
   $('export').onclick=async()=>{manual();try{if(!scene()?.exportPNG)throw Error();const out=await scene().exportPNG();toast('已导出 '+out.width+' × '+out.height+' 的 PNG 图片');}catch{toast('图片生成失败，请重新导出。');}};
-  let immersive=false;
+  let pageFocus=false;
+  function togglePageFocus(active){
+    pageFocus=active;
+    $('atlas-shell').classList.toggle('page-focus',active);
+    fullUI();
+  }
   $('fullscreen').onclick=async()=>{
     manual();
+    if(pageFocus){togglePageFocus(false);return;}
     try{
       if(document.fullscreenElement || document.webkitFullscreenElement){
         const exit=document.exitFullscreen||document.webkitExitFullscreen;await exit.call(document);
@@ -247,10 +285,11 @@
         const enter=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
         if(!enter)throw Error();await enter.call(document.documentElement);
       }
-    }catch{toast('当前窗口限制了全屏功能。可在独立浏览器窗口中打开图谱后全屏。');}
+    }catch{togglePageFocus(true);toast('已进入页内专注视图');}
   };
   function fullUI(){
-    immersive=!!(document.fullscreenElement||document.webkitFullscreenElement);const label=immersive?'退出全屏':'全屏';
+    const immersive=!!(document.fullscreenElement||document.webkitFullscreenElement||pageFocus);
+    const label=pageFocus?'退出专注视图':immersive?'退出全屏':'全屏';
     icon($('fullscreen').firstElementChild,immersive?'unfullscreen':'fullscreen');$('fullscreen').setAttribute('aria-label',label);$('fullscreen').title=label;
   }
   document.addEventListener('fullscreenchange',fullUI);document.addEventListener('webkitfullscreenchange',fullUI);

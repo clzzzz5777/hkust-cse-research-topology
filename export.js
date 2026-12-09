@@ -216,7 +216,7 @@
   }
 
   function paintLegend(ctx, w, y) {
-    const items=[["技术领域","#a1bcf2"],["研究方向","#889fd2"],["研究人员","#87c6cc"],["项目 / 成果","#b99adc"]];
+    const items=[["技术领域","#a1bcf2"],["研究方向","#889fd2"],["研究人员","#87c6cc"],["课题与成果","#edc17f"]];
     const left=22;
     font(ctx,11,500);
     let x=left;
@@ -224,14 +224,17 @@
       const [name,color]=items[i];
       ctx.fillStyle=color;
       ctx.beginPath();
-      if (i===2) ctx.arc(x+4,y,3.5,0,2*Math.PI);
-      else if (i===1) {ctx.moveTo(x+4,y-4.5);ctx.lineTo(x+8.5,y);ctx.lineTo(x+4,y+4.5);ctx.lineTo(x-.5,y);ctx.closePath();}
-      else if (i===3) {ctx.moveTo(x+2,y-4);ctx.lineTo(x+6,y-4);ctx.lineTo(x+9,y);ctx.lineTo(x+6,y+4);ctx.lineTo(x+2,y+4);ctx.lineTo(x-1,y);ctx.closePath();}
-      else ctx.rect(x,y-3.5,8,7);
-      ctx.fill();ctx.fillStyle="#c4cede";ctx.fillText(name,x+13,y);
+      if (i===3) {
+        ctx.moveTo(x+4,y-5);ctx.lineTo(x+8,y);ctx.lineTo(x+4,y+5);ctx.lineTo(x,y);ctx.closePath();
+      } else {
+        ctx.arc(x+4,y,i===0?4:3,0,2*Math.PI);
+      }
+      ctx.fill();
+      if(i===0){ctx.beginPath();ctx.arc(x+4,y,6,0,2*Math.PI);ctx.strokeStyle=color;ctx.stroke();}
+      ctx.fillStyle="#c4cede";ctx.fillText(name,x+13,y);
       x+=ctx.measureText(name).width+32;
     }
-    const notice="收录范围以资料为准 · 层高表示信息层级";
+    const notice="实线为资料记载的关系 · 虚线为跨方向归类";
     if (w-x > ctx.measureText(notice).width+32) {
       ctx.textAlign="right";ctx.fillStyle="#98a8be";ctx.fillText(notice,w-22,y);ctx.textAlign="left";
     }
