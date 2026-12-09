@@ -6,19 +6,13 @@
 <meta name="theme-color" content="#090e19">
 <meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=nocturne-20261209"><link rel="stylesheet" href="browse.css?v=nocturne-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=nocturne-20261209">
+<link rel="stylesheet" href="shell.css?v=quiet-20261209"><link rel="stylesheet" href="browse.css?v=quiet-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=quiet-20261209">
 </head>
 <body>
 <div id="atlas-shell">
 <header class="mast">
   <div class="identity">
-    <svg class="emblem" viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="16.5" fill="none" stroke="#8f927f" stroke-width=".75" stroke-dasharray="22 4" transform="rotate(3 22 22)"/>
-      <path d="m4 22 13.8-2.7L22 2l3 16.9L40 22l-14.7 2.8L22 41l-3.5-16.2Z" fill="#d6bb85"/>
-      <path d="m22 2 .2 20L4 22l13.8-2.7Zm0 39 .2-19L40 22l-14.7 2.8Z" fill="#8b784f"/>
-      <path d="m22 15 .9 6.1L29 22l-6.1 1-1 6-.9-6-6-1 6.1-.9Z" fill="#faf4d8"/>
-    </svg>
-    <div class="brand-name"><div class="mast-kicker" lang="en">HKUST <i></i> RESEARCH ATLAS</div><h1>香港科技大学 CSE 研究脉络拓扑图</h1><p id="scope-stats" aria-label="本期收录"></p></div>
+    <div class="brand-name"><h1>香港科技大学 CSE 研究脉络拓扑图</h1><p id="scope-stats" aria-label="本期收录"></p></div>
   </div>
   <div class="mast-actions">
     <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索图谱</span><kbd>⌘ K</kbd></button>
@@ -41,7 +35,7 @@
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
-    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">研究星盘</strong><span id="map-key-text">点选内圈学科，沿轨道查看研究方向</span></div>
+    <div id="map-key" aria-label="当前读图方式"><span id="map-key-text">点击学科，查看研究方向</span></div>
   </div>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
@@ -71,6 +65,6 @@
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=nocturne-20261209"></script><script src="orbit-applications.js?v=nocturne-20261209"></script><script src="taxonomy.js?v=nocturne-20261209"></script><script src="atlas-index.js?v=nocturne-20261209"></script><script src="sky.js?v=nocturne-20261209"></script><script src="engine.js?v=nocturne-20261209"></script><script src="export.js?v=nocturne-20261209"></script><script src="layout.js?v=nocturne-20261209"></script><script src="scene.js?v=nocturne-20261209"></script><script src="shell.js?v=nocturne-20261209"></script>
-<script src="browse.js?v=nocturne-20261209"></script>
+<script src="atlas-data.js?v=quiet-20261209"></script><script src="orbit-applications.js?v=quiet-20261209"></script><script src="taxonomy.js?v=quiet-20261209"></script><script src="atlas-index.js?v=quiet-20261209"></script><script src="sky.js?v=quiet-20261209"></script><script src="engine.js?v=quiet-20261209"></script><script src="export.js?v=quiet-20261209"></script><script src="layout.js?v=quiet-20261209"></script><script src="scene.js?v=quiet-20261209"></script><script src="shell.js?v=quiet-20261209"></script>
+<script src="browse.js?v=quiet-20261209"></script>
 </body></html>

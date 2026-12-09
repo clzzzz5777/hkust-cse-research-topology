@@ -93,12 +93,10 @@
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
-      const caption=document.createElement('span');
-      caption.className='hub-subtitle';caption.textContent='种子基金 · 研究线索';
-      el.append(titleEl,caption);labels.append(el);
+      el.append(titleEl);labels.append(el);
       el.classList.toggle('compact',box.width<560||box.height<365);
       allowLabelDrag(el);el.onclick=()=>{manual();home()};
-      tagList.push({id:'__hub__',style:'hub',align:'above',anchor:layout.orbitalGuide.center,element:el,priority:200});
+      tagList.push({id:'__hub__',style:'hub',align:'below',anchor:layout.orbitalGuide.center,element:el,priority:200});
     }
     for(const t of layout.tags){
       const el=document.createElement('button');el.type='button';el.className='node-tag tag-'+t.style+(state.selectedId===t.id?' is-selected':'');
@@ -125,10 +123,6 @@
     for(const n of layout.notes){const el=document.createElement('span');el.className='layer-note';el.textContent=n.text;labels.append(el);tagList.push({...n,style:'note',element:el,priority:14})}
     for(const t of tagList){
       t.w=t.element.offsetWidth;t.h=t.element.offsetHeight;
-      if(t.style==='hub'){
-        t.headingHeight=t.element.querySelector('.hub-name').offsetHeight;
-        t.captionHeight=t.element.querySelector('.hub-subtitle').offsetHeight;
-      }
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
     tagList.sort((a,b)=>b.priority-a.priority);
@@ -150,11 +144,9 @@
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
       if(t.style==='hub'){
-        // Anchor the two pieces of type to the projected photosphere, including at high zoom.
-        const gap=Math.round((engine.hub?.r||14)*2.82+8);
-        if(gap!==t.gap){t.element.style.setProperty('--core-gap',gap+'px');t.gap=gap;}
-        t.h=t.headingHeight+t.captionHeight+gap;
-        x-=t.w/2;y-=t.headingHeight+gap/2;
+        const radius=engine.hub?.r||8;
+        used.push({x:p.x-radius-2,y:p.y-radius-2,w:radius*2+4,h:radius*2+4});
+        x-=t.w/2;y+=radius+5;
       }
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}

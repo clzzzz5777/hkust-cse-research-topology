@@ -234,21 +234,20 @@
     const key=$('map-key');
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let heading='研究星盘', hint='点选内圈学科，沿轨道查看研究方向';
+    let hint='点击学科，查看研究方向';
     if(state.all){
-      heading='完整星盘';hint='点选节点，查看它的归属与资料';
+      hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
       const people=state.browseMode==='people';
-      heading=people?'教授视图':'项目与成果视图';
       hint=people?'点选姓名，查看研究方向与相关成果':'点选成果，查看研究问题、参与者与来源';
     }else if(state.directionId){
-      heading='研究方向已展开';hint='点选外轨的教授或成果，查看资料';
+      hint='点选外轨的教授或成果，查看资料';
     }else if(state.sectionId){
-      heading='选择研究方向';hint='沿分支继续向外，查看对应的教授与成果';
+      hint='沿分支继续向外，查看对应的教授与成果';
     }else if(state.disciplineId){
-      heading='选择技术分支';hint='点选学科旁的分支，查看原始研究方向';
+      hint='点选学科旁的分支，查看原始研究方向';
     }
-    $('map-key-title').textContent=heading;$('map-key-text').textContent=hint;
+    $('map-key-text').textContent=hint;
   }
   function refresh(newState={}){
     state={...state,...newState};updateReadingKey();rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;

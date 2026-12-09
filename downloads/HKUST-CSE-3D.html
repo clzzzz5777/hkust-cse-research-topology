@@ -9,18 +9,16 @@
 <style>
 :root {
   color-scheme:dark;
-  --bg:#060b16;--chrome:#090f1b;--raised:#121b29;--line:#28303e;
-  --text:#eef0ef;--sub:#b6c0cc;--quiet:#97a7b9;--aqua:#bbdada;--gold:#dfc9a3;
-  --display:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
-  --mono:"SFMono-Regular",Consolas,Menlo,monospace;
-  --mast-h:92px;--path-h:37px;--dock-h:50px;
+  --bg:#0a101b;--chrome:#0e1521;--raised:#18212f;--line:#273341;
+  --text:#e4eaf1;--sub:#b5c0cc;--quiet:#93a2b3;--aqua:#a8c9dc;--gold:#cebc9d;
+  --display:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mast-h:72px;--path-h:36px;--dock-h:48px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
+body{background:var(--bg);color:var(--text);font-family:var(--display);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
 button{border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default;opacity:.37}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
@@ -31,39 +29,40 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .symbol-button,.about-button,.back-control{width:34px;height:34px;flex:none;color:var(--sub);border-radius:5px}
 .symbol-button:hover,.tool:hover,.fields-open:hover,.about-button:hover,.back-control:hover:not(:disabled){background:#1c2d38;color:#f1f7f6}
 #atlas-shell{height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.mast{height:var(--mast-h);flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(22px,2.5vw,43px);background:linear-gradient(102deg,#10141e 0%,#0a101b 40%,#080e19 100%);z-index:4}
-.mast::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#a28d675e,#9eaac024 28%,#9eaac015 84%,transparent);pointer-events:none}
+.mast{height:var(--mast-h);flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,2vw,34px);border-bottom:1px solid var(--line);background:var(--chrome);z-index:4}
 .identity,.mast-actions{display:flex;align-items:center}
-.identity{gap:19px;min-width:0}
-.emblem{width:44px;height:44px;flex:none}
-.brand-name{min-width:0}
-.mast-kicker{display:flex;align-items:center;gap:10px;font:500 9px/1.2 var(--mono);letter-spacing:.22em;color:#c8b695}
-.mast-kicker i{width:23px;height:1px;background:#b49e7780}
-.mast h1{margin:7px 0 0;font-family:var(--serif);font-size:clamp(27px,2.35vw,38px);font-weight:600;line-height:1.18;letter-spacing:.055em;color:#f3eee4}
-.mast-actions{gap:14px;flex:none}
-#scope-stats{margin:6px 0 0;color:#a3afbd;font-size:11px;line-height:1.35;letter-spacing:.045em;font-variant-numeric:tabular-nums}
-.search-open{height:33px;min-width:146px;justify-content:flex-start;padding:0 12px;gap:9px;border:1px solid #38404c;border-radius:18px;background:#101722;color:#c9cfd6;font-size:12px}
-.search-open:hover{background:#1a212d;border-color:#8c816f}
+.identity,.brand-name{min-width:0}
+.mast h1{margin:0;color:#e9edf2;font:600 clamp(20px,1.55vw,25px)/1.35 var(--display)}
+.mast-actions{gap:10px;flex:none}
+#scope-stats{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .8em;margin:4px 0 0;color:var(--quiet);font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
+#scope-stats .scope-stat{display:inline-flex;gap:.23em;align-items:baseline;white-space:nowrap}
+#scope-stats b{font-weight:550;color:#b9c5d1}
+#scope-stats small{font:inherit}
+@media(min-width:1120px){
+  .brand-name{display:flex;align-items:baseline;gap:clamp(22px,2.55vw,48px)}
+  #scope-stats{flex-wrap:nowrap;margin:0}
+}
+.search-open{height:34px;min-width:145px;justify-content:flex-start;padding:0 10px;gap:8px;border:1px solid var(--line);border-radius:5px;background:transparent;color:#b7c5d3;font-size:12px}
+.search-open:hover{background:#182331;border-color:#4a5b6e}
 .search-open [data-icon] svg{width:15px;height:15px}
-.search-open kbd{margin-left:auto;color:#a6b0bc;padding:0 1px;font:10px/1 var(--mono)}
+.search-open kbd{margin-left:auto;color:var(--quiet);padding:0 1px;font:10px/1 var(--display)}
 #fullscreen{border:0;border-radius:4px;color:#aeb9c6}
 #atlas-main{position:relative;flex:1;min-height:0;display:flex;isolation:isolate;background:var(--chrome)}
 .chart-column{min-width:0;min-height:0;position:relative;flex:1;display:flex;flex-direction:column}
-#direction-index{position:relative;display:flex;flex-direction:column;flex:none;width:clamp(219px,16.15vw,254px);margin:0;padding:22px clamp(14px,1.35vw,23px) 0 clamp(16px,1.45vw,27px);z-index:7;background:linear-gradient(105deg,#0e1420,#0a101b 85%)}
-#direction-index::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(#969caf2b,#68778b2e 65%,#28314044);pointer-events:none}
+#direction-index{position:relative;display:flex;flex-direction:column;flex:none;width:clamp(219px,16.15vw,254px);margin:0;padding:22px clamp(14px,1.35vw,23px) 0 clamp(16px,1.45vw,27px);z-index:7;background:var(--chrome);border-right:1px solid var(--line)}
 .index-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
-.index-heading h2{font:600 19px/1.4 var(--serif);letter-spacing:.095em;color:#e8e2d7;margin:0}
+.index-heading h2{font:600 17px/1.4 var(--display);color:var(--text);margin:0}
 .index-heading .symbol-button{width:29px;height:29px;color:#8190a1}
 .index-heading svg{width:16px;height:16px}
 #index-scrim{position:absolute;inset:0;background:#03091382;z-index:6}
 #atlas-main.index-visible #index-open{display:none}
 
-.pathbar{height:var(--path-h);flex:none;display:flex;align-items:center;gap:7px;padding:0 clamp(12px,1.45vw,24px);z-index:3;background:#090f1b;border-bottom:1px solid #73829924}
+.pathbar{height:var(--path-h);flex:none;display:flex;align-items:center;gap:7px;padding:0 clamp(12px,1.45vw,24px);z-index:3;background:var(--chrome);border-bottom:1px solid var(--line)}
 .path-spacer{flex:1}
 .fields-open{height:28px;padding:0 8px;border:1px solid #334452;border-radius:4px;color:#c6d6dc;font-size:12px;font-weight:520}
 .fields-open svg{width:14px;height:14px}
 .fields-open[aria-expanded=true]{color:var(--aqua);border-color:#52757c;background:#182930}
-.caret{font:14px/1 var(--mono);transform:translateY(-2px);color:var(--quiet)}
+.caret{font:14px/1 var(--display);transform:translateY(-2px);color:var(--quiet)}
 #crumbs{display:flex;align-items:center;min-width:0;gap:5px;overflow:hidden;white-space:nowrap}
 #crumbs button{max-width:15vw;min-width:0;padding:5px 1px;font-size:12px;color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crumbs [aria-current]{color:#e0eeef;font-weight:570}#crumbs button:hover{color:var(--aqua)}
@@ -88,31 +87,31 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #stage{display:block;touch-action:none}
 #labels{pointer-events:none;overflow:hidden}
 #labels button{pointer-events:auto}
-.dock{display:flex;align-items:center;flex:none;gap:14px;min-height:var(--dock-h);padding:6px clamp(12px,2vw,34px) max(6px,env(safe-area-inset-bottom));border-top:1px solid #41465877;background:linear-gradient(95deg,#10151e,#090f1a 70%);z-index:5}
+.dock{display:flex;align-items:center;flex:none;gap:14px;min-height:var(--dock-h);padding:6px clamp(12px,2vw,34px) max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--chrome);z-index:5}
 .demo-tools,.view-tools,.output-tools{display:flex;align-items:center;gap:4px}
 .demo-tools{padding-right:15px;border-right:1px solid var(--line)}
 .output-tools{padding-left:15px;border-left:1px solid var(--line)}
-.demo-button{padding:0 12px;height:31px;border:1px solid #9d85604f;border-radius:16px;background:#24221f;color:#e6cfaa;font-size:12px;font-weight:520;letter-spacing:.035em}
-.demo-button:hover{background:#3b3428;color:#ffe1ad}
+.demo-button{padding:0 12px;height:31px;border:1px solid #405266;border-radius:5px;background:#172332;color:#dce6f0;font-size:12px;font-weight:550}
+.demo-button:hover{background:#223245;color:#f3f6fa}
 .demo-button [data-icon] svg{width:13px;height:13px}
 .demo-tools .symbol-button{width:26px}
 .tool{height:31px;padding:0 8px;border:1px solid transparent;border-radius:5px;font-size:12px;color:#b8c3ce}
 .tool svg{width:16px;height:16px}
 .tool[aria-pressed=true],.tool[aria-expanded=true]{background:#1f2936;color:#e4e9e9;border-color:#596774}
-#gesture-hint{margin-left:8px;color:#8296a3;white-space:nowrap;font-size:10px;letter-spacing:.015em}
+#gesture-hint{margin-left:8px;color:#8296a3;white-space:nowrap;font-size:10px}
 #gesture-hint span{margin:0 6px;color:#667681}
-.detail,.floating,.scene-error{color:var(--text);background:linear-gradient(145deg,#19212f,#0e1725 77%);border:1px solid #566176ad;box-shadow:0 16px 54px #02050b77}
+.detail,.floating,.scene-error{color:var(--text);background:var(--raised);border:1px solid #374453;box-shadow:0 8px 24px #05090f44}
 .detail{position:absolute;z-index:6;right:12px;top:calc(var(--path-h) + 10px);bottom:10px;width:min(354px,36vw);overflow:hidden;border-radius:9px}
 .detail-scroll{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#465762 #111b28;padding:16px 20px 22px}
 .detail-top,.popover-heading{display:flex;align-items:center;justify-content:space-between}
-.detail-top>span,.small-label{font-size:11px;letter-spacing:.08em;color:#d2bd99;font-weight:550}
+.detail-top>span,.small-label{font-size:11px;color:#adbdcc;font-weight:550}
 .detail-top .symbol-button{width:27px;height:27px}
-#detail-content h2{font-family:var(--display);font-size:25px;line-height:1.38;margin:10px 0 7px;letter-spacing:.015em;overflow-wrap:anywhere}
+#detail-content h2{font-family:var(--display);font-size:22px;line-height:1.4;margin:10px 0 7px;overflow-wrap:anywhere}
 #detail-content p,.about p{color:#c3d2d9;font-size:13px;line-height:1.7;margin:5px 0;overflow-wrap:anywhere}
 .tagline{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 13px}
 .tagline span,.kind-pill{border:1px solid #43536480;background:#1b2e3b70;color:#c5d6db;border-radius:3px;padding:2px 6px;font-size:11px}
 .record-section{border-top:1px solid #35414e;margin-top:17px;padding-top:14px}
-.record-section h3,.about h3{margin:0 0 8px;font-weight:600;color:#e7e3da;font-size:14px}
+.record-section h3,.about h3{margin:0 0 8px;font-weight:600;color:var(--text);font-size:14px}
 .evidence-item+.evidence-item{margin-top:8px}.record-section>.link-button{display:block}
 .record-section .muted,.about .muted{color:var(--quiet);font-size:12px}
 .relation{font-size:12px;margin:4px 0;border-bottom:1px solid var(--line)}
@@ -125,7 +124,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .detail-key dt{color:var(--quiet)}.detail-key dd{margin:0;overflow-wrap:anywhere}
 .shade{position:absolute;inset:0;background:#0307108c;z-index:12}
 .floating{z-index:13;position:absolute;border-radius:8px}
-.popover-heading h2{font:600 20px/1.3 var(--serif);letter-spacing:.045em;color:#eee8db;margin:0}
+.popover-heading h2{font:600 18px/1.35 var(--display);color:var(--text);margin:0}
 .about,.search-dialog{left:50%;transform:translateX(-50%);top:clamp(68px,12vh,125px);width:min(93vw,540px)}
 .about{max-height:75%;overflow:auto;padding:17px 21px 24px}
 .about .popover-heading{margin-bottom:10px}.about h3{margin:16px 0 4px}
@@ -155,17 +154,18 @@ button:not(:disabled):active{filter:brightness(1.15)}
 }
 @media (max-height:780px) and (min-width:701px){
   :root{--mast-h:68px;--path-h:34px;--dock-h:45px}
-  .mast h1{font-size:clamp(23px,2.18vw,30px);margin-top:3px}#scope-stats{font-size:10px;margin-top:3px}.emblem{width:36px;height:36px}.dock{padding-top:4px;padding-bottom:4px}
+  .mast h1{font-size:clamp(19px,1.56vw,22px)}#scope-stats{font-size:11px}.dock{padding-top:4px;padding-bottom:4px}
 }
 @media (max-width:820px){
   .mini-key{display:none}
-  #direction-index{position:absolute;left:0;top:0;bottom:0;width:min(325px,85vw);max-height:100%;margin:0;border-radius:0 8px 8px 0;padding:15px 17px 0;background:linear-gradient(130deg,#141c2a,#0c1321 65%);box-shadow:9px 0 32px #02060d60}
+  #direction-index{position:absolute;left:0;top:0;bottom:0;width:min(325px,85vw);max-height:100%;margin:0;padding:15px 17px 0;background:var(--chrome);box-shadow:6px 0 20px #05091055}
   .index-heading .symbol-button{width:38px;height:38px}
 }
 @media (max-width:700px){
-  :root{--mast-h:73px;--path-h:39px;--dock-h:53px}
-  .mast{padding:0 max(10px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));gap:5px}.identity{gap:8px}.emblem{width:27px;height:27px}
-  .mast h1{font-size:clamp(14px,3.62vw,21px);line-height:1.25;letter-spacing:.016em;margin:4px 0 0}.mast-kicker{display:flex;font-size:7px;letter-spacing:.18em;gap:6px}.mast-kicker i{width:12px}#scope-stats{font-size:clamp(8px,2.23vw,10px);white-space:nowrap;letter-spacing:0;margin:4px 0 0}
+  :root{--mast-h:64px;--path-h:39px;--dock-h:53px}
+  .mast{padding:0 max(10px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));gap:8px}
+  .mast h1{font-size:clamp(15px,4vw,20px);line-height:1.25}
+  #scope-stats{font-size:10px;flex-wrap:nowrap;gap:0 .65em;margin-top:5px}
   .mast-actions{gap:1px}.search-open{width:35px;min-width:0;height:38px;justify-content:center;padding:0;border:0;background:transparent}
   .search-open span:nth-child(2),.search-open kbd{display:none}#fullscreen{width:35px;height:38px}
   .pathbar{padding:0 7px;gap:3px}.mini-key{display:none}.back-control{width:20px;margin:0}.about-button{width:23px}
@@ -176,7 +176,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
   .view-tools,.output-tools,.demo-tools{gap:1px}.demo-tools{padding-right:4px}.output-tools{padding-left:4px;margin:0}
   .tool{flex-direction:column;gap:4px;width:clamp(30px,9vw,44px);height:39px;padding:0}
   .tool>span:not([data-icon]){display:none}.tool svg{width:16px;height:16px}
-  .tool::after{content:attr(data-short);font-size:10px;line-height:1;letter-spacing:.025em}
+  .tool::after{content:attr(data-short);font-size:10px;line-height:1}
   .demo-button{height:33px;padding:0 7px;font-size:11px;gap:4px}
   .demo-tools .symbol-button{width:23px}
   .detail{position:absolute;top:auto;left:6px;right:6px;bottom:5px;width:auto;height:min(43%,320px);border-radius:8px}
@@ -184,10 +184,10 @@ button:not(:disabled):active{filter:brightness(1.15)}
   #detail-content h2{font-size:19px;margin:4px 0}.detail-key{grid-template-columns:auto 1fr}
   .legend{right:9px}.search-dialog,.about{top:66px}
 }
-@media (max-width:360px){.mast{padding:0 7px}.mast h1{font-size:12px;white-space:nowrap}.identity{gap:5px}.emblem{width:23px;height:23px}#scope-stats{font-size:clamp(7.5px,2.23vw,8px)}.tool{width:29px}.dock{padding-left:5px;padding-right:5px}.demo-tools .symbol-button{width:20px}#renderer-info{display:none}}
+@media (max-width:360px){.mast{padding:0 7px}.mast h1{font-size:14px;white-space:nowrap}#scope-stats{font-size:9px}.tool{width:29px}.dock{padding-left:5px;padding-right:5px}.demo-tools .symbol-button{width:20px}#renderer-info{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 .page-focus .mast{height:36px;padding:0 9px}
-.page-focus #scope-stats,.page-focus .mast-kicker,.page-focus .emblem{display:none}
+.page-focus #scope-stats{display:none}
 .page-focus .mast h1{font-size:13px;margin:0}
 .page-focus .mast-actions button{height:26px}
 #search-kinds{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:11px 12px 0}
@@ -215,31 +215,15 @@ button:not(:disabled):active{filter:brightness(1.15)}
   #results{min-height:0}
 }
 
-/* Existing catalog totals share one strip with the title on wide presentation screens. */
-#scope-stats .scope-stat{display:inline-flex;align-items:baseline;gap:.27em;white-space:nowrap}
-#scope-stats .scope-stat+.scope-stat::before{content:"·";padding:0 .38em;color:#8692a0}
-#scope-stats b{font-weight:600;color:#c5cbd0}
-#scope-stats small{font:inherit}
-@media(min-width:1180px) and (min-height:660px){
-  .brand-name:has(.scope-stat){display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:end;column-gap:clamp(28px,4.5vw,92px)}
-  .brand-name:has(.scope-stat) .mast-kicker,.brand-name:has(.scope-stat) h1{grid-column:1}
-  #scope-stats:has(.scope-stat){grid-area:1/2/3/3;display:flex;align-self:center;gap:clamp(17px,1.55vw,31px);padding-left:clamp(20px,2.2vw,35px);margin:0;border-left:1px solid #89909e38}
-  #scope-stats .scope-stat{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-  #scope-stats .scope-stat+.scope-stat::before{display:none}
-  #scope-stats b{color:#e8e4d9;font:400 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
-  #scope-stats small{color:#9ca9b8;font:400 10px/1.3 var(--display);letter-spacing:.09em}
-}
-.page-focus #scope-stats{display:none}
-
 </style><style>
 /* The index keeps its own scroll area, independent of the WebGL camera and inspector. */
 #browse-root{min-height:0;flex:1;display:flex;flex-direction:column;overflow:hidden;--browse-line:#343d4b;--browse-dim:#8f9dab;--browse-ink:#dfe2e5}
 #browse-root [hidden]{display:none!important}
 #browse-root .browse-tabs{display:grid;grid-template-columns:.80fr .80fr 1.28fr;gap:3px;margin:0 0 12px;border-bottom:1px solid #8a96a335}
-#browse-root .browse-tab{position:relative;min-width:0;padding:7px 0 10px;text-align:center;color:#a2afbd;font-size:12px;font-weight:500;line-height:1.3;letter-spacing:.04em}
-#browse-root .browse-tab[aria-selected=true]{color:#ecdfc7;font-weight:580}
-#browse-root .browse-tab[aria-selected=true]::after{content:"";height:1px;position:absolute;bottom:-1px;left:13%;right:13%;background:#d3bf9c}
-#browse-root .browse-tab:hover{color:#f0e5d3}
+#browse-root .browse-tab{position:relative;min-width:0;padding:7px 0 10px;text-align:center;color:#a2afbd;font-size:12px;font-weight:500;line-height:1.3}
+#browse-root .browse-tab[aria-selected=true]{color:#e4edf5;font-weight:600}
+#browse-root .browse-tab[aria-selected=true]::after{content:"";height:1px;position:absolute;bottom:-1px;left:13%;right:13%;background:#94b6d0}
+#browse-root .browse-tab:hover{color:#e5edf5}
 #browse-root .browse-panel{min-height:0;flex:1;display:flex;flex-direction:column}
 #browse-root .browse-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;pointer-events:none}
 #browse-root .browse-icon svg{width:15px;height:15px}
@@ -258,7 +242,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #browse-root .browse-facet select:focus-visible{outline:1px solid var(--aqua,#9cd4d0);outline-offset:1px}
 #browse-root .browse-scope{grid-column:1/-1;justify-self:start;max-width:100%;display:inline-flex;align-items:center;gap:5px;border-radius:3px;color:#c1dbde;border:1px solid #37505b;background:#192e3a;padding:3px 7px;font-size:11px}
 #browse-root .browse-scope svg{width:12px;height:12px}
-#browse-root .browse-status{margin:15px 0 4px;min-height:17px;display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:10.5px;letter-spacing:.04em;color:#9aa9b8}
+#browse-root .browse-status{margin:15px 0 4px;min-height:17px;display:flex;align-items:center;justify-content:space-between;gap:2px;font-size:10.5px;color:#9aa9b8}
 #browse-root .browse-clear{display:inline-flex;align-items:center;gap:3px;color:#a8d1cc;font-size:11px;padding:2px 0 2px 5px}
 #browse-root .browse-clear svg{width:12px;height:12px}
 #browse-root .browse-list{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#324554 transparent;padding:0 3px 12px 0}
@@ -266,13 +250,12 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #browse-root .browse-list::-webkit-scrollbar-thumb{background:#38505c;border-radius:4px}
 #browse-root .browse-list::-webkit-scrollbar-track{background:none}
 #browse-root .browse-branch+.browse-branch{position:relative}
-#browse-root .browse-branch+.browse-branch::before{content:"";position:absolute;left:20px;right:2px;top:0;height:1px;background:linear-gradient(90deg,#7884922b,#6875830b);pointer-events:none}
+#browse-root .browse-branch+.browse-branch::before{content:"";position:absolute;left:20px;right:2px;top:0;height:1px;background:#7f95af1e;pointer-events:none}
 #browse-root .browse-tree-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;padding:11px 3px;border-radius:2px;color:var(--browse-ink)}
 #browse-root .browse-tree-mark{display:block;flex:none;background:var(--branch);width:8px;height:8px;border-radius:50%}
-#browse-root .browse-level-discipline .browse-tree-mark{width:8px;height:8px;border:1px solid var(--branch);background:transparent;position:relative}
-#browse-root .browse-level-discipline .browse-tree-mark:after{content:"";position:absolute;inset:1.8px;background:var(--branch);border-radius:50%}
+#browse-root .browse-level-discipline .browse-tree-mark{width:6px;height:6px;background:var(--branch)}
 #browse-root .browse-tree-label{display:grid;gap:4px;flex:1;min-width:0}
-#browse-root .browse-row-title{font-size:14px;line-height:1.42;font-weight:530;letter-spacing:.015em;overflow-wrap:anywhere}
+#browse-root .browse-row-title{font-size:14px;line-height:1.42;font-weight:530;overflow-wrap:anywhere}
 #browse-root .browse-row-note{color:var(--browse-dim);font-size:10.5px;font-variant-numeric:tabular-nums;line-height:1.35;font-weight:400}
 #browse-root .browse-tree-row>.browse-icon{color:#718193}
 #browse-root .browse-tree-row>.browse-icon svg{width:12px;height:12px;transition:transform .16s}
@@ -289,7 +272,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #browse-root .browse-level-direction .browse-row-title{font-size:13px;font-weight:500}
 #browse-root .browse-level-direction .browse-row-note{font-size:10px}
 #browse-root .browse-tree-row:hover,#browse-root .browse-tree-row:focus-visible,#browse-root .browse-tree-row.browse-hover{background:#1a2330}
-#browse-root .browse-tree-row[aria-current=true]{background:linear-gradient(90deg,#232b37,#18222c80);box-shadow:inset 1.5px 0 var(--branch)}
+#browse-root .browse-tree-row[aria-current=true]{background:#1c2b3a;box-shadow:inset 1.5px 0 var(--branch)}
 #browse-root .browse-tree-row[aria-current=true] .browse-row-title{color:#f8faf7}
 #browse-root .browse-card{display:grid;gap:5px;text-align:left;width:100%;color:var(--browse-ink);padding:14px 6px 14px 3px;border-radius:2px}
 #browse-root .browse-card+.browse-card{border-top:1px solid #30405088}
@@ -301,7 +284,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #browse-root .browse-card-heading svg{width:12px;height:12px}
 #browse-root .browse-card-alias{font-size:11px;color:#adbfca;line-height:1.2}
 #browse-root .browse-card-desc{font-size:12px;line-height:1.6;color:#c5cfd9;overflow-wrap:anywhere}
-#browse-root .browse-card-type{justify-self:start;color:#d4c3a8;font-size:11px;line-height:1.42;padding:0}
+#browse-root .browse-card-type{justify-self:start;color:#aebfcd;font-size:11px;line-height:1.42;padding:0}
 #browse-root .browse-card-context{color:#9cb8bd;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 #browse-root .browse-card-topics{color:#bacfcb;font-size:12px;line-height:1.55}
 #browse-root .browse-card-facts{display:grid;grid-template-columns:27px minmax(0,1fr);gap:2px 4px;color:#bacdd3;font-size:11px;line-height:1.45}
@@ -324,7 +307,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 
 </style><style>
 /* All labels face the reader and are positioned by the same projection as the stars. */
-#viewport{background:#040813}
+#viewport{background:#101823}
 #stage{touch-action:none;cursor:grab}
 #stage.can-select{cursor:pointer}
 #stage:active{cursor:grabbing}
@@ -334,29 +317,26 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .label-leader{stroke:#8696aa;stroke-width:.7;opacity:.54}
 #labels .node-tag,#labels .orbit-title{
   position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;
-  min-width:0;min-height:0;box-sizing:border-box;padding:3px 5px;border:1px solid transparent;
-  border-radius:3px;background:transparent;color:#e3e6ea;font:inherit;line-height:1.25;text-align:left;
-  text-shadow:0 1px 3px #030713;pointer-events:auto;touch-action:none;cursor:pointer;
+  min-width:0;min-height:0;box-sizing:border-box;padding:3px 5px;
+  border:1px solid transparent;border-radius:3px;background:transparent;color:#e3e6ea;
+  font:inherit;line-height:1.25;text-align:left;pointer-events:auto;touch-action:none;cursor:pointer;
 }
 #labels .tag-left{align-items:flex-end;text-align:right}
 #labels .tag-title,#labels .tag-line{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag-title{font:510 clamp(12px,.98vw,15px)/1.32 var(--display);letter-spacing:.035em}
+.tag-title{font:500 clamp(12px,.98vw,15px)/1.32 var(--display)}
 .tag-line{margin-top:3px;color:#b4bfcc;font-size:clamp(10px,.83vw,12px);font-weight:400}
 #labels .orbit-title{
-  align-items:center;gap:var(--core-gap,70px);padding:0;border:none;border-radius:0;
-  text-align:center;white-space:nowrap;color:#faf0d8;pointer-events:none;text-shadow:0 1px 2px #070b16;
+  align-items:center;padding:2px 3px;border:0;
+  color:#b5bdc5;text-align:center;white-space:nowrap;
 }
-.orbit-title .hub-name,.orbit-title .hub-subtitle{pointer-events:auto}
-.hub-name{font:normal 400 clamp(26px,2.35vw,40px)/1 Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:.065em}
-.hub-subtitle{font:480 11px/1.3 var(--display);letter-spacing:.16em;color:#ddcaa7}
-.orbit-title.compact .hub-name{font-size:20px;letter-spacing:.048em}
-.orbit-title.compact .hub-subtitle{font-size:9px;letter-spacing:.05em}
+.hub-name{font:500 13px/1.3 var(--display);letter-spacing:.01em}
+.orbit-title.compact .hub-name{font-size:11px}
 #labels .tag-discipline,#labels .tag-section{
   padding:3px 6px;border-color:transparent;border-radius:3px;
-  background:rgba(6,12,25,.64);box-shadow:none;
+  background:rgba(13,21,31,.72);box-shadow:none;
 }
 #labels .tag-discipline .tag-title{
-  font:610 clamp(14px,1.16vw,19px)/1.35 var(--display);letter-spacing:.045em;color:#f2f0e8;
+  font:550 clamp(14px,1.05vw,16px)/1.35 var(--display);letter-spacing:0;color:#e5eaf0;
 }
 #labels .tag-section .tag-title{color:#dddfe8;font-size:clamp(13px,1.02vw,16px);font-weight:560}
 #labels .tag-orbit .tag-title{font-size:clamp(12px,.93vw,15px);font-weight:475;color:#c4cbe0}
@@ -364,32 +344,30 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #labels [data-kind=project] .tag-title{color:#acd8d2}
 #labels [data-kind=application] .tag-title{color:#a9cfbc}
 #labels .student-output .tag-title{color:#e9c990}
-#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.92vw,14px);letter-spacing:.04em}
-#labels .is-featured{background:rgba(6,12,25,.69)}
+#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.92vw,14px);letter-spacing:0}
+#labels .is-featured{background:rgba(13,21,31,.74)}
 #labels .is-featured .tag-title{font-weight:570}
 #labels .current-step,#labels .is-selected{border-color:var(--accent);background:#0d1728f5}
 #labels .is-selected .tag-title{font-weight:620}
 #labels .orbit-hover,#labels .node-tag:hover,#labels .node-tag:focus-visible,#labels .orbit-title:focus-visible{background:#101a2b;outline:1px solid var(--accent,#d4bd98);outline-offset:1px}
 #labels .orbit-title.orbit-hover,#labels .orbit-title:hover,#labels .orbit-title:focus-visible{background:transparent}
 #labels .orbit-title.orbit-hover,#labels .orbit-title:hover{outline:0}
-#labels .orbit-title:hover .hub-name{color:#fff9ea}
+#labels .orbit-title:hover .hub-name{color:#f2f5f7}
 .layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#aab9c9;font:500 11px/1.2 system-ui,sans-serif;text-shadow:0 1px 3px #061621}
-#map-key{position:absolute;top:clamp(13px,2.7vh,29px);left:clamp(13px,2vw,32px);display:grid;gap:6px;z-index:3;pointer-events:none;max-width:calc(100% - 26px);text-shadow:0 1px 3px #060b15}
-#map-key-title{color:#ede5d6;font-weight:560;font-size:15px;letter-spacing:.13em}
-#map-key-text{color:#a3b1c2;font-size:12px;line-height:1.45;letter-spacing:.035em}
+#map-key{position:absolute;top:clamp(13px,2.5vh,24px);left:clamp(13px,2vw,30px);z-index:3;pointer-events:none;max-width:calc(100% - 26px)}
+#map-key-text{color:#a4b0bf;font-size:12px;line-height:1.45}
 .discipline-shape{border:1px solid #dcc599;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0b1824;background:#c6b18a}
 .edge-key.orbit i{border-color:#6994ab}
 .edge-key.editorial i{border-top-style:dotted;border-color:#c7b390}
 @media(max-width:700px){
   #labels .node-tag{padding:2px 3px}
-  #labels .tag-discipline .tag-title{font-size:13px;letter-spacing:.02em}
+  #labels .tag-discipline .tag-title{font-size:13px;letter-spacing:0}
   #labels .tag-section .tag-title{font-size:12px}
   #labels .tag-discipline,#labels .tag-section{padding:2px 4px}
   .tag-title,#labels .tag-orbit .tag-title{font-size:12px}
   #labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
   .tag-line{font-size:10px}
-  #map-key{top:14px;left:16px;gap:4px}
-  #map-key-title{font-size:13px;letter-spacing:.08em}
+  #map-key{top:14px;left:16px}
   #map-key-text{font-size:11px}
 }
 @media(max-height:490px){#map-key{display:none}}
@@ -400,13 +378,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
 <div id="atlas-shell">
 <header class="mast">
   <div class="identity">
-    <svg class="emblem" viewBox="0 0 44 44" aria-hidden="true">
-      <circle cx="22" cy="22" r="16.5" fill="none" stroke="#8f927f" stroke-width=".75" stroke-dasharray="22 4" transform="rotate(3 22 22)"/>
-      <path d="m4 22 13.8-2.7L22 2l3 16.9L40 22l-14.7 2.8L22 41l-3.5-16.2Z" fill="#d6bb85"/>
-      <path d="m22 2 .2 20L4 22l13.8-2.7Zm0 39 .2-19L40 22l-14.7 2.8Z" fill="#8b784f"/>
-      <path d="m22 15 .9 6.1L29 22l-6.1 1-1 6-.9-6-6-1 6.1-.9Z" fill="#faf4d8"/>
-    </svg>
-    <div class="brand-name"><div class="mast-kicker" lang="en">HKUST <i></i> RESEARCH ATLAS</div><h1>香港科技大学 CSE 研究脉络拓扑图</h1><p id="scope-stats" aria-label="本期收录"></p></div>
+    <div class="brand-name"><h1>香港科技大学 CSE 研究脉络拓扑图</h1><p id="scope-stats" aria-label="本期收录"></p></div>
   </div>
   <div class="mast-actions">
     <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索图谱</span><kbd>⌘ K</kbd></button>
@@ -429,7 +401,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
-    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">研究星盘</strong><span id="map-key-text">点选内圈学科，沿轨道查看研究方向</span></div>
+    <div id="map-key" aria-label="当前读图方式"><span id="map-key-text">点击学科，查看研究方向</span></div>
   </div>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
@@ -1546,166 +1518,32 @@ window.ATLAS_TAXONOMY = {
 (function () {
   'use strict';
 
-  // The star field is an illustration. Only the foreground renderer creates
-  // selectable records or research links. The sky is painted once per engine.
-  const TAU = 2 * Math.PI;
-  const SEED = 0x735e2ad1;
-  function randomSource(seed) {
-    return function () {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-  }
-
-  function interstellarClouds(ctx, width, height) {
-    // Dust has structure at much larger scales than the pin-sharp stars, so a
-    // separate, smaller exposure suffices even for the 2,800 px image export.
-    const imageWidth = Math.min(300, width);
-    const imageHeight = Math.max(1, Math.round(imageWidth * height / width));
-    const layer = ctx.canvas.ownerDocument.createElement('canvas');
-    layer.width = imageWidth;
-    layer.height = imageHeight;
-    const surface = layer.getContext('2d');
-    const exposure = surface.createImageData(imageWidth, imageHeight);
-    const pixels = exposure.data;
-    const rng = randomSource(SEED);
-    const grid = new Float32Array(256 * 256);
-    for (let i = 0; i < grid.length; i++) grid[i] = rng();
-
-    function noise(x, y) {
-      const i = Math.floor(x), j = Math.floor(y);
-      let u = x - i, v = y - j;
-      u *= u * (3 - 2 * u);
-      v *= v * (3 - 2 * v);
-      const left = i & 255, right = (i + 1) & 255;
-      const top = (j & 255) << 8, bottom = ((j + 1) & 255) << 8;
-      const a = grid[top + left] * (1 - u) + grid[top + right] * u;
-      const b = grid[bottom + left] * (1 - u) + grid[bottom + right] * u;
-      return a + (b - a) * v;
-    }
-    function clouds(x, y) {
-      return noise(x, y) * .51 + noise(2.13 * x + 51, 2.07 * y + 12) * .27
-        + noise(4.23 * x + 78, 4.1 * y + 93) * .14 + noise(9.1 * x + 11, 8.4 * y + 7) * .08;
-    }
-    function ridge(distance, width) {
-      const t = distance / width;
-      return Math.exp(-t * t);
-    }
-    for (let row = 0; row < imageHeight; row++) {
-      const y = (row + .5) / imageHeight;
-      for (let col = 0; col < imageWidth; col++) {
-        const x = (col + .5) / imageWidth;
-        const offset = 4 * (row * imageWidth + col);
-        const centerline = .89 - .76 * x - .103 * Math.sin(2.2 * x);
-        const distance = y - centerline;
-        const axis = x * .83 - y * .53;
-        const inArm = Math.abs(distance) < .43;
-        const turbulence = inArm ? clouds(axis * 7 + 18, distance * 12 + 29) : .5;
-        const folded = distance + (turbulence - .5) * .12;
-        const texture = inArm ? clouds(axis * 10 + 12 + turbulence, folded * 21 + 41) : .4;
-        // Two uneven banks of starlight bracket a winding, opaque dust lane.
-        const lower = ridge(folded - .057, .105);
-        const upper = ridge(folded + .058, .064);
-        const path = ridge(folded + .013 + .015 * Math.sin(19 * axis), .019 + .016 * turbulence);
-        const shelf = .36 + .64 * ridge(x - .19, .23) + .70 * ridge(x - .82, .24);
-        const centralFalloff = 1 - .46 * ridge(x - .51, .20) * ridge(y - .49, .18);
-        const bank = Math.max(0, .53 * lower + .59 * upper - .57 * path);
-        const structure = Math.max(.05, (1.50 * texture + .66 * turbulence - .57));
-        const emission = 1.36 * bank * shelf * structure * centralFalloff;
-        const veil = ridge(folded, .25) * (.24 + .40 * turbulence);
-        const lavender = .3 + .66 * ridge(x - .80, .27);
-        const vignette = Math.max(.32, 1 - .43 * (1.9 * (x - .51)) ** 2 - .52 * (1.9 * (y - .47)) ** 2);
-        const grain = rng() - .5;
-        pixels[offset]     = 3.0 + vignette * (2 + 3.8 * veil + emission * (22 + 15 * lavender)) + grain;
-        pixels[offset + 1] = 5.5 + vignette * (3 + 5.8 * veil + emission * (32 - 2 * lavender)) + grain;
-        pixels[offset + 2] = 12.0 + vignette * (4 + 11 * veil + emission * (49 + 15 * lavender)) + grain;
-        pixels[offset + 3] = 255;
-      }
-    }
-    surface.putImageData(exposure, 0, 0);
-    ctx.drawImage(layer, 0, 0, width, height);
-  }
-
-  function stars(ctx, width, height) {
-    const rng = randomSource(SEED ^ 0xa674bc32);
-    const tones = ['169,193,223', '203,211,233', '154,176,221', '234,212,184', '180,173,212'];
-    const scale = Math.min(width / 1536, height / 1024);
-    function star(x, y, radius, tone, luminosity) {
-      ctx.fillStyle = 'rgba(' + tone + ',' + luminosity + ')';
-      ctx.beginPath();
-      ctx.arc(x * width, y * height, radius * scale, 0, TAU);
-      ctx.fill();
-    }
-    // A quiet foreground around the central sun leaves its label and halo clear.
-    function clearance(x, y) {
-      return 1 - .58 * Math.exp(-(((x - .5) / .20) ** 2 + ((y - .5) / .18) ** 2));
-    }
-    function fieldStar(x, y, population) {
-      const magnitude = Math.pow(rng(), 3.9);
-      const palette = rng();
-      const color = palette < .37 ? 0 : palette < .68 ? 1 : palette < .86 ? 2 : palette < .94 ? 3 : 4;
-      const r = .38 + .83 * magnitude;
-      const lum = (.33 + .44 * magnitude) * population * clearance(x, y);
-      star(x, y, r, tones[color], lum);
-      if (magnitude > .976) star(x, y, r * 2.15, tones[color], lum * .064);
-    }
-    for (let i = 0; i < 1230; i++) fieldStar(rng(), rng(), .94);
-    // Stars in the distant disk cluster in associations along the galactic plane.
-    for (let i = 0; i < 42; i++) {
-      const x = (rng() * 1.15) - .075;
-      const y = .89 - .76 * x - .103 * Math.sin(2.2 * x) + (rng() - .5) * .26;
-      const count = 14 + Math.floor(rng() * 34);
-      const spread = .02 + rng() * .085;
-      for (let j = 0; j < count; j++) {
-        const a = TAU * rng();
-        const r = Math.sqrt(-2 * Math.log(Math.max(.0001, rng()))) * spread;
-        const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
-        fieldStar(x + dx, y - dx * .62 + dy * .39, .58 + .27 * rng());
-      }
-    }
-
-    // A few distant, fixed bright stars show small, optically aligned spikes.
-    // Their pale pinpricks are deliberately smaller than every data marker.
-    function beacon(x, y, size, rgb) {
-      ctx.save();
-      ctx.translate(width * x, height * y);
-      ctx.scale(scale * size, scale * size);
-      const glow = ctx.createRadialGradient(0, 0, .3, 0, 0, 7.2);
-      glow.addColorStop(0, 'rgba(' + rgb + ',.54)');
-      glow.addColorStop(.19, 'rgba(' + rgb + ',.23)');
-      glow.addColorStop(.49, 'rgba(' + rgb + ',.049)');
-      glow.addColorStop(1, 'rgba(' + rgb + ',0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(-7.2, -7.2, 14.4, 14.4);
-      ctx.rotate(-.19);
-      for (let k = 0; k < 4; k++) {
-        const length = k % 2 === 0 ? 5.5 : 3.9;
-        const spike = ctx.createLinearGradient(0, 0, length, 0);
-        spike.addColorStop(0, 'rgba(' + rgb + ',.68)');
-        spike.addColorStop(1, 'rgba(' + rgb + ',0)');
-        ctx.fillStyle = spike;
-        ctx.beginPath();
-        ctx.moveTo(0, -.65); ctx.lineTo(length, 0); ctx.lineTo(0, .65); ctx.fill();
-        ctx.rotate(Math.PI / 2);
-      }
-      ctx.fillStyle = 'rgba(238,241,250,.9)';
-      ctx.beginPath(); ctx.arc(0, 0, .89, 0, TAU); ctx.fill();
-      ctx.restore();
-    }
-    beacon(.135, .37, .88, '164,193,238');
-    beacon(.255, .775, .85, '210,191,180');
-    beacon(.617, .191, 1.11, '185,190,238');
-    beacon(.812, .306, .81, '218,210,230');
-    beacon(.878, .753, .80, '162,197,225');
-  }
+  // Static marks belong to the backdrop; only foreground records are interactive.
+  const marks = [
+    [.08,.15], [.21,.08], [.39,.19], [.65,.12], [.88,.22],
+    [.14,.36], [.33,.31], [.73,.28], [.94,.43], [.04,.56],
+    [.22,.61], [.59,.69], [.79,.53], [.11,.82], [.35,.88],
+    [.51,.79], [.68,.93], [.84,.75], [.96,.87]
+  ];
 
   function paint(ctx, width, height) {
+    const x = width * .53, y = height * .46;
+    const ink = ctx.createRadialGradient(x, y, 0, x, y, width * .64);
+    ink.addColorStop(0, '#101c2a');
+    ink.addColorStop(.6, '#0d1723');
+    ink.addColorStop(1, '#0a121d');
     ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    interstellarClouds(ctx, width, height);
-    stars(ctx, width, height);
+    ctx.fillStyle = ink;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(160,180,200,.23)';
+    for (const [u, v] of marks) {
+      ctx.beginPath();
+      ctx.arc(u * width, v * height, .72, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
+
   window.AtlasNightSky = {paint};
 })();
 
@@ -1732,25 +1570,11 @@ window.ATLAS_TAXONOMY = {
   function brushSurface(doc,width,height){
     const el=doc.createElement('canvas');el.width=width;el.height=height;return el;
   }
-  function seeded(seed){
-    return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
-  }
-  // Fixed astrophotographic dust is contextual texture. None of these pixels
-  // enters the dataset, ray hit list or semantic relationship graph.
   function makeSky(doc){
     const width=1536,height=1024,canvas=brushSurface(doc,width,height),c=canvas.getContext('2d');
     c.fillStyle='#070d1b';c.fillRect(0,0,width,height);
     if(window.AtlasNightSky)window.AtlasNightSky.paint(c,width,height);
     return canvas;
-  }
-  function makeDust(){
-    const random=seeded(935133),dust=[];
-    for(let i=0;i<170;i++){
-      const light=random();
-      dust.push({x:(random()-.5)*180, y:(random()-.5)*145, z:(random()-.5)*140,
-        radius:.48+light*.48, opacity:.15+light*.21});
-    }
-    return dust;
   }
   function circle(ctx,x,y,r,fill,stroke,width=1,start=0,end=TAU){
     ctx.beginPath();ctx.arc(x,y,r,start,end);
@@ -1763,100 +1587,30 @@ window.ATLAS_TAXONOMY = {
   }
   const BODY_RADIUS={discipline:.78,section:.68,domain:.78,direction:.79,person:.81,project:.88,student:.91,application:.58};
 
-  // A single high-resolution tile gives the primary its own optical scale.
-  // Its granular surface is completely opaque. The corona is painted behind
-  // that surface so it cannot soften the silhouette, even at high zoom.
-  function solarTexture(doc){
-    const size=1024, canvas=brushSurface(doc,size,size), c=canvas.getContext('2d');
-    const radius=size/(2*EXTENT), center=size/2;
-    c.save();c.translate(center,center);c.scale(radius,radius);
-    const corona=c.createRadialGradient(0,0,.96,0,0,2.08);
-    corona.addColorStop(0,'rgba(255,216,151,.31)');
-    corona.addColorStop(.10,'rgba(248,205,140,.12)');
-    corona.addColorStop(.34,'rgba(239,196,132,.032)');
-    corona.addColorStop(1,'rgba(239,196,132,0)');
-    circle(c,0,0,2.08,corona);
-    function ray(angle,length,halfWidth,alpha){
-      c.save();c.rotate(angle);
-      const ink=c.createLinearGradient(.9,0,length,0);
-      ink.addColorStop(0,css([255,242,209],alpha));
-      ink.addColorStop(.50,css([253,223,163],alpha*.57));
-      ink.addColorStop(1,css([233,213,178],0));
-      c.fillStyle=ink;c.beginPath();c.moveTo(.9,-halfWidth);
-      c.lineTo(length,0);c.lineTo(.9,halfWidth);c.closePath();c.fill();c.restore();
-    }
-    for(let i=0;i<4;i++)ray(-.14+i*Math.PI/2,i%2?1.60:2.94,i%2 ? .027 : .037,i%2 ? .69 : .86);
-    for(let i=0;i<4;i++)ray(.65+i*Math.PI/2,1.28,.022,.35);
-    // Low, discontinuous prominences at the limb leave the disc visible.
-    for(const [angle,span,height] of [[.47,.19,.055],[2.16,.23,.10],[3.84,.16,.073],[5.39,.32,.082]]){
-      c.save();c.rotate(angle);c.strokeStyle='rgba(255,205,132,.71)';c.lineWidth=.012;
-      c.beginPath();c.moveTo(Math.cos(-span),Math.sin(-span));
-      c.bezierCurveTo(1+height,-span*.95,1+height*1.8,span*.6,Math.cos(span*.50),Math.sin(span*.50));
-      c.stroke();c.restore();
-    }
-    c.restore();
-
-    const side=Math.ceil(radius*2)+4, centerPx=side/2;
-    const disc=brushSurface(doc,side,side), dc=disc.getContext('2d'), pixels=dc.createImageData(side,side);
-    const random=seeded(88193), stride=64, grid=new Float32Array(stride*stride);
-    for(let i=0;i<grid.length;i++)grid[i]=random();
-    const mix=(a,b,t)=>a+(b-a)*t;
-    function noise(x,y){
-      const ix=Math.floor(x), iy=Math.floor(y);
-      const fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
-      const top=(iy&63)*stride,bottom=((iy+1)&63)*stride,l=ix&63,r=(ix+1)&63;
-      return mix(mix(grid[top+l],grid[top+r],u),mix(grid[bottom+l],grid[bottom+r],u),v);
-    }
-    const pigment=[[149,81,35],[196,125,52],[230,166,82],[249,203,123],[255,230,167],[255,248,213]];
-    for(let y=0;y<side;y++)for(let x=0;x<side;x++){
-      const nx=(x+.5-centerPx)/radius,ny=(y+.5-centerPx)/radius,rr=nx*nx+ny*ny;
-      if(rr>=1)continue;
-      const nz=Math.sqrt(1-rr);
-      // Map the grain to a hemisphere so granules compress at the limb.
-      const ax=Math.atan2(nx,nz)*.86,ay=Math.asin(ny);
-      const warp=noise(ax*2.8+13,ay*2.8+21);
-      const qx=ax+warp*.23,qy=ay+noise(ax*3.5+5,ay*3.5+17)*.23;
-      const broad=noise(qx*4.2+35,qy*4.2+9),mid=noise(qx*13+17,qy*13+33);
-      const grain=noise(qx*36+22,qy*36+7);
-      const filaments=1-Math.min(1,Math.abs(Math.sin(qx*11+qy*5+broad*9+mid*1.5))*3.8);
-      const lum=clamp(.49+.22*nz-.096*nx-.086*ny+.46*(broad-.5)+.30*(mid-.5)+.25*(grain-.5)-.077*filaments,0,.99999);
-      const t=lum*(pigment.length-1),j=Math.floor(t),o=(y*side+x)*4;
-      for(let k=0;k<3;k++)pixels.data[o+k]=mix(pigment[j][k],pigment[j+1][k],t-j);
-      pixels.data[o+3]=Math.round(255*clamp((1-Math.sqrt(rr))*radius,0,1));
-    }
-    dc.putImageData(pixels,0,0);c.drawImage(disc,center-centerPx,center-centerPx);
-    circle(c,center,center,radius-.15,null,'rgba(255,235,182,.93)',radius*.020);
-    c.save();c.translate(center,center);c.scale(radius,radius);
-    circle(c,0,0,1.022,null,'rgba(255,222,154,.64)',.011,2.78,4.95);
-    circle(c,0,0,1.026,null,'rgba(255,221,157,.41)',.010,-1.05,-.11);
-    c.restore();
+  // Render the central index marker on its own tile so the rim resolves cleanly
+  // on high-density displays and in the larger image export.
+  function hubTexture(doc){
+    const size=512,canvas=brushSurface(doc,size,size),c=canvas.getContext('2d');
+    const r=size/(2*EXTENT),center=size/2;
+    const surface=c.createRadialGradient(center-r*.30,center-r*.38,r*.10,center,center,r);
+    surface.addColorStop(0,'#eeddb9');
+    surface.addColorStop(.56,'#d9c39b');
+    surface.addColorStop(1,'#ad9775');
+    circle(c,center,center,r,surface,'#e5d2ac',r*.05);
     return {page:{canvas,revision:1,mipmap:true},x:0,y:0,tile:size,u0:0,v0:0,u1:1,v1:1};
   }
 
   function glyph(c,kind,tone,active,x,y){
     const r=TILE/(2*EXTENT);
     c.save();c.translate(x+TILE/2,y+TILE/2);
-    if(kind==='dust'){
-      const haze=c.createRadialGradient(0,0,0,0,0,r*1.2);
-      haze.addColorStop(0,css(tone,.88));haze.addColorStop(.29,css(tone,.52));haze.addColorStop(1,css(tone,0));
-      circle(c,0,0,r*1.2,haze);c.restore();return;
-    }
-    const satellite=kind==='application'||kind==='student', field=kind==='discipline'||kind==='domain';
-    const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.40);
-    const corona=c.createRadialGradient(0,0,body*.96,0,0,body*(active?1.92:1.52));
-    corona.addColorStop(0,css(tone,active ? .24 : .14));corona.addColorStop(.34,css(tone,active ? .085 : .035));corona.addColorStop(1,css(tone,0));
-    circle(c,0,0,body*(active?1.92:1.52),corona);
+    const satellite=kind==='application'||kind==='student';
+    const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.32);
     if(satellite)tiltedRing(c,r,light,.65);
     const surface=c.createLinearGradient(-body*.83,-body*.65,body*.68,body*.86);
     surface.addColorStop(0,css(tint(tone,pale,.69)));
     surface.addColorStop(.36,css(tint(tone,pale,.32)));
     surface.addColorStop(.65,css(tone));surface.addColorStop(1,css(tint(tone,[17,26,48],.44)));
     circle(c,0,0,body,surface,css(tint(tone,pale,.49),.84),1.12);
-    if(field){
-      // A tiny asymmetric arc is clear at overview scale and leaves the
-      // discipline colour visible instead of adding another filled halo.
-      circle(c,0,0,body*1.26,null,css(light,active ? .88 : .61),1.24,-2.91,-.72);
-    }
     if(satellite)tiltedRing(c,r,light,kind==='student' ? .93 : .77,true);
     if(active)circle(c,0,0,r*(satellite?1.68:1.29),null,css(light,.59),1.25);
     c.restore();
@@ -1864,7 +1618,7 @@ window.ATLAS_TAXONOMY = {
   class GlyphAtlas{
     constructor(doc){this.doc=doc;this.pages=[];this.entries=new Map();}
     get(kind,value,active){
-      if(kind==='hub')return this.sun||(this.sun=solarTexture(this.doc));
+      if(kind==='hub')return this.hub||(this.hub=hubTexture(this.doc));
       const key=kind+':'+value+':'+Number(active);
       if(this.entries.has(key))return this.entries.get(key);
       const index=this.entries.size, slot=index%(COLS*COLS), pageIndex=Math.floor(index/(COLS*COLS));
@@ -1969,7 +1723,6 @@ window.ATLAS_TAXONOMY = {
       this.ratio=options.pixelRatio;this.exportScale=1;this.mode='fallback';
       this.atlas=new GlyphAtlas(this.doc);
       this.sky={canvas:makeSky(this.doc),revision:1};
-      this.dust=makeDust();this.dustGlyph=this.atlas.get('dust','#b0c3db',false);
       this.bodies=[];this.textures=new Map();
       if(!options.software){
         try{this.gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(this.gl)this.setupGL();}
@@ -2037,12 +1790,6 @@ window.ATLAS_TAXONOMY = {
     }
     build(scene){
       const seen=new Map();this.bodies=[];this.strokes=[];
-      this.visibleDust=[];
-      for(const star of this.dust){
-        const p=this.project(star.x,star.y,star.z);
-        if(p.x<0||p.x>this.cssWidth||p.y<0||p.y>this.cssHeight)continue;
-        this.visibleDust.push({...star,p,r:star.radius*this.exportScale/(1-p.depth/FAR)});
-      }
       for(const n of scene.nodes||[]){
         if(!(n.size>0))continue;
         const p=this.project(n.x,n.y,n.z);if(p.depth>=FAR*.9)continue;
@@ -2083,18 +1830,15 @@ window.ATLAS_TAXONOMY = {
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.035,11,23.5)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#efbc65',false)};
+      const r=clamp(Math.min(v.width,v.height)/unit*.0205,8,12.5)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#d9c39b',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
-      const orbitTones=['#91a9bc','#879fc0','#79a5be','#83b8bb'];
+      const orbitTones=['#8496aa','#8395a9','#8496aa','#8496aa'];
       for(const [i,points] of (guide.rings||[]).entries()){
-        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .50 : .43,guide.focus);
+        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .43 : .37,guide.focus);
       }
       this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
       this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
-      if(guide.haloRing?.length){
-        this.track(guide.haloRing,'#969fc1',.68,.19,guide.focus);
-      }
       for(const s of guide.satellites||[]){
         if(s.from&&s.to)this.strokes.push({points:[s.from,s.to],color:parseColor(s.color||'#e1bd80'),width:1,
           alpha:s.active ? .72 : s.muted ? .18 : .41,dashed:true,dashPattern:[1.1,3.3]});
@@ -2172,12 +1916,6 @@ window.ATLAS_TAXONOMY = {
       c.setTransform(ratio,0,0,ratio,0,0);c.globalAlpha=1;
       const crop=this.skyCrop();
       c.drawImage(this.sky.canvas,crop.x,crop.y,crop.w,crop.h,0,0,this.cssWidth,this.cssHeight);
-      const dust=this.dustGlyph;
-      for(const star of this.visibleDust){
-        const side=star.r*EXTENT;
-        c.globalAlpha=star.opacity;c.drawImage(dust.page.canvas,dust.x,dust.y,TILE,TILE,star.p.x-side,star.p.y-side,2*side,2*side);
-      }
-      c.globalAlpha=1;
       c.lineCap='round';c.lineJoin='round';
       for(const stroke of this.strokes){
         c.strokeStyle=css(stroke.color,stroke.alpha);c.lineWidth=stroke.width*this.exportScale;
@@ -2229,13 +1967,6 @@ window.ATLAS_TAXONOMY = {
       this.texture(this.sky);
       quad(bg,0,0,0,-this.cx,-this.cy,w-this.cx,h-this.cy,crop.x/sky.width,crop.y/sky.height,(crop.x+crop.w)/sky.width,(crop.y+crop.h)/sky.height,1);
       this.draw(bg,this.sprites,spriteFormat);
-      const dust=this.dustGlyph,dustVertices=[];
-      this.texture(dust.page);
-      for(const star of this.visibleDust){
-        const side=star.r*EXTENT;
-        quad(dustVertices,star.x,star.y,star.z,-side,-side,side,side,dust.u0,dust.v0,dust.u1,dust.v1,star.opacity);
-      }
-      this.draw(dustVertices,this.sprites,spriteFormat);
       const lines=[];
       for(const stroke of this.strokes){
         const k=(stroke.width*.5+.36)*this.exportScale, r=stroke.color[0]/255,g=stroke.color[1]/255,b=stroke.color[2]/255,alpha=stroke.alpha;
@@ -2298,7 +2029,7 @@ window.ATLAS_TAXONOMY = {
 (() => {
   "use strict";
 
-  const fontStack = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const fontStack = 'system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
   const element = value => typeof value === "string" ? document.querySelector(value) : value;
 
   function label(value) {
@@ -2474,7 +2205,7 @@ window.ATLAS_TAXONOMY = {
       if(a<.025 || !r.w || !r.h || r.x>base.width || r.x+r.w<0 || r.y>base.height || r.y+r.h<0)continue;
       ctx.save();ctx.globalAlpha=a;
       box(ctx,r,s);
-      const parts=node.querySelectorAll(".tag-title,.tag-line,.hub-name,.hub-subtitle");
+      const parts=node.querySelectorAll(".tag-title,.tag-line,.hub-name");
       if(parts.length){for(const part of parts)textBlock(ctx,part,base);}
       else textBlock(ctx,node,base);
       ctx.restore();
@@ -2484,7 +2215,7 @@ window.ATLAS_TAXONOMY = {
       const style=getComputedStyle(key),r=relativeRect(key,base);
       ctx.save();
       box(ctx,r,style);
-      for(const part of key.querySelectorAll("#map-key-title,#map-key-text"))textBlock(ctx,part,base);
+      for(const part of key.querySelectorAll("#map-key-text"))textBlock(ctx,part,base);
       ctx.restore();
     }
   }
@@ -2542,7 +2273,7 @@ window.ATLAS_TAXONOMY = {
 
   // These marks describe the scene's own glyphs; the map itself is drawn by engine.capture.
   const glyphs=[
-    ["hub","HKUST-CSE 主星","#ebbc66"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
+    ["hub","HKUST-CSE 主星","#d9c39b"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
     ["direction","研究方向","#bbb0df"],["person","教授","#82b8e9"],["project","课题与成果","#65d2cb"],
     ["student","学生团队项目","#f2c77c"],["application","应用场景","#9ddbd7"]
   ];
@@ -2564,18 +2295,12 @@ window.ATLAS_TAXONOMY = {
     }else{
       const cx=x+7;
       const radius={hub:4.5,discipline:4.6,section:2.6,direction:3.4,person:2.8,project:3.2,student:4.2,application:2.2}[type];
-      if(type==="hub"){
-        ctx.save();ctx.translate(cx,y);ctx.rotate(-.14);
-        ctx.lineWidth=.6;ctx.strokeStyle="#f2d49c";
-        ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,0);
-        ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();ctx.restore();
-      }
       const surface=ctx.createLinearGradient(cx-radius,y-radius,cx+radius,y+radius);
-      surface.addColorStop(0,type==="hub"?"#fff6cb":"#e7f0ed");surface.addColorStop(.55,color);
-      surface.addColorStop(1,type==="hub"?"#be8744":"#485a6c");
+      surface.addColorStop(0,type==="hub"?"#eeddb9":"#e7f0ed");surface.addColorStop(.55,color);
+      surface.addColorStop(1,type==="hub"?"#ad9775":"#485a6c");
       ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
       if(type==="hub"){
-        ctx.strokeStyle="#f8ddb0";ctx.lineWidth=.7;ctx.stroke();
+        ctx.strokeStyle="#e5d2ac";ctx.lineWidth=.7;ctx.stroke();
       }else if(type==="discipline"||type==="section"){
         ctx.lineWidth=type==="section"?.7:.9;
         ctx.beginPath();ctx.arc(cx,y,radius+1.8,0,2*Math.PI);ctx.stroke();
@@ -2674,22 +2399,20 @@ window.ATLAS_TAXONOMY = {
     }
     if(header){
       const heading=document.querySelector(".mast h1");
-      paragraph(liveText(".mast-kicker")||"HKUST RESEARCH ATLAS",w<510?9.5:10,"#afc3cc",560,17,
-        'ui-monospace,"SFMono-Regular",Consolas,monospace');
       paragraph(liveText(".mast h1")||label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",
-        w<510?21:30,"#f1eee5",600,w<510?30:42,heading?getComputedStyle(heading).fontFamily:fontStack);
+        w<510?18:24,"#e8edf2",560,w<510?26:34,heading?getComputedStyle(heading).fontFamily:fontStack);
       paragraph(countLabel(options.counts)||liveText("#scope-stats"),w<510?11.5:12.5,"#b3c2ce");
       y+=3;
-      paragraph(viewLabel(options),w<510?12:13,"#e4ccaa",520);
+      paragraph(viewLabel(options),w<510?12:13,"#c7d0d9",500);
       paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
     }else{
-      paragraph("星图图例",w<510?15:17,"#e3d5b9",600);
-      paragraph("由金色主星向外，依次读取学科、研究方向、教授与成果轨道。位置表示分组，连线的含义见下图例。",
+      paragraph("图例",w<510?14:16,"#dce4eb",550);
+      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。",
         w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);
       if(sources.length){
-        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#e3c899",600);
+        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#dce4eb",550);
         for(const [i,src] of sources.entries()){
           paragraph((i+1)+". "+src.name,12,"#d7e0e8",500);
           if(src.url)paragraph(src.url,11,"#a1bbca",400,15);
@@ -2792,7 +2515,7 @@ window.ATLAS_TAXONOMY = {
     ctx.restore();
 
     paintBlock(ctx,headerBlock,0);paintBlock(ctx,footerBlock,header+h);
-    ctx.fillStyle="#494741";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
+    ctx.fillStyle="#283442";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
     const path=label(options.path);
     const blob=await encodePng(out,ctx);
     const component=(detail||path||"全景").replace(/[\\/:*?"<>|\s]+/gu,"-").slice(0,42);
@@ -2828,7 +2551,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   const directions=[...groups.flatMap(g=>g.directionIds.map(id=>nodes.get(id))),...originals.filter(d=>!grouped.has(d.id))];
   const sectors = new Map(directions.map((d,i)=>[d.id,i]));
-  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06,halo:1.025};
+  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06};
   const arcDistance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
   const cells=new Map();
   // Each role owns a circular track. Within a track, retain the original order inside
@@ -2892,9 +2615,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     return result;
   }
   const preview = new Set(['06','person-xiaofang-zhou','gem','aero'].filter(id=>nodes.has(id)));
-  const desktopExamples=new Set(['tool','rain']);
   const domainsOf = new Map(directions.map(d=>[d.id,d.domainId || parents(d.id,'contains')[0]?.id]));
-  const overviewLabels = new Set(['01','10','14','17']);
+  const overviewLabels = new Set(['01','17']);
   const guideEdges=new Set();
   for(const d of directions){
     for(const person of children(d.id,'indexed-person').slice(0,1))guideEdges.add(d.id+'/'+person.id);
@@ -2944,7 +2666,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     // One source-backed branch makes the first screen readable as a research map.
     // Small screens keep the eight discipline labels first.
     const showExample=!modeKind&&!focused&&!state.all&&w>=700&&h>=430;
-    const exampleId=id=>showExample&&(preview.has(id)||(wide&&desktopExamples.has(id)));
+    const exampleId=id=>showExample&&preview.has(id);
     const modeMatches=n=>modeKind===n.kind && (!state.visibleResultIds || state.visibleResultIds.has(n.id));
     const focusIndex=sectors.get(state.directionId);
     const focusCell=cells.get(state.directionId);
@@ -2993,7 +2715,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     const ring=r=>Array.from({length:180},(_,i)=>polar(TAU*i/180,r));
     const orbitalGuide={center,axes:{east:right,north},rings:[track.discipline,track.direction,track.person,track.project].map(ring),
-      sectionRing:[],applicationRing:[],haloRing:ring(track.halo),satellites:[],classification:[],focus:focused};
+      sectionRing:[],applicationRing:[],satellites:[],classification:[],focus:focused};
     const anglesById=new Map();
     const leafAngles={person:placedOnTrack('person',state.directionId),project:placedOnTrack('project',state.directionId)};
     function classify(from,to,color,emphasis=false,muted=false){
@@ -3116,7 +2838,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(!position.has(e.from)||!position.has(e.to))continue;
       if(e.type==='secondary'&&!state.cross)continue;
       const a=position.get(e.from),b=position.get(e.to);
-      const sampleEdge=(exampleId(e.from)&&exampleId(e.to))||(wide&&exampleId(e.to)&&desktopExamples.has(e.to)&&e.type==='primary');
+      const sampleEdge=exampleId(e.from)&&exampleId(e.to);
       const active=sampleEdge||(focused && (selected ? e.from===selected.id||e.to===selected.id || direct.has(e.from)&&direct.has(e.to) : scope.has(e.from)&&scope.has(e.to)));
       const localGuide=guideEdges.has(e.from+'/'+e.to)&&arcDistance(anglesById.get(e.from),anglesById.get(e.to))<.55;
       const toggledCross=state.cross && e.type==='secondary';
@@ -3227,12 +2949,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
-      const caption=document.createElement('span');
-      caption.className='hub-subtitle';caption.textContent='种子基金 · 研究线索';
-      el.append(titleEl,caption);labels.append(el);
+      el.append(titleEl);labels.append(el);
       el.classList.toggle('compact',box.width<560||box.height<365);
       allowLabelDrag(el);el.onclick=()=>{manual();home()};
-      tagList.push({id:'__hub__',style:'hub',align:'above',anchor:layout.orbitalGuide.center,element:el,priority:200});
+      tagList.push({id:'__hub__',style:'hub',align:'below',anchor:layout.orbitalGuide.center,element:el,priority:200});
     }
     for(const t of layout.tags){
       const el=document.createElement('button');el.type='button';el.className='node-tag tag-'+t.style+(state.selectedId===t.id?' is-selected':'');
@@ -3259,10 +2979,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     for(const n of layout.notes){const el=document.createElement('span');el.className='layer-note';el.textContent=n.text;labels.append(el);tagList.push({...n,style:'note',element:el,priority:14})}
     for(const t of tagList){
       t.w=t.element.offsetWidth;t.h=t.element.offsetHeight;
-      if(t.style==='hub'){
-        t.headingHeight=t.element.querySelector('.hub-name').offsetHeight;
-        t.captionHeight=t.element.querySelector('.hub-subtitle').offsetHeight;
-      }
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
     tagList.sort((a,b)=>b.priority-a.priority);
@@ -3284,11 +3000,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
       if(t.style==='hub'){
-        // Anchor the two pieces of type to the projected photosphere, including at high zoom.
-        const gap=Math.round((engine.hub?.r||14)*2.82+8);
-        if(gap!==t.gap){t.element.style.setProperty('--core-gap',gap+'px');t.gap=gap;}
-        t.h=t.headingHeight+t.captionHeight+gap;
-        x-=t.w/2;y-=t.headingHeight+gap/2;
+        const radius=engine.hub?.r||8;
+        used.push({x:p.x-radius-2,y:p.y-radius-2,w:radius*2+4,h:radius*2+4});
+        x-=t.w/2;y+=radius+5;
       }
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
@@ -3827,21 +3541,20 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const key=$('map-key');
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let heading='研究星盘', hint='点选内圈学科，沿轨道查看研究方向';
+    let hint='点击学科，查看研究方向';
     if(state.all){
-      heading='完整星盘';hint='点选节点，查看它的归属与资料';
+      hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
       const people=state.browseMode==='people';
-      heading=people?'教授视图':'项目与成果视图';
       hint=people?'点选姓名，查看研究方向与相关成果':'点选成果，查看研究问题、参与者与来源';
     }else if(state.directionId){
-      heading='研究方向已展开';hint='点选外轨的教授或成果，查看资料';
+      hint='点选外轨的教授或成果，查看资料';
     }else if(state.sectionId){
-      heading='选择研究方向';hint='沿分支继续向外，查看对应的教授与成果';
+      hint='沿分支继续向外，查看对应的教授与成果';
     }else if(state.disciplineId){
-      heading='选择技术分支';hint='点选学科旁的分支，查看原始研究方向';
+      hint='点选学科旁的分支，查看原始研究方向';
     }
-    $('map-key-title').textContent=heading;$('map-key-text').textContent=hint;
+    $('map-key-text').textContent=hint;
   }
   function refresh(newState={}){
     state={...state,...newState};updateReadingKey();rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;

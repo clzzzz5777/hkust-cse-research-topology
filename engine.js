@@ -20,25 +20,11 @@
   function brushSurface(doc,width,height){
     const el=doc.createElement('canvas');el.width=width;el.height=height;return el;
   }
-  function seeded(seed){
-    return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
-  }
-  // Fixed astrophotographic dust is contextual texture. None of these pixels
-  // enters the dataset, ray hit list or semantic relationship graph.
   function makeSky(doc){
     const width=1536,height=1024,canvas=brushSurface(doc,width,height),c=canvas.getContext('2d');
     c.fillStyle='#070d1b';c.fillRect(0,0,width,height);
     if(window.AtlasNightSky)window.AtlasNightSky.paint(c,width,height);
     return canvas;
-  }
-  function makeDust(){
-    const random=seeded(935133),dust=[];
-    for(let i=0;i<170;i++){
-      const light=random();
-      dust.push({x:(random()-.5)*180, y:(random()-.5)*145, z:(random()-.5)*140,
-        radius:.48+light*.48, opacity:.15+light*.21});
-    }
-    return dust;
   }
   function circle(ctx,x,y,r,fill,stroke,width=1,start=0,end=TAU){
     ctx.beginPath();ctx.arc(x,y,r,start,end);
@@ -51,100 +37,30 @@
   }
   const BODY_RADIUS={discipline:.78,section:.68,domain:.78,direction:.79,person:.81,project:.88,student:.91,application:.58};
 
-  // A single high-resolution tile gives the primary its own optical scale.
-  // Its granular surface is completely opaque. The corona is painted behind
-  // that surface so it cannot soften the silhouette, even at high zoom.
-  function solarTexture(doc){
-    const size=1024, canvas=brushSurface(doc,size,size), c=canvas.getContext('2d');
-    const radius=size/(2*EXTENT), center=size/2;
-    c.save();c.translate(center,center);c.scale(radius,radius);
-    const corona=c.createRadialGradient(0,0,.96,0,0,2.08);
-    corona.addColorStop(0,'rgba(255,216,151,.31)');
-    corona.addColorStop(.10,'rgba(248,205,140,.12)');
-    corona.addColorStop(.34,'rgba(239,196,132,.032)');
-    corona.addColorStop(1,'rgba(239,196,132,0)');
-    circle(c,0,0,2.08,corona);
-    function ray(angle,length,halfWidth,alpha){
-      c.save();c.rotate(angle);
-      const ink=c.createLinearGradient(.9,0,length,0);
-      ink.addColorStop(0,css([255,242,209],alpha));
-      ink.addColorStop(.50,css([253,223,163],alpha*.57));
-      ink.addColorStop(1,css([233,213,178],0));
-      c.fillStyle=ink;c.beginPath();c.moveTo(.9,-halfWidth);
-      c.lineTo(length,0);c.lineTo(.9,halfWidth);c.closePath();c.fill();c.restore();
-    }
-    for(let i=0;i<4;i++)ray(-.14+i*Math.PI/2,i%2?1.60:2.94,i%2 ? .027 : .037,i%2 ? .69 : .86);
-    for(let i=0;i<4;i++)ray(.65+i*Math.PI/2,1.28,.022,.35);
-    // Low, discontinuous prominences at the limb leave the disc visible.
-    for(const [angle,span,height] of [[.47,.19,.055],[2.16,.23,.10],[3.84,.16,.073],[5.39,.32,.082]]){
-      c.save();c.rotate(angle);c.strokeStyle='rgba(255,205,132,.71)';c.lineWidth=.012;
-      c.beginPath();c.moveTo(Math.cos(-span),Math.sin(-span));
-      c.bezierCurveTo(1+height,-span*.95,1+height*1.8,span*.6,Math.cos(span*.50),Math.sin(span*.50));
-      c.stroke();c.restore();
-    }
-    c.restore();
-
-    const side=Math.ceil(radius*2)+4, centerPx=side/2;
-    const disc=brushSurface(doc,side,side), dc=disc.getContext('2d'), pixels=dc.createImageData(side,side);
-    const random=seeded(88193), stride=64, grid=new Float32Array(stride*stride);
-    for(let i=0;i<grid.length;i++)grid[i]=random();
-    const mix=(a,b,t)=>a+(b-a)*t;
-    function noise(x,y){
-      const ix=Math.floor(x), iy=Math.floor(y);
-      const fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
-      const top=(iy&63)*stride,bottom=((iy+1)&63)*stride,l=ix&63,r=(ix+1)&63;
-      return mix(mix(grid[top+l],grid[top+r],u),mix(grid[bottom+l],grid[bottom+r],u),v);
-    }
-    const pigment=[[149,81,35],[196,125,52],[230,166,82],[249,203,123],[255,230,167],[255,248,213]];
-    for(let y=0;y<side;y++)for(let x=0;x<side;x++){
-      const nx=(x+.5-centerPx)/radius,ny=(y+.5-centerPx)/radius,rr=nx*nx+ny*ny;
-      if(rr>=1)continue;
-      const nz=Math.sqrt(1-rr);
-      // Map the grain to a hemisphere so granules compress at the limb.
-      const ax=Math.atan2(nx,nz)*.86,ay=Math.asin(ny);
-      const warp=noise(ax*2.8+13,ay*2.8+21);
-      const qx=ax+warp*.23,qy=ay+noise(ax*3.5+5,ay*3.5+17)*.23;
-      const broad=noise(qx*4.2+35,qy*4.2+9),mid=noise(qx*13+17,qy*13+33);
-      const grain=noise(qx*36+22,qy*36+7);
-      const filaments=1-Math.min(1,Math.abs(Math.sin(qx*11+qy*5+broad*9+mid*1.5))*3.8);
-      const lum=clamp(.49+.22*nz-.096*nx-.086*ny+.46*(broad-.5)+.30*(mid-.5)+.25*(grain-.5)-.077*filaments,0,.99999);
-      const t=lum*(pigment.length-1),j=Math.floor(t),o=(y*side+x)*4;
-      for(let k=0;k<3;k++)pixels.data[o+k]=mix(pigment[j][k],pigment[j+1][k],t-j);
-      pixels.data[o+3]=Math.round(255*clamp((1-Math.sqrt(rr))*radius,0,1));
-    }
-    dc.putImageData(pixels,0,0);c.drawImage(disc,center-centerPx,center-centerPx);
-    circle(c,center,center,radius-.15,null,'rgba(255,235,182,.93)',radius*.020);
-    c.save();c.translate(center,center);c.scale(radius,radius);
-    circle(c,0,0,1.022,null,'rgba(255,222,154,.64)',.011,2.78,4.95);
-    circle(c,0,0,1.026,null,'rgba(255,221,157,.41)',.010,-1.05,-.11);
-    c.restore();
+  // Render the central index marker on its own tile so the rim resolves cleanly
+  // on high-density displays and in the larger image export.
+  function hubTexture(doc){
+    const size=512,canvas=brushSurface(doc,size,size),c=canvas.getContext('2d');
+    const r=size/(2*EXTENT),center=size/2;
+    const surface=c.createRadialGradient(center-r*.30,center-r*.38,r*.10,center,center,r);
+    surface.addColorStop(0,'#eeddb9');
+    surface.addColorStop(.56,'#d9c39b');
+    surface.addColorStop(1,'#ad9775');
+    circle(c,center,center,r,surface,'#e5d2ac',r*.05);
     return {page:{canvas,revision:1,mipmap:true},x:0,y:0,tile:size,u0:0,v0:0,u1:1,v1:1};
   }
 
   function glyph(c,kind,tone,active,x,y){
     const r=TILE/(2*EXTENT);
     c.save();c.translate(x+TILE/2,y+TILE/2);
-    if(kind==='dust'){
-      const haze=c.createRadialGradient(0,0,0,0,0,r*1.2);
-      haze.addColorStop(0,css(tone,.88));haze.addColorStop(.29,css(tone,.52));haze.addColorStop(1,css(tone,0));
-      circle(c,0,0,r*1.2,haze);c.restore();return;
-    }
-    const satellite=kind==='application'||kind==='student', field=kind==='discipline'||kind==='domain';
-    const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.40);
-    const corona=c.createRadialGradient(0,0,body*.96,0,0,body*(active?1.92:1.52));
-    corona.addColorStop(0,css(tone,active ? .24 : .14));corona.addColorStop(.34,css(tone,active ? .085 : .035));corona.addColorStop(1,css(tone,0));
-    circle(c,0,0,body*(active?1.92:1.52),corona);
+    const satellite=kind==='application'||kind==='student';
+    const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.32);
     if(satellite)tiltedRing(c,r,light,.65);
     const surface=c.createLinearGradient(-body*.83,-body*.65,body*.68,body*.86);
     surface.addColorStop(0,css(tint(tone,pale,.69)));
     surface.addColorStop(.36,css(tint(tone,pale,.32)));
     surface.addColorStop(.65,css(tone));surface.addColorStop(1,css(tint(tone,[17,26,48],.44)));
     circle(c,0,0,body,surface,css(tint(tone,pale,.49),.84),1.12);
-    if(field){
-      // A tiny asymmetric arc is clear at overview scale and leaves the
-      // discipline colour visible instead of adding another filled halo.
-      circle(c,0,0,body*1.26,null,css(light,active ? .88 : .61),1.24,-2.91,-.72);
-    }
     if(satellite)tiltedRing(c,r,light,kind==='student' ? .93 : .77,true);
     if(active)circle(c,0,0,r*(satellite?1.68:1.29),null,css(light,.59),1.25);
     c.restore();
@@ -152,7 +68,7 @@
   class GlyphAtlas{
     constructor(doc){this.doc=doc;this.pages=[];this.entries=new Map();}
     get(kind,value,active){
-      if(kind==='hub')return this.sun||(this.sun=solarTexture(this.doc));
+      if(kind==='hub')return this.hub||(this.hub=hubTexture(this.doc));
       const key=kind+':'+value+':'+Number(active);
       if(this.entries.has(key))return this.entries.get(key);
       const index=this.entries.size, slot=index%(COLS*COLS), pageIndex=Math.floor(index/(COLS*COLS));
@@ -257,7 +173,6 @@
       this.ratio=options.pixelRatio;this.exportScale=1;this.mode='fallback';
       this.atlas=new GlyphAtlas(this.doc);
       this.sky={canvas:makeSky(this.doc),revision:1};
-      this.dust=makeDust();this.dustGlyph=this.atlas.get('dust','#b0c3db',false);
       this.bodies=[];this.textures=new Map();
       if(!options.software){
         try{this.gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(this.gl)this.setupGL();}
@@ -325,12 +240,6 @@
     }
     build(scene){
       const seen=new Map();this.bodies=[];this.strokes=[];
-      this.visibleDust=[];
-      for(const star of this.dust){
-        const p=this.project(star.x,star.y,star.z);
-        if(p.x<0||p.x>this.cssWidth||p.y<0||p.y>this.cssHeight)continue;
-        this.visibleDust.push({...star,p,r:star.radius*this.exportScale/(1-p.depth/FAR)});
-      }
       for(const n of scene.nodes||[]){
         if(!(n.size>0))continue;
         const p=this.project(n.x,n.y,n.z);if(p.depth>=FAR*.9)continue;
@@ -371,18 +280,15 @@
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.035,11,23.5)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#efbc65',false)};
+      const r=clamp(Math.min(v.width,v.height)/unit*.0205,8,12.5)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#d9c39b',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
-      const orbitTones=['#91a9bc','#879fc0','#79a5be','#83b8bb'];
+      const orbitTones=['#8496aa','#8395a9','#8496aa','#8496aa'];
       for(const [i,points] of (guide.rings||[]).entries()){
-        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .50 : .43,guide.focus);
+        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .43 : .37,guide.focus);
       }
       this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
       this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
-      if(guide.haloRing?.length){
-        this.track(guide.haloRing,'#969fc1',.68,.19,guide.focus);
-      }
       for(const s of guide.satellites||[]){
         if(s.from&&s.to)this.strokes.push({points:[s.from,s.to],color:parseColor(s.color||'#e1bd80'),width:1,
           alpha:s.active ? .72 : s.muted ? .18 : .41,dashed:true,dashPattern:[1.1,3.3]});
@@ -460,12 +366,6 @@
       c.setTransform(ratio,0,0,ratio,0,0);c.globalAlpha=1;
       const crop=this.skyCrop();
       c.drawImage(this.sky.canvas,crop.x,crop.y,crop.w,crop.h,0,0,this.cssWidth,this.cssHeight);
-      const dust=this.dustGlyph;
-      for(const star of this.visibleDust){
-        const side=star.r*EXTENT;
-        c.globalAlpha=star.opacity;c.drawImage(dust.page.canvas,dust.x,dust.y,TILE,TILE,star.p.x-side,star.p.y-side,2*side,2*side);
-      }
-      c.globalAlpha=1;
       c.lineCap='round';c.lineJoin='round';
       for(const stroke of this.strokes){
         c.strokeStyle=css(stroke.color,stroke.alpha);c.lineWidth=stroke.width*this.exportScale;
@@ -517,13 +417,6 @@
       this.texture(this.sky);
       quad(bg,0,0,0,-this.cx,-this.cy,w-this.cx,h-this.cy,crop.x/sky.width,crop.y/sky.height,(crop.x+crop.w)/sky.width,(crop.y+crop.h)/sky.height,1);
       this.draw(bg,this.sprites,spriteFormat);
-      const dust=this.dustGlyph,dustVertices=[];
-      this.texture(dust.page);
-      for(const star of this.visibleDust){
-        const side=star.r*EXTENT;
-        quad(dustVertices,star.x,star.y,star.z,-side,-side,side,side,dust.u0,dust.v0,dust.u1,dust.v1,star.opacity);
-      }
-      this.draw(dustVertices,this.sprites,spriteFormat);
       const lines=[];
       for(const stroke of this.strokes){
         const k=(stroke.width*.5+.36)*this.exportScale, r=stroke.color[0]/255,g=stroke.color[1]/255,b=stroke.color[2]/255,alpha=stroke.alpha;

@@ -18,7 +18,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   const directions=[...groups.flatMap(g=>g.directionIds.map(id=>nodes.get(id))),...originals.filter(d=>!grouped.has(d.id))];
   const sectors = new Map(directions.map((d,i)=>[d.id,i]));
-  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06,halo:1.025};
+  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06};
   const arcDistance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
   const cells=new Map();
   // Each role owns a circular track. Within a track, retain the original order inside
@@ -82,9 +82,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     return result;
   }
   const preview = new Set(['06','person-xiaofang-zhou','gem','aero'].filter(id=>nodes.has(id)));
-  const desktopExamples=new Set(['tool','rain']);
   const domainsOf = new Map(directions.map(d=>[d.id,d.domainId || parents(d.id,'contains')[0]?.id]));
-  const overviewLabels = new Set(['01','10','14','17']);
+  const overviewLabels = new Set(['01','17']);
   const guideEdges=new Set();
   for(const d of directions){
     for(const person of children(d.id,'indexed-person').slice(0,1))guideEdges.add(d.id+'/'+person.id);
@@ -134,7 +133,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     // One source-backed branch makes the first screen readable as a research map.
     // Small screens keep the eight discipline labels first.
     const showExample=!modeKind&&!focused&&!state.all&&w>=700&&h>=430;
-    const exampleId=id=>showExample&&(preview.has(id)||(wide&&desktopExamples.has(id)));
+    const exampleId=id=>showExample&&preview.has(id);
     const modeMatches=n=>modeKind===n.kind && (!state.visibleResultIds || state.visibleResultIds.has(n.id));
     const focusIndex=sectors.get(state.directionId);
     const focusCell=cells.get(state.directionId);
@@ -183,7 +182,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     const ring=r=>Array.from({length:180},(_,i)=>polar(TAU*i/180,r));
     const orbitalGuide={center,axes:{east:right,north},rings:[track.discipline,track.direction,track.person,track.project].map(ring),
-      sectionRing:[],applicationRing:[],haloRing:ring(track.halo),satellites:[],classification:[],focus:focused};
+      sectionRing:[],applicationRing:[],satellites:[],classification:[],focus:focused};
     const anglesById=new Map();
     const leafAngles={person:placedOnTrack('person',state.directionId),project:placedOnTrack('project',state.directionId)};
     function classify(from,to,color,emphasis=false,muted=false){
@@ -306,7 +305,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(!position.has(e.from)||!position.has(e.to))continue;
       if(e.type==='secondary'&&!state.cross)continue;
       const a=position.get(e.from),b=position.get(e.to);
-      const sampleEdge=(exampleId(e.from)&&exampleId(e.to))||(wide&&exampleId(e.to)&&desktopExamples.has(e.to)&&e.type==='primary');
+      const sampleEdge=exampleId(e.from)&&exampleId(e.to);
       const active=sampleEdge||(focused && (selected ? e.from===selected.id||e.to===selected.id || direct.has(e.from)&&direct.has(e.to) : scope.has(e.from)&&scope.has(e.to)));
       const localGuide=guideEdges.has(e.from+'/'+e.to)&&arcDistance(anglesById.get(e.from),anglesById.get(e.to))<.55;
       const toggledCross=state.cross && e.type==='secondary';

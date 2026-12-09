@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const fontStack = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const fontStack = 'system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
   const element = value => typeof value === "string" ? document.querySelector(value) : value;
 
   function label(value) {
@@ -178,7 +178,7 @@
       if(a<.025 || !r.w || !r.h || r.x>base.width || r.x+r.w<0 || r.y>base.height || r.y+r.h<0)continue;
       ctx.save();ctx.globalAlpha=a;
       box(ctx,r,s);
-      const parts=node.querySelectorAll(".tag-title,.tag-line,.hub-name,.hub-subtitle");
+      const parts=node.querySelectorAll(".tag-title,.tag-line,.hub-name");
       if(parts.length){for(const part of parts)textBlock(ctx,part,base);}
       else textBlock(ctx,node,base);
       ctx.restore();
@@ -188,7 +188,7 @@
       const style=getComputedStyle(key),r=relativeRect(key,base);
       ctx.save();
       box(ctx,r,style);
-      for(const part of key.querySelectorAll("#map-key-title,#map-key-text"))textBlock(ctx,part,base);
+      for(const part of key.querySelectorAll("#map-key-text"))textBlock(ctx,part,base);
       ctx.restore();
     }
   }
@@ -246,7 +246,7 @@
 
   // These marks describe the scene's own glyphs; the map itself is drawn by engine.capture.
   const glyphs=[
-    ["hub","HKUST-CSE 主星","#ebbc66"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
+    ["hub","HKUST-CSE 主星","#d9c39b"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
     ["direction","研究方向","#bbb0df"],["person","教授","#82b8e9"],["project","课题与成果","#65d2cb"],
     ["student","学生团队项目","#f2c77c"],["application","应用场景","#9ddbd7"]
   ];
@@ -268,18 +268,12 @@
     }else{
       const cx=x+7;
       const radius={hub:4.5,discipline:4.6,section:2.6,direction:3.4,person:2.8,project:3.2,student:4.2,application:2.2}[type];
-      if(type==="hub"){
-        ctx.save();ctx.translate(cx,y);ctx.rotate(-.14);
-        ctx.lineWidth=.6;ctx.strokeStyle="#f2d49c";
-        ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,0);
-        ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();ctx.restore();
-      }
       const surface=ctx.createLinearGradient(cx-radius,y-radius,cx+radius,y+radius);
-      surface.addColorStop(0,type==="hub"?"#fff6cb":"#e7f0ed");surface.addColorStop(.55,color);
-      surface.addColorStop(1,type==="hub"?"#be8744":"#485a6c");
+      surface.addColorStop(0,type==="hub"?"#eeddb9":"#e7f0ed");surface.addColorStop(.55,color);
+      surface.addColorStop(1,type==="hub"?"#ad9775":"#485a6c");
       ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
       if(type==="hub"){
-        ctx.strokeStyle="#f8ddb0";ctx.lineWidth=.7;ctx.stroke();
+        ctx.strokeStyle="#e5d2ac";ctx.lineWidth=.7;ctx.stroke();
       }else if(type==="discipline"||type==="section"){
         ctx.lineWidth=type==="section"?.7:.9;
         ctx.beginPath();ctx.arc(cx,y,radius+1.8,0,2*Math.PI);ctx.stroke();
@@ -378,22 +372,20 @@
     }
     if(header){
       const heading=document.querySelector(".mast h1");
-      paragraph(liveText(".mast-kicker")||"HKUST RESEARCH ATLAS",w<510?9.5:10,"#afc3cc",560,17,
-        'ui-monospace,"SFMono-Regular",Consolas,monospace');
       paragraph(liveText(".mast h1")||label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",
-        w<510?21:30,"#f1eee5",600,w<510?30:42,heading?getComputedStyle(heading).fontFamily:fontStack);
+        w<510?18:24,"#e8edf2",560,w<510?26:34,heading?getComputedStyle(heading).fontFamily:fontStack);
       paragraph(countLabel(options.counts)||liveText("#scope-stats"),w<510?11.5:12.5,"#b3c2ce");
       y+=3;
-      paragraph(viewLabel(options),w<510?12:13,"#e4ccaa",520);
+      paragraph(viewLabel(options),w<510?12:13,"#c7d0d9",500);
       paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
     }else{
-      paragraph("星图图例",w<510?15:17,"#e3d5b9",600);
-      paragraph("由金色主星向外，依次读取学科、研究方向、教授与成果轨道。位置表示分组，连线的含义见下图例。",
+      paragraph("图例",w<510?14:16,"#dce4eb",550);
+      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。",
         w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);
       if(sources.length){
-        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#e3c899",600);
+        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#dce4eb",550);
         for(const [i,src] of sources.entries()){
           paragraph((i+1)+". "+src.name,12,"#d7e0e8",500);
           if(src.url)paragraph(src.url,11,"#a1bbca",400,15);
@@ -496,7 +488,7 @@
     ctx.restore();
 
     paintBlock(ctx,headerBlock,0);paintBlock(ctx,footerBlock,header+h);
-    ctx.fillStyle="#494741";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
+    ctx.fillStyle="#283442";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
     const path=label(options.path);
     const blob=await encodePng(out,ctx);
     const component=(detail||path||"全景").replace(/[\\/:*?"<>|\s]+/gu,"-").slice(0,42);

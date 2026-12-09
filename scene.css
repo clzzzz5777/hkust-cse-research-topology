@@ -1,5 +1,5 @@
 /* All labels face the reader and are positioned by the same projection as the stars. */
-#viewport{background:#040813}
+#viewport{background:#101823}
 #stage{touch-action:none;cursor:grab}
 #stage.can-select{cursor:pointer}
 #stage:active{cursor:grabbing}
@@ -9,29 +9,26 @@
 .label-leader{stroke:#8696aa;stroke-width:.7;opacity:.54}
 #labels .node-tag,#labels .orbit-title{
   position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;
-  min-width:0;min-height:0;box-sizing:border-box;padding:3px 5px;border:1px solid transparent;
-  border-radius:3px;background:transparent;color:#e3e6ea;font:inherit;line-height:1.25;text-align:left;
-  text-shadow:0 1px 3px #030713;pointer-events:auto;touch-action:none;cursor:pointer;
+  min-width:0;min-height:0;box-sizing:border-box;padding:3px 5px;
+  border:1px solid transparent;border-radius:3px;background:transparent;color:#e3e6ea;
+  font:inherit;line-height:1.25;text-align:left;pointer-events:auto;touch-action:none;cursor:pointer;
 }
 #labels .tag-left{align-items:flex-end;text-align:right}
 #labels .tag-title,#labels .tag-line{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag-title{font:510 clamp(12px,.98vw,15px)/1.32 var(--display);letter-spacing:.035em}
+.tag-title{font:500 clamp(12px,.98vw,15px)/1.32 var(--display)}
 .tag-line{margin-top:3px;color:#b4bfcc;font-size:clamp(10px,.83vw,12px);font-weight:400}
 #labels .orbit-title{
-  align-items:center;gap:var(--core-gap,70px);padding:0;border:none;border-radius:0;
-  text-align:center;white-space:nowrap;color:#faf0d8;pointer-events:none;text-shadow:0 1px 2px #070b16;
+  align-items:center;padding:2px 3px;border:0;
+  color:#b5bdc5;text-align:center;white-space:nowrap;
 }
-.orbit-title .hub-name,.orbit-title .hub-subtitle{pointer-events:auto}
-.hub-name{font:normal 400 clamp(26px,2.35vw,40px)/1 Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:.065em}
-.hub-subtitle{font:480 11px/1.3 var(--display);letter-spacing:.16em;color:#ddcaa7}
-.orbit-title.compact .hub-name{font-size:20px;letter-spacing:.048em}
-.orbit-title.compact .hub-subtitle{font-size:9px;letter-spacing:.05em}
+.hub-name{font:500 13px/1.3 var(--display);letter-spacing:.01em}
+.orbit-title.compact .hub-name{font-size:11px}
 #labels .tag-discipline,#labels .tag-section{
   padding:3px 6px;border-color:transparent;border-radius:3px;
-  background:rgba(6,12,25,.64);box-shadow:none;
+  background:rgba(13,21,31,.72);box-shadow:none;
 }
 #labels .tag-discipline .tag-title{
-  font:610 clamp(14px,1.16vw,19px)/1.35 var(--display);letter-spacing:.045em;color:#f2f0e8;
+  font:550 clamp(14px,1.05vw,16px)/1.35 var(--display);letter-spacing:0;color:#e5eaf0;
 }
 #labels .tag-section .tag-title{color:#dddfe8;font-size:clamp(13px,1.02vw,16px);font-weight:560}
 #labels .tag-orbit .tag-title{font-size:clamp(12px,.93vw,15px);font-weight:475;color:#c4cbe0}
@@ -39,32 +36,30 @@
 #labels [data-kind=project] .tag-title{color:#acd8d2}
 #labels [data-kind=application] .tag-title{color:#a9cfbc}
 #labels .student-output .tag-title{color:#e9c990}
-#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.92vw,14px);letter-spacing:.04em}
-#labels .is-featured{background:rgba(6,12,25,.69)}
+#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.92vw,14px);letter-spacing:0}
+#labels .is-featured{background:rgba(13,21,31,.74)}
 #labels .is-featured .tag-title{font-weight:570}
 #labels .current-step,#labels .is-selected{border-color:var(--accent);background:#0d1728f5}
 #labels .is-selected .tag-title{font-weight:620}
 #labels .orbit-hover,#labels .node-tag:hover,#labels .node-tag:focus-visible,#labels .orbit-title:focus-visible{background:#101a2b;outline:1px solid var(--accent,#d4bd98);outline-offset:1px}
 #labels .orbit-title.orbit-hover,#labels .orbit-title:hover,#labels .orbit-title:focus-visible{background:transparent}
 #labels .orbit-title.orbit-hover,#labels .orbit-title:hover{outline:0}
-#labels .orbit-title:hover .hub-name{color:#fff9ea}
+#labels .orbit-title:hover .hub-name{color:#f2f5f7}
 .layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#aab9c9;font:500 11px/1.2 system-ui,sans-serif;text-shadow:0 1px 3px #061621}
-#map-key{position:absolute;top:clamp(13px,2.7vh,29px);left:clamp(13px,2vw,32px);display:grid;gap:6px;z-index:3;pointer-events:none;max-width:calc(100% - 26px);text-shadow:0 1px 3px #060b15}
-#map-key-title{color:#ede5d6;font-weight:560;font-size:15px;letter-spacing:.13em}
-#map-key-text{color:#a3b1c2;font-size:12px;line-height:1.45;letter-spacing:.035em}
+#map-key{position:absolute;top:clamp(13px,2.5vh,24px);left:clamp(13px,2vw,30px);z-index:3;pointer-events:none;max-width:calc(100% - 26px)}
+#map-key-text{color:#a4b0bf;font-size:12px;line-height:1.45}
 .discipline-shape{border:1px solid #dcc599;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0b1824;background:#c6b18a}
 .edge-key.orbit i{border-color:#6994ab}
 .edge-key.editorial i{border-top-style:dotted;border-color:#c7b390}
 @media(max-width:700px){
   #labels .node-tag{padding:2px 3px}
-  #labels .tag-discipline .tag-title{font-size:13px;letter-spacing:.02em}
+  #labels .tag-discipline .tag-title{font-size:13px;letter-spacing:0}
   #labels .tag-section .tag-title{font-size:12px}
   #labels .tag-discipline,#labels .tag-section{padding:2px 4px}
   .tag-title,#labels .tag-orbit .tag-title{font-size:12px}
   #labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
   .tag-line{font-size:10px}
-  #map-key{top:14px;left:16px;gap:4px}
-  #map-key-title{font-size:13px;letter-spacing:.08em}
+  #map-key{top:14px;left:16px}
   #map-key-text{font-size:11px}
 }
 @media(max-height:490px){#map-key{display:none}}
