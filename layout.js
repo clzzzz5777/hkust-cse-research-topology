@@ -18,22 +18,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   const directions=[...groups.flatMap(g=>g.directionIds.map(id=>nodes.get(id))),...originals.filter(d=>!grouped.has(d.id))];
   const sectors = new Map(directions.map((d,i)=>[d.id,i]));
-  // Equal space for the innermost discipline labels, with additional room for larger branches.
-  const fieldAllowance=groups.length ? directions.length/groups.length*1.8 : 0;
-  const unit=TAU/Math.max(1,directions.length+fieldAllowance*groups.length);
-  let cursor=groups.length?-(groups[0].directionIds.length+fieldAllowance)*unit/2:-unit/2;
+  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06,halo:1.025};
+  const arcDistance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
   const cells=new Map();
-  for(const group of groups){
-    const width=(group.directionIds.length+fieldAllowance)*unit/group.directionIds.length;
-    group.start=cursor;
+  // Each role owns a circular track. Within a track, retain the original order inside
+  // each discipline, while distributing records over the entire circumference.
+  const directionStep=TAU/Math.max(1,directions.length);
+  let index=0;
+  const origin=groups.length ? -(groups[0].directionIds.length-1)*directionStep/2 : 0;
+  for(const [i,group] of groups.entries()){
+    group.angle=TAU*i/groups.length;
     for(const section of group.sections){
-      section.start=cursor;
-      for(const id of section.directionIds){cells.set(id,{angle:cursor+width/2,width,group,section});cursor+=width;}
-      section.end=cursor;
+      const first=index;
+      for(const id of section.directionIds){cells.set(id,{angle:origin+index*directionStep,group,section});index++;}
+      section.angle=origin+(first+(index-first-1)/2)*directionStep;
     }
-    group.end=cursor;
   }
-  for(const d of directions)if(!cells.has(d.id)){cells.set(d.id,{angle:cursor+unit/2,width:unit});cursor+=unit;}
+  for(const d of directions)if(!cells.has(d.id))cells.set(d.id,{angle:origin+index++*directionStep});
   const branches = new Map(directions.map(d => [d.id,{direction:[d],person:[],application:[],project:[]}]));
 
   function sectorOf(n) {
@@ -46,6 +47,39 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   for(const n of records){
     if(['person','application','project'].includes(n.kind))branches.get(sectorOf(n))?.[n.kind].push(n);
+  }
+  const slots={};
+  for(const kind of ['person','project']){
+    const ordered=directions.flatMap(d=>branches.get(d.id)[kind]);
+    const step=TAU/Math.max(1,ordered.length);
+    // Choose the phase closest to the records' source directions. The slots stay equally spaced.
+    const phase=ordered.reduce((sum,n,i)=>sum+cells.get(sectorOf(n)).angle-i*step,0)/Math.max(1,ordered.length);
+    slots[kind]={ordered,angles:ordered.map((_,i)=>phase+i*step)};
+  }
+  function placedOnTrack(kind,directionId){
+    const {ordered,angles}=slots[kind],result=new Map(ordered.map((n,i)=>[n.id,angles[i]]));
+    if(!directionId||!branches.has(directionId))return result;
+    const local=branches.get(directionId)[kind];
+    if(!local.length)return result;
+    // Exchange only the slots needed for the active names. The disk stays full and round
+    // while distant, unrelated stars keep their coordinates wherever possible.
+    const occupied=new Set(),angle=cells.get(directionId).angle+(kind==='person'?-.15:.14);
+    const span=Math.min(1.68,Math.max(.40,(local.length-1)*(kind==='person' ? .25 : .32)));
+    const plans=local.map((n,i)=>{
+      const aim=angle+(local.length===1?0:i/(local.length-1)-.5)*span;
+      let slot=-1,min=Infinity;
+      angles.forEach((a,j)=>{const d=arcDistance(aim,a);if(!occupied.has(j)&&d<min){slot=j;min=d;}});
+      occupied.add(slot);return {n,slot};
+    });
+    const localIds=new Set(local.map(n=>n.id));
+    const free=ordered.map((n,i)=>localIds.has(n.id)&&!occupied.has(i)?i:-1).filter(i=>i>=0);
+    for(const {n,slot} of plans){
+      result.set(n.id,angles[slot]);
+      const displaced=ordered[slot];if(localIds.has(displaced.id))continue;
+      free.sort((i,j)=>arcDistance(angles[slot],angles[i])-arcDistance(angles[slot],angles[j]));
+      result.set(displaced.id,angles[free.shift()]);
+    }
+    return result;
   }
   const preview = new Set(['06','person-xiaofang-zhou','gem','aero'].filter(id=>nodes.has(id)));
   const desktopExamples=new Set(['tool','rain']);
@@ -87,7 +121,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   return function arrange(route,box) {
     const {width:w,height:h,left,top}=box, narrow=w<560, short=h<420;
     const wide=w>=890 && h>=490;
-    const radius=Math.min(w*.45,h*.55*(wide?1.16:1)), vertical=Math.min(h*.435,w*(narrow ? .59 : .45))/radius;
+    const landscape=w/h>=1.25 && w>=650;
+    const radius=landscape?Math.min(w*.364,h*.59):Math.min(w*.445,h*.465);
+    const vertical=landscape ? .79 : .945;
     const cx=left+w*.5,cy=top+h*.5;
     const position=new Map(),tags=[],edges=[];
     const modeKind=route.browseMode==='people'?'person':route.browseMode==='projects'?'project':null;
@@ -102,7 +138,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const modeMatches=n=>modeKind===n.kind && (!state.visibleResultIds || state.visibleResultIds.has(n.id));
     const focusIndex=sectors.get(state.directionId);
     const focusCell=cells.get(state.directionId);
-    const focusBranch=branches.get(state.directionId);
     const ringScale=(narrow||short) ? .82 : 1;
     const primarySector=focusIndex ?? directions.findIndex(d=>scope.has(d.id));
     const contextIds=new Set([7,14].map(n=>directions[(primarySector+n)%directions.length]?.id));
@@ -133,44 +168,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const t=Math.abs(db-da)>1e-7?(depth-da)/(db-da):0;
       return {x:low.x+(high.x-low.x)*t,y:low.y+(high.y-low.y)*t,z:low.z+(high.z-low.z)*t};
     }
-    function polar(angle,fraction,lift=0) {
-      const sx=Math.sin(angle)*fraction,sy=-Math.cos(angle)*fraction;
-      const depth=(-sy*radius*.345+sx*radius*.065)*100/w+lift;
-      return at(cx+sx*radius,cy+sy*radius*vertical,depth);
+    const center=at(cx,cy,0);
+    // A shared spatial plane gives every orbit the same center and tilt. The tilted
+    // normal and finite camera distance produce actual parallax when the camera rotates.
+    const right=at(cx+radius,cy,radius/w*4),north=at(cx,cy-radius*vertical,radius/w*28);
+    function polar(angle,r){
+      const u=Math.sin(angle)*r,v=Math.cos(angle)*r;
+      return {x:center.x+u*(right.x-center.x)+v*(north.x-center.x),
+        y:center.y+u*(right.y-center.y)+v*(north.y-center.y),
+        z:center.z+u*(right.z-center.z)+v*(north.z-center.z)};
     }
-    const leafPositions=[];
-    function spaceLeaf(angle,fraction){
-      const gap=narrow||short?6.2:8.9,depthStep=gap/radius,angleStep=depthStep/fraction;
-      let choice;
-      for(const scale of [0,1,1.6,2.3,3.1]){
-        for(const [da,dr] of [[0,1],[1,0],[-1,0],[0,-1],[.76,.76],[-.76,.76],[.76,-.76],[-.76,-.76]]){
-          const a=angle+scale*da*angleStep,r=Math.max(.77,Math.min(1.005,fraction+scale*dr*depthStep));
-          const x=Math.sin(a)*r*radius,y=Math.cos(a)*r*radius*vertical;
-          const distance=leafPositions.reduce((nearest,p)=>Math.min(nearest,Math.hypot(p.x-x,p.y-y)),Infinity);
-          if(!choice||distance>choice.distance)choice={angle:a,ratio:r,x,y,distance};
-          if(distance>=gap){leafPositions.push({x,y});return {angle:a,ratio:r};}
-          if(scale===0)break;
-        }
-      }
-      leafPositions.push(choice);return choice;
-    }
-    const orbitalGuide={center:at(cx,cy,0),rings:[],classification:[],focus:focused};
+    const ring=r=>Array.from({length:180},(_,i)=>polar(TAU*i/180,r));
+    const orbitalGuide={center,axes:{east:right,north},rings:[track.discipline,track.direction,track.person,track.project].map(ring),
+      sectionRing:[],applicationRing:[],haloRing:ring(track.halo),satellites:[],classification:[],focus:focused};
+    const anglesById=new Map();
+    const leafAngles={person:placedOnTrack('person',state.directionId),project:placedOnTrack('project',state.directionId)};
     function classify(from,to,color,emphasis=false,muted=false){
       orbitalGuide.classification.push({from,to,color,emphasis,muted});
-    }
-    // A selected branch can borrow the dimmed neighbouring space. Only its leaves move;
-    // all other records retain their original, collision-resolved coordinates.
-    function focusedLeaf(kind,index,count,directionAngle){
-      const people=focusBranch.person.length,works=focusBranch.project.length,total=people+works;
-      const radians=Math.min(1.78,Math.max(.92,.69+total*.102));
-      const seam=people&&works ? .12 : 0;
-      const peopleShare=people&&works ? .18+.64*people/total : people ? 1 : 0;
-      const a=-radians/2,split=a+(radians-seam)*peopleShare;
-      const start=kind==='person'?a:split+seam,end=kind==='person'?split:radians/2;
-      const t=count===1 ? .5 : index/(count-1);
-      const angle=directionAngle+start+(end-start)*t;
-      const ratio=(kind==='person' ? .865 : .906)+.036*Math.sin(t*Math.PI)+.043*(index%2);
-      return {angle,ratio};
     }
     function nameAlignment(kind,angle) {
       const x=Math.sin(angle),y=-Math.cos(angle);
@@ -184,7 +198,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         if(picked||n.id===state.directionId)return {style:'orbit',priority:115};
         if(previewItem)return {style:'orbit',priority:98};
         if(scope.has(n.id))return {style:'orbit',priority:direct.has(n.id)?100:84};
-        if(state.all || (!groups.length&&(focused?contextIds:overviewLabels).has(n.id)))return {style:'orbit',priority:focused?30:56};
+        if(state.all || (!modeKind&&!focused&&wide&&overviewLabels.has(n.id)) || (!groups.length&&(focused?contextIds:overviewLabels).has(n.id)))return {style:'orbit',priority:focused?30:56};
         return {style:'lod',priority:27};
       }
       if(picked)return {style:n.kind,priority:125};
@@ -205,8 +219,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     function categoryMarker(definition,kind,angle,ratio,color,active,muted,style,priority){
       const n=nodes.get(definition.id);
       if(!n)return;
-      const radiusPx=kind==='discipline' ? (narrow?5.9:8.1) : (narrow?4.5:5.9);
-      position.set(n.id,{id:n.id,kind,parentId:kind==='discipline'?'__hub__':definition.group.id,...polar(angle,ratio,kind==='discipline' ? .6 : 1.2),
+      const radiusPx=kind==='discipline' ? (narrow?5.9:9.2) : (narrow?4.5:5.9);
+      position.set(n.id,{id:n.id,kind,parentId:kind==='discipline'?'__hub__':definition.group.id,orbitAngle:angle,orbitRadius:ratio,...polar(angle,ratio),
         size:(radiusPx+(active?1:0))*100/w,color,active,muted,navigation:true});
       if(style)tags.push({id:n.id,n,style,priority,align:nameAlignment('direction',angle),maxW:narrow?Math.min(w*.36,136):182});
     }
@@ -215,61 +229,46 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const limited=modeKind&&!selected&&state.visibleResultIds!=null;
       const marked=chosen||(limited&&matchedFields.has(field.id));
       const muted=(focused||limited)&&!marked;
-      const middle=(field.start+field.end)/2;
-      const inner=(narrow ? .378 : .327)+.022*Math.sin(i*2.4);
-      categoryMarker(field,'discipline',middle,inner,field.color,marked,muted,
+      const middle=field.angle;
+      categoryMarker(field,'discipline',middle,track.discipline,field.color,marked,muted,
         chosen||(!focused&&!modeKind)||(!focused&&!narrow)?'discipline':'lod',chosen?105:modeKind?50:110);
       classify('__hub__',field.id,field.color,marked,muted);
       if(chosen||state.all){
         for(let j=0;j<field.sections.length;j++){
           const sub=field.sections[j],active=sub===section||sub===focusCell?.section;
           const visible=chosen&&(!state.directionId&&!selected||active);
-          const angle=(sub.start+sub.end)/2+.027*Math.sin(j*2.3+i);
-          categoryMarker(sub,'section',angle,.492+.035*Math.cos(j*2+i),field.color,active,chosen&&!visible,
+          const angle=sub.angle;
+          categoryMarker(sub,'section',angle,track.section,field.color,active,chosen&&!visible,
             visible?'section':'lod',active?102:90);
           expandedSections.add(sub.id);
           classify(field.id,sub.id,field.color,active||chosen,chosen&&!visible);
         }
       }
     }
+    if(expandedSections.size)orbitalGuide.sectionRing=ring(track.section);
     const applicationAnchors=new Map();
     for(const d of directions){
-      const branch=branches.get(d.id),cell=cells.get(d.id),directionIndex=sectors.get(d.id);
-      const inBranch=scope.has(d.id),bend=Math.sin(directionIndex*2.67)*.052;
-      const directionAngle=cell.angle+bend;
+      const branch=branches.get(d.id),cell=cells.get(d.id),inBranch=scope.has(d.id);
       const parent=expandedSections.has(cell.section?.id)?cell.section.id:cell.group?.id;
       if(parent)classify(parent,d.id,cell.group.color,inBranch,focused&&!inBranch);
       for(const [kind,members] of Object.entries(branch)){
         if(kind==='application')continue;
-        const center=cell.angle,span=cell.width*(members.length<=2 ? .49 : members.length<=4 ? .63 : .77);
-        const leaf=kind==='person'||kind==='project';
-        const counterpart=(kind==='person'?branch.project:branch.person).length>0;
-        members.forEach((n,i)=>{
-          const fraction=members.length<=1?0:(i/(members.length-1)-.5);
-          const side=kind==='person'?-1:1;
-          const breadth=counterpart ? .74 : .98;
-          let angle=leaf ? center+bend+span*(fraction*breadth+(counterpart?side*.275:0)) : directionAngle;
-          // People and works are siblings in the same outer fan. Radial staggering separates
-          // dense neighbours without suggesting that a work must be reached via a professor.
-          let ratio=.637+.044*Math.sin(directionIndex*1.68);
-          if(leaf){
-            const lane=members.length>4 ? (i%3)*.068 : (i%2)*.054;
-            ratio=.824+lane+(kind==='project' ? .068 : 0)+.025*Math.sin(directionIndex*2.04+i*.84);
-            if(n.id==='gem')ratio+=.035;
-            ({angle,ratio}=spaceLeaf(angle,ratio));
-            if(cell===focusCell)({angle,ratio}=focusedLeaf(kind,i,members.length,directionAngle));
-          }
-          const lift=leaf ? Math.sin(directionIndex*1.53+i*2.17)*2.2+(kind==='project' ? .9 : 0) : .7;
-          const point=polar(angle,ratio,lift);
+        const leaf=kind!=='direction';
+        members.forEach(n=>{
+          const angle=leaf ? leafAngles[kind].get(n.id) : cell.angle;
+          const isStudent=kind==='project'&&n.category==='学生团队项目';
+          const ratio=isStudent?track.student:track[kind];
+          const point=polar(angle,ratio);
+          anglesById.set(n.id,angle);
           const previewItem=exampleId(n.id);
           const modeTarget=modeMatches(n)&&(!focused||inBranch);
           const active=previewItem || (selected?direct.has(n.id)||n.id===state.directionId : modeKind?modeTarget : focused&&scope.has(n.id));
           const rosterContext=selected&&modeKind&&modeMatches(n)&&!active;
           const muted=selected?!active&&!rosterContext&&(!scope.has(n.id)||!!modeKind):modeKind?!modeTarget : focused&&!scope.has(n.id);
-          const isStudent=kind==='project'&&n.category==='学生团队项目';
-          const r=(kind==='direction'?4.7:kind==='person'?2.75:isStudent?4.9:3.55)*ringScale+(modeTarget&&!selected?.id?1:0);
+          if(isStudent)orbitalGuide.satellites.push({id:n.id,from:polar(angle,track.project),to:point,color:appearance(kind,n.id),active,muted});
+          const r=(kind==='direction'?6.2:kind==='person'?4.35:isStudent?6.3:4.6)*ringScale+(modeTarget&&!selected?.id?1:0);
           const color=kind==='direction'&&cell.group?cell.group.color:appearance(kind,n.id);
-          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
+          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
             opacity:rosterContext ? .60 : 1,studentProject:isStudent});
           const label=labelFor(n,members.length);
           if(label)tags.push({id:n.id,n,...label,align:nameAlignment(kind,angle),maxW:narrow?110:kind==='project'?192:162,
@@ -290,29 +289,31 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     for(const anchor of applicationAnchors.values()){
       const sameWork=appSiblings.get(anchor.workId)||[];sameWork.push(anchor);appSiblings.set(anchor.workId,sameWork);
     }
-    for(const siblings of appSiblings.values())siblings.forEach(({app,angle,ratio,workId},i)=>{
-      const radius=Math.min(1.045,ratio+.085+.018*(i%2));
+    for(const siblings of appSiblings.values())siblings.forEach(({app,angle,workId},i)=>{
+      const radius=track.application;
       const atAngle=angle+(i-(siblings.length-1)/2)*.10+.049;
       const active=app.id===selected?.id||direct.has(app.id), muted=!!selected&&!active;
-      position.set(app.id,{id:app.id,kind:'application',parentId:workId,...polar(atAngle,radius,1.65),size:(active?4.8:3.5)*ringScale*100/w,
+      position.set(app.id,{id:app.id,kind:'application',parentId:workId,orbitAngle:atAngle,orbitRadius:radius,...polar(atAngle,radius),size:(active?4.8:3.5)*ringScale*100/w,
         color:appearance('application',app.id),active,muted});
       const label=labelFor(app,siblings.length);
       if(label)tags.push({id:app.id,n:app,...label,align:nameAlignment('application',atAngle),maxW:narrow?112:175});
     });
+    if(applicationAnchors.size)orbitalGuide.applicationRing=ring(track.application);
     for(const e of links){
       if(!position.has(e.from)||!position.has(e.to))continue;
       if(e.type==='secondary'&&!state.cross)continue;
       const a=position.get(e.from),b=position.get(e.to);
       const sampleEdge=(exampleId(e.from)&&exampleId(e.to))||(wide&&exampleId(e.to)&&desktopExamples.has(e.to)&&e.type==='primary');
       const active=sampleEdge||(focused && (selected ? e.from===selected.id||e.to===selected.id || direct.has(e.from)&&direct.has(e.to) : scope.has(e.from)&&scope.has(e.to)));
-      const localGuide=e.type==='indexed-person'||e.type==='primary',toggledCross=state.cross && e.type==='secondary';
+      const localGuide=guideEdges.has(e.from+'/'+e.to)&&arcDistance(anglesById.get(e.from),anglesById.get(e.to))<.55;
+      const toggledCross=state.cross && e.type==='secondary';
       const inScope=focused && scope.has(e.from)&&scope.has(e.to);
       if(!state.all && !active && !toggledCross && !localGuide && !inScope)continue;
-      const opacity=active||state.all||toggledCross ? 1 : inScope ? .48 : focused ? .10 : guideEdges.has(e.from+'/'+e.to) ? .84 : .61;
+      const opacity=active||state.all||toggledCross ? 1 : inScope ? .48 : focused ? .10 : .22;
       const color=e.type==='secondary'?'#b0a9cf':sampleEdge?'#d2b377':e.type==='application-of'?'#7fb49b':e.type==='person-project'?'#aa9b78':
         a.kind==='direction'?a.color:b.color;
       edges.push({id:e.id,from:e.from,to:e.to,kind:e.type,color,active,opacity,dashed:e.type==='secondary',evidence:e.evidence});
     }
-    return {plates:[],solids:[...position.values()],position,tags,notes:[],edges,orbitalGuide};
+    return {plates:[],solids:[...position.values()],position,tags,notes:[],edges,orbitalGuide,pointOnOrbit:polar};
   };
 };

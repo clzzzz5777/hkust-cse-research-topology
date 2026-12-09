@@ -11,7 +11,7 @@
   color-scheme:dark;
   --bg:#080e1b;--chrome:#0b1321;--raised:#111d2b;--line:#263542;
   --text:#e8ebee;--sub:#b6c4d0;--quiet:#92a4b6;--aqua:#a1cecf;--gold:#dbbf8f;
-  --display:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --display:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   --mono:"SFMono-Regular",Consolas,Menlo,monospace;
   --mast-h:104px;--path-h:39px;--dock-h:52px;
 }
@@ -36,9 +36,9 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .identity{gap:15px;min-width:0}
 .emblem{width:43px;height:43px;flex:none}
 .brand-name{min-width:0}
-.mast-kicker{display:flex;align-items:center;gap:10px;font:550 9px/1 var(--mono);letter-spacing:.22em;color:#a3b4c5}
+.mast-kicker{display:flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);letter-spacing:.20em;color:#ceba92}
 .mast-kicker i{width:22px;height:1px;background:#ae9472}
-.mast h1{margin:7px 0 0;font-family:var(--display);font-size:clamp(28px,2.45vw,39px);font-weight:600;line-height:1.22;letter-spacing:.035em;color:#f1eee5}
+.mast h1{margin:7px 0 0;font-family:var(--display);font-size:clamp(28px,2.48vw,39px);font-weight:680;line-height:1.22;letter-spacing:.035em;color:#f1eee5}
 .mast-actions{gap:12px;flex:none}
 #scope-stats{margin:8px 0 0;color:#a7b7c5;font-size:12px;line-height:1.2;letter-spacing:.055em;font-variant-numeric:tabular-nums}
 .search-open{height:35px;min-width:153px;justify-content:flex-start;padding:0 10px;gap:9px;border:0;border-bottom:1px solid #4b5866;border-radius:0;background:transparent;color:#ccd7dd;font-size:13px}
@@ -75,11 +75,11 @@ button:not(:disabled):active{filter:brightness(1.15)}
 .mini-key i,.legend-line i{width:8px;height:8px;display:inline-block;position:relative;flex:none}
 .domain-shape{border:1px solid #ad9dd7;border-radius:50%}
 .domain-shape:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#d1c3ed}
-.direction-shape{border:1px solid #bbb1e3;border-radius:50%;box-shadow:inset 0 0 0 1.2px #14202f;background:#a69dce}.application-shape{border:1.3px solid #56cabd;transform:scale(.89) rotate(45deg)}
+.direction-shape{border:1px solid #bbb1e3;border-radius:50%;box-shadow:inset 0 0 0 1.2px #14202f;background:#a69dce}.application-shape{border:1.3px solid #a3d8cb;border-radius:50%;transform:scale(.89)}
 .person-shape{border-radius:50%;background:#82b8e9;transform:scale(.79)}
-.project-shape{background:#b4a5e7;transform:scale(.84) rotate(45deg)}
+.project-shape{border-radius:50%;background:radial-gradient(circle at 30% 28%,#c6fbec,#54bfb6 60%,#316e78)}
 .student-key{font-size:11px;color:var(--sub);margin:9px 0 13px;display:flex;gap:9px;align-items:center}
-.student-key i{background:#f2c77c;width:6px;height:6px;transform:rotate(45deg)}
+.student-key i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff2b8,#e2b45f 62%,#98763e)}
 #renderer-info{flex:none;font-size:10px;line-height:1.2;color:#99a4b0;padding:3px 6px;border-left:1px solid var(--line)}
 #renderer-info:hover{color:var(--aqua)}
 #viewport{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--bg);isolation:isolate}
@@ -307,14 +307,14 @@ button:not(:disabled):active{filter:brightness(1.15)}
 
 </style><style>
 /* All labels face the reader and are positioned by the same projection as the stars. */
-#viewport{background:#091724}
+#viewport{background:#061828}
 #stage{touch-action:none;cursor:grab}
 #stage.can-select{cursor:pointer}
 #stage:active{cursor:grabbing}
 #labels,#leaders{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
 #leaders{z-index:1}
 #labels{z-index:2}
-.label-leader{stroke:#8aa6b1;stroke-width:.72;opacity:.59}
+.label-leader{stroke:#799eab;stroke-width:.75;opacity:.53}
 #labels .node-tag,#labels .orbit-title{
   position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;
   min-width:0;min-height:0;box-sizing:border-box;padding:2px 5px;border:1px solid transparent;border-radius:3px;
@@ -325,32 +325,50 @@ button:not(:disabled):active{filter:brightness(1.15)}
 #labels .tag-title,#labels .tag-line{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tag-title{font-size:clamp(12px,1vw,16px);font-weight:520;letter-spacing:.025em}
 .tag-line{margin-top:3px;color:#a2b4bf;font-size:clamp(10px,.80vw,12px);font-weight:400}
-#labels .orbit-title{align-items:center;padding:3px 4px;text-align:center;white-space:nowrap;color:#f4e7cc}
-.hub-name{font:550 clamp(17px,1.45vw,25px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:.075em}
-#labels .tag-discipline .tag-title{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;font-size:clamp(15px,1.22vw,21px);font-weight:650;letter-spacing:.055em;color:color-mix(in srgb,var(--accent) 76%,#fbf4e6)}
-#labels .tag-section .tag-title{color:var(--accent);font-size:clamp(13px,1.02vw,16px);font-weight:560}
+#labels .orbit-title{
+  align-items:center;gap:43px;padding:0 3px;border:none;text-align:center;white-space:nowrap;
+  color:#f0f4f3;text-shadow:0 2px 12px #031322;
+}
+.hub-name{font:700 clamp(20px,1.85vw,31px)/1.05 var(--display);letter-spacing:.105em}
+.hub-subtitle{color:#dec18a;font:550 10px/1.25 var(--display);letter-spacing:.19em}
+#labels .orbit-title.compact{gap:30px}
+.orbit-title.compact .hub-name{font-size:18px}
+.orbit-title.compact .hub-subtitle{font-size:8px;letter-spacing:.10em}
+#labels .tag-discipline,#labels .tag-section{
+  padding:5px 9px;border:1px solid #35505e;background:#071b27ef;border-radius:8px;
+  box-shadow:0 2px 8px #020d1755;
+}
+#labels .tag-discipline .tag-title{
+  font:670 clamp(13px,1.08vw,17px)/1.24 var(--display);letter-spacing:.015em;color:#e0ecef;
+}
+#labels .tag-section .tag-title{color:#bed1d8;font-size:clamp(13px,1.02vw,16px);font-weight:560}
 #labels .tag-orbit .tag-title{font-size:clamp(12px,.93vw,15px);font-weight:530;color:#c5d6e0}
 #labels [data-kind=person] .tag-title{color:#b6d3e6}
-#labels [data-kind=project] .tag-title{color:#cec3e8}
+#labels [data-kind=project] .tag-title{color:#a7e4d5}
 #labels [data-kind=application] .tag-title{color:#9fd0c4}
-#labels .student-output .tag-title{color:#e8ca91}
+#labels .student-output .tag-title{color:#ecd198}
 #labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.91vw,14px)}
-#labels .is-featured{background:rgba(8,24,37,.88)}
+#labels .is-featured{background:rgba(8,26,39,.90)}
 #labels .is-featured .tag-title{font-weight:650}
 #labels .current-step,#labels .is-selected{border-color:color-mix(in srgb,var(--accent) 65%,transparent);background:#112637f5}
 #labels .is-selected .tag-title{font-weight:650}
 #labels .orbit-hover,#labels .node-tag:hover,#labels .node-tag:focus-visible,#labels .orbit-title:focus-visible{background:#152e3f;outline:1px solid var(--accent,#d2bc8e);outline-offset:1px}
+#labels .orbit-title.orbit-hover,#labels .orbit-title:hover,#labels .orbit-title:focus-visible{background:transparent}
+#labels .orbit-title.orbit-hover,#labels .orbit-title:hover{outline:0}
+#labels .orbit-title:hover .hub-name{color:#ffe7af}
 .layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#aabcc6;font:500 11px/1.2 system-ui,sans-serif;text-shadow:0 1px 3px #061621}
 #map-key{position:absolute;top:clamp(13px,2.5vh,27px);left:clamp(13px,2.05vw,34px);display:grid;gap:5px;z-index:3;pointer-events:none;max-width:calc(100% - 26px);text-shadow:0 1px 6px #051320}
 #map-key-title{color:#d9ccaf;font-weight:560;font-size:12px;letter-spacing:.13em}
 #map-key-text{color:#a6b9c3;font-size:11px;line-height:1.45;letter-spacing:.04em}
 .discipline-shape{border:1px solid #dcc599;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0b1824;background:#c6b18a}
+.edge-key.orbit i{border-color:#6994ab}
 .edge-key.editorial i{border-top-style:dotted;border-color:#c7b390}
 @media(max-width:700px){
   #labels .node-tag{padding:2px 3px}
   #labels .tag-discipline .tag-title{font-size:13px;letter-spacing:.025em}
   #labels .tag-section .tag-title{font-size:12px}
-  .hub-name{font-size:15px}
+  #labels .tag-discipline,#labels .tag-section{padding:3px 5px;border-radius:6px}
+  .hub-name{font-size:18px}
   .tag-title,#labels .tag-orbit .tag-title{font-size:12px}
   #labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
   .tag-line{font-size:10px}
@@ -395,7 +413,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
-    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">从中心向外读</strong><span id="map-key-text">学科 › 技术分支 › 研究方向 › 教授与成果</span></div>
+    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">研究星盘</strong><span id="map-key-text">点选内圈学科，沿轨道查看研究方向</span></div>
   </div>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
@@ -419,7 +437,7 @@ button:not(:disabled):active{filter:brightness(1.15)}
     <button id="export" class="tool" aria-label="导出图片" title="导出当前视图为高清 PNG" data-short="导出"><span data-icon="download"></span><span>导出图片</span></button>
   </div>
 </footer>
-<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>金色菱形标出材料明确的学生团队项目</p><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
+<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>外围金色星球代表材料明确的学生团队项目</p><div class="edge-key orbit"><i></i>同一轨道上的星体属于同一类条目</div><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
 <div id="modal-shade" class="shade" hidden></div>
 <section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索研究问题、教授或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-kinds" aria-label="筛选搜索类型"></div><div id="search-meta" class="small-label" aria-live="polite"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
@@ -784,6 +802,7 @@ window.ATLAS_TAXONOMY = {
       id: "disc-perception",
       title: "视觉、交互与机器人",
       shortTitle: "视觉与交互",
+      wideLabel: "视觉·交互·机器人",
       english: "Vision, Interaction and Robotics",
       color: "#89CDCD",
       description: "从图像和信号中感知环境，呈现场景，研究人与系统的交互，以及机器人的自主行动。",
@@ -1511,7 +1530,7 @@ window.ATLAS_TAXONOMY = {
 (function(){
   'use strict';
   const FAR=250, TAU=2*Math.PI, TILE=128, COLS=8, EXTENT=3.2;
-  const NODE_TONES={person:'#82b8e9',application:'#56cabd',project:'#b4a5e7'};
+  const NODE_TONES={person:'#80b9ee',application:'#9cd9c9',project:'#65d2cb'};
   const BASE_CAMERA={yaw:0,pitch:1.10,zoom:1,panX:0,panY:0};
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const tint=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);
@@ -1538,19 +1557,19 @@ window.ATLAS_TAXONOMY = {
   function makeSky(doc){
     const width=1536,height=1024, canvas=brushSurface(doc,width,height);
     const c=canvas.getContext('2d'), rng=seeded(8391553);
-    c.fillStyle='#051220';c.fillRect(0,0,width,height);
+    c.fillStyle='#031322';c.fillRect(0,0,width,height);
     function cloud(x,y,rx,ry,angle,color,alpha){
       c.save();c.translate(x*width,y*height);c.rotate(angle);c.scale(rx*width,ry*height);
       const gradient=c.createRadialGradient(0,0,0,0,0,1);
       gradient.addColorStop(0,css(color,alpha));gradient.addColorStop(.48,css(color,alpha*.46));gradient.addColorStop(1,css(color,0));
       c.fillStyle=gradient;c.fillRect(-1,-1,2,2);c.restore();
     }
-    cloud(.56,.49,.57,.50,-.20,[20,56,76],.34);
-    cloud(.51,.49,.34,.32,-.15,[23,72,89],.23);
+    cloud(.54,.49,.59,.54,-.20,[19,57,79],.46);
+    cloud(.53,.48,.38,.30,-.21,[23,71,91],.31);
     cloud(.51,.51,.22,.21,.16,[24,61,78],.17);
     cloud(.43,.52,.46,.22,-.41,[24,58,81],.24);
     cloud(.30,.61,.24,.12,-.5,[47,58,88],.14);
-    cloud(.73,.33,.31,.16,-.35,[26,70,78],.17);
+    cloud(.72,.34,.34,.15,-.35,[27,72,92],.24);
     for(let i=0;i<24;i++){
       const x=.05+rng()*.9;
       cloud(x,.79-.58*x+(rng()-.5)*.22,.045+rng()*.15,.015+rng()*.08,-.4,
@@ -1582,69 +1601,58 @@ window.ATLAS_TAXONOMY = {
     if(fill){ctx.fillStyle=fill;ctx.fill();}
     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
   }
-  function facet(ctx,points,fill){
-    ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
-    for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
-    ctx.closePath();ctx.fill();
+  function tiltedRing(c,r,tone,alpha,front=false){
+    c.beginPath();c.ellipse(0,0,r*1.52,r*.49,-.46,front?0:Math.PI,front?Math.PI:TAU);
+    c.lineWidth=1.65;c.strokeStyle=css(tone,alpha);c.stroke();
   }
-  // Procedural glyphs have a lit spherical surface or a four-facet crystal.
-  // Each billboard has a world position and world radius. The same optical
-  // image is used by both paths, including supersampled print export.
+  const BODY_RADIUS={hub:.9,discipline:.88,section:.74,domain:.87,direction:.86,person:.85,project:.92,student:.95,application:.58};
+  // A texture contains the halo, the lit hemisphere and the marker's thin limb.
+  // GPU rendering also evaluates the sphere normal per fragment; the bitmap
+  // carries the same material when a WebGL context is unavailable.
   function glyph(c,kind,tone,active,x,y){
-    const r=TILE/(2*EXTENT), dark=tint(tone,[8,24,40],.70);
-    const light=tint(tone,pale,kind==='person'||kind==='application' ? .24 : kind==='project' ? .34 : .66);
+    const r=TILE/(2*EXTENT);
     c.save();c.translate(x+TILE/2,y+TILE/2);
     if(kind==='dust'){
-      const dust=c.createRadialGradient(0,0,0,0,0,r*1.65);
-      dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
-      circle(c,0,0,r*1.65,dust);c.restore();return;
+      const haze=c.createRadialGradient(0,0,0,0,0,r*1.65);
+      haze.addColorStop(0,css(tone,.95));haze.addColorStop(.37,css(tone,.69));haze.addColorStop(1,css(tone,0));
+      circle(c,0,0,r*1.65,haze);c.restore();return;
     }
-    if(kind==='section'){
-      circle(c,0,0,r*.87,'#102333',css(tone,.97),2.6);
-      circle(c,0,0,r*.29,css(light));c.restore();return;
-    }
-    if(kind==='discipline'){
-      const core=c.createRadialGradient(-r*.21,-r*.28,0,0,0,r*.78);
-      core.addColorStop(0,css(tint(tone,pale,.82)));core.addColorStop(.40,css(tone));core.addColorStop(1,css(dark));
-      circle(c,0,0,r*.77,core,css(light),1.5);
-      circle(c,0,0,r*1.11,null,css(tone,active ? .90 : .68),1.5);
-      c.restore();return;
-    }
-    if(kind==='hub'){
-      circle(c,0,0,r*.76,'#d9bd80','rgba(255,231,180,.91)',1.8);
-      circle(c,0,0,r*1.21,null,'rgba(227,203,147,.58)',1.45);
-      c.restore();return;
-    }
-    let g=c.createRadialGradient(0,0,0,0,0,r*EXTENT);
-    g.addColorStop(0,css(tone,.54));g.addColorStop(.18,css(tone,.33));g.addColorStop(.36,css(tone,active ? 0.19:.13));g.addColorStop(.66,css(tone,.045));g.addColorStop(1,css(tone,0));
-    circle(c,0,0,r*EXTENT,g);
-    if(kind==='application'){
-      c.beginPath();c.moveTo(0,-r);c.lineTo(r,0);c.lineTo(0,r);c.lineTo(-r,0);c.closePath();
-      c.fillStyle=css(tint(tone,[8,29,40],.68));c.fill();
-      c.strokeStyle=css(tone,.98);c.lineWidth=r*.32;c.stroke();
-      circle(c,0,0,r*.27,css(light,.93));
-    }else if(kind==='project'){
-      facet(c,[[0,-r],[r,0],[0,r],[-r,0]],css(tone));
-      facet(c,[[0,-r],[-r,0],[-r*.13,-r*.12]],css(light));
-      facet(c,[[0,-r],[r,0],[-r*.13,-r*.12]],css(tint(tone,pale,.24)));
-      facet(c,[[-r*.13,-r*.12],[r,0],[0,r]],css(tint(tone,dark,.44)));
-      facet(c,[[-r,0],[0,r],[-r*.13,-r*.12]],css(tint(tone,dark,.65)));
-      c.strokeStyle=css(light,.92);c.lineWidth=1.6;c.beginPath();c.moveTo(-r*.86,-r*.10);c.lineTo(0,-r);c.lineTo(r*.8,-r*.19);c.stroke();
-    }else{
-      const body=kind==='domain'?r*.73:kind==='direction'?r*.74:r*.86;
-      const surface=c.createRadialGradient(-body*.32,-body*.38,.4,body*.05,body*.09,body*1.05);
-      surface.addColorStop(0,css(tint(light,pale,kind==='person' ? .22 : .68)));surface.addColorStop(.28,css(light));surface.addColorStop(.61,css(tone));
-      surface.addColorStop(.91,css(tint(tone,dark,.72)));surface.addColorStop(1,css(tint(tone,dark,.38)));
-      circle(c,0,0,body,surface,css(light,.43),1.0);
-      if(kind==='domain'){
-        circle(c,0,0,r*.96,null,css(tone,.8),1.4);
-        for(let i=0;i<3;i++)circle(c,0,0,r*1.20,null,css(light,active ? 0.8:.55),1.6,i*TAU/3+.20,i*TAU/3+1.35);
-        for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.strokeStyle=css(light,.65);c.lineWidth=1.4;c.beginPath();c.moveTo(r*1.28,0);c.lineTo(r*1.46,0);c.stroke();}
-      }else if(kind==='direction'){
-        circle(c,0,0,r*1.06,null,css(tone,.85),1.8);
+    const sun=kind==='hub',satellite=kind==='application'||kind==='student';
+    const body=r*(BODY_RADIUS[kind]||.85);
+    const light=tint(tone,pale,.52),dark=tint(tone,[4,17,32],.76);
+    const corona=c.createRadialGradient(0,0,body*.76,0,0,r*(sun?3.15:2.55));
+    corona.addColorStop(0,sun?'rgba(255,195,73,.52)':css(tone,active ? .34 : .26));
+    corona.addColorStop(.22,sun?'rgba(239,173,54,.25)':css(tone,active ? .19 : .10));
+    corona.addColorStop(.52,sun?'rgba(226,155,44,.095)':css(tone,.036));
+    corona.addColorStop(1,css(tone,0));
+    circle(c,0,0,r*(sun?3.15:2.55),corona);
+    if(satellite)tiltedRing(c,r,light,.49);
+    const surface=c.createRadialGradient(-body*.34,-body*.34,body*.025,body*.04,body*.06,body*1.11);
+    surface.addColorStop(0,sun?'#fff2ba':css(tint(tone,pale,.81)));
+    surface.addColorStop(.24,sun?'#ffe29a':css(tint(tone,pale,.39)));
+    surface.addColorStop(.49,sun?'#f2bf69':css(tone));
+    surface.addColorStop(.77,sun?'#c78b39':css(tint(tone,dark,.42)));
+    surface.addColorStop(.94,sun?'#9a642c':css(dark));
+    surface.addColorStop(1,sun?'#d6a254':css(tint(dark,tone,.24)));
+    circle(c,0,0,body,surface,sun?'rgba(255,221,151,.85)':css(light,.59),sun?1.05:.85);
+    if(sun){
+      // Fine, deterministic photospheric texture, clipped to the solar disc.
+      const rand=seeded(188026);
+      c.save();c.beginPath();c.arc(0,0,body*.98,0,TAU);c.clip();
+      for(let i=0;i<110;i++){
+        const a=rand()*TAU,rho=body*Math.sqrt(rand());
+        circle(c,Math.cos(a)*rho,Math.sin(a)*rho,rand()*.72+.15,i%4?'rgba(255,239,179,.22)':'rgba(144,91,32,.17)');
       }
+      c.restore();
+      circle(c,0,0,body*1.13,null,'rgba(254,219,145,.63)',.93);
+      circle(c,0,0,body*1.40,null,'rgba(234,192,107,.24)',.93,-1.35,3.55);
+    }else if(kind==='discipline'||kind==='domain'){
+      circle(c,0,0,r*1.18,null,css(tone,active ? .88 : .67),1.45);
+    }else if(kind==='section'){
+      circle(c,0,0,r*1.02,null,css(tone,.52),1.2);
     }
-    if(active)circle(c,0,0,r*(kind==='domain'?1.60:1.46),null,css(light,.64),1.4);
+    if(satellite)tiltedRing(c,r,light,kind==='student' ? .94 : .79,true);
+    if(active&&!sun)circle(c,0,0,r*(satellite?1.78:1.43),null,css(light,.49),1.15);
     c.restore();
   }
   class GlyphAtlas{
@@ -1665,21 +1673,44 @@ window.ATLAS_TAXONOMY = {
     attribute vec2 aPixels;
     attribute vec2 aUV;
     attribute float aAlpha;
+    attribute float aBodyRadius;
     uniform mat4 uView;
     uniform vec2 uScreen;
     varying vec2 vUV;
     varying float vAlpha;
+    varying float vBodyRadius;
     void main() {
       vec4 p=uView*vec4(aWorld,1.0);
       p.xy+=vec2(2.0,-2.0)*aPixels/uScreen*p.w;
-      gl_Position=p; vUV=aUV; vAlpha=aAlpha;
+      gl_Position=p; vUV=aUV; vAlpha=aAlpha; vBodyRadius=aBodyRadius;
     }`;
   const SPRITE_FS=`
     precision mediump float;
     uniform sampler2D uImage;
+    uniform mat3 uWorldBasis;
     varying vec2 vUV;
     varying float vAlpha;
-    void main() { vec4 c=texture2D(uImage,vUV); gl_FragColor=vec4(c.rgb,c.a*vAlpha); }`;
+    varying float vBodyRadius;
+    void main() {
+      vec4 c=texture2D(uImage,vUV);
+      if(abs(vBodyRadius)>.01){
+        // The projected unit disc intersects the visible hemisphere at +Z.
+        // Transform its normals back into world space so surface texture and
+        // directional lighting respond to the real camera, including export.
+        vec2 disc=(fract(vUV*${COLS}.0)-.5)*${(EXTENT*2).toFixed(1)}/abs(vBodyRadius);
+        disc.y=-disc.y;
+        float rr=dot(disc,disc);
+        if(rr<1.0){
+          vec3 normal=uWorldBasis*vec3(disc,sqrt(1.0-rr));
+          float lit=max(0.0,dot(normal,normalize(vec3(-.47,.86,-.18))));
+          float grain=sin(31.0*normal.x+7.0*normal.y)*sin(25.0*normal.y-11.0*normal.z);
+          float rim=pow(rr,4.0);
+          c.rgb*=.88+.20*lit+(vBodyRadius<0.0 ? .04 : .012)*grain;
+          c.rgb+=.023*rim*c.rgb;
+        }
+      }
+      gl_FragColor=vec4(c.rgb,c.a*vAlpha);
+    }`;
   const LINK_VS=`
     attribute vec3 aWorld;
     attribute vec2 aPixels;
@@ -1761,7 +1792,7 @@ window.ATLAS_TAXONOMY = {
     }
     setupGL(){
       const gl=this.gl;
-      this.sprites=program(gl,SPRITE_VS,SPRITE_FS,['aWorld','aPixels','aUV','aAlpha'],['uView','uScreen','uImage']);
+      this.sprites=program(gl,SPRITE_VS,SPRITE_FS,['aWorld','aPixels','aUV','aAlpha','aBodyRadius'],['uView','uScreen','uImage','uWorldBasis']);
       this.ink=program(gl,LINK_VS,LINK_FS,['aWorld','aPixels','aColor','aSide'],['uView','uScreen']);
       this.buffer=gl.createBuffer();this.textures.clear();gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -1807,11 +1838,14 @@ window.ATLAS_TAXONOMY = {
         const p=this.project(n.x,n.y,n.z);if(p.depth>=FAR*.9)continue;
         const hover=scene.hoverId===n.id;
         const r=this.scale*n.size*(hover?1.26:1)/(1-p.depth/FAR);
-        const color=n.color||NODE_TONES[n.kind]||'#9dc4ee';
-        const tone=hover?tint(parseColor(color),pale,.29):color;
-        const opacity=hover?1:(n.opacity??1)*(n.muted ? .34:1)*clamp(.95+p.depth/450,.70,1);
-        const sprite=this.atlas.get(n.kind,tone,Boolean(n.active||hover));
-        const obj={...n,p,r,opacity,sprite};seen.set(obj.id,obj);this.bodies.push(obj);
+        const student=n.kind==='project'&&n.studentProject;
+        const material=student?'student':n.kind;
+        const color=student?'#edc277':NODE_TONES[n.kind]||n.color||'#9dc4ee';
+        const tone=hover?tint(parseColor(color),pale,.24):color;
+        const opacity=hover?1:(n.opacity??1)*(n.muted ? .49 : 1)*clamp(.97+p.depth/500,.74,1);
+        const sprite=this.atlas.get(material,tone,Boolean(n.active||hover));
+        const obj={...n,p,r,opacity,sprite,material};
+        seen.set(obj.id,obj);this.bodies.push(obj);
       }
       this.hub=null;
       if(scene.orbitalGuide)this.orbitalFrame(scene.orbitalGuide,seen);
@@ -1839,9 +1873,24 @@ window.ATLAS_TAXONOMY = {
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.0095,3.4,6.2)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#dfc28a',false)};
+      const r=clamp(Math.min(v.width,v.height)/unit*.025,9,19)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#efbc65',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
+      const orbitTones=['#91a9bc','#879fc0','#79a5be','#83b8bb'];
+      for(const [i,points] of (guide.rings||[]).entries()){
+        this.track(points,orbitTones[i]||orbitTones[0],.92,i===0 ? .57 : .48,guide.focus);
+      }
+      this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
+      this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
+      if(guide.haloRing?.length){
+        this.track(guide.haloRing,'#5897aa',6.5,.035,guide.focus);
+        this.track(guide.haloRing,'#6fa8b5',3,.075,guide.focus);
+        this.track(guide.haloRing,'#88b7c0',.98,.15,guide.focus);
+      }
+      for(const s of guide.satellites||[]){
+        if(s.from&&s.to)this.strokes.push({points:[s.from,s.to],color:parseColor(s.color||'#e1bd80'),width:1,
+          alpha:s.active ? .72 : s.muted ? .18 : .41,dashed:true,dashPattern:[1.1,3.3]});
+      }
       // Classification is navigation, not research evidence. Short dashes and field colours
       // distinguish its outward branches in both real-time renderers and high-res export.
       for(const relation of guide.classification||[]){
@@ -1859,9 +1908,23 @@ window.ATLAS_TAXONOMY = {
         }
         const points=[];
         for(let i=0;i<=10;i++){const t=i/10;points.push(between(between(a,ctrl,t),between(ctrl,b,t),t));}
-        const alpha=active ? .89 : relation.muted ? .15 : fromHub ? .61 : .56;
-        this.strokes.push({points,color:parseColor(relation.color),width:active?1.55:1.09,
+        const alpha=active ? .77 : relation.muted ? .12 : fromHub ? .24 : .26;
+        this.strokes.push({points,color:parseColor(relation.color),width:active?1.45:.86,
           alpha,dashed:true,dashPattern:[2.0,3.1],classification:true});
+      }
+    }
+    track(points,color,width,opacity,focused){
+      if(!Array.isArray(points)||points.length<3)return;
+      // Each strip is made from the actual 3D orbit. The front arc catches
+      // slightly more light than the far arc as the observer changes angle.
+      const depths=points.map(p=>dot(p.x,p.y,p.z,this.eye));
+      const lo=Math.min(...depths),span=Math.max(...depths)-lo;
+      const tone=parseColor(color),count=points.length,stride=Math.max(1,Math.ceil(count/16));
+      for(let i=0;i<count;i+=stride){
+        const end=Math.min(i+stride,count),part=points.slice(i,end);
+        part.push(points[end%count]);
+        const front=span>.01?(depths[(i+((end-i)>>1))%count]-lo)/span:.55;
+        this.strokes.push({points:part,color:tone,width,alpha:opacity*(.56+front*.44)*(focused ? .82 : 1)});
       }
     }
     skyCrop(){
@@ -1935,6 +1998,7 @@ window.ATLAS_TAXONOMY = {
       if(!vertices.length)return;
       const gl=this.gl;gl.useProgram(g.program);gl.uniformMatrix4fv(g.uView,false,this.matrix);gl.uniform2f(g.uScreen,this.cssWidth,this.cssHeight);
       if(g.uImage!=null)gl.uniform1i(g.uImage,0);
+      if(g.uWorldBasis!=null)gl.uniformMatrix3fv(g.uWorldBasis,false,new Float32Array([...this.right,...this.up,...this.eye]));
       gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);
       const stride=format.reduce((sum,item)=>sum+item[1],0);
       let offset=0;
@@ -1945,10 +2009,10 @@ window.ATLAS_TAXONOMY = {
     gpu(){
       const gl=this.gl, w=this.cssWidth,h=this.cssHeight;
       gl.viewport(0,0,this.surface.width,this.surface.height);gl.clearColor(.024,.05,.10,1);gl.clear(gl.COLOR_BUFFER_BIT);
-      const spriteFormat=[['aWorld',3],['aPixels',2],['aUV',2],['aAlpha',1]];
-      const quad=(arr,x,y,z,xl,yt,xr,yb,u0,v0,u1,v1,alpha)=>{
-        arr.push(x,y,z,xl,yt,u0,v0,alpha, x,y,z,xl,yb,u0,v1,alpha, x,y,z,xr,yb,u1,v1,alpha,
-                 x,y,z,xl,yt,u0,v0,alpha, x,y,z,xr,yb,u1,v1,alpha, x,y,z,xr,yt,u1,v0,alpha);
+      const spriteFormat=[['aWorld',3],['aPixels',2],['aUV',2],['aAlpha',1],['aBodyRadius',1]];
+      const quad=(arr,x,y,z,xl,yt,xr,yb,u0,v0,u1,v1,alpha,body=0)=>{
+        arr.push(x,y,z,xl,yt,u0,v0,alpha,body, x,y,z,xl,yb,u0,v1,alpha,body, x,y,z,xr,yb,u1,v1,alpha,body,
+                 x,y,z,xl,yt,u0,v0,alpha,body, x,y,z,xr,yb,u1,v1,alpha,body, x,y,z,xr,yt,u1,v0,alpha,body);
       };
       gl.activeTexture(gl.TEXTURE0);
       const crop=this.skyCrop(),sky=this.sky.canvas,bg=[];
@@ -1977,7 +2041,8 @@ window.ATLAS_TAXONOMY = {
       for(const n of this.bodies){
         const t=n.sprite,s=n.r*EXTENT;
         if(page!==t.page){flush();page=t.page;}
-        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity);
+        const radius=BODY_RADIUS[n.material]||.85;
+        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity,n.kind==='hub'?-radius:radius);
       }
       flush();
     }
@@ -1996,7 +2061,7 @@ window.ATLAS_TAXONOMY = {
       for(const n of this.bodies){
         if(n.opacity<.08||n.r<.36)continue;
         const dx=Math.abs(n.p.x-x),dy=Math.abs(n.p.y-y);
-        const d=n.kind==='project'?dx+dy:Math.hypot(dx,dy),radius=n.r*(n.kind==='domain'||n.kind==='hub'?1.28:1.03);
+        const d=Math.hypot(dx,dy),radius=n.r*(n.material==='student'||n.kind==='application'?1.44:n.kind==='discipline'?1.18:1.03);
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}
@@ -2266,33 +2331,71 @@ window.ATLAS_TAXONOMY = {
     ctx.restore();
   }
 
+  // These marks describe the scene's own glyphs; the map itself is drawn by engine.capture.
   const glyphs=[
-    ["discipline","内圈学科","#afcbbc"],["section","技术分支","#afcbbc"],["direction","原站方向","#a7b9db"],
-    ["person","教授","#82b8e9"],["project","项目 / 成果","#b4a5e7"],["student","学生团队项目","#f2c77c"],["application","应用场景","#56cabd"]
+    ["hub","HKUST-CSE 主星","#ebbc66"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
+    ["direction","研究方向","#bbb0df"],["person","教授","#82b8e9"],["project","课题与成果","#65d2cb"],
+    ["student","学生团队项目","#f2c77c"],["application","应用场景","#9ddbd7"]
   ];
   const relations=[
-    ["navigation","学科分类导航","#b3c5dc"],["documented","材料记载的直接关系","#b5c4ce"],
-    ["role","人员与成果关系","#d3c3b2"],["applicationLink","成果的应用场景","#56cabd"],["cross","交叉方向归类","#b6a3d6"]
+    ["orbit","同类条目的轨道","#8596ad"],["navigation","学科与方向的分类","#aebcce"],["documented","材料记载的直接关系","#b5c4ce"],
+    ["role","人员与成果关系","#d3c3b2"],["applicationLink","成果涉及的应用","#70c8be"],["cross","交叉方向归类","#b6a3d6"]
   ];
 
   function paintMark(ctx,item,x,y){
     const [type,,color]=item;
-    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.45;
-    ctx.beginPath();
+    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.1;
     if(relations.includes(item)){
       if(type==="navigation")ctx.setLineDash([1.6,3]);
       if(type==="cross")ctx.setLineDash([5,3.5]);
-      ctx.moveTo(x,y);ctx.lineTo(x+20,y);ctx.stroke();
-    }else if(["project","application","student"].includes(type)){
-      ctx.moveTo(x+5,y-4.4);ctx.lineTo(x+9.4,y);ctx.lineTo(x+5,y+4.4);ctx.lineTo(x+.6,y);ctx.closePath();
-      if(type==="application")ctx.stroke();else ctx.fill();
+      ctx.beginPath();ctx.moveTo(x,y);
+      if(type==="orbit")ctx.quadraticCurveTo(x+10,y-6,x+20,y);
+      else ctx.lineTo(x+20,y);
+      ctx.stroke();
     }else{
-      const r=type==="discipline"?5:type==="section"?3.4:type==="person"?2.7:3.7;
-      ctx.arc(x+5,y,r,0,2*Math.PI);
-      if(type==="discipline"||type==="section")ctx.stroke();else ctx.fill();
-      if(type==="discipline"){ctx.beginPath();ctx.arc(x+5,y,2.5,0,2*Math.PI);ctx.fill();}
+      const cx=x+7;
+      const radius={hub:4.5,discipline:4.6,section:2.6,direction:3.4,person:2.8,project:3.2,student:4.2,application:2.2}[type];
+      if(type==="hub"){
+        const halo=ctx.createRadialGradient(cx,y,2,cx,y,9);
+        halo.addColorStop(0,"#ebbc667a");halo.addColorStop(1,"rgba(235,188,102,0)");
+        ctx.fillStyle=halo;ctx.fillRect(cx-9,y-9,18,18);
+      }
+      const surface=ctx.createRadialGradient(cx-radius*.35,y-radius*.4,0,cx,y,radius*1.12);
+      surface.addColorStop(0,type==="hub"?"#fff4bb":"#e7f0ed");surface.addColorStop(.55,color);
+      surface.addColorStop(1,type==="hub"?"#a37841":"#43586b");
+      ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
+      if(type==="discipline"||type==="section"||type==="hub"){
+        ctx.lineWidth=type==="section"?.7:.9;
+        ctx.beginPath();ctx.arc(cx,y,radius+1.8,0,2*Math.PI);ctx.stroke();
+      }
+      if(type==="student"||type==="application"){
+        ctx.lineWidth=type==="student"?1.05:.7;
+        ctx.beginPath();ctx.ellipse(cx,y,radius*1.65,radius*.71,-.44,0,2*Math.PI);ctx.stroke();
+      }
     }
     ctx.restore();
+  }
+
+  function liveText(selector){
+    return (document.querySelector(selector)?.textContent||"").replace(/\s+/gu," ").trim();
+  }
+  function viewLabel(options){
+    const trail=[...document.querySelectorAll("#crumbs button")].map(b=>b.textContent.trim()).filter(Boolean);
+    const path=trail.join(" › ")||label(options.path)||"星图全景";
+    const view=document.querySelector("#browse-root [aria-selected=true]")?.textContent.trim();
+    const variant=document.querySelector("#all")?.getAttribute("aria-pressed")==="true"?"完整网络":
+      view && view!=="学科"?view+"视图":"";
+    const angle=document.querySelector("#top")?.getAttribute("aria-pressed")==="true"?"俯视":"";
+    return ["当前视野",path,variant,angle].filter(Boolean).join("  ·  ");
+  }
+
+  function visibleFacets(){
+    const active=document.querySelector("#browse-root [aria-selected=true]")?.dataset.mode;
+    if(active!=="people" && active!=="projects")return "";
+    const picked=[...document.querySelectorAll("#browse-root select")].filter(s=>s.value).map(s=>s.selectedOptions[0]?.textContent);
+    const section=liveText("#browse-root .browse-scope");if(section)picked.push(section);
+    const query=document.getElementById("browse-query")?.value.trim();if(query)picked.unshift("“"+query+"”");
+    return picked.length?["当前筛选",...picked,liveText("#browse-count")].filter(Boolean).join(" · "):"";
   }
 
   function citations(record) {
@@ -2310,6 +2413,25 @@ window.ATLAS_TAXONOMY = {
     }
     const bio=window.ATLAS_TAXONOMY?.facultyTopics?.[record?.id];
     if(bio?.url&&!result.some(s=>s.url===bio.url))result.push({name:"研究脉络 · 教师研究条目",url:bio.url});
+    // Some evidence belongs to a particular role or direction rather than the record itself.
+    // Include the sources already mounted in the live inspector, including closed disclosures.
+    const panel=document.getElementById("detail");
+    if(record && panel && !panel.hidden){
+      for(const line of panel.querySelectorAll(".source-item")){
+        const a=line.querySelector("a[href]"),url=a?.href||"";
+        const name=(line.textContent||"").replace(/\s*↗\s*$/u,"").trim();
+        if(!name || result.some(source=>url?source.url===url:(!source.url && source.name.includes(name))))continue;
+        result.push({name,url});
+      }
+    }
+    const original=document.getElementById("direction-source");
+    if(original && !original.hidden && original.href && !result.some(source=>source.url===original.href)){
+      result.push({name:original.getAttribute("aria-label")||"原始研究方向索引",url:original.href});
+    }
+    const catalog=window.ATLAS_TAXONOMY?.source;
+    if((!record || !result.length) && catalog?.url && !result.some(source=>source.url===catalog.url)){
+      result.push({name:"原站目录 · "+catalog.title+(catalog.checkedAt?" / 核对 "+catalog.checkedAt:""),url:catalog.url});
+    }
     return result;
   }
 
@@ -2318,10 +2440,10 @@ window.ATLAS_TAXONOMY = {
   function paperBlock(ctx,w,header,options) {
     const margin=w<510?16:24,width=Math.max(40,w-2*margin),runs=[];
     let y=header?15:14;
-    function paragraph(text,size,color,weight=400,leading=size*1.5) {
-      font(ctx,size,weight);
+    function paragraph(text,size,color,weight=400,leading=size*1.5,family=fontStack) {
+      font(ctx,size,weight,family);
       for(const row of wrapText(ctx,text,width)){
-        runs.push({text:row,x:margin,y:y+size*.62,size,weight,color});y+=leading;
+        runs.push({text:row,x:margin,y:y+size*.62,size,weight,color,family});y+=leading;
       }
     }
     function keyRows(items){
@@ -2329,7 +2451,7 @@ window.ATLAS_TAXONOMY = {
       const size=w<510?11.5:12,step=22;
       font(ctx,size,450);
       for(const item of items){
-        const marker=relations.includes(item)?27:16;
+        const marker=relations.includes(item)?27:21;
         const span=marker+ctx.measureText(item[1]).width;
         if(x>margin && x+span>w-margin){x=margin;y+=step;}
         runs.push({item,x,y:y+step/2});
@@ -2339,28 +2461,27 @@ window.ATLAS_TAXONOMY = {
       y+=step;
     }
     if(header){
-      paragraph(label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",w<510?19:24,"#f1f4f6",650);
-      paragraph(countLabel(options.counts),w<510?11.5:12,"#a6b9ca");
-      y+=4;
-      paragraph(label(options.path)||"全景总览",w<510?12:13,"#e0cdab",550);
+      const heading=document.querySelector(".mast h1");
+      paragraph(liveText(".mast-kicker")||"HKUST RESEARCH ATLAS",w<510?9.5:10,"#afc3cc",560,17,
+        'ui-monospace,"SFMono-Regular",Consolas,monospace');
+      paragraph(liveText(".mast h1")||label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",
+        w<510?21:30,"#f1eee5",600,w<510?30:42,heading?getComputedStyle(heading).fontFamily:fontStack);
+      paragraph(liveText("#scope-stats")||countLabel(options.counts),w<510?11.5:12.5,"#b3c2ce");
+      y+=3;
+      paragraph(viewLabel(options),w<510?12:13,"#e4ccaa",520);
+      paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
     }else{
-      const count=window.AtlasIndex?.groups?.length||8;
-      paragraph("HKUST → 内圈 "+count+" 个学科 → 技术分支 → 原站研究方向",w<510?13:15,"#e1eaf0",600);
-      paragraph("每个方向并列展示教授和成果，应用场景随有依据的成果展开。",12,"#b6c8d4");
+      paragraph("星图图例",w<510?15:17,"#e3d5b9",600);
+      paragraph("由金色主星向外，依次读取学科、研究方向、教授与成果轨道。位置表示分组，连线的含义见下图例。",
+        w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);
       if(sources.length){
-        y+=12;paragraph("资料来源 · "+label(options.detail),13,"#e3c899",600);
+        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#e3c899",600);
         for(const [i,src] of sources.entries()){
           paragraph((i+1)+". "+src.name,12,"#d7e0e8",500);
           if(src.url)paragraph(src.url,11,"#a1bbca",400,15);
           y+=3;
-        }
-      }else{
-        const source=window.ATLAS_TAXONOMY?.source;
-        if(source?.url){
-          y+=8;paragraph("原站目录 · "+source.title+(source.checkedAt?"  /  核对 "+source.checkedAt:""),11.5,"#b3c5ce",500);
-          paragraph(source.url,11,"#98b4c3",400,15);
         }
       }
     }
@@ -2371,7 +2492,7 @@ window.ATLAS_TAXONOMY = {
     ctx.save();ctx.translate(0,top);
     for(const run of block.runs){
       if(run.item){paintMark(ctx,run.item,run.x,run.y);continue;}
-      font(ctx,run.size,run.weight);ctx.fillStyle=run.color;ctx.fillText(run.text,run.x,run.y);
+      font(ctx,run.size,run.weight,run.family || fontStack);ctx.fillStyle=run.color;ctx.fillText(run.text,run.x,run.y);
     }
     ctx.restore();
   }
@@ -2495,22 +2616,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   const directions=[...groups.flatMap(g=>g.directionIds.map(id=>nodes.get(id))),...originals.filter(d=>!grouped.has(d.id))];
   const sectors = new Map(directions.map((d,i)=>[d.id,i]));
-  // Equal space for the innermost discipline labels, with additional room for larger branches.
-  const fieldAllowance=groups.length ? directions.length/groups.length*1.8 : 0;
-  const unit=TAU/Math.max(1,directions.length+fieldAllowance*groups.length);
-  let cursor=groups.length?-(groups[0].directionIds.length+fieldAllowance)*unit/2:-unit/2;
+  const track={discipline:.35,section:.435,direction:.52,person:.73,application:.835,project:.94,student:1.06,halo:1.025};
+  const arcDistance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
   const cells=new Map();
-  for(const group of groups){
-    const width=(group.directionIds.length+fieldAllowance)*unit/group.directionIds.length;
-    group.start=cursor;
+  // Each role owns a circular track. Within a track, retain the original order inside
+  // each discipline, while distributing records over the entire circumference.
+  const directionStep=TAU/Math.max(1,directions.length);
+  let index=0;
+  const origin=groups.length ? -(groups[0].directionIds.length-1)*directionStep/2 : 0;
+  for(const [i,group] of groups.entries()){
+    group.angle=TAU*i/groups.length;
     for(const section of group.sections){
-      section.start=cursor;
-      for(const id of section.directionIds){cells.set(id,{angle:cursor+width/2,width,group,section});cursor+=width;}
-      section.end=cursor;
+      const first=index;
+      for(const id of section.directionIds){cells.set(id,{angle:origin+index*directionStep,group,section});index++;}
+      section.angle=origin+(first+(index-first-1)/2)*directionStep;
     }
-    group.end=cursor;
   }
-  for(const d of directions)if(!cells.has(d.id)){cells.set(d.id,{angle:cursor+unit/2,width:unit});cursor+=unit;}
+  for(const d of directions)if(!cells.has(d.id))cells.set(d.id,{angle:origin+index++*directionStep});
   const branches = new Map(directions.map(d => [d.id,{direction:[d],person:[],application:[],project:[]}]));
 
   function sectorOf(n) {
@@ -2523,6 +2645,39 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   for(const n of records){
     if(['person','application','project'].includes(n.kind))branches.get(sectorOf(n))?.[n.kind].push(n);
+  }
+  const slots={};
+  for(const kind of ['person','project']){
+    const ordered=directions.flatMap(d=>branches.get(d.id)[kind]);
+    const step=TAU/Math.max(1,ordered.length);
+    // Choose the phase closest to the records' source directions. The slots stay equally spaced.
+    const phase=ordered.reduce((sum,n,i)=>sum+cells.get(sectorOf(n)).angle-i*step,0)/Math.max(1,ordered.length);
+    slots[kind]={ordered,angles:ordered.map((_,i)=>phase+i*step)};
+  }
+  function placedOnTrack(kind,directionId){
+    const {ordered,angles}=slots[kind],result=new Map(ordered.map((n,i)=>[n.id,angles[i]]));
+    if(!directionId||!branches.has(directionId))return result;
+    const local=branches.get(directionId)[kind];
+    if(!local.length)return result;
+    // Exchange only the slots needed for the active names. The disk stays full and round
+    // while distant, unrelated stars keep their coordinates wherever possible.
+    const occupied=new Set(),angle=cells.get(directionId).angle+(kind==='person'?-.15:.14);
+    const span=Math.min(1.68,Math.max(.40,(local.length-1)*(kind==='person' ? .25 : .32)));
+    const plans=local.map((n,i)=>{
+      const aim=angle+(local.length===1?0:i/(local.length-1)-.5)*span;
+      let slot=-1,min=Infinity;
+      angles.forEach((a,j)=>{const d=arcDistance(aim,a);if(!occupied.has(j)&&d<min){slot=j;min=d;}});
+      occupied.add(slot);return {n,slot};
+    });
+    const localIds=new Set(local.map(n=>n.id));
+    const free=ordered.map((n,i)=>localIds.has(n.id)&&!occupied.has(i)?i:-1).filter(i=>i>=0);
+    for(const {n,slot} of plans){
+      result.set(n.id,angles[slot]);
+      const displaced=ordered[slot];if(localIds.has(displaced.id))continue;
+      free.sort((i,j)=>arcDistance(angles[slot],angles[i])-arcDistance(angles[slot],angles[j]));
+      result.set(displaced.id,angles[free.shift()]);
+    }
+    return result;
   }
   const preview = new Set(['06','person-xiaofang-zhou','gem','aero'].filter(id=>nodes.has(id)));
   const desktopExamples=new Set(['tool','rain']);
@@ -2564,7 +2719,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   return function arrange(route,box) {
     const {width:w,height:h,left,top}=box, narrow=w<560, short=h<420;
     const wide=w>=890 && h>=490;
-    const radius=Math.min(w*.45,h*.55*(wide?1.16:1)), vertical=Math.min(h*.435,w*(narrow ? .59 : .45))/radius;
+    const landscape=w/h>=1.25 && w>=650;
+    const radius=landscape?Math.min(w*.364,h*.59):Math.min(w*.445,h*.465);
+    const vertical=landscape ? .79 : .945;
     const cx=left+w*.5,cy=top+h*.5;
     const position=new Map(),tags=[],edges=[];
     const modeKind=route.browseMode==='people'?'person':route.browseMode==='projects'?'project':null;
@@ -2579,7 +2736,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const modeMatches=n=>modeKind===n.kind && (!state.visibleResultIds || state.visibleResultIds.has(n.id));
     const focusIndex=sectors.get(state.directionId);
     const focusCell=cells.get(state.directionId);
-    const focusBranch=branches.get(state.directionId);
     const ringScale=(narrow||short) ? .82 : 1;
     const primarySector=focusIndex ?? directions.findIndex(d=>scope.has(d.id));
     const contextIds=new Set([7,14].map(n=>directions[(primarySector+n)%directions.length]?.id));
@@ -2610,44 +2766,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const t=Math.abs(db-da)>1e-7?(depth-da)/(db-da):0;
       return {x:low.x+(high.x-low.x)*t,y:low.y+(high.y-low.y)*t,z:low.z+(high.z-low.z)*t};
     }
-    function polar(angle,fraction,lift=0) {
-      const sx=Math.sin(angle)*fraction,sy=-Math.cos(angle)*fraction;
-      const depth=(-sy*radius*.345+sx*radius*.065)*100/w+lift;
-      return at(cx+sx*radius,cy+sy*radius*vertical,depth);
+    const center=at(cx,cy,0);
+    // A shared spatial plane gives every orbit the same center and tilt. The tilted
+    // normal and finite camera distance produce actual parallax when the camera rotates.
+    const right=at(cx+radius,cy,radius/w*4),north=at(cx,cy-radius*vertical,radius/w*28);
+    function polar(angle,r){
+      const u=Math.sin(angle)*r,v=Math.cos(angle)*r;
+      return {x:center.x+u*(right.x-center.x)+v*(north.x-center.x),
+        y:center.y+u*(right.y-center.y)+v*(north.y-center.y),
+        z:center.z+u*(right.z-center.z)+v*(north.z-center.z)};
     }
-    const leafPositions=[];
-    function spaceLeaf(angle,fraction){
-      const gap=narrow||short?6.2:8.9,depthStep=gap/radius,angleStep=depthStep/fraction;
-      let choice;
-      for(const scale of [0,1,1.6,2.3,3.1]){
-        for(const [da,dr] of [[0,1],[1,0],[-1,0],[0,-1],[.76,.76],[-.76,.76],[.76,-.76],[-.76,-.76]]){
-          const a=angle+scale*da*angleStep,r=Math.max(.77,Math.min(1.005,fraction+scale*dr*depthStep));
-          const x=Math.sin(a)*r*radius,y=Math.cos(a)*r*radius*vertical;
-          const distance=leafPositions.reduce((nearest,p)=>Math.min(nearest,Math.hypot(p.x-x,p.y-y)),Infinity);
-          if(!choice||distance>choice.distance)choice={angle:a,ratio:r,x,y,distance};
-          if(distance>=gap){leafPositions.push({x,y});return {angle:a,ratio:r};}
-          if(scale===0)break;
-        }
-      }
-      leafPositions.push(choice);return choice;
-    }
-    const orbitalGuide={center:at(cx,cy,0),rings:[],classification:[],focus:focused};
+    const ring=r=>Array.from({length:180},(_,i)=>polar(TAU*i/180,r));
+    const orbitalGuide={center,axes:{east:right,north},rings:[track.discipline,track.direction,track.person,track.project].map(ring),
+      sectionRing:[],applicationRing:[],haloRing:ring(track.halo),satellites:[],classification:[],focus:focused};
+    const anglesById=new Map();
+    const leafAngles={person:placedOnTrack('person',state.directionId),project:placedOnTrack('project',state.directionId)};
     function classify(from,to,color,emphasis=false,muted=false){
       orbitalGuide.classification.push({from,to,color,emphasis,muted});
-    }
-    // A selected branch can borrow the dimmed neighbouring space. Only its leaves move;
-    // all other records retain their original, collision-resolved coordinates.
-    function focusedLeaf(kind,index,count,directionAngle){
-      const people=focusBranch.person.length,works=focusBranch.project.length,total=people+works;
-      const radians=Math.min(1.78,Math.max(.92,.69+total*.102));
-      const seam=people&&works ? .12 : 0;
-      const peopleShare=people&&works ? .18+.64*people/total : people ? 1 : 0;
-      const a=-radians/2,split=a+(radians-seam)*peopleShare;
-      const start=kind==='person'?a:split+seam,end=kind==='person'?split:radians/2;
-      const t=count===1 ? .5 : index/(count-1);
-      const angle=directionAngle+start+(end-start)*t;
-      const ratio=(kind==='person' ? .865 : .906)+.036*Math.sin(t*Math.PI)+.043*(index%2);
-      return {angle,ratio};
     }
     function nameAlignment(kind,angle) {
       const x=Math.sin(angle),y=-Math.cos(angle);
@@ -2661,7 +2796,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         if(picked||n.id===state.directionId)return {style:'orbit',priority:115};
         if(previewItem)return {style:'orbit',priority:98};
         if(scope.has(n.id))return {style:'orbit',priority:direct.has(n.id)?100:84};
-        if(state.all || (!groups.length&&(focused?contextIds:overviewLabels).has(n.id)))return {style:'orbit',priority:focused?30:56};
+        if(state.all || (!modeKind&&!focused&&wide&&overviewLabels.has(n.id)) || (!groups.length&&(focused?contextIds:overviewLabels).has(n.id)))return {style:'orbit',priority:focused?30:56};
         return {style:'lod',priority:27};
       }
       if(picked)return {style:n.kind,priority:125};
@@ -2682,8 +2817,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     function categoryMarker(definition,kind,angle,ratio,color,active,muted,style,priority){
       const n=nodes.get(definition.id);
       if(!n)return;
-      const radiusPx=kind==='discipline' ? (narrow?5.9:8.1) : (narrow?4.5:5.9);
-      position.set(n.id,{id:n.id,kind,parentId:kind==='discipline'?'__hub__':definition.group.id,...polar(angle,ratio,kind==='discipline' ? .6 : 1.2),
+      const radiusPx=kind==='discipline' ? (narrow?5.9:9.2) : (narrow?4.5:5.9);
+      position.set(n.id,{id:n.id,kind,parentId:kind==='discipline'?'__hub__':definition.group.id,orbitAngle:angle,orbitRadius:ratio,...polar(angle,ratio),
         size:(radiusPx+(active?1:0))*100/w,color,active,muted,navigation:true});
       if(style)tags.push({id:n.id,n,style,priority,align:nameAlignment('direction',angle),maxW:narrow?Math.min(w*.36,136):182});
     }
@@ -2692,61 +2827,46 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const limited=modeKind&&!selected&&state.visibleResultIds!=null;
       const marked=chosen||(limited&&matchedFields.has(field.id));
       const muted=(focused||limited)&&!marked;
-      const middle=(field.start+field.end)/2;
-      const inner=(narrow ? .378 : .327)+.022*Math.sin(i*2.4);
-      categoryMarker(field,'discipline',middle,inner,field.color,marked,muted,
+      const middle=field.angle;
+      categoryMarker(field,'discipline',middle,track.discipline,field.color,marked,muted,
         chosen||(!focused&&!modeKind)||(!focused&&!narrow)?'discipline':'lod',chosen?105:modeKind?50:110);
       classify('__hub__',field.id,field.color,marked,muted);
       if(chosen||state.all){
         for(let j=0;j<field.sections.length;j++){
           const sub=field.sections[j],active=sub===section||sub===focusCell?.section;
           const visible=chosen&&(!state.directionId&&!selected||active);
-          const angle=(sub.start+sub.end)/2+.027*Math.sin(j*2.3+i);
-          categoryMarker(sub,'section',angle,.492+.035*Math.cos(j*2+i),field.color,active,chosen&&!visible,
+          const angle=sub.angle;
+          categoryMarker(sub,'section',angle,track.section,field.color,active,chosen&&!visible,
             visible?'section':'lod',active?102:90);
           expandedSections.add(sub.id);
           classify(field.id,sub.id,field.color,active||chosen,chosen&&!visible);
         }
       }
     }
+    if(expandedSections.size)orbitalGuide.sectionRing=ring(track.section);
     const applicationAnchors=new Map();
     for(const d of directions){
-      const branch=branches.get(d.id),cell=cells.get(d.id),directionIndex=sectors.get(d.id);
-      const inBranch=scope.has(d.id),bend=Math.sin(directionIndex*2.67)*.052;
-      const directionAngle=cell.angle+bend;
+      const branch=branches.get(d.id),cell=cells.get(d.id),inBranch=scope.has(d.id);
       const parent=expandedSections.has(cell.section?.id)?cell.section.id:cell.group?.id;
       if(parent)classify(parent,d.id,cell.group.color,inBranch,focused&&!inBranch);
       for(const [kind,members] of Object.entries(branch)){
         if(kind==='application')continue;
-        const center=cell.angle,span=cell.width*(members.length<=2 ? .49 : members.length<=4 ? .63 : .77);
-        const leaf=kind==='person'||kind==='project';
-        const counterpart=(kind==='person'?branch.project:branch.person).length>0;
-        members.forEach((n,i)=>{
-          const fraction=members.length<=1?0:(i/(members.length-1)-.5);
-          const side=kind==='person'?-1:1;
-          const breadth=counterpart ? .74 : .98;
-          let angle=leaf ? center+bend+span*(fraction*breadth+(counterpart?side*.275:0)) : directionAngle;
-          // People and works are siblings in the same outer fan. Radial staggering separates
-          // dense neighbours without suggesting that a work must be reached via a professor.
-          let ratio=.637+.044*Math.sin(directionIndex*1.68);
-          if(leaf){
-            const lane=members.length>4 ? (i%3)*.068 : (i%2)*.054;
-            ratio=.824+lane+(kind==='project' ? .068 : 0)+.025*Math.sin(directionIndex*2.04+i*.84);
-            if(n.id==='gem')ratio+=.035;
-            ({angle,ratio}=spaceLeaf(angle,ratio));
-            if(cell===focusCell)({angle,ratio}=focusedLeaf(kind,i,members.length,directionAngle));
-          }
-          const lift=leaf ? Math.sin(directionIndex*1.53+i*2.17)*2.2+(kind==='project' ? .9 : 0) : .7;
-          const point=polar(angle,ratio,lift);
+        const leaf=kind!=='direction';
+        members.forEach(n=>{
+          const angle=leaf ? leafAngles[kind].get(n.id) : cell.angle;
+          const isStudent=kind==='project'&&n.category==='学生团队项目';
+          const ratio=isStudent?track.student:track[kind];
+          const point=polar(angle,ratio);
+          anglesById.set(n.id,angle);
           const previewItem=exampleId(n.id);
           const modeTarget=modeMatches(n)&&(!focused||inBranch);
           const active=previewItem || (selected?direct.has(n.id)||n.id===state.directionId : modeKind?modeTarget : focused&&scope.has(n.id));
           const rosterContext=selected&&modeKind&&modeMatches(n)&&!active;
           const muted=selected?!active&&!rosterContext&&(!scope.has(n.id)||!!modeKind):modeKind?!modeTarget : focused&&!scope.has(n.id);
-          const isStudent=kind==='project'&&n.category==='学生团队项目';
-          const r=(kind==='direction'?4.7:kind==='person'?2.75:isStudent?4.9:3.55)*ringScale+(modeTarget&&!selected?.id?1:0);
+          if(isStudent)orbitalGuide.satellites.push({id:n.id,from:polar(angle,track.project),to:point,color:appearance(kind,n.id),active,muted});
+          const r=(kind==='direction'?6.2:kind==='person'?4.35:isStudent?6.3:4.6)*ringScale+(modeTarget&&!selected?.id?1:0);
           const color=kind==='direction'&&cell.group?cell.group.color:appearance(kind,n.id);
-          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
+          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
             opacity:rosterContext ? .60 : 1,studentProject:isStudent});
           const label=labelFor(n,members.length);
           if(label)tags.push({id:n.id,n,...label,align:nameAlignment(kind,angle),maxW:narrow?110:kind==='project'?192:162,
@@ -2767,30 +2887,32 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     for(const anchor of applicationAnchors.values()){
       const sameWork=appSiblings.get(anchor.workId)||[];sameWork.push(anchor);appSiblings.set(anchor.workId,sameWork);
     }
-    for(const siblings of appSiblings.values())siblings.forEach(({app,angle,ratio,workId},i)=>{
-      const radius=Math.min(1.045,ratio+.085+.018*(i%2));
+    for(const siblings of appSiblings.values())siblings.forEach(({app,angle,workId},i)=>{
+      const radius=track.application;
       const atAngle=angle+(i-(siblings.length-1)/2)*.10+.049;
       const active=app.id===selected?.id||direct.has(app.id), muted=!!selected&&!active;
-      position.set(app.id,{id:app.id,kind:'application',parentId:workId,...polar(atAngle,radius,1.65),size:(active?4.8:3.5)*ringScale*100/w,
+      position.set(app.id,{id:app.id,kind:'application',parentId:workId,orbitAngle:atAngle,orbitRadius:radius,...polar(atAngle,radius),size:(active?4.8:3.5)*ringScale*100/w,
         color:appearance('application',app.id),active,muted});
       const label=labelFor(app,siblings.length);
       if(label)tags.push({id:app.id,n:app,...label,align:nameAlignment('application',atAngle),maxW:narrow?112:175});
     });
+    if(applicationAnchors.size)orbitalGuide.applicationRing=ring(track.application);
     for(const e of links){
       if(!position.has(e.from)||!position.has(e.to))continue;
       if(e.type==='secondary'&&!state.cross)continue;
       const a=position.get(e.from),b=position.get(e.to);
       const sampleEdge=(exampleId(e.from)&&exampleId(e.to))||(wide&&exampleId(e.to)&&desktopExamples.has(e.to)&&e.type==='primary');
       const active=sampleEdge||(focused && (selected ? e.from===selected.id||e.to===selected.id || direct.has(e.from)&&direct.has(e.to) : scope.has(e.from)&&scope.has(e.to)));
-      const localGuide=e.type==='indexed-person'||e.type==='primary',toggledCross=state.cross && e.type==='secondary';
+      const localGuide=guideEdges.has(e.from+'/'+e.to)&&arcDistance(anglesById.get(e.from),anglesById.get(e.to))<.55;
+      const toggledCross=state.cross && e.type==='secondary';
       const inScope=focused && scope.has(e.from)&&scope.has(e.to);
       if(!state.all && !active && !toggledCross && !localGuide && !inScope)continue;
-      const opacity=active||state.all||toggledCross ? 1 : inScope ? .48 : focused ? .10 : guideEdges.has(e.from+'/'+e.to) ? .84 : .61;
+      const opacity=active||state.all||toggledCross ? 1 : inScope ? .48 : focused ? .10 : .22;
       const color=e.type==='secondary'?'#b0a9cf':sampleEdge?'#d2b377':e.type==='application-of'?'#7fb49b':e.type==='person-project'?'#aa9b78':
         a.kind==='direction'?a.color:b.color;
       edges.push({id:e.id,from:e.from,to:e.to,kind:e.type,color,active,opacity,dashed:e.type==='secondary',evidence:e.evidence});
     }
-    return {plates:[],solids:[...position.values()],position,tags,notes:[],edges,orbitalGuide};
+    return {plates:[],solids:[...position.values()],position,tags,notes:[],edges,orbitalGuide,pointOnOrbit:polar};
   };
 };
 
@@ -2847,8 +2969,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function appearance(kind,id){
     if(kind==='discipline'||kind==='section')return nodes.get(id)?.color||'#c3b98c';
     if(kind==='person')return '#82b8e9';
-    if(kind==='application')return '#56cabd';
-    if(kind==='project')return nodes.get(id)?.category==='学生团队项目'?'#f2c77c':'#b4a5e7';
+    if(kind==='application')return '#a3d8cb';
+    if(kind==='project')return nodes.get(id)?.category==='学生团队项目'?'#f2c77c':'#65d2cb';
     const lookup=kind==='domain'?children(id,'contains')[0]?.id:id;
     return directionColors.get(lookup)||'#92b9d0';
   }
@@ -2873,6 +2995,16 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   const makeLayout=window.createAtlasLayout({engine,nodes,domains,directions,applications,children,parents,related,links,rep,appearance,clamp,mix});
   function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout({...state,visibleResultIds},box);arrangedResultIds=visibleResultIds;}
+  function allowLabelDrag(el){
+    el.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el};
+      try{el.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    el.addEventListener('click',e=>{
+      if(performance.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault();}
+    },true);
+  }
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
@@ -2880,8 +3012,11 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
-      el.append(titleEl);labels.append(el);
-      el.onclick=()=>{manual();home()};
+      const caption=document.createElement('span');
+      caption.className='hub-subtitle';caption.textContent='种子基金 · 研究线索';
+      el.append(titleEl,caption);labels.append(el);
+      el.classList.toggle('compact',box.width<560||box.height<365);
+      allowLabelDrag(el);el.onclick=()=>{manual();home()};
       tagList.push({id:'__hub__',style:'hub',align:'above',anchor:layout.orbitalGuide.center,element:el,priority:200});
     }
     for(const t of layout.tags){
@@ -2891,7 +3026,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(t.id===(state.selectedId||state.directionId||state.sectionId||state.disciplineId))el.classList.add('current-step');
       if(t.n.kind==='project'&&t.n.category==='学生团队项目')el.classList.add('student-output');
       el.style.maxWidth=Math.max(62,t.style==='lod'?Math.max(105,t.maxW||0):t.maxW||160)+'px';el.setAttribute('aria-label',t.n.title);
-      const head=document.createElement('span');head.className='tag-title'; head.textContent=t.n.kind==='discipline'&&box.width>=900?t.n.title:title(t.n);
+      const head=document.createElement('span');head.className='tag-title';head.textContent=box.width>=700&&t.n.wideLabel?t.n.wideLabel:title(t.n);
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
@@ -2903,18 +3038,16 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       if(t.note==='compact')el.classList.add('tight');
       el.title=[t.n.title,...lines].join('\n');
       el.addEventListener('click',e=>{e.stopPropagation();manual();go(t.id)});
-      // Dragging a label rotates just like dragging its underlying solid.
-      el.addEventListener('pointerdown',e=>{
-        if(e.button!==0)return;
-        labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el};
-        try{el.setPointerCapture(e.pointerId);}catch(_){}
-      });
-      el.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault()}},true);
+      allowLabelDrag(el);
       labels.append(el);tagList.push({...t,element:el});
     }
     for(const n of layout.notes){const el=document.createElement('span');el.className='layer-note';el.textContent=n.text;labels.append(el);tagList.push({...n,style:'note',element:el,priority:14})}
     for(const t of tagList){
       t.w=t.element.offsetWidth;t.h=t.element.offsetHeight;
+      if(t.style==='hub'){
+        const heading=t.element.querySelector('.hub-name'),caption=t.element.querySelector('.hub-subtitle');
+        t.coreOffset=(heading.offsetTop+heading.offsetHeight+caption.offsetTop)/2;
+      }
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
     tagList.sort((a,b)=>b.priority-a.priority);
@@ -2935,7 +3068,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const n=world.get(t.id),pos=t.anchor||n;if(!pos)continue;
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
-      if(t.style==='hub'){x-=t.w/2;y-=t.h+7}
+      if(t.style==='hub'){x-=t.w/2;y-=t.coreOffset}
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
       else if(t.align==='below'){x-=t.w/2;y+=9}
@@ -2997,8 +3130,18 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           const previousValue=old.get(item.id);
           const origin=previousValue||old.get(item.parentId)||layout.position.get(item.parentId)||layout.orbitalGuide.center;
           const g=ease(clamp((t-Math.min(i*.011,.15))/(1-Math.min(i*.011,.15)),0,1));
-          const xyz=lerpPos(origin,item,g);
-          return {...item,...xyz,size:mix(previousValue?.size??item.size*.12,item.size,g)};
+          const size=mix(previousValue?.size??item.size*.12,item.size,g);
+          if(!previousValue||!Number.isFinite(origin.orbitAngle)||origin.orbitRadius!==item.orbitRadius){
+            return {...item,...lerpPos(origin,item,g),size};
+          }
+          // Stay on the rail as the active records move to a readable arc.
+          const delta=item.orbitAngle-origin.orbitAngle;
+          const orbitAngle=origin.orbitAngle+Math.atan2(Math.sin(delta),Math.cos(delta))*g;
+          const point=layout.pointOnOrbit(orbitAngle,item.orbitRadius);
+          const start=layout.pointOnOrbit(origin.orbitAngle,item.orbitRadius);
+          // The inspector may have changed the available canvas since the last frame.
+          const x=point.x+(origin.x-start.x)*(1-g),y=point.y+(origin.y-start.y)*(1-g),z=point.z+(origin.z-start.z)*(1-g);
+          return {...item,x,y,z,orbitAngle,size};
         };
         solids=solids.map((n,i)=>pos(n,tr.solids,i));
         if(t<.42){
@@ -3034,16 +3177,15 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     if(!layout || route.all || (!route.selectedId && route.browseMode!=='discipline'))return next;
     const branchId=route.selectedId||route.directionId||route.sectionId||route.disciplineId;
     if(!branchId || !layout.position.has(branchId))return next;
-    // Frame the current branch and its ancestors in the space left by the inspector.
-    // Other disciplines retain their world anchors, and Back restores the user's camera.
+    // Ease towards the selected arc inside the available canvas while keeping the sun in view.
     engine.setView(next,box);
     const points=layout.solids.filter(n=>n.active||n.id===branchId).map(n=>engine.project(n.x,n.y,n.z));
     const origin=layout.orbitalGuide.center;points.push(engine.project(origin.x,origin.y,origin.z));
     const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    next.zoom=clamp(Math.min(box.width*.76/Math.max(1,x1-x0),box.height*.74/Math.max(1,y1-y0)),.90,1.14);
-    next.panX=clamp((box.left+box.width/2-(x0+x1)/2)*next.zoom,-box.width*.21,box.width*.21);
-    next.panY=clamp((box.top+box.height/2-(y0+y1)/2)*next.zoom,-box.height*.19,box.height*.19);
+    next.zoom=clamp(Math.min(box.width*.76/Math.max(1,x1-x0),box.height*.74/Math.max(1,y1-y0)),.94,1.06);
+    next.panX=clamp((box.left+box.width/2-(x0+x1)/2)*next.zoom,-box.width*.075,box.width*.075);
+    next.panY=clamp((box.top+box.height/2-(y0+y1)/2)*next.zoom,-box.height*.075,box.height*.075);
     engine.setView(camera,box);return next;
   }
   function apply(next,{remember=true,cam=null,animate=true,browse=null}={}){
@@ -3454,19 +3596,19 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const key=$('map-key');
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let heading='从中心向外读', hint='学科 › 技术分支 › 研究方向 › 教授与成果';
+    let heading='研究星盘', hint='点选内圈学科，沿轨道查看研究方向';
     if(state.all){
-      heading='完整研究网络';hint='点选节点，查看它的归属与资料';
+      heading='完整星盘';hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
       const people=state.browseMode==='people';
       heading=people?'教授视图':'项目与成果视图';
       hint=people?'点选姓名，查看研究方向与相关成果':'点选成果，查看研究问题、参与者与来源';
     }else if(state.directionId){
-      heading='研究方向已展开';hint='教授与成果并列，可分别点选';
+      heading='研究方向已展开';hint='点选外轨的教授或成果，查看资料';
     }else if(state.sectionId){
       heading='选择研究方向';hint='沿分支继续向外，查看对应的教授与成果';
     }else if(state.disciplineId){
-      heading='选择技术分支';hint='沿学科向外，展开材料收录的研究方向';
+      heading='选择技术分支';hint='点选学科旁的分支，查看原始研究方向';
     }
     $('map-key-title').textContent=heading;$('map-key-text').textContent=hint;
   }

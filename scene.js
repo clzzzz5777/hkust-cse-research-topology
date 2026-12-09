@@ -50,8 +50,8 @@
   function appearance(kind,id){
     if(kind==='discipline'||kind==='section')return nodes.get(id)?.color||'#c3b98c';
     if(kind==='person')return '#82b8e9';
-    if(kind==='application')return '#56cabd';
-    if(kind==='project')return nodes.get(id)?.category==='学生团队项目'?'#f2c77c':'#b4a5e7';
+    if(kind==='application')return '#a3d8cb';
+    if(kind==='project')return nodes.get(id)?.category==='学生团队项目'?'#f2c77c':'#65d2cb';
     const lookup=kind==='domain'?children(id,'contains')[0]?.id:id;
     return directionColors.get(lookup)||'#92b9d0';
   }
@@ -76,6 +76,16 @@
   }
   const makeLayout=window.createAtlasLayout({engine,nodes,domains,directions,applications,children,parents,related,links,rep,appearance,clamp,mix});
   function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout({...state,visibleResultIds},box);arrangedResultIds=visibleResultIds;}
+  function allowLabelDrag(el){
+    el.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el};
+      try{el.setPointerCapture(e.pointerId);}catch(_){}
+    });
+    el.addEventListener('click',e=>{
+      if(performance.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault();}
+    },true);
+  }
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
@@ -83,8 +93,11 @@
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
-      el.append(titleEl);labels.append(el);
-      el.onclick=()=>{manual();home()};
+      const caption=document.createElement('span');
+      caption.className='hub-subtitle';caption.textContent='种子基金 · 研究线索';
+      el.append(titleEl,caption);labels.append(el);
+      el.classList.toggle('compact',box.width<560||box.height<365);
+      allowLabelDrag(el);el.onclick=()=>{manual();home()};
       tagList.push({id:'__hub__',style:'hub',align:'above',anchor:layout.orbitalGuide.center,element:el,priority:200});
     }
     for(const t of layout.tags){
@@ -94,7 +107,7 @@
       if(t.id===(state.selectedId||state.directionId||state.sectionId||state.disciplineId))el.classList.add('current-step');
       if(t.n.kind==='project'&&t.n.category==='学生团队项目')el.classList.add('student-output');
       el.style.maxWidth=Math.max(62,t.style==='lod'?Math.max(105,t.maxW||0):t.maxW||160)+'px';el.setAttribute('aria-label',t.n.title);
-      const head=document.createElement('span');head.className='tag-title'; head.textContent=t.n.kind==='discipline'&&box.width>=900?t.n.title:title(t.n);
+      const head=document.createElement('span');head.className='tag-title';head.textContent=box.width>=700&&t.n.wideLabel?t.n.wideLabel:title(t.n);
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
@@ -106,18 +119,16 @@
       if(t.note==='compact')el.classList.add('tight');
       el.title=[t.n.title,...lines].join('\n');
       el.addEventListener('click',e=>{e.stopPropagation();manual();go(t.id)});
-      // Dragging a label rotates just like dragging its underlying solid.
-      el.addEventListener('pointerdown',e=>{
-        if(e.button!==0)return;
-        labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el};
-        try{el.setPointerCapture(e.pointerId);}catch(_){}
-      });
-      el.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault()}},true);
+      allowLabelDrag(el);
       labels.append(el);tagList.push({...t,element:el});
     }
     for(const n of layout.notes){const el=document.createElement('span');el.className='layer-note';el.textContent=n.text;labels.append(el);tagList.push({...n,style:'note',element:el,priority:14})}
     for(const t of tagList){
       t.w=t.element.offsetWidth;t.h=t.element.offsetHeight;
+      if(t.style==='hub'){
+        const heading=t.element.querySelector('.hub-name'),caption=t.element.querySelector('.hub-subtitle');
+        t.coreOffset=(heading.offsetTop+heading.offsetHeight+caption.offsetTop)/2;
+      }
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
     tagList.sort((a,b)=>b.priority-a.priority);
@@ -138,7 +149,7 @@
       const n=world.get(t.id),pos=t.anchor||n;if(!pos)continue;
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
-      if(t.style==='hub'){x-=t.w/2;y-=t.h+7}
+      if(t.style==='hub'){x-=t.w/2;y-=t.coreOffset}
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
       else if(t.align==='below'){x-=t.w/2;y+=9}
@@ -200,8 +211,18 @@
           const previousValue=old.get(item.id);
           const origin=previousValue||old.get(item.parentId)||layout.position.get(item.parentId)||layout.orbitalGuide.center;
           const g=ease(clamp((t-Math.min(i*.011,.15))/(1-Math.min(i*.011,.15)),0,1));
-          const xyz=lerpPos(origin,item,g);
-          return {...item,...xyz,size:mix(previousValue?.size??item.size*.12,item.size,g)};
+          const size=mix(previousValue?.size??item.size*.12,item.size,g);
+          if(!previousValue||!Number.isFinite(origin.orbitAngle)||origin.orbitRadius!==item.orbitRadius){
+            return {...item,...lerpPos(origin,item,g),size};
+          }
+          // Stay on the rail as the active records move to a readable arc.
+          const delta=item.orbitAngle-origin.orbitAngle;
+          const orbitAngle=origin.orbitAngle+Math.atan2(Math.sin(delta),Math.cos(delta))*g;
+          const point=layout.pointOnOrbit(orbitAngle,item.orbitRadius);
+          const start=layout.pointOnOrbit(origin.orbitAngle,item.orbitRadius);
+          // The inspector may have changed the available canvas since the last frame.
+          const x=point.x+(origin.x-start.x)*(1-g),y=point.y+(origin.y-start.y)*(1-g),z=point.z+(origin.z-start.z)*(1-g);
+          return {...item,x,y,z,orbitAngle,size};
         };
         solids=solids.map((n,i)=>pos(n,tr.solids,i));
         if(t<.42){
@@ -237,16 +258,15 @@
     if(!layout || route.all || (!route.selectedId && route.browseMode!=='discipline'))return next;
     const branchId=route.selectedId||route.directionId||route.sectionId||route.disciplineId;
     if(!branchId || !layout.position.has(branchId))return next;
-    // Frame the current branch and its ancestors in the space left by the inspector.
-    // Other disciplines retain their world anchors, and Back restores the user's camera.
+    // Ease towards the selected arc inside the available canvas while keeping the sun in view.
     engine.setView(next,box);
     const points=layout.solids.filter(n=>n.active||n.id===branchId).map(n=>engine.project(n.x,n.y,n.z));
     const origin=layout.orbitalGuide.center;points.push(engine.project(origin.x,origin.y,origin.z));
     const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    next.zoom=clamp(Math.min(box.width*.76/Math.max(1,x1-x0),box.height*.74/Math.max(1,y1-y0)),.90,1.14);
-    next.panX=clamp((box.left+box.width/2-(x0+x1)/2)*next.zoom,-box.width*.21,box.width*.21);
-    next.panY=clamp((box.top+box.height/2-(y0+y1)/2)*next.zoom,-box.height*.19,box.height*.19);
+    next.zoom=clamp(Math.min(box.width*.76/Math.max(1,x1-x0),box.height*.74/Math.max(1,y1-y0)),.94,1.06);
+    next.panX=clamp((box.left+box.width/2-(x0+x1)/2)*next.zoom,-box.width*.075,box.width*.075);
+    next.panY=clamp((box.top+box.height/2-(y0+y1)/2)*next.zoom,-box.height*.075,box.height*.075);
     engine.setView(camera,box);return next;
   }
   function apply(next,{remember=true,cam=null,animate=true,browse=null}={}){

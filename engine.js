@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const FAR=250, TAU=2*Math.PI, TILE=128, COLS=8, EXTENT=3.2;
-  const NODE_TONES={person:'#82b8e9',application:'#56cabd',project:'#b4a5e7'};
+  const NODE_TONES={person:'#80b9ee',application:'#9cd9c9',project:'#65d2cb'};
   const BASE_CAMERA={yaw:0,pitch:1.10,zoom:1,panX:0,panY:0};
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const tint=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);
@@ -28,19 +28,19 @@
   function makeSky(doc){
     const width=1536,height=1024, canvas=brushSurface(doc,width,height);
     const c=canvas.getContext('2d'), rng=seeded(8391553);
-    c.fillStyle='#051220';c.fillRect(0,0,width,height);
+    c.fillStyle='#031322';c.fillRect(0,0,width,height);
     function cloud(x,y,rx,ry,angle,color,alpha){
       c.save();c.translate(x*width,y*height);c.rotate(angle);c.scale(rx*width,ry*height);
       const gradient=c.createRadialGradient(0,0,0,0,0,1);
       gradient.addColorStop(0,css(color,alpha));gradient.addColorStop(.48,css(color,alpha*.46));gradient.addColorStop(1,css(color,0));
       c.fillStyle=gradient;c.fillRect(-1,-1,2,2);c.restore();
     }
-    cloud(.56,.49,.57,.50,-.20,[20,56,76],.34);
-    cloud(.51,.49,.34,.32,-.15,[23,72,89],.23);
+    cloud(.54,.49,.59,.54,-.20,[19,57,79],.46);
+    cloud(.53,.48,.38,.30,-.21,[23,71,91],.31);
     cloud(.51,.51,.22,.21,.16,[24,61,78],.17);
     cloud(.43,.52,.46,.22,-.41,[24,58,81],.24);
     cloud(.30,.61,.24,.12,-.5,[47,58,88],.14);
-    cloud(.73,.33,.31,.16,-.35,[26,70,78],.17);
+    cloud(.72,.34,.34,.15,-.35,[27,72,92],.24);
     for(let i=0;i<24;i++){
       const x=.05+rng()*.9;
       cloud(x,.79-.58*x+(rng()-.5)*.22,.045+rng()*.15,.015+rng()*.08,-.4,
@@ -72,69 +72,58 @@
     if(fill){ctx.fillStyle=fill;ctx.fill();}
     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
   }
-  function facet(ctx,points,fill){
-    ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
-    for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
-    ctx.closePath();ctx.fill();
+  function tiltedRing(c,r,tone,alpha,front=false){
+    c.beginPath();c.ellipse(0,0,r*1.52,r*.49,-.46,front?0:Math.PI,front?Math.PI:TAU);
+    c.lineWidth=1.65;c.strokeStyle=css(tone,alpha);c.stroke();
   }
-  // Procedural glyphs have a lit spherical surface or a four-facet crystal.
-  // Each billboard has a world position and world radius. The same optical
-  // image is used by both paths, including supersampled print export.
+  const BODY_RADIUS={hub:.9,discipline:.88,section:.74,domain:.87,direction:.86,person:.85,project:.92,student:.95,application:.58};
+  // A texture contains the halo, the lit hemisphere and the marker's thin limb.
+  // GPU rendering also evaluates the sphere normal per fragment; the bitmap
+  // carries the same material when a WebGL context is unavailable.
   function glyph(c,kind,tone,active,x,y){
-    const r=TILE/(2*EXTENT), dark=tint(tone,[8,24,40],.70);
-    const light=tint(tone,pale,kind==='person'||kind==='application' ? .24 : kind==='project' ? .34 : .66);
+    const r=TILE/(2*EXTENT);
     c.save();c.translate(x+TILE/2,y+TILE/2);
     if(kind==='dust'){
-      const dust=c.createRadialGradient(0,0,0,0,0,r*1.65);
-      dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
-      circle(c,0,0,r*1.65,dust);c.restore();return;
+      const haze=c.createRadialGradient(0,0,0,0,0,r*1.65);
+      haze.addColorStop(0,css(tone,.95));haze.addColorStop(.37,css(tone,.69));haze.addColorStop(1,css(tone,0));
+      circle(c,0,0,r*1.65,haze);c.restore();return;
     }
-    if(kind==='section'){
-      circle(c,0,0,r*.87,'#102333',css(tone,.97),2.6);
-      circle(c,0,0,r*.29,css(light));c.restore();return;
-    }
-    if(kind==='discipline'){
-      const core=c.createRadialGradient(-r*.21,-r*.28,0,0,0,r*.78);
-      core.addColorStop(0,css(tint(tone,pale,.82)));core.addColorStop(.40,css(tone));core.addColorStop(1,css(dark));
-      circle(c,0,0,r*.77,core,css(light),1.5);
-      circle(c,0,0,r*1.11,null,css(tone,active ? .90 : .68),1.5);
-      c.restore();return;
-    }
-    if(kind==='hub'){
-      circle(c,0,0,r*.76,'#d9bd80','rgba(255,231,180,.91)',1.8);
-      circle(c,0,0,r*1.21,null,'rgba(227,203,147,.58)',1.45);
-      c.restore();return;
-    }
-    let g=c.createRadialGradient(0,0,0,0,0,r*EXTENT);
-    g.addColorStop(0,css(tone,.54));g.addColorStop(.18,css(tone,.33));g.addColorStop(.36,css(tone,active ? 0.19:.13));g.addColorStop(.66,css(tone,.045));g.addColorStop(1,css(tone,0));
-    circle(c,0,0,r*EXTENT,g);
-    if(kind==='application'){
-      c.beginPath();c.moveTo(0,-r);c.lineTo(r,0);c.lineTo(0,r);c.lineTo(-r,0);c.closePath();
-      c.fillStyle=css(tint(tone,[8,29,40],.68));c.fill();
-      c.strokeStyle=css(tone,.98);c.lineWidth=r*.32;c.stroke();
-      circle(c,0,0,r*.27,css(light,.93));
-    }else if(kind==='project'){
-      facet(c,[[0,-r],[r,0],[0,r],[-r,0]],css(tone));
-      facet(c,[[0,-r],[-r,0],[-r*.13,-r*.12]],css(light));
-      facet(c,[[0,-r],[r,0],[-r*.13,-r*.12]],css(tint(tone,pale,.24)));
-      facet(c,[[-r*.13,-r*.12],[r,0],[0,r]],css(tint(tone,dark,.44)));
-      facet(c,[[-r,0],[0,r],[-r*.13,-r*.12]],css(tint(tone,dark,.65)));
-      c.strokeStyle=css(light,.92);c.lineWidth=1.6;c.beginPath();c.moveTo(-r*.86,-r*.10);c.lineTo(0,-r);c.lineTo(r*.8,-r*.19);c.stroke();
-    }else{
-      const body=kind==='domain'?r*.73:kind==='direction'?r*.74:r*.86;
-      const surface=c.createRadialGradient(-body*.32,-body*.38,.4,body*.05,body*.09,body*1.05);
-      surface.addColorStop(0,css(tint(light,pale,kind==='person' ? .22 : .68)));surface.addColorStop(.28,css(light));surface.addColorStop(.61,css(tone));
-      surface.addColorStop(.91,css(tint(tone,dark,.72)));surface.addColorStop(1,css(tint(tone,dark,.38)));
-      circle(c,0,0,body,surface,css(light,.43),1.0);
-      if(kind==='domain'){
-        circle(c,0,0,r*.96,null,css(tone,.8),1.4);
-        for(let i=0;i<3;i++)circle(c,0,0,r*1.20,null,css(light,active ? 0.8:.55),1.6,i*TAU/3+.20,i*TAU/3+1.35);
-        for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.strokeStyle=css(light,.65);c.lineWidth=1.4;c.beginPath();c.moveTo(r*1.28,0);c.lineTo(r*1.46,0);c.stroke();}
-      }else if(kind==='direction'){
-        circle(c,0,0,r*1.06,null,css(tone,.85),1.8);
+    const sun=kind==='hub',satellite=kind==='application'||kind==='student';
+    const body=r*(BODY_RADIUS[kind]||.85);
+    const light=tint(tone,pale,.52),dark=tint(tone,[4,17,32],.76);
+    const corona=c.createRadialGradient(0,0,body*.76,0,0,r*(sun?3.15:2.55));
+    corona.addColorStop(0,sun?'rgba(255,195,73,.52)':css(tone,active ? .34 : .26));
+    corona.addColorStop(.22,sun?'rgba(239,173,54,.25)':css(tone,active ? .19 : .10));
+    corona.addColorStop(.52,sun?'rgba(226,155,44,.095)':css(tone,.036));
+    corona.addColorStop(1,css(tone,0));
+    circle(c,0,0,r*(sun?3.15:2.55),corona);
+    if(satellite)tiltedRing(c,r,light,.49);
+    const surface=c.createRadialGradient(-body*.34,-body*.34,body*.025,body*.04,body*.06,body*1.11);
+    surface.addColorStop(0,sun?'#fff2ba':css(tint(tone,pale,.81)));
+    surface.addColorStop(.24,sun?'#ffe29a':css(tint(tone,pale,.39)));
+    surface.addColorStop(.49,sun?'#f2bf69':css(tone));
+    surface.addColorStop(.77,sun?'#c78b39':css(tint(tone,dark,.42)));
+    surface.addColorStop(.94,sun?'#9a642c':css(dark));
+    surface.addColorStop(1,sun?'#d6a254':css(tint(dark,tone,.24)));
+    circle(c,0,0,body,surface,sun?'rgba(255,221,151,.85)':css(light,.59),sun?1.05:.85);
+    if(sun){
+      // Fine, deterministic photospheric texture, clipped to the solar disc.
+      const rand=seeded(188026);
+      c.save();c.beginPath();c.arc(0,0,body*.98,0,TAU);c.clip();
+      for(let i=0;i<110;i++){
+        const a=rand()*TAU,rho=body*Math.sqrt(rand());
+        circle(c,Math.cos(a)*rho,Math.sin(a)*rho,rand()*.72+.15,i%4?'rgba(255,239,179,.22)':'rgba(144,91,32,.17)');
       }
+      c.restore();
+      circle(c,0,0,body*1.13,null,'rgba(254,219,145,.63)',.93);
+      circle(c,0,0,body*1.40,null,'rgba(234,192,107,.24)',.93,-1.35,3.55);
+    }else if(kind==='discipline'||kind==='domain'){
+      circle(c,0,0,r*1.18,null,css(tone,active ? .88 : .67),1.45);
+    }else if(kind==='section'){
+      circle(c,0,0,r*1.02,null,css(tone,.52),1.2);
     }
-    if(active)circle(c,0,0,r*(kind==='domain'?1.60:1.46),null,css(light,.64),1.4);
+    if(satellite)tiltedRing(c,r,light,kind==='student' ? .94 : .79,true);
+    if(active&&!sun)circle(c,0,0,r*(satellite?1.78:1.43),null,css(light,.49),1.15);
     c.restore();
   }
   class GlyphAtlas{
@@ -155,21 +144,44 @@
     attribute vec2 aPixels;
     attribute vec2 aUV;
     attribute float aAlpha;
+    attribute float aBodyRadius;
     uniform mat4 uView;
     uniform vec2 uScreen;
     varying vec2 vUV;
     varying float vAlpha;
+    varying float vBodyRadius;
     void main() {
       vec4 p=uView*vec4(aWorld,1.0);
       p.xy+=vec2(2.0,-2.0)*aPixels/uScreen*p.w;
-      gl_Position=p; vUV=aUV; vAlpha=aAlpha;
+      gl_Position=p; vUV=aUV; vAlpha=aAlpha; vBodyRadius=aBodyRadius;
     }`;
   const SPRITE_FS=`
     precision mediump float;
     uniform sampler2D uImage;
+    uniform mat3 uWorldBasis;
     varying vec2 vUV;
     varying float vAlpha;
-    void main() { vec4 c=texture2D(uImage,vUV); gl_FragColor=vec4(c.rgb,c.a*vAlpha); }`;
+    varying float vBodyRadius;
+    void main() {
+      vec4 c=texture2D(uImage,vUV);
+      if(abs(vBodyRadius)>.01){
+        // The projected unit disc intersects the visible hemisphere at +Z.
+        // Transform its normals back into world space so surface texture and
+        // directional lighting respond to the real camera, including export.
+        vec2 disc=(fract(vUV*${COLS}.0)-.5)*${(EXTENT*2).toFixed(1)}/abs(vBodyRadius);
+        disc.y=-disc.y;
+        float rr=dot(disc,disc);
+        if(rr<1.0){
+          vec3 normal=uWorldBasis*vec3(disc,sqrt(1.0-rr));
+          float lit=max(0.0,dot(normal,normalize(vec3(-.47,.86,-.18))));
+          float grain=sin(31.0*normal.x+7.0*normal.y)*sin(25.0*normal.y-11.0*normal.z);
+          float rim=pow(rr,4.0);
+          c.rgb*=.88+.20*lit+(vBodyRadius<0.0 ? .04 : .012)*grain;
+          c.rgb+=.023*rim*c.rgb;
+        }
+      }
+      gl_FragColor=vec4(c.rgb,c.a*vAlpha);
+    }`;
   const LINK_VS=`
     attribute vec3 aWorld;
     attribute vec2 aPixels;
@@ -251,7 +263,7 @@
     }
     setupGL(){
       const gl=this.gl;
-      this.sprites=program(gl,SPRITE_VS,SPRITE_FS,['aWorld','aPixels','aUV','aAlpha'],['uView','uScreen','uImage']);
+      this.sprites=program(gl,SPRITE_VS,SPRITE_FS,['aWorld','aPixels','aUV','aAlpha','aBodyRadius'],['uView','uScreen','uImage','uWorldBasis']);
       this.ink=program(gl,LINK_VS,LINK_FS,['aWorld','aPixels','aColor','aSide'],['uView','uScreen']);
       this.buffer=gl.createBuffer();this.textures.clear();gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -297,11 +309,14 @@
         const p=this.project(n.x,n.y,n.z);if(p.depth>=FAR*.9)continue;
         const hover=scene.hoverId===n.id;
         const r=this.scale*n.size*(hover?1.26:1)/(1-p.depth/FAR);
-        const color=n.color||NODE_TONES[n.kind]||'#9dc4ee';
-        const tone=hover?tint(parseColor(color),pale,.29):color;
-        const opacity=hover?1:(n.opacity??1)*(n.muted ? .34:1)*clamp(.95+p.depth/450,.70,1);
-        const sprite=this.atlas.get(n.kind,tone,Boolean(n.active||hover));
-        const obj={...n,p,r,opacity,sprite};seen.set(obj.id,obj);this.bodies.push(obj);
+        const student=n.kind==='project'&&n.studentProject;
+        const material=student?'student':n.kind;
+        const color=student?'#edc277':NODE_TONES[n.kind]||n.color||'#9dc4ee';
+        const tone=hover?tint(parseColor(color),pale,.24):color;
+        const opacity=hover?1:(n.opacity??1)*(n.muted ? .49 : 1)*clamp(.97+p.depth/500,.74,1);
+        const sprite=this.atlas.get(material,tone,Boolean(n.active||hover));
+        const obj={...n,p,r,opacity,sprite,material};
+        seen.set(obj.id,obj);this.bodies.push(obj);
       }
       this.hub=null;
       if(scene.orbitalGuide)this.orbitalFrame(scene.orbitalGuide,seen);
@@ -329,9 +344,24 @@
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.0095,3.4,6.2)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#dfc28a',false)};
+      const r=clamp(Math.min(v.width,v.height)/unit*.025,9,19)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#efbc65',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
+      const orbitTones=['#91a9bc','#879fc0','#79a5be','#83b8bb'];
+      for(const [i,points] of (guide.rings||[]).entries()){
+        this.track(points,orbitTones[i]||orbitTones[0],.92,i===0 ? .57 : .48,guide.focus);
+      }
+      this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
+      this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
+      if(guide.haloRing?.length){
+        this.track(guide.haloRing,'#5897aa',6.5,.035,guide.focus);
+        this.track(guide.haloRing,'#6fa8b5',3,.075,guide.focus);
+        this.track(guide.haloRing,'#88b7c0',.98,.15,guide.focus);
+      }
+      for(const s of guide.satellites||[]){
+        if(s.from&&s.to)this.strokes.push({points:[s.from,s.to],color:parseColor(s.color||'#e1bd80'),width:1,
+          alpha:s.active ? .72 : s.muted ? .18 : .41,dashed:true,dashPattern:[1.1,3.3]});
+      }
       // Classification is navigation, not research evidence. Short dashes and field colours
       // distinguish its outward branches in both real-time renderers and high-res export.
       for(const relation of guide.classification||[]){
@@ -349,9 +379,23 @@
         }
         const points=[];
         for(let i=0;i<=10;i++){const t=i/10;points.push(between(between(a,ctrl,t),between(ctrl,b,t),t));}
-        const alpha=active ? .89 : relation.muted ? .15 : fromHub ? .61 : .56;
-        this.strokes.push({points,color:parseColor(relation.color),width:active?1.55:1.09,
+        const alpha=active ? .77 : relation.muted ? .12 : fromHub ? .24 : .26;
+        this.strokes.push({points,color:parseColor(relation.color),width:active?1.45:.86,
           alpha,dashed:true,dashPattern:[2.0,3.1],classification:true});
+      }
+    }
+    track(points,color,width,opacity,focused){
+      if(!Array.isArray(points)||points.length<3)return;
+      // Each strip is made from the actual 3D orbit. The front arc catches
+      // slightly more light than the far arc as the observer changes angle.
+      const depths=points.map(p=>dot(p.x,p.y,p.z,this.eye));
+      const lo=Math.min(...depths),span=Math.max(...depths)-lo;
+      const tone=parseColor(color),count=points.length,stride=Math.max(1,Math.ceil(count/16));
+      for(let i=0;i<count;i+=stride){
+        const end=Math.min(i+stride,count),part=points.slice(i,end);
+        part.push(points[end%count]);
+        const front=span>.01?(depths[(i+((end-i)>>1))%count]-lo)/span:.55;
+        this.strokes.push({points:part,color:tone,width,alpha:opacity*(.56+front*.44)*(focused ? .82 : 1)});
       }
     }
     skyCrop(){
@@ -425,6 +469,7 @@
       if(!vertices.length)return;
       const gl=this.gl;gl.useProgram(g.program);gl.uniformMatrix4fv(g.uView,false,this.matrix);gl.uniform2f(g.uScreen,this.cssWidth,this.cssHeight);
       if(g.uImage!=null)gl.uniform1i(g.uImage,0);
+      if(g.uWorldBasis!=null)gl.uniformMatrix3fv(g.uWorldBasis,false,new Float32Array([...this.right,...this.up,...this.eye]));
       gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.DYNAMIC_DRAW);
       const stride=format.reduce((sum,item)=>sum+item[1],0);
       let offset=0;
@@ -435,10 +480,10 @@
     gpu(){
       const gl=this.gl, w=this.cssWidth,h=this.cssHeight;
       gl.viewport(0,0,this.surface.width,this.surface.height);gl.clearColor(.024,.05,.10,1);gl.clear(gl.COLOR_BUFFER_BIT);
-      const spriteFormat=[['aWorld',3],['aPixels',2],['aUV',2],['aAlpha',1]];
-      const quad=(arr,x,y,z,xl,yt,xr,yb,u0,v0,u1,v1,alpha)=>{
-        arr.push(x,y,z,xl,yt,u0,v0,alpha, x,y,z,xl,yb,u0,v1,alpha, x,y,z,xr,yb,u1,v1,alpha,
-                 x,y,z,xl,yt,u0,v0,alpha, x,y,z,xr,yb,u1,v1,alpha, x,y,z,xr,yt,u1,v0,alpha);
+      const spriteFormat=[['aWorld',3],['aPixels',2],['aUV',2],['aAlpha',1],['aBodyRadius',1]];
+      const quad=(arr,x,y,z,xl,yt,xr,yb,u0,v0,u1,v1,alpha,body=0)=>{
+        arr.push(x,y,z,xl,yt,u0,v0,alpha,body, x,y,z,xl,yb,u0,v1,alpha,body, x,y,z,xr,yb,u1,v1,alpha,body,
+                 x,y,z,xl,yt,u0,v0,alpha,body, x,y,z,xr,yb,u1,v1,alpha,body, x,y,z,xr,yt,u1,v0,alpha,body);
       };
       gl.activeTexture(gl.TEXTURE0);
       const crop=this.skyCrop(),sky=this.sky.canvas,bg=[];
@@ -467,7 +512,8 @@
       for(const n of this.bodies){
         const t=n.sprite,s=n.r*EXTENT;
         if(page!==t.page){flush();page=t.page;}
-        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity);
+        const radius=BODY_RADIUS[n.material]||.85;
+        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity,n.kind==='hub'?-radius:radius);
       }
       flush();
     }
@@ -486,7 +532,7 @@
       for(const n of this.bodies){
         if(n.opacity<.08||n.r<.36)continue;
         const dx=Math.abs(n.p.x-x),dy=Math.abs(n.p.y-y);
-        const d=n.kind==='project'?dx+dy:Math.hypot(dx,dy),radius=n.r*(n.kind==='domain'||n.kind==='hub'?1.28:1.03);
+        const d=Math.hypot(dx,dy),radius=n.r*(n.material==='student'||n.kind==='application'?1.44:n.kind==='discipline'?1.18:1.03);
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}

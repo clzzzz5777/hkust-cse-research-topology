@@ -17,6 +17,7 @@ window.ATLAS_TAXONOMY = {
       id: "disc-perception",
       title: "视觉、交互与机器人",
       shortTitle: "视觉与交互",
+      wideLabel: "视觉·交互·机器人",
       english: "Vision, Interaction and Robotics",
       color: "#89CDCD",
       description: "从图像和信号中感知环境，呈现场景，研究人与系统的交互，以及机器人的自主行动。",

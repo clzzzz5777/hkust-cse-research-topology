@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090e19">
 <meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=outward-20261209"><link rel="stylesheet" href="browse.css?v=outward-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=outward-20261209">
+<link rel="stylesheet" href="shell.css?v=planetarium-20261209"><link rel="stylesheet" href="browse.css?v=planetarium-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=planetarium-20261209">
 </head>
 <body>
 <div id="atlas-shell">
@@ -41,7 +41,7 @@
     <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
   </nav>
   <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
-    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">从中心向外读</strong><span id="map-key-text">学科 › 技术分支 › 研究方向 › 教授与成果</span></div>
+    <div id="map-key" aria-label="当前读图方式"><strong id="map-key-title">研究星盘</strong><span id="map-key-text">点选内圈学科，沿轨道查看研究方向</span></div>
   </div>
  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
@@ -65,12 +65,12 @@
     <button id="export" class="tool" aria-label="导出图片" title="导出当前视图为高清 PNG" data-short="导出"><span data-icon="download"></span><span>导出图片</span></button>
   </div>
 </footer>
-<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>金色菱形标出材料明确的学生团队项目</p><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
+<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>外围金色星球代表材料明确的学生团队项目</p><div class="edge-key orbit"><i></i>同一轨道上的星体属于同一类条目</div><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
 <div id="modal-shade" class="shade" hidden></div>
 <section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索研究问题、教授或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-kinds" aria-label="筛选搜索类型"></div><div id="search-meta" class="small-label" aria-live="polite"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=outward-20261209"></script><script src="orbit-applications.js?v=outward-20261209"></script><script src="taxonomy.js?v=outward-20261209"></script><script src="atlas-index.js?v=outward-20261209"></script><script src="engine.js?v=outward-20261209"></script><script src="export.js?v=outward-20261209"></script><script src="layout.js?v=outward-20261209"></script><script src="scene.js?v=outward-20261209"></script><script src="shell.js?v=outward-20261209"></script>
-<script src="browse.js?v=outward-20261209"></script>
+<script src="atlas-data.js?v=planetarium-20261209"></script><script src="orbit-applications.js?v=planetarium-20261209"></script><script src="taxonomy.js?v=planetarium-20261209"></script><script src="atlas-index.js?v=planetarium-20261209"></script><script src="engine.js?v=planetarium-20261209"></script><script src="export.js?v=planetarium-20261209"></script><script src="layout.js?v=planetarium-20261209"></script><script src="scene.js?v=planetarium-20261209"></script><script src="shell.js?v=planetarium-20261209"></script>
+<script src="browse.js?v=planetarium-20261209"></script>
 </body></html>

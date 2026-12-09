@@ -245,33 +245,71 @@
     ctx.restore();
   }
 
+  // These marks describe the scene's own glyphs; the map itself is drawn by engine.capture.
   const glyphs=[
-    ["discipline","内圈学科","#afcbbc"],["section","技术分支","#afcbbc"],["direction","原站方向","#a7b9db"],
-    ["person","教授","#82b8e9"],["project","项目 / 成果","#b4a5e7"],["student","学生团队项目","#f2c77c"],["application","应用场景","#56cabd"]
+    ["hub","HKUST-CSE 主星","#ebbc66"],["discipline","学科","#bbb0df"],["section","技术分支","#bbb0df"],
+    ["direction","研究方向","#bbb0df"],["person","教授","#82b8e9"],["project","课题与成果","#65d2cb"],
+    ["student","学生团队项目","#f2c77c"],["application","应用场景","#9ddbd7"]
   ];
   const relations=[
-    ["navigation","学科分类导航","#b3c5dc"],["documented","材料记载的直接关系","#b5c4ce"],
-    ["role","人员与成果关系","#d3c3b2"],["applicationLink","成果的应用场景","#56cabd"],["cross","交叉方向归类","#b6a3d6"]
+    ["orbit","同类条目的轨道","#8596ad"],["navigation","学科与方向的分类","#aebcce"],["documented","材料记载的直接关系","#b5c4ce"],
+    ["role","人员与成果关系","#d3c3b2"],["applicationLink","成果涉及的应用","#70c8be"],["cross","交叉方向归类","#b6a3d6"]
   ];
 
   function paintMark(ctx,item,x,y){
     const [type,,color]=item;
-    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.45;
-    ctx.beginPath();
+    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.1;
     if(relations.includes(item)){
       if(type==="navigation")ctx.setLineDash([1.6,3]);
       if(type==="cross")ctx.setLineDash([5,3.5]);
-      ctx.moveTo(x,y);ctx.lineTo(x+20,y);ctx.stroke();
-    }else if(["project","application","student"].includes(type)){
-      ctx.moveTo(x+5,y-4.4);ctx.lineTo(x+9.4,y);ctx.lineTo(x+5,y+4.4);ctx.lineTo(x+.6,y);ctx.closePath();
-      if(type==="application")ctx.stroke();else ctx.fill();
+      ctx.beginPath();ctx.moveTo(x,y);
+      if(type==="orbit")ctx.quadraticCurveTo(x+10,y-6,x+20,y);
+      else ctx.lineTo(x+20,y);
+      ctx.stroke();
     }else{
-      const r=type==="discipline"?5:type==="section"?3.4:type==="person"?2.7:3.7;
-      ctx.arc(x+5,y,r,0,2*Math.PI);
-      if(type==="discipline"||type==="section")ctx.stroke();else ctx.fill();
-      if(type==="discipline"){ctx.beginPath();ctx.arc(x+5,y,2.5,0,2*Math.PI);ctx.fill();}
+      const cx=x+7;
+      const radius={hub:4.5,discipline:4.6,section:2.6,direction:3.4,person:2.8,project:3.2,student:4.2,application:2.2}[type];
+      if(type==="hub"){
+        const halo=ctx.createRadialGradient(cx,y,2,cx,y,9);
+        halo.addColorStop(0,"#ebbc667a");halo.addColorStop(1,"rgba(235,188,102,0)");
+        ctx.fillStyle=halo;ctx.fillRect(cx-9,y-9,18,18);
+      }
+      const surface=ctx.createRadialGradient(cx-radius*.35,y-radius*.4,0,cx,y,radius*1.12);
+      surface.addColorStop(0,type==="hub"?"#fff4bb":"#e7f0ed");surface.addColorStop(.55,color);
+      surface.addColorStop(1,type==="hub"?"#a37841":"#43586b");
+      ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
+      if(type==="discipline"||type==="section"||type==="hub"){
+        ctx.lineWidth=type==="section"?.7:.9;
+        ctx.beginPath();ctx.arc(cx,y,radius+1.8,0,2*Math.PI);ctx.stroke();
+      }
+      if(type==="student"||type==="application"){
+        ctx.lineWidth=type==="student"?1.05:.7;
+        ctx.beginPath();ctx.ellipse(cx,y,radius*1.65,radius*.71,-.44,0,2*Math.PI);ctx.stroke();
+      }
     }
     ctx.restore();
+  }
+
+  function liveText(selector){
+    return (document.querySelector(selector)?.textContent||"").replace(/\s+/gu," ").trim();
+  }
+  function viewLabel(options){
+    const trail=[...document.querySelectorAll("#crumbs button")].map(b=>b.textContent.trim()).filter(Boolean);
+    const path=trail.join(" › ")||label(options.path)||"星图全景";
+    const view=document.querySelector("#browse-root [aria-selected=true]")?.textContent.trim();
+    const variant=document.querySelector("#all")?.getAttribute("aria-pressed")==="true"?"完整网络":
+      view && view!=="学科"?view+"视图":"";
+    const angle=document.querySelector("#top")?.getAttribute("aria-pressed")==="true"?"俯视":"";
+    return ["当前视野",path,variant,angle].filter(Boolean).join("  ·  ");
+  }
+
+  function visibleFacets(){
+    const active=document.querySelector("#browse-root [aria-selected=true]")?.dataset.mode;
+    if(active!=="people" && active!=="projects")return "";
+    const picked=[...document.querySelectorAll("#browse-root select")].filter(s=>s.value).map(s=>s.selectedOptions[0]?.textContent);
+    const section=liveText("#browse-root .browse-scope");if(section)picked.push(section);
+    const query=document.getElementById("browse-query")?.value.trim();if(query)picked.unshift("“"+query+"”");
+    return picked.length?["当前筛选",...picked,liveText("#browse-count")].filter(Boolean).join(" · "):"";
   }
 
   function citations(record) {
@@ -289,6 +327,25 @@
     }
     const bio=window.ATLAS_TAXONOMY?.facultyTopics?.[record?.id];
     if(bio?.url&&!result.some(s=>s.url===bio.url))result.push({name:"研究脉络 · 教师研究条目",url:bio.url});
+    // Some evidence belongs to a particular role or direction rather than the record itself.
+    // Include the sources already mounted in the live inspector, including closed disclosures.
+    const panel=document.getElementById("detail");
+    if(record && panel && !panel.hidden){
+      for(const line of panel.querySelectorAll(".source-item")){
+        const a=line.querySelector("a[href]"),url=a?.href||"";
+        const name=(line.textContent||"").replace(/\s*↗\s*$/u,"").trim();
+        if(!name || result.some(source=>url?source.url===url:(!source.url && source.name.includes(name))))continue;
+        result.push({name,url});
+      }
+    }
+    const original=document.getElementById("direction-source");
+    if(original && !original.hidden && original.href && !result.some(source=>source.url===original.href)){
+      result.push({name:original.getAttribute("aria-label")||"原始研究方向索引",url:original.href});
+    }
+    const catalog=window.ATLAS_TAXONOMY?.source;
+    if((!record || !result.length) && catalog?.url && !result.some(source=>source.url===catalog.url)){
+      result.push({name:"原站目录 · "+catalog.title+(catalog.checkedAt?" / 核对 "+catalog.checkedAt:""),url:catalog.url});
+    }
     return result;
   }
 
@@ -297,10 +354,10 @@
   function paperBlock(ctx,w,header,options) {
     const margin=w<510?16:24,width=Math.max(40,w-2*margin),runs=[];
     let y=header?15:14;
-    function paragraph(text,size,color,weight=400,leading=size*1.5) {
-      font(ctx,size,weight);
+    function paragraph(text,size,color,weight=400,leading=size*1.5,family=fontStack) {
+      font(ctx,size,weight,family);
       for(const row of wrapText(ctx,text,width)){
-        runs.push({text:row,x:margin,y:y+size*.62,size,weight,color});y+=leading;
+        runs.push({text:row,x:margin,y:y+size*.62,size,weight,color,family});y+=leading;
       }
     }
     function keyRows(items){
@@ -308,7 +365,7 @@
       const size=w<510?11.5:12,step=22;
       font(ctx,size,450);
       for(const item of items){
-        const marker=relations.includes(item)?27:16;
+        const marker=relations.includes(item)?27:21;
         const span=marker+ctx.measureText(item[1]).width;
         if(x>margin && x+span>w-margin){x=margin;y+=step;}
         runs.push({item,x,y:y+step/2});
@@ -318,28 +375,27 @@
       y+=step;
     }
     if(header){
-      paragraph(label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",w<510?19:24,"#f1f4f6",650);
-      paragraph(countLabel(options.counts),w<510?11.5:12,"#a6b9ca");
-      y+=4;
-      paragraph(label(options.path)||"全景总览",w<510?12:13,"#e0cdab",550);
+      const heading=document.querySelector(".mast h1");
+      paragraph(liveText(".mast-kicker")||"HKUST RESEARCH ATLAS",w<510?9.5:10,"#afc3cc",560,17,
+        'ui-monospace,"SFMono-Regular",Consolas,monospace');
+      paragraph(liveText(".mast h1")||label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",
+        w<510?21:30,"#f1eee5",600,w<510?30:42,heading?getComputedStyle(heading).fontFamily:fontStack);
+      paragraph(liveText("#scope-stats")||countLabel(options.counts),w<510?11.5:12.5,"#b3c2ce");
+      y+=3;
+      paragraph(viewLabel(options),w<510?12:13,"#e4ccaa",520);
+      paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
     }else{
-      const count=window.AtlasIndex?.groups?.length||8;
-      paragraph("HKUST → 内圈 "+count+" 个学科 → 技术分支 → 原站研究方向",w<510?13:15,"#e1eaf0",600);
-      paragraph("每个方向并列展示教授和成果，应用场景随有依据的成果展开。",12,"#b6c8d4");
+      paragraph("星图图例",w<510?15:17,"#e3d5b9",600);
+      paragraph("由金色主星向外，依次读取学科、研究方向、教授与成果轨道。位置表示分组，连线的含义见下图例。",
+        w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);
       if(sources.length){
-        y+=12;paragraph("资料来源 · "+label(options.detail),13,"#e3c899",600);
+        y+=12;paragraph("资料来源"+(options.detail?" · "+label(options.detail):""),13,"#e3c899",600);
         for(const [i,src] of sources.entries()){
           paragraph((i+1)+". "+src.name,12,"#d7e0e8",500);
           if(src.url)paragraph(src.url,11,"#a1bbca",400,15);
           y+=3;
-        }
-      }else{
-        const source=window.ATLAS_TAXONOMY?.source;
-        if(source?.url){
-          y+=8;paragraph("原站目录 · "+source.title+(source.checkedAt?"  /  核对 "+source.checkedAt:""),11.5,"#b3c5ce",500);
-          paragraph(source.url,11,"#98b4c3",400,15);
         }
       }
     }
@@ -350,7 +406,7 @@
     ctx.save();ctx.translate(0,top);
     for(const run of block.runs){
       if(run.item){paintMark(ctx,run.item,run.x,run.y);continue;}
-      font(ctx,run.size,run.weight);ctx.fillStyle=run.color;ctx.fillText(run.text,run.x,run.y);
+      font(ctx,run.size,run.weight,run.family || fontStack);ctx.fillStyle=run.color;ctx.fillText(run.text,run.x,run.y);
     }
     ctx.restore();
   }
