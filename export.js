@@ -150,13 +150,13 @@
   }
 
   function annotations(ctx, labels, base) {
-    const nodes = labels?.querySelectorAll ? labels.querySelectorAll(".node-tag,.layer-note") : Array.from(labels || []);
+    const nodes = labels?.querySelectorAll ? labels.querySelectorAll(".node-tag,.layer-note,.orbit-title") : Array.from(labels || []);
     for (const node of nodes) {
       const r=relativeRect(node,base), s=getComputedStyle(node), a=opacity(node,document.body);
       if (a < 0.025 || !r.w || !r.h || r.x > base.width || r.x+r.w < 0 || r.y > base.height || r.y+r.h < 0) continue;
       ctx.save();ctx.globalAlpha=a;
       box(ctx,r,s);
-      const parts=Array.from(node.querySelectorAll(".tag-title,.tag-line"));
+      const parts=Array.from(node.querySelectorAll(".tag-title,.tag-line,.hub-name,.hub-subtitle"));
       if (parts.length) {
         for (const part of parts) textBlock(ctx,part,base);
       } else textBlock(ctx,node,base);
@@ -216,23 +216,23 @@
   }
 
   function paintLegend(ctx, w, y) {
-    const items=[["技术领域","#a1bcf2"],["研究方向","#889fd2"],["研究人员","#87c6cc"],["课题与成果","#edc17f"]];
-    const left=22;
+    const items=[["研究方向","#a891dc"],["研究人员","#82b8e9"],["应用场景","#56cabd"],["课题与成果","#b4a5e7"],["学生项目","#f2c77c"]];
+    const shortNames=["方向","人员","应用","成果","学生项目"],compact=w<510;
+    const left=compact?12:22;
     font(ctx,11,500);
     let x=left;
     for (let i=0; i<items.length; i++) {
-      const [name,color]=items[i];
+      const [label,color]=items[i],name=compact?shortNames[i]:label;
       ctx.fillStyle=color;
       ctx.beginPath();
-      if (i===3) {
+      if (i>=3) {
         ctx.moveTo(x+4,y-5);ctx.lineTo(x+8,y);ctx.lineTo(x+4,y+5);ctx.lineTo(x,y);ctx.closePath();
       } else {
         ctx.arc(x+4,y,i===0?4:3,0,2*Math.PI);
       }
-      ctx.fill();
-      if(i===0){ctx.beginPath();ctx.arc(x+4,y,6,0,2*Math.PI);ctx.strokeStyle=color;ctx.stroke();}
+      if(i===2){ctx.strokeStyle=color;ctx.stroke();}else ctx.fill();
       ctx.fillStyle="#c4cede";ctx.fillText(name,x+13,y);
-      x+=ctx.measureText(name).width+32;
+      x+=ctx.measureText(name).width+(compact?23:32);
     }
     const notice="实线为资料记载的关系 · 虚线为跨方向归类";
     if (w-x > ctx.measureText(notice).width+32) {

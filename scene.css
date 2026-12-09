@@ -1,42 +1,42 @@
-/* Screen-facing labels for stars. Each anchor is independently projected from world space. */
-#viewport{background:radial-gradient(ellipse at 49% 48%,#142039 0%,#0c1627 54%,#090f1b 95%)}
+/* Labels and fine leaders share the same camera projection as their orbit markers. */
+#viewport{background:#071a29}
 #stage{touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
 #labels,#leaders{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
 #leaders{z-index:1}
 #labels{z-index:2}
-.label-leader{stroke:#a9bcc9;stroke-width:.75;opacity:.63}
-#labels .node-tag{
+.label-leader{stroke:#8cadb9;stroke-width:.75;opacity:.62}
+#labels .node-tag,#labels .orbit-title{
   position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:flex-start;
-  min-width:0;min-height:0;box-sizing:border-box;background:none;border:0;border-radius:4px;
-  padding:3px 5px;font:inherit;line-height:1.25;color:#e3edf3;text-align:left;
-  text-shadow:0 1px 3px #090e1b,0 0 5px #090e1b,0 0 9px #090e1b;
-  pointer-events:auto;touch-action:none;cursor:pointer;
+  min-width:0;min-height:0;box-sizing:border-box;border:1px solid transparent;border-radius:5px;
+  background:none;padding:3px 5px;color:#d1e0ea;font:inherit;line-height:1.24;text-align:left;
+  text-shadow:0 1px 3px #061621,0 0 6px #061621;pointer-events:auto;touch-action:none;cursor:pointer;
 }
 #labels .tag-left{align-items:flex-end;text-align:right}
-#labels .tag-title,#labels .tag-line{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag-title{font-size:clamp(14px,1.12vw,19px);font-weight:590;letter-spacing:.024em}
-.tag-domain .tag-title,.tag-path .tag-title{font-size:clamp(15px,1.24vw,21px);font-weight:660;color:#edf1fa;letter-spacing:.05em}
-.tag-line{font-size:clamp(11px,.84vw,14px);font-weight:440;color:#a9bac7;margin-top:3px}
-.tag-domain .tag-line{color:#b5c3d1}
-.tag-direction .tag-line-0,.tag-project .tag-line-0{color:#c2cdd6}
-.tag-person .tag-title{color:#a2e1da}
-.tag-project .tag-title{color:#f1ce95}
-#labels .tag-cluster{align-items:center;text-align:center}
-#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.85vw,14px);font-weight:510;letter-spacing:.015em;color:#c6d5e1}
-#labels [data-kind=project].tag-cluster .tag-title,#labels [data-kind=project].tag-lod .tag-title{color:#ddbd8c}
-#labels [data-kind=person].tag-lod .tag-title{color:#a6cdc9}
-.tag-cluster .tag-line{font-size:10px}
-#labels .node-tag:hover,#labels .node-tag:focus-visible{background:#162431f0;outline:1px solid var(--accent);outline-offset:1px}
-#labels .is-selected{background:#162332ed;box-shadow:inset 0 -1px var(--accent)}
-.layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#a4b9c4;letter-spacing:.13em;font:560 clamp(10px,.78vw,13px)/1.2 var(--mono,monospace);text-shadow:0 1px 4px #07101c}
+#labels .tag-title,#labels .tag-line{display:block;overflow:hidden;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+.tag-title{font-size:clamp(12px,1vw,16px);font-weight:550;letter-spacing:.012em}
+.tag-line{color:#a8bac5;font-size:clamp(10px,.80vw,12px);font-weight:420;margin-top:2px}
+#labels .orbit-title{align-items:center;padding:2px 4px;text-align:center;white-space:nowrap;border:0;color:#f3f4ed;text-shadow:0 1px 6px #031320}
+.hub-name{font:650 clamp(20px,2.05vw,34px)/1.08 system-ui,sans-serif;letter-spacing:.085em}
+.hub-subtitle{margin-top:4px;color:#e0bf81;font-weight:550;font-size:11px;letter-spacing:.23em}
+#labels .tag-orbit{color:#afc5d3}
+#labels .tag-orbit .tag-title{font-size:clamp(11px,.89vw,15px);font-weight:485}
+#labels .tag-path,#labels .is-featured,#labels .is-selected,#labels .orbit-hover{
+  background:rgba(6,25,39,.95);border:1px solid var(--accent,#7093a8);padding:4px 7px;color:#f0f5f6;
+}
+#labels .is-featured .tag-title,#labels .is-selected .tag-title,#labels .tag-path .tag-title{font-weight:640}
+#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:clamp(11px,.9vw,14px)}
+#labels [data-kind=person] .tag-title{color:#b7d9f3}
+#labels [data-kind=application] .tag-title{color:#98e1d4}
+#labels [data-kind=project] .tag-title{color:#c6bce9}
+#labels .student-output .tag-title{color:#f2d296}
+#labels .node-tag:hover,#labels .node-tag:focus-visible,#labels .orbit-title:focus-visible{background:#102b3d;outline:1px solid var(--accent,#dab97d);outline-offset:1px}
+.layer-note{position:absolute;left:0;top:0;white-space:nowrap;color:#a6bfc9;font:500 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 1px 3px #061621}
 @media(max-width:700px){
-  #labels .node-tag{padding:3px}
-  .tag-title,.tag-domain .tag-title,.tag-path .tag-title{font-size:14px}
-  .tag-line{font-size:11px;margin-top:2px}
-  .tag-person .tag-title,.tag-project .tag-title,.tag-direction .tag-title{font-size:13px}
-  #labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
-  .tag-cluster .tag-line{display:none}
-  .tag-domain .tag-line{font-size:10px}
-  .layer-note{font-size:10px}
+  #labels .node-tag{padding:2px 3px}
+  #labels .is-selected,#labels .is-featured{padding:3px 5px}
+  .hub-name{font-size:17px}.hub-subtitle{font-size:9px;margin-top:2px}
+  .tag-title,.tag-person .tag-title,.tag-project .tag-title{font-size:12px}
+  #labels .tag-orbit .tag-title,#labels .tag-cluster .tag-title,#labels .tag-lod .tag-title{font-size:11px}
+  .tag-line{font-size:10px}
 }

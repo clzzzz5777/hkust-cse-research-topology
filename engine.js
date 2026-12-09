@@ -1,7 +1,8 @@
 (function(){
   'use strict';
   const FAR=250, TAU=2*Math.PI, TILE=128, COLS=8, EXTENT=3.2;
-  const BASE_CAMERA={yaw:-.075,pitch:.52,zoom:1,panX:0,panY:0};
+  const NODE_TONES={person:'#82b8e9',application:'#56cabd',project:'#b4a5e7'};
+  const BASE_CAMERA={yaw:0,pitch:1.10,zoom:1,panX:0,panY:0};
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const tint=(a,b,t)=>a.map((n,i)=>n+(b[i]-n)*t);
   const pale=[244,249,255];
@@ -27,25 +28,27 @@
   function makeSky(doc){
     const width=1536,height=1024, canvas=brushSurface(doc,width,height);
     const c=canvas.getContext('2d'), rng=seeded(8391553);
-    c.fillStyle='#060d19';c.fillRect(0,0,width,height);
+    c.fillStyle='#051220';c.fillRect(0,0,width,height);
     function cloud(x,y,rx,ry,angle,color,alpha){
       c.save();c.translate(x*width,y*height);c.rotate(angle);c.scale(rx*width,ry*height);
       const gradient=c.createRadialGradient(0,0,0,0,0,1);
       gradient.addColorStop(0,css(color,alpha));gradient.addColorStop(.48,css(color,alpha*.46));gradient.addColorStop(1,css(color,0));
       c.fillStyle=gradient;c.fillRect(-1,-1,2,2);c.restore();
     }
-    cloud(.62,.46,.62,.44,-.15,[22,56,91],.50);
-    cloud(.37,.56,.52,.22,-.40,[26,53,99],.30);
-    cloud(.27,.62,.24,.12,-.5,[64,53,103],.17);
-    cloud(.76,.33,.29,.15,-.35,[26,80,88],.19);
+    cloud(.56,.49,.57,.50,-.20,[20,56,76],.34);
+    cloud(.51,.49,.34,.32,-.15,[23,72,89],.23);
+    cloud(.51,.51,.22,.21,.16,[24,61,78],.17);
+    cloud(.43,.52,.46,.22,-.41,[24,58,81],.24);
+    cloud(.30,.61,.24,.12,-.5,[47,58,88],.14);
+    cloud(.73,.33,.31,.16,-.35,[26,70,78],.17);
     for(let i=0;i<24;i++){
       const x=.05+rng()*.9;
       cloud(x,.79-.58*x+(rng()-.5)*.22,.045+rng()*.15,.015+rng()*.08,-.4,
         i%3?[37,70,105]:[64,57,107],.035+rng()*.05);
     }
-    for(let i=0;i<990;i++){
+    for(let i=0;i<730;i++){
       const x=rng()*width,y=rng()*height,bright=Math.pow(rng(),2);
-      const radius=.31+bright*.66, alpha=.13+bright*.41;
+      const radius=.32+bright*.60, alpha=.11+bright*.30;
       c.fillStyle=css(i%7===0?[162,149,181]:[146,172,199],alpha);
       c.beginPath();c.arc(x,y,radius,0,TAU);c.fill();
       if(i%151===0){
@@ -78,17 +81,42 @@
   // Each billboard has a world position and world radius. The same optical
   // image is used by both paths, including supersampled print export.
   function glyph(c,kind,tone,active,x,y){
-    const r=TILE/(2*EXTENT), dark=tint(tone,[8,24,40],.70),light=tint(tone,pale,.66);
+    const r=TILE/(2*EXTENT), dark=tint(tone,[8,24,40],.70);
+    const light=tint(tone,pale,kind==='person'||kind==='application' ? .24 : kind==='project' ? .34 : .66);
     c.save();c.translate(x+TILE/2,y+TILE/2);
     if(kind==='dust'){
       const dust=c.createRadialGradient(0,0,0,0,0,r*1.65);
       dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
       circle(c,0,0,r*1.65,dust);c.restore();return;
     }
+    if(kind==='hub'){
+      const halo=c.createRadialGradient(0,0,r*.2,0,0,r*EXTENT);
+      halo.addColorStop(0,'rgba(255,207,101,.84)');halo.addColorStop(.22,'rgba(248,184,75,.40)');
+      halo.addColorStop(.54,'rgba(237,170,61,.11)');halo.addColorStop(1,'rgba(238,167,62,0)');
+      circle(c,0,0,r*EXTENT,halo);
+      const glow=c.createRadialGradient(-r*.18,-r*.23,0,0,0,r*.79);
+      glow.addColorStop(0,'#fff8da');glow.addColorStop(.36,'#ffe6ac');glow.addColorStop(.76,'#edbf68');glow.addColorStop(1,'#bd8b44');
+      circle(c,0,0,r*.79,glow,'rgba(255,226,169,.96)',1.7);
+      circle(c,0,0,r*.99,null,'rgba(251,216,144,.88)',1.03);
+      circle(c,0,0,r*1.27,null,'rgba(245,205,132,.50)',.94,-.31,2.76);
+      circle(c,0,0,r*1.27,null,'rgba(245,205,132,.50)',.94,3.06,5.51);
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4, end=r*(i%2?1.43:1.72),start=r*1.17;
+        c.strokeStyle=i%2?'rgba(254,223,153,.52)':'rgba(255,228,174,.71)';
+        c.lineWidth=i%2 ? .79 : 1.20;c.beginPath();c.moveTo(Math.cos(a)*start,Math.sin(a)*start);
+        c.lineTo(Math.cos(a)*end,Math.sin(a)*end);c.stroke();
+      }
+      c.restore();return;
+    }
     let g=c.createRadialGradient(0,0,0,0,0,r*EXTENT);
     g.addColorStop(0,css(tone,.54));g.addColorStop(.18,css(tone,.33));g.addColorStop(.36,css(tone,active ? 0.19:.13));g.addColorStop(.66,css(tone,.045));g.addColorStop(1,css(tone,0));
     circle(c,0,0,r*EXTENT,g);
-    if(kind==='project'){
+    if(kind==='application'){
+      c.beginPath();c.moveTo(0,-r);c.lineTo(r,0);c.lineTo(0,r);c.lineTo(-r,0);c.closePath();
+      c.fillStyle=css(tint(tone,[8,29,40],.68));c.fill();
+      c.strokeStyle=css(tone,.98);c.lineWidth=r*.32;c.stroke();
+      circle(c,0,0,r*.27,css(light,.93));
+    }else if(kind==='project'){
       facet(c,[[0,-r],[r,0],[0,r],[-r,0]],css(tone));
       facet(c,[[0,-r],[-r,0],[-r*.13,-r*.12]],css(light));
       facet(c,[[0,-r],[r,0],[-r*.13,-r*.12]],css(tint(tone,pale,.24)));
@@ -98,7 +126,7 @@
     }else{
       const body=kind==='domain'?r*.73:kind==='direction'?r*.74:r*.86;
       const surface=c.createRadialGradient(-body*.32,-body*.38,.4,body*.05,body*.09,body*1.05);
-      surface.addColorStop(0,css(tint(light,pale,.68)));surface.addColorStop(.28,css(light));surface.addColorStop(.61,css(tone));
+      surface.addColorStop(0,css(tint(light,pale,kind==='person' ? .22 : .68)));surface.addColorStop(.28,css(light));surface.addColorStop(.61,css(tone));
       surface.addColorStop(.91,css(tint(tone,dark,.72)));surface.addColorStop(1,css(tint(tone,dark,.38)));
       circle(c,0,0,body,surface,css(light,.43),1.0);
       if(kind==='domain'){
@@ -192,7 +220,7 @@
       this.canvas=canvas;this.surface=canvas;this.doc=canvas.ownerDocument;
       this.ratio=options.pixelRatio;this.exportScale=1;this.mode='fallback';
       this.atlas=new GlyphAtlas(this.doc);
-      this.sky={canvas:makeSky(this.doc),revision:1};this.defaultView={...BASE_CAMERA};
+      this.sky={canvas:makeSky(this.doc),revision:1};
       this.dust=makeDust();this.dustGlyph=this.atlas.get('dust','#b0c3db',false);
       this.bodies=[];this.textures=new Map();
       if(!options.software){
@@ -270,24 +298,28 @@
       for(const n of scene.nodes||[]){
         if(!(n.size>0))continue;
         const p=this.project(n.x,n.y,n.z);if(p.depth>=FAR*.9)continue;
-        const r=this.scale*n.size/(1-p.depth/FAR);
-        const tone=n.kind==='project'?'#f4c583':n.kind==='person'?'#82d9d2':n.color||'#9dc4ee';
-        const opacity=(n.opacity??1)*(n.muted ? 0.34:1)*clamp(.95+p.depth/450,.70,1);
-        const sprite=this.atlas.get(n.kind,tone,Boolean(n.active));
+        const hover=scene.hoverId===n.id;
+        const r=this.scale*n.size*(hover?1.26:1)/(1-p.depth/FAR);
+        const color=n.color||NODE_TONES[n.kind]||'#9dc4ee';
+        const tone=hover?tint(parseColor(color),pale,.29):color;
+        const opacity=hover?1:(n.opacity??1)*(n.muted ? .34:1)*clamp(.95+p.depth/450,.70,1);
+        const sprite=this.atlas.get(n.kind,tone,Boolean(n.active||hover));
         const obj={...n,p,r,opacity,sprite};seen.set(obj.id,obj);this.bodies.push(obj);
       }
+      this.hub=null;
+      if(scene.orbitalGuide)this.orbitalFrame(scene.orbitalGuide,scene.orbits!==false);
       this.bodies.sort((a,b)=>a.p.depth-b.p.depth);
-      if(scene.orbits!==false){
-        const multipleDomains=this.bodies.filter(n=>n.kind==='domain'&&!n.muted).length>1;
-        this.orbits(scene.orbits||(multipleDomains?'overview':'focus'));
-      }
       for(const e of scene.edges||[]){
         const a=seen.get(e.from),b=seen.get(e.to);if(!a||!b)continue;
-        const active=Boolean(e.active), cross=Boolean(e.dashed), muted=a.muted||b.muted;
-        const alpha=(active ? 0.86:muted ? 0.20:cross ? 0.48:.59)*Math.min(a.opacity,b.opacity);
-        const lineColor=parseColor(e.color||(active?'#a0d2f3':cross?'#baa0d5':'#718ba2'));
+        const hover=e.from===scene.hoverId||e.to===scene.hoverId;
+        const active=Boolean(e.active||hover), cross=Boolean(e.dashed), muted=a.muted||b.muted;
+        const strength=hover?1:clamp(e.opacity??1,0,1);
+        const alpha=(active ? .91 : muted ? .32 : cross ? .46 : .56)*Math.max(hover ? .54:0,Math.min(a.opacity,b.opacity))*strength;
+        const sourceColor=parseColor(e.color||(active?'#a0d2f3':cross?'#baa0d5':'#718ba2'));
+        const lineColor=hover?tint(sourceColor,pale,.25):sourceColor;
         const distance=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-        const curve=Math.min(4,distance*(cross ? 0.13:.055))*((hashId(e.id??e.from)%2)?1:-1);
+        const curveFraction=cross ? .105 : scene.orbitalGuide ? .027 : .055;
+        const curve=Math.min(4,distance*curveFraction)*((hashId(e.id??e.from)%2)?1:-1);
         const steps=12, points=[];
         for(let i=0;i<=steps;i++){
           const t=i/steps,v=between(a,b,t),bend=4*t*(1-t)*curve;
@@ -296,30 +328,38 @@
         this.strokes.push({points,color:lineColor,width:active?1.3:.85,alpha,dashed:cross});
       }
     }
-    orbits(mode){
-      const s=this.viewport, base=this.scene.orbitCamera||this.defaultView,b=basis(base.yaw,base.pitch);
-      const cx=(.49-.5)*s.width,cy=(.51-.5)*s.height,scale=s.width/100;
-      const focus=mode==='focus',narrow=s.width/this.exportScale<650;
-      const rx=s.width*(narrow ? 0.40:.423),ry=s.height*(narrow ? 0.434:.372),tilt=narrow?-.038:-.16;
-      const co=Math.cos(tilt),si=Math.sin(tilt);
-      const at=(a,f)=>{
-        const x=rx*Math.cos(a)*f,y=ry*Math.sin(a)*f,depth=(-12*Math.sin(a)+1.75*Math.cos(a))*f;
-        const right=(cx+x*co-y*si)*(1-depth/FAR)/scale;
-        const up=-(cy+x*si+y*co)*(1-depth/FAR)/scale;
-        return {x:right*b.right[0]+up*b.up[0]+depth*b.eye[0],y:right*b.right[1]+up*b.up[1]+depth*b.eye[1],z:right*b.right[2]+up*b.up[2]+depth*b.eye[2]};
-      };
-      const blue=[92,134,165];
-      const arc=(f,first,last,alpha,w)=>{
-        const points=[],count=Math.max(3,Math.ceil((last-first)*22));
-        for(let i=0;i<=count;i++)points.push(at(first+(last-first)*i/count,f));
-        this.strokes.push({points,color:blue,width:w,alpha});
-      };
-      if(focus){arc(.79,.12,2.12,.18,.7);arc(.79,2.44,5.80,.15,.7);return;}
-      for(const [f,lo,hi,a,w] of [[1.055,-.11,2.99,.31,.82],[1.055,3.19,5.94,.28,.82],[1.015,.15,2.94,.14,.58],[1.015,3.31,5.39,.12,.58],[.70,.78,3.39,.16,.65],[.70,3.72,6.76,.16,.65]])arc(f,lo,hi,a,w);
-      for(let i=0;i<72;i++){
-        if(i%18===0)continue;
-        const t=i*TAU/72, major=i%3===0;
-        this.strokes.push({points:[at(t,1.056),at(t,major?1.076:1.064)],color:blue,width:major ? 0.85:.65,alpha:major ? 0.40:.23});
+    orbitalFrame(guide,showRings){
+      const {center,rings=[]}=guide;
+      if(!center)return;
+      const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
+      const frameRadius=Math.min(v.width*.45,v.height*.43)/unit;
+      const r=clamp(frameRadius*.050,7.1,16.5)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#f3ca77',false)};
+      this.bodies.push(this.hub);
+      if(!showRings||!rings.length)return;
+      const ringTone=[101,147,172],gold=[188,160,104];
+      const ringColors=[[119,148,177],[105,152,181],[91,157,155],[117,149,170]];
+      const line=(points,color,width,alpha)=>{this.strokes.push({points,color,width,alpha});};
+      const ring=(points,color,width,alpha)=>{if(points.length>2)line([...points,points[0]],color,width,alpha);};
+      // Reference rings and scales are inert navigation geometry. The actual
+      // research relationships are exclusively assembled from scene.edges.
+      for(let i=0;i<rings.length;i++){
+        const points=rings[i],outer=i===rings.length-1;
+        ring(points,ringColors[i]||ringTone,outer?1.03:.91,outer ? .50:.45);
+      }
+      const outer=rings[rings.length-1];if(outer.length<3)return;
+      const total=outer.length,focus=guide.focus;
+      const inset=outer.map(v=>between(center,v,1.065));
+      ring(inset,ringTone,.69,focus ? .13:.20);
+      for(let i=0;i<total;i+=2){
+        const major=i%10===0;
+        line([between(center,outer[i],1.065),between(center,outer[i],major?1.085:1.074)],major?gold:ringTone,major ? .90:.72,major ? .47:.30);
+      }
+      for(const d of guide.directions||[]){
+        if(!d.point)continue;
+        const hover=d.id===this.scene.hoverId,selected=Boolean(d.active||hover);
+        const intensity=hover ? .85:selected ? .60:d.muted ? .05:.13;
+        line([between(center,d.point,.15),d.point],selected?[222,188,121]:[113,148,171],selected?1.1:.82,intensity);
       }
     }
     skyCrop(){
@@ -327,7 +367,7 @@
       let sw=w*.90,sh=h*.90;
       if(sw/sh>aspect)sw=sh*aspect;else sh=sw/aspect;
       const sx=(w-sw)*(.5+.16*Math.sin(this.camera.yaw))+clamp(-this.camera.panX/this.cssWidth,-.4,.4)*(w-sw)*.12;
-      const sy=(h-sh)*(.5+.12*Math.sin(this.camera.pitch-.5))+clamp(-this.camera.panY/this.cssHeight,-.4,.4)*(h-sh)*.12;
+      const sy=(h-sh)*(.5+.12*Math.sin(this.camera.pitch-BASE_CAMERA.pitch))+clamp(-this.camera.panY/this.cssHeight,-.4,.4)*(h-sh)*.12;
       return {x:sx,y:sy,w:sw,h:sh};
     }
     segments(stroke,callback){
@@ -453,7 +493,7 @@
       for(const n of this.bodies){
         if(n.opacity<.08||n.r<.36)continue;
         const dx=Math.abs(n.p.x-x),dy=Math.abs(n.p.y-y);
-        const d=n.kind==='project'?dx+dy:Math.hypot(dx,dy),radius=n.r*(n.kind==='domain'?1.28:1.03);
+        const d=n.kind==='project'?dx+dy:Math.hypot(dx,dy),radius=n.r*(n.kind==='domain'||n.kind==='hub'?1.28:1.03);
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}
