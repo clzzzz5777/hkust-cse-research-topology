@@ -27,11 +27,11 @@
   const directionColors=new Map(directions.map(n=>[n.id,catalog.byDirection.get(n.id).group.color]));
   const baseCam = () => ({yaw:0,pitch:1.10,zoom:1,panX:0,panY:0});
   const blank = () => ({browseMode:'discipline',disciplineId:null,sectionId:null,domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false});
-  let visibleResultIds=null,filterFrame=0;
+  let visibleResultIds=null,arrangedResultIds=null,filterFrame=0;
   let state = blank(), camera = baseCam(), detailWidth = 0;
   let firstPaint=true, spinning=false, lastTick=0, beforeTop=null;
   let frameId = 0, activeTransition = null, movingCamera = null, layout = null, liveSolids = [];
-  let box, tagList=[], leaderGroup, previous = [], hoverId=null;
+  let box, keyRect=null, tagList=[], leaderGroup, previous = [], hoverId=null;
   const svgNS='http://www.w3.org/2000/svg';
   const overlay=document.createElementNS(svgNS,'svg'); overlay.id='leaders'; overlay.setAttribute('aria-hidden','true');
   labels.before(overlay);
@@ -75,7 +75,7 @@
     return [];
   }
   const makeLayout=window.createAtlasLayout({engine,nodes,domains,directions,applications,children,parents,related,links,rep,appearance,clamp,mix});
-  function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout({...state,visibleResultIds},box);}
+  function arrange(){box=currentBox();engine.setView(baseCam(),box);layout=makeLayout({...state,visibleResultIds},box);arrangedResultIds=visibleResultIds;}
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
@@ -83,8 +83,7 @@
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
-      const scopeEl=document.createElement('span');scopeEl.className='hub-subtitle';scopeEl.textContent='种子基金 · 研究线索';
-      el.append(titleEl,scopeEl);labels.append(el);
+      el.append(titleEl);labels.append(el);
       el.onclick=()=>{manual();home()};
       tagList.push({id:'__hub__',style:'hub',align:'above',anchor:layout.orbitalGuide.center,element:el,priority:200});
     }
@@ -92,9 +91,10 @@
       const el=document.createElement('button');el.type='button';el.className='node-tag tag-'+t.style+(state.selectedId===t.id?' is-selected':'');
       el.dataset.id=t.id;el.dataset.kind=t.n.kind;el.style.setProperty('--accent',appearance(t.n.kind,t.id));
       if(t.preview||[state.directionId,state.sectionId,state.disciplineId].includes(t.id))el.classList.add('is-featured');
+      if(t.id===(state.selectedId||state.directionId||state.sectionId||state.disciplineId))el.classList.add('current-step');
       if(t.n.kind==='project'&&t.n.category==='学生团队项目')el.classList.add('student-output');
       el.style.maxWidth=Math.max(62,t.style==='lod'?Math.max(105,t.maxW||0):t.maxW||160)+'px';el.setAttribute('aria-label',t.n.title);
-      const head=document.createElement('span');head.className='tag-title'; head.textContent=t.style==='domain'&&box.width>=1000?t.n.title:title(t.n);
+      const head=document.createElement('span');head.className='tag-title'; head.textContent=t.n.kind==='discipline'&&box.width>=900?t.n.title:title(t.n);
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
@@ -107,7 +107,11 @@
       el.title=[t.n.title,...lines].join('\n');
       el.addEventListener('click',e=>{e.stopPropagation();manual();go(t.id)});
       // Dragging a label rotates just like dragging its underlying solid.
-      el.addEventListener('pointerdown',e=>{if(e.button===0){labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el}}});
+      el.addEventListener('pointerdown',e=>{
+        if(e.button!==0)return;
+        labelDrag={id:e.pointerId,x:e.clientX,y:e.clientY,target:el};
+        try{el.setPointerCapture(e.pointerId);}catch(_){}
+      });
       el.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault()}},true);
       labels.append(el);tagList.push({...t,element:el});
     }
@@ -117,18 +121,24 @@
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
     tagList.sort((a,b)=>b.priority-a.priority);
+    const key=document.querySelector('#map-key'), keyBox=key?.getBoundingClientRect(), origin=viewport.getBoundingClientRect();
+    keyRect=keyBox?.width?{x:keyBox.left-origin.left-3,y:keyBox.top-origin.top-3,w:keyBox.width+6,h:keyBox.height+6}:null;
   }
   function labelFrame(current){
-    const world=new Map(current.map(n=>[n.id,n])),used=[];
+    const world=new Map(current.map(n=>[n.id,n])),used=keyRect?[keyRect]:[];
     const left=box.left+5,top=box.top+3,right=box.left+box.width-5,bottom=box.top+box.height-4;
     const overlaps=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
     const hoverTag=hoverId&&tagList.find(t=>t.id===hoverId);
-    const ordered=hoverTag?[...tagList.filter(t=>t.style==='hub'),hoverTag,...tagList.filter(t=>t!==hoverTag&&t.style!=='hub')]:tagList;
-    for(const t of ordered){
+    // Hover can reveal a hidden star's name in unused space. It must never replace
+    // the existing label under the pointer just before a click.
+    const passes=tagList.length+(hoverTag?1:0);
+    for(let i=0;i<passes;i++){
+      const reveal=i===tagList.length,t=reveal?hoverTag:tagList[i];
+      if(reveal&&t.element.style.visibility==='visible')continue;
       const n=world.get(t.id),pos=t.anchor||n;if(!pos)continue;
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
-      if(t.style==='hub'){x-=t.w/2;y-=t.h+15}
+      if(t.style==='hub'){x-=t.w/2;y-=t.h+7}
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
       else if(t.align==='below'){x-=t.w/2;y+=9}
@@ -137,7 +147,7 @@
         const offset=5+clamp(radius,3,18);
         x+=t.align==='left'?-offset-t.w:offset;y-=t.style==='domain'?t.h*.47:t.style==='direction'?t.h*.40:t.h*.45;
       }
-      const hidden=(t.style==='lod'&&t!==hoverTag&&!state.all&&camera.zoom<1.18)||p.x<left-18||p.x>right+15||p.y<top-17||p.y>bottom+17;
+      const hidden=(t.style==='lod'&&!reveal&&!state.all&&camera.zoom<1.18)||p.x<left-18||p.x>right+15||p.y<top-17||p.y>bottom+17;
       x=clamp(x,left,Math.max(left,right-t.w));y=clamp(y,top,Math.max(top,bottom-t.h));
       let chosen=null;
       const offsets=t.style==='cluster'||t.style==='lod'||t.style==='note'?[[0,0],[0,10],[0,-12]]:
@@ -146,7 +156,7 @@
         const b={x:clamp(x+dx,left,Math.max(left,right-t.w)),y:clamp(y+dy,top,Math.max(top,bottom-t.h)),w:t.w,h:t.h};
         if(!used.some(k=>overlaps(k,b))){chosen=b;break}
       }
-      if(!chosen&&!hidden&&t.priority>=60){
+      if(!chosen&&!hidden&&(t.priority>=60||reveal)){
         // Two nearby projects at the edge of an orbit can need labels on opposite sides.
         for(const shift of [0,-.7,.7,-1.08,1.08]){
           for(let dy=0;dy<=Math.min(120,box.height*.24)&&!chosen;dy+=Math.max(8,t.h*.48)){
@@ -187,7 +197,8 @@
       const tr=activeTransition,t=clamp((now-tr.time)/tr.duration,0,1);
       if(t<1){
         const pos=(item,old,i)=>{
-          const previousValue=old.get(item.id);const origin=previousValue||{...item,y:item.y+1.6,z:item.z-2.4};
+          const previousValue=old.get(item.id);
+          const origin=previousValue||old.get(item.parentId)||layout.position.get(item.parentId)||layout.orbitalGuide.center;
           const g=ease(clamp((t-Math.min(i*.011,.15))/(1-Math.min(i*.011,.15)),0,1));
           const xyz=lerpPos(origin,item,g);
           return {...item,...xyz,size:mix(previousValue?.size??item.size*.12,item.size,g)};
@@ -196,7 +207,8 @@
         if(t<.42){
           const close=ease(t/.42);
           for(const old of tr.solids.values())if(!layout.position.has(old.id)){
-            solids.push({...old,y:old.y-close*1.3,z:old.z-close*.8,size:Math.max(.025,old.size*(1-close)),muted:true,active:false});
+            const parent=layout.position.get(old.parentId)||tr.solids.get(old.parentId)||layout.orbitalGuide.center;
+            solids.push({...old,...lerpPos(old,parent,close),size:Math.max(.025,old.size*(1-close)),muted:true,active:false});
           }
         }
       }else activeTransition=null;
@@ -220,7 +232,23 @@
     else {camera={...target};movingCamera=null}requestFrame();
   }
   function signal(){event('atlaschange',apiState());}
-  const branchCam=()=>baseCam();
+  function branchCam(route){
+    const next=baseCam();
+    if(!layout || route.all || (!route.selectedId && route.browseMode!=='discipline'))return next;
+    const branchId=route.selectedId||route.directionId||route.sectionId||route.disciplineId;
+    if(!branchId || !layout.position.has(branchId))return next;
+    // Frame the current branch and its ancestors in the space left by the inspector.
+    // Other disciplines retain their world anchors, and Back restores the user's camera.
+    engine.setView(next,box);
+    const points=layout.solids.filter(n=>n.active||n.id===branchId).map(n=>engine.project(n.x,n.y,n.z));
+    const origin=layout.orbitalGuide.center;points.push(engine.project(origin.x,origin.y,origin.z));
+    const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    next.zoom=clamp(Math.min(box.width*.76/Math.max(1,x1-x0),box.height*.74/Math.max(1,y1-y0)),.90,1.14);
+    next.panX=clamp((box.left+box.width/2-(x0+x1)/2)*next.zoom,-box.width*.21,box.width*.21);
+    next.panY=clamp((box.top+box.height/2-(y0+y1)/2)*next.zoom,-box.height*.19,box.height*.19);
+    engine.setView(camera,box);return next;
+  }
   function apply(next,{remember=true,cam=null,animate=true,browse=null}={}){
     if(remember)previous.push(snap());if(previous.length>80)previous.shift();
     spinning=false;beforeTop=null;setHoverDirection(null);
@@ -247,7 +275,7 @@
     if(next===null&&visibleResultIds===null)return;
     if(next&&visibleResultIds&&next.size===visibleResultIds.size&&[...next].every(id=>visibleResultIds.has(id)))return;
     visibleResultIds=next;
-    if(!filterFrame)filterFrame=requestAnimationFrame(()=>{filterFrame=0;if(layout)rebuild(false);});
+    if(!filterFrame)filterFrame=requestAnimationFrame(()=>{filterFrame=0;if(layout&&arrangedResultIds!==visibleResultIds)rebuild(false);});
   }
   function go(id){
     const n=nodes.get(id);if(!n)return false;
@@ -283,21 +311,27 @@
     if(right===detailWidth&&bottom===bottomInset)return;
     detailWidth=right;bottomInset=bottom;
     if(changeSizePending)return;changeSizePending=true;
-    queueMicrotask(()=>{changeSizePending=false;if(layout)rebuild(false)});
+    queueMicrotask(()=>{
+      changeSizePending=false;
+      const next=currentBox();
+      if(layout&&(next.width!==box.width||next.height!==box.height))rebuild(false);
+    });
   }
   function setAll(flag){if(flag)apply({...blank(),all:true,cross:state.cross});else if(state.all)back();}
   function setCross(flag){state.cross=Boolean(flag);rebuild(false);signal();}
   function setHoverDirection(id){
-    const next=directionColors.has(id)?id:null;
+    const next=id==='__hub__'||nodes.has(id)?id:null;
     if(hoverId===next)return;
     hoverId=next;
+    canvas.classList.toggle('can-select',Boolean(next));
     for(const t of tagList)t.element.classList.toggle('orbit-hover',t.id===hoverId);
-    event('atlashover',{directionId:hoverId});requestFrame();
+    const directionId=directionColors.has(next)?next:directionOf(next)?.id;
+    event('atlashover',{directionId:directionId||null});requestFrame();
   }
   function topCamera(){
     const top={...baseCam(),pitch:Math.PI/2,yaw:0,zoom:1};
     engine.setView(top,box);
-    const bounds=layout.orbitalGuide?.rings.at(-1)||layout.solids;
+    const bounds=layout.solids;
     const projected=bounds.map(n=>engine.project(n.x,n.y,n.z));
     if(!projected.length)return top;
     const xs=projected.map(p=>p.x),ys=projected.map(p=>p.y);
@@ -376,10 +410,10 @@
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   viewport.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch'||held.size||gesture||labelDrag)return;
-    const tag=e.target.closest?.('.node-tag');
+    const tag=e.target.closest?.('.node-tag,.orbit-title');
     const rect=canvas.getBoundingClientRect();
-    const id=tag?tag.dataset.id:engine.pick(e.clientX-rect.left,e.clientY-rect.top);
-    setHoverDirection(id&&nodes.has(id)?(directionColors.has(id)?id:directionOf(id)?.id):null);
+    const id=tag?(tag.dataset.id||'__hub__'):engine.pick(e.clientX-rect.left,e.clientY-rect.top);
+    setHoverDirection(id);
   });
   viewport.addEventListener('pointerleave',()=>setHoverDirection(null));
   viewport.addEventListener('wheel',e=>{e.preventDefault();manual();movingCamera=null;camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.0012),.27,3.4);requestFrame()},{passive:false});

@@ -17,9 +17,10 @@
     if (value == null) return "";
     if (typeof value !== "object" || Array.isArray(value) || value instanceof Element) return label(value);
     const keys = [
-      [["domains","domain_count","domain"],"领域"], [["directions","direction_count","direction"],"方向"],
+      [["disciplines","discipline_count","discipline"],"个学科大类"], [["sections","section_count","section"],"个技术分支"],
+      [["directions","direction_count","direction"],"个原站方向"],
       [["samples","projects","sample_count","project_count","works"],"组成果 / 课题"],
-      [["people","persons","people_count","person_count"],"条人员记录"]
+      [["people","persons","people_count","person_count"],"位教师"]
     ];
     return keys.map(([choices, name]) => {
       const key = choices.find(k => Number.isFinite(value[k]));
@@ -43,6 +44,7 @@
 
   function font(ctx, size, weight = 400, family = fontStack) {
     ctx.font = weight + " " + size + "px " + family;
+    if ("letterSpacing" in ctx) ctx.letterSpacing="0px";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
   }
@@ -57,7 +59,13 @@
     const rad = Math.max(0, Math.min(parseFloat(style.borderTopLeftRadius) || 0, r.h / 2, r.w / 2));
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(r.x, r.y, r.w, r.h, rad); else ctx.rect(r.x,r.y,r.w,r.h);
-    ctx.fillStyle = style.backgroundColor;
+    // The detail drawer uses an opaque CSS gradient; backgroundColor alone is transparent.
+    const colors=style.backgroundImage?.startsWith("linear-gradient") && style.backgroundImage.match(/rgba?\([^)]*\)|#[\da-f]{3,8}\b/giu);
+    if(colors?.length>1){
+      const gradient=ctx.createLinearGradient(r.x,r.y,r.x+r.w*.4,r.y+r.h);
+      colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));
+      ctx.fillStyle=gradient;
+    }else ctx.fillStyle=style.backgroundColor;
     ctx.fill();
     if (style.borderTopStyle !== "none" && parseFloat(style.borderTopWidth) > 0) {
       ctx.strokeStyle = style.borderTopColor;
@@ -115,51 +123,73 @@
     }
   }
 
-  function textBlock(ctx, part, base) {
-    const r = relativeRect(part,base), s = getComputedStyle(part);
-    if (r.w < 1 || r.h < 1 || s.display === "none" || s.visibility === "hidden") return;
-    const px = parseFloat(s.fontSize) || 12;
-    const padL = parseFloat(s.paddingLeft) || 0, padR = parseFloat(s.paddingRight) || 0;
-    const contentW = r.w - padL - padR;
-    font(ctx,px,s.fontWeight,s.fontFamily || fontStack);
-    if ("letterSpacing" in ctx) ctx.letterSpacing = s.letterSpacing === "normal" ? "0px" : s.letterSpacing;
-    let x = r.x+padL;
-    if (s.textAlign === "center") {ctx.textAlign="center";x+=contentW/2;}
-    else if (s.textAlign === "right" || s.textAlign === "end") {ctx.textAlign="right";x+=contentW;}
-    const text = (part.innerText || part.textContent || "").trim();
-    const lh = parseFloat(s.lineHeight) || px * 1.25;
-    const maxLines = s.whiteSpace === "nowrap" ? 1 : Math.max(1,Math.round(r.h/lh));
-    let output = [text];
-    if (maxLines > 1) {
-      output = [];
-      let row = "";
-      for (const ch of Array.from(text.replace(/\s+/gu," "))) {
-        if (row && ctx.measureText(row+ch).width > contentW && output.length < maxLines-1) {
-          output.push(row);row="";
+  // Use the same line boxes and type metrics as the live labels. Canvas metrics
+  // can differ by a fraction of a pixel from CSS, especially for Chinese fonts.
+  function wrapText(ctx, value, width) {
+    const rows=[];
+    for(const paragraph of String(value || "").split(/\r?\n/u)){
+      let row="";
+      for(const token of paragraph.match(/[A-Za-z0-9]+|[^A-Za-z0-9]/gu)||[]){
+        if(row && ctx.measureText(row+token).width>width){
+          rows.push(row.trimEnd());row="";
         }
-        row+=ch;
+        if(!row && !token.trim())continue;
+        if(ctx.measureText(token).width<=width){row+=token;continue;}
+        for(const ch of token){
+          if(row && ctx.measureText(row+ch).width>width){rows.push(row);row="";}
+          row+=ch;
+        }
       }
-      if (row) output.push(row);
+      if(row)rows.push(row.trimEnd());
     }
-    const top = r.y + (r.h - (output.length - 1)*lh)/2;
+    return rows;
+  }
+
+  function textBlock(ctx, part, base) {
+    const r=relativeRect(part,base),s=getComputedStyle(part);
+    if(r.w<1||r.h<1||s.display==="none"||s.visibility==="hidden")return;
+    const px=parseFloat(s.fontSize)||12;
+    const l=(parseFloat(s.paddingLeft)||0)+(parseFloat(s.borderLeftWidth)||0);
+    const right=(parseFloat(s.paddingRight)||0)+(parseFloat(s.borderRightWidth)||0);
+    const width=Math.max(1,r.w-l-right);
+    const text=(part.innerText||part.textContent||"").trim();
+    if(!text)return;
     ctx.save();
-    ctx.beginPath();ctx.rect(r.x-1,r.y-1,r.w+2,r.h+2);ctx.clip();
+    font(ctx,px,s.fontWeight,s.fontFamily||fontStack);
+    if("letterSpacing" in ctx)ctx.letterSpacing=s.letterSpacing==="normal"?"0px":s.letterSpacing;
+    const center=s.textAlign==="center",end=s.textAlign==="right"||s.textAlign==="end";
+    ctx.textAlign=center?"center":end?"right":"left";
+    const x=r.x+l+(center?width/2:end?width:0),lh=parseFloat(s.lineHeight)||px*1.25;
+    const single=s.whiteSpace==="nowrap",max=single?1:Math.max(1,Math.round(r.h/lh));
+    const rows=single?[text]:wrapText(ctx,text,width+.75);
+    const output=rows.slice(0,max);
+    if(rows.length>max)output[max-1]=fitText(ctx,rows.slice(max-1).join(""),width);
+    if(single && s.textOverflow==="ellipsis" && part.scrollWidth>part.clientWidth+1)output[0]=fitText(ctx,text,width);
+    const top=r.y+(r.h-(output.length-1)*lh)/2;
     ctx.fillStyle=s.color;
-    output.forEach((str,i)=>ctx.fillText(fitText(ctx,str,contentW+0.6),x,top+i*lh));
+    if(s.textShadow!=="none"){ctx.shadowBlur=2;ctx.shadowColor="#071725";}
+    output.forEach((row,i)=>ctx.fillText(row,x,top+i*lh,width+.75));
     ctx.restore();
   }
 
   function annotations(ctx, labels, base) {
-    const nodes = labels?.querySelectorAll ? labels.querySelectorAll(".node-tag,.layer-note,.orbit-title") : Array.from(labels || []);
-    for (const node of nodes) {
-      const r=relativeRect(node,base), s=getComputedStyle(node), a=opacity(node,document.body);
-      if (a < 0.025 || !r.w || !r.h || r.x > base.width || r.x+r.w < 0 || r.y > base.height || r.y+r.h < 0) continue;
+    const nodes=labels?.querySelectorAll?labels.querySelectorAll(".node-tag,.layer-note,.orbit-title"):Array.from(labels||[]);
+    for(const node of nodes){
+      const r=relativeRect(node,base),s=getComputedStyle(node),a=opacity(node,document.body);
+      if(a<.025 || !r.w || !r.h || r.x>base.width || r.x+r.w<0 || r.y>base.height || r.y+r.h<0)continue;
       ctx.save();ctx.globalAlpha=a;
       box(ctx,r,s);
-      const parts=Array.from(node.querySelectorAll(".tag-title,.tag-line,.hub-name,.hub-subtitle"));
-      if (parts.length) {
-        for (const part of parts) textBlock(ctx,part,base);
-      } else textBlock(ctx,node,base);
+      const parts=node.querySelectorAll(".tag-title,.tag-line,.hub-name,.hub-subtitle");
+      if(parts.length){for(const part of parts)textBlock(ctx,part,base);}
+      else textBlock(ctx,node,base);
+      ctx.restore();
+    }
+    const key=document.getElementById("map-key");
+    if(key && opacity(key,document.body)>.025){
+      const style=getComputedStyle(key),r=relativeRect(key,base);
+      ctx.save();
+      box(ctx,r,style);
+      for(const part of key.querySelectorAll("#map-key-title,#map-key-text"))textBlock(ctx,part,base);
       ctx.restore();
     }
   }
@@ -191,53 +221,138 @@
     const section=(key,value)=>{if(!value || y+35>last)return;y+=10;write(key,11,"#a6bbcf",600,1);write(value,13,"#dde6f1",400,3);};
     write(label(document.getElementById("detail-kind")) || "资料",11,"#a6bbcf",600);
     y+=5;write(label(record),20,"#ecf1f8",650);
-    const kind=record.typeLabel||record.projectType||record.identity;
+    const kind=record.category||record.typeLabel||record.projectType||record.identity;
     write(kind,12,"#c6bbdc",550,2);
     if(record.kind==="person") {
-      section("英文名",record.englishName||record.english||record.nameEn);
+      section("研究问题",window.ATLAS_TAXONOMY?.facultyTopics?.[record.id]?.summary||record.summary);
       section("所属机构",record.institution||"待核验");
-    } else {
-      section("研究内容",record.technicalSubtitle||record.subtitle||record.summary);
+    }else{
+      section("研究内容",record.summary||record.subtitle);
+    }
+    if(record.kind==="project"){
+      section("成果阶段",record.stage||"待核验");
+      section("原始人员记录",record.relatedPeopleText||record.team);
+      const apps=(window.ATLAS_APPLICATIONS||[]).filter(app=>app.projectIds.includes(record.id));
+      if(apps.length)section("有资料依据的应用",apps.map(app=>app.title).join("、"));
     }
     for(const group of panel.querySelectorAll(".record-section")){
-      const roles=Array.from(group.querySelectorAll("details > summary"),el=>el.textContent.trim()).filter(Boolean);
-      if(roles.length) section(group.querySelector("h3")?.textContent || "已记录关联",roles.join("、"));
+      const heading=group.querySelector("h3")?.textContent;
+      if(!heading)continue;
+      const relations=[...group.querySelectorAll(":scope > details > summary")].map(el=>el.textContent.trim());
+      if(relations.length)section(heading,relations.join("、"));
     }
     section("材料原文",record.sourceText);
-    if(record.relatedPeopleText) section("原始人员记录",record.relatedPeopleText);
-    if(record.kind==="project")section("成果阶段",record.stage||"待核验");
-    const linked=(record.sources||[]).map(s=>{
-      if(typeof s==="string") return s;
-      const name=s.title||s.fileName||s.url||"";
-      return s.page == null || !s.page || /第\s*[^·]{1,8}页/u.test(name) ? name : name+" · 第 "+s.page+" 页";
-    }).filter(Boolean);
-    if(linked.length) section("资料来源",linked.join("；"));
     ctx.restore();
   }
 
-  function paintLegend(ctx, w, y) {
-    const items=[["研究方向","#a891dc"],["研究人员","#82b8e9"],["应用场景","#56cabd"],["课题与成果","#b4a5e7"],["学生项目","#f2c77c"]];
-    const shortNames=["方向","人员","应用","成果","学生项目"],compact=w<510;
-    const left=compact?12:22;
-    font(ctx,11,500);
-    let x=left;
-    for (let i=0; i<items.length; i++) {
-      const [label,color]=items[i],name=compact?shortNames[i]:label;
-      ctx.fillStyle=color;
-      ctx.beginPath();
-      if (i>=3) {
-        ctx.moveTo(x+4,y-5);ctx.lineTo(x+8,y);ctx.lineTo(x+4,y+5);ctx.lineTo(x,y);ctx.closePath();
-      } else {
-        ctx.arc(x+4,y,i===0?4:3,0,2*Math.PI);
+  const glyphs=[
+    ["discipline","内圈学科","#afcbbc"],["section","技术分支","#afcbbc"],["direction","原站方向","#a7b9db"],
+    ["person","教授","#82b8e9"],["project","项目 / 成果","#b4a5e7"],["student","学生团队项目","#f2c77c"],["application","应用场景","#56cabd"]
+  ];
+  const relations=[
+    ["navigation","学科分类导航","#b3c5dc"],["documented","材料记载的直接关系","#b5c4ce"],
+    ["role","人员与成果关系","#d3c3b2"],["applicationLink","成果的应用场景","#56cabd"],["cross","交叉方向归类","#b6a3d6"]
+  ];
+
+  function paintMark(ctx,item,x,y){
+    const [type,,color]=item;
+    ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.45;
+    ctx.beginPath();
+    if(relations.includes(item)){
+      if(type==="navigation")ctx.setLineDash([1.6,3]);
+      if(type==="cross")ctx.setLineDash([5,3.5]);
+      ctx.moveTo(x,y);ctx.lineTo(x+20,y);ctx.stroke();
+    }else if(["project","application","student"].includes(type)){
+      ctx.moveTo(x+5,y-4.4);ctx.lineTo(x+9.4,y);ctx.lineTo(x+5,y+4.4);ctx.lineTo(x+.6,y);ctx.closePath();
+      if(type==="application")ctx.stroke();else ctx.fill();
+    }else{
+      const r=type==="discipline"?5:type==="section"?3.4:type==="person"?2.7:3.7;
+      ctx.arc(x+5,y,r,0,2*Math.PI);
+      if(type==="discipline"||type==="section")ctx.stroke();else ctx.fill();
+      if(type==="discipline"){ctx.beginPath();ctx.arc(x+5,y,2.5,0,2*Math.PI);ctx.fill();}
+    }
+    ctx.restore();
+  }
+
+  function citations(record) {
+    const result=[],seen=new Set();
+    for(const item of record?.sources||[]){
+      const src=typeof item==="string"?{title:item}:item;
+      if(!src)continue;
+      let name=src.title||src.fileName||src.file||"原始来源";
+      if(src.page && !/第\s*[^·]{1,8}页/u.test(name))name+=" · 第 "+src.page+" 页";
+      const file=src.fileName||src.file;
+      if(file && !name.includes(file))name+=" · "+file;
+      const url=src.url||"";
+      const key=name+"|"+url;
+      if(!seen.has(key)){seen.add(key);result.push({name,url});}
+    }
+    const bio=window.ATLAS_TAXONOMY?.facultyTopics?.[record?.id];
+    if(bio?.url&&!result.some(s=>s.url===bio.url))result.push({name:"研究脉络 · 教师研究条目",url:bio.url});
+    return result;
+  }
+
+  // Measure the title, key and references before allocating the output bitmap.
+  // A long selected path or a narrow phone wraps onto separate rows.
+  function paperBlock(ctx,w,header,options) {
+    const margin=w<510?16:24,width=Math.max(40,w-2*margin),runs=[];
+    let y=header?15:14;
+    function paragraph(text,size,color,weight=400,leading=size*1.5) {
+      font(ctx,size,weight);
+      for(const row of wrapText(ctx,text,width)){
+        runs.push({text:row,x:margin,y:y+size*.62,size,weight,color});y+=leading;
       }
-      if(i===2){ctx.strokeStyle=color;ctx.stroke();}else ctx.fill();
-      ctx.fillStyle="#c4cede";ctx.fillText(name,x+13,y);
-      x+=ctx.measureText(name).width+(compact?23:32);
     }
-    const notice="实线为资料记载的关系 · 虚线为跨方向归类";
-    if (w-x > ctx.measureText(notice).width+32) {
-      ctx.textAlign="right";ctx.fillStyle="#98a8be";ctx.fillText(notice,w-22,y);ctx.textAlign="left";
+    function keyRows(items){
+      let x=margin;
+      const size=w<510?11.5:12,step=22;
+      font(ctx,size,450);
+      for(const item of items){
+        const marker=relations.includes(item)?27:16;
+        const span=marker+ctx.measureText(item[1]).width;
+        if(x>margin && x+span>w-margin){x=margin;y+=step;}
+        runs.push({item,x,y:y+step/2});
+        runs.push({text:item[1],x:x+marker,y:y+step/2,size,weight:450,color:"#c7d6df"});
+        x+=span+17;
+      }
+      y+=step;
     }
+    if(header){
+      paragraph(label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",w<510?19:24,"#f1f4f6",650);
+      paragraph(countLabel(options.counts),w<510?11.5:12,"#a6b9ca");
+      y+=4;
+      paragraph(label(options.path)||"全景总览",w<510?12:13,"#e0cdab",550);
+    }else{
+      const count=window.AtlasIndex?.groups?.length||8;
+      paragraph("HKUST → 内圈 "+count+" 个学科 → 技术分支 → 原站研究方向",w<510?13:15,"#e1eaf0",600);
+      paragraph("每个方向并列展示教授和成果，应用场景随有依据的成果展开。",12,"#b6c8d4");
+      y+=5;keyRows(glyphs);keyRows(relations);
+      const sources=citations(options.detail);
+      if(sources.length){
+        y+=12;paragraph("资料来源 · "+label(options.detail),13,"#e3c899",600);
+        for(const [i,src] of sources.entries()){
+          paragraph((i+1)+". "+src.name,12,"#d7e0e8",500);
+          if(src.url)paragraph(src.url,11,"#a1bbca",400,15);
+          y+=3;
+        }
+      }else{
+        const source=window.ATLAS_TAXONOMY?.source;
+        if(source?.url){
+          y+=8;paragraph("原站目录 · "+source.title+(source.checkedAt?"  /  核对 "+source.checkedAt:""),11.5,"#b3c5ce",500);
+          paragraph(source.url,11,"#98b4c3",400,15);
+        }
+      }
+    }
+    return {height:Math.ceil(y+12),runs};
+  }
+
+  function paintBlock(ctx,block,top){
+    ctx.save();ctx.translate(0,top);
+    for(const run of block.runs){
+      if(run.item){paintMark(ctx,run.item,run.x,run.y);continue;}
+      font(ctx,run.size,run.weight);ctx.fillStyle=run.color;ctx.fillText(run.text,run.x,run.y);
+    }
+    ctx.restore();
   }
 
   async function encodePng(canvas, context) {
@@ -301,16 +416,16 @@
     const base=view.getBoundingClientRect(), sr=relativeRect(source,base);
     if (!(base.width>0 && base.height>0 && sr.w>0 && sr.h>0)) throw new Error("当前视图尺寸无效，请恢复窗口后重试。");
     const labels=element(options.labels) || document.querySelector("#labels");
-    const w=base.width,h=base.height,compact=w<720;
-    const detail=label(options.detail).replace(/\s+/gu," ").slice(0,220);
-    const header=compact?76:72, footer=detail?64:42;
-    const density=Math.max(2,Math.min(3.5,2800/w));
+    const w=base.width,h=base.height,detail=label(options.detail);
     const out=document.createElement("canvas");
-    out.width=Math.round(w*density);out.height=Math.round((h+header+footer)*density);
     const ctx=out.getContext("2d",{alpha:false});
-    if (!ctx) throw new Error("此浏览器未能建立图像画布，请重试。");
-    ctx.scale(out.width/w,out.height/(h+header+footer));
-    ctx.fillStyle="#0b101b";ctx.fillRect(0,0,w,h+header+footer);
+    if(!ctx)throw new Error("此浏览器未能建立图像画布，请重试。");
+    const headerBlock=paperBlock(ctx,w,true,options),footerBlock=paperBlock(ctx,w,false,options);
+    const header=headerBlock.height,pageH=h+header+footerBlock.height;
+    const density=Math.min(3.5,Math.max(2,2800/w),Math.sqrt(14000000/(w*pageH)),8192/Math.max(w,pageH));
+    out.width=Math.max(1,Math.round(w*density));out.height=Math.max(1,Math.round(pageH*density));
+    ctx.scale(out.width/w,out.height/pageH);
+    ctx.fillStyle="#0b1520";ctx.fillRect(0,0,w,pageH);
     ctx.save();ctx.translate(0,header);
     ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
     const targetW=Math.round(sr.w*density), targetH=Math.round(sr.h*density);
@@ -322,28 +437,9 @@
     drawDetail(ctx,options.detail,base);
     ctx.restore();
 
-    const title=label(options.title) || "香港科技大学 CSE 研究脉络拓扑图";
-    const path=label(options.path) || "全景总览", counts=countLabel(options.counts);
-    font(ctx,compact?17:22,650);
-    ctx.fillStyle="#f1f4fa";ctx.fillText(fitText(ctx,title,w-44),22,25);
-    font(ctx,compact?10:12,450);
-    ctx.fillStyle="#a9b9cf";
-    let room=w-44;
-    if (!compact && counts) {
-      const countW=ctx.measureText(counts).width;
-      if(countW < w*.45) {
-        ctx.textAlign="right";ctx.fillText(counts,w-22,53);ctx.textAlign="left";room-=countW+26;
-      }
-    }
-    ctx.fillText(fitText(ctx,path,room),22,compact?46:53);
-    if (compact && counts) ctx.fillText(fitText(ctx,counts,w-44),22,63);
-    ctx.fillStyle="#253449";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
-    let ly=header+h+21;
-    if(detail) {
-      font(ctx,12,500);ctx.fillStyle="#dce5f2";
-      ctx.fillText(fitText(ctx,"当前选择  "+detail,w-44),22,ly);ly+=24;
-    }
-    paintLegend(ctx,w,ly);
+    paintBlock(ctx,headerBlock,0);paintBlock(ctx,footerBlock,header+h);
+    ctx.fillStyle="#334556";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
+    const path=label(options.path);
     const blob=await encodePng(out,ctx);
     const component=(detail||path||"全景").replace(/[\\/:*?"<>|\s]+/gu,"-").slice(0,42);
     const filename="HKUST-CSE-"+component+".png";

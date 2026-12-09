@@ -223,8 +223,28 @@
     const help=$('renderer-help');if(help)help.hidden=!fallback;
   }
   $('stage')?.addEventListener('layerenginechange',e=>rendererStatus(e.detail));
+  function updateReadingKey(){
+    const key=$('map-key');
+    key.hidden=!!state.selectedId;
+    if(key.hidden)return;
+    let heading='从中心向外读', hint='学科 › 技术分支 › 研究方向 › 教授与成果';
+    if(state.all){
+      heading='完整研究网络';hint='点选节点，查看它的归属与资料';
+    }else if(state.browseMode==='people' || state.browseMode==='projects'){
+      const people=state.browseMode==='people';
+      heading=people?'教授视图':'项目与成果视图';
+      hint=people?'点选姓名，查看研究方向与相关成果':'点选成果，查看研究问题、参与者与来源';
+    }else if(state.directionId){
+      heading='研究方向已展开';hint='教授与成果并列，可分别点选';
+    }else if(state.sectionId){
+      heading='选择研究方向';hint='沿分支继续向外，查看对应的教授与成果';
+    }else if(state.disciplineId){
+      heading='选择技术分支';hint='沿学科向外，展开材料收录的研究方向';
+    }
+    $('map-key-title').textContent=heading;$('map-key-text').textContent=hint;
+  }
   function refresh(newState={}){
-    state={...state,...newState};rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;
+    state={...state,...newState};updateReadingKey();rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;
     $('all').setAttribute('aria-pressed',String(!!state.all));
     $('all').setAttribute('aria-label',state.all?'收起全图':'展开全图');
     $('top').setAttribute('aria-pressed',String(!!state.top));
@@ -238,7 +258,7 @@
     if(shownId!==id){
       shownId=id;$('detail').hidden=!id;
       if(id)drawDetail(n);
-      requestAnimationFrame(reserve);
+      reserve();
     }
   }
   window.addEventListener('atlaschange',e=>refresh(e.detail||{}));

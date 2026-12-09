@@ -89,29 +89,20 @@
       dust.addColorStop(0,css(tone,.95));dust.addColorStop(.37,css(tone,.69));dust.addColorStop(1,css(tone,0));
       circle(c,0,0,r*1.65,dust);c.restore();return;
     }
-    if(kind==='discipline'||kind==='section'){
-      // An indexed rim marker is distinct from a spherical research entity.
-      circle(c,0,0,r*.93,'#0d1d2d',css(tone,.97),kind==='discipline'?3.1:2.1);
-      circle(c,0,0,r*(active ? .49 : .32),css(light));
+    if(kind==='section'){
+      circle(c,0,0,r*.87,'#102333',css(tone,.97),2.6);
+      circle(c,0,0,r*.29,css(light));c.restore();return;
+    }
+    if(kind==='discipline'){
+      const core=c.createRadialGradient(-r*.21,-r*.28,0,0,0,r*.78);
+      core.addColorStop(0,css(tint(tone,pale,.82)));core.addColorStop(.40,css(tone));core.addColorStop(1,css(dark));
+      circle(c,0,0,r*.77,core,css(light),1.5);
+      circle(c,0,0,r*1.11,null,css(tone,active ? .90 : .68),1.5);
       c.restore();return;
     }
     if(kind==='hub'){
-      const halo=c.createRadialGradient(0,0,r*.2,0,0,r*EXTENT);
-      halo.addColorStop(0,'rgba(255,207,101,.84)');halo.addColorStop(.22,'rgba(248,184,75,.40)');
-      halo.addColorStop(.54,'rgba(237,170,61,.11)');halo.addColorStop(1,'rgba(238,167,62,0)');
-      circle(c,0,0,r*EXTENT,halo);
-      const glow=c.createRadialGradient(-r*.18,-r*.23,0,0,0,r*.79);
-      glow.addColorStop(0,'#fff8da');glow.addColorStop(.36,'#ffe6ac');glow.addColorStop(.76,'#edbf68');glow.addColorStop(1,'#bd8b44');
-      circle(c,0,0,r*.79,glow,'rgba(255,226,169,.96)',1.7);
-      circle(c,0,0,r*.99,null,'rgba(251,216,144,.88)',1.03);
-      circle(c,0,0,r*1.27,null,'rgba(245,205,132,.50)',.94,-.31,2.76);
-      circle(c,0,0,r*1.27,null,'rgba(245,205,132,.50)',.94,3.06,5.51);
-      for(let i=0;i<8;i++){
-        const a=i*Math.PI/4, end=r*(i%2?1.43:1.72),start=r*1.17;
-        c.strokeStyle=i%2?'rgba(254,223,153,.52)':'rgba(255,228,174,.71)';
-        c.lineWidth=i%2 ? .79 : 1.20;c.beginPath();c.moveTo(Math.cos(a)*start,Math.sin(a)*start);
-        c.lineTo(Math.cos(a)*end,Math.sin(a)*end);c.stroke();
-      }
+      circle(c,0,0,r*.76,'#d9bd80','rgba(255,231,180,.91)',1.8);
+      circle(c,0,0,r*1.21,null,'rgba(227,203,147,.58)',1.45);
       c.restore();return;
     }
     let g=c.createRadialGradient(0,0,0,0,0,r*EXTENT);
@@ -294,7 +285,7 @@
       return {x:FAR*this.eye[0]+d[0]*t,y:worldY,z:FAR*this.eye[2]+d[2]*t};
     }
     build(scene){
-      const seen=new Map();this.bodies=[];this.strokes=[];this.bandTargets=[];
+      const seen=new Map();this.bodies=[];this.strokes=[];
       this.visibleDust=[];
       for(const star of this.dust){
         const p=this.project(star.x,star.y,star.z);
@@ -313,7 +304,7 @@
         const obj={...n,p,r,opacity,sprite};seen.set(obj.id,obj);this.bodies.push(obj);
       }
       this.hub=null;
-      if(scene.orbitalGuide)this.orbitalFrame(scene.orbitalGuide,scene.orbits!==false);
+      if(scene.orbitalGuide)this.orbitalFrame(scene.orbitalGuide,seen);
       this.bodies.sort((a,b)=>a.p.depth-b.p.depth);
       for(const e of scene.edges||[]){
         const a=seen.get(e.from),b=seen.get(e.to);if(!a||!b)continue;
@@ -334,47 +325,33 @@
         this.strokes.push({points,color:lineColor,width:active?1.3:.85,alpha,dashed:cross});
       }
     }
-    orbitalFrame(guide,showRings){
-      const {center,rings=[]}=guide;
+    orbitalFrame(guide,seen){
+      const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const frameRadius=Math.min(v.width*.45,v.height*.43)/unit;
-      const r=clamp(frameRadius*.050,7.1,16.5)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#f3ca77',false)};
-      this.bodies.push(this.hub);
-      if(!showRings||!rings.length)return;
-      const ringTone=[101,147,172],gold=[188,160,104];
-      const ringColors=[[119,148,177],[105,152,181],[91,157,155],[117,149,170]];
-      const line=(points,color,width,alpha)=>{this.strokes.push({points,color,width,alpha});};
-      const ring=(points,color,width,alpha)=>{if(points.length>2)line([...points,points[0]],color,width,alpha);};
-      // Reference rings and scales are inert navigation geometry. The actual
-      // research relationships are exclusively assembled from scene.edges.
-      for(let i=0;i<rings.length;i++){
-        const points=rings[i],outer=i===rings.length-1;
-        ring(points,ringColors[i]||ringTone,outer?1.03:.91,outer ? .50:.45);
-      }
-      const outer=rings[rings.length-1];if(outer.length<3)return;
-      const total=outer.length,focus=guide.focus;
-      const inset=outer.map(v=>between(center,v,1.065));
-      if(!guide.bands?.length)ring(inset,ringTone,.69,focus ? .13:.20);
-      for(let i=0;i<total;i+=2){
-        const major=i%10===0;
-        line([between(center,outer[i],1.065),between(center,outer[i],major?1.085:1.074)],major?gold:ringTone,major ? .90:.72,major ? .47:.30);
-      }
-      for(const band of guide.bands||[]){
-        const hover=band.id===this.scene.hoverId,active=band.active||hover;
-        const tone=parseColor(band.color),large=band.kind==='discipline';
-        const width=large?(active?3.35:2.45):(active?2.1:1.55);
-        const alpha=active ? .91 : band.muted ? .19 : large ? .66 : .58;
-        line(band.points,tone,width,alpha);
-        if(active)line(band.points,tone,width+3,.09);
-        this.bandTargets.push({id:band.id,points:band.points.map(v=>this.project(v.x,v.y,v.z))});
-      }
-      for(const d of guide.directions||[]){
-        if(!d.point)continue;
-        const hover=d.id===this.scene.hoverId,selected=Boolean(d.active||hover);
-        const intensity=hover ? .85:selected ? .60:d.muted ? .05:.13;
-        line([between(center,d.point,.15),d.point],selected?[222,188,121]:[113,148,171],selected?1.1:.82,intensity);
+      const r=clamp(Math.min(v.width,v.height)/unit*.0095,3.4,6.2)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#dfc28a',false)};
+      this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
+      // Classification is navigation, not research evidence. Short dashes and field colours
+      // distinguish its outward branches in both real-time renderers and high-res export.
+      for(const relation of guide.classification||[]){
+        const a=seen.get(relation.from),b=seen.get(relation.to);if(!a||!b)continue;
+        const fromHub=a.kind==='hub',hover=this.scene.hoverId===a.id||this.scene.hoverId===b.id;
+        const active=relation.emphasis||hover;
+        const length=Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);
+        const radial=Math.hypot(a.x-center.x,a.y-center.y,a.z-center.z);
+        const ctrl=between(a,b,.35);
+        if(!fromHub && radial>.0001){
+          const drift=length*.29/radial;
+          ctrl.x=a.x+(a.x-center.x)*drift+(b.x-a.x)*.16;
+          ctrl.y=a.y+(a.y-center.y)*drift+(b.y-a.y)*.16;
+          ctrl.z=a.z+(a.z-center.z)*drift+(b.z-a.z)*.16;
+        }
+        const points=[];
+        for(let i=0;i<=10;i++){const t=i/10;points.push(between(between(a,ctrl,t),between(ctrl,b,t),t));}
+        const alpha=active ? .89 : relation.muted ? .15 : fromHub ? .61 : .56;
+        this.strokes.push({points,color:parseColor(relation.color),width:active?1.55:1.09,
+          alpha,dashed:true,dashPattern:[2.0,3.1],classification:true});
       }
     }
     skyCrop(){
@@ -393,7 +370,8 @@
         if(len>.001){
           if(!stroke.dashed)callback(previous,next,p,q);
           else{
-            const interval=8*unit,visible=4.2*unit;
+            const [ink,gap]=stroke.dashPattern||[4.2,3.8];
+            const visible=ink*unit,interval=(ink+gap)*unit;
             for(let t=0;t<len;){
               const phase=(distance+t)%interval,draw=phase<visible;
               const advance=Math.min(len-t,Math.max(.02,draw?visible-phase:interval-phase));
@@ -422,7 +400,7 @@
       c.lineCap='round';c.lineJoin='round';
       for(const stroke of this.strokes){
         c.strokeStyle=css(stroke.color,stroke.alpha);c.lineWidth=stroke.width*this.exportScale;
-        c.setLineDash(stroke.dashed?[4.2*this.exportScale,3.8*this.exportScale]:[]);
+        c.setLineDash(stroke.dashed?(stroke.dashPattern||[4.2,3.8]).map(k=>k*this.exportScale):[]);
         c.beginPath();stroke.points.forEach((v,i)=>{const p=this.project(v.x,v.y,v.z);if(i===0)c.moveTo(p.x,p.y);else c.lineTo(p.x,p.y);});c.stroke();
       }
       c.setLineDash([]);
@@ -512,17 +490,6 @@
         if(d>Math.max(radius+(touch?7:2.6),touch?11:4.7))continue;
         const score=d<=radius?1e5+n.p.depth+(1-d/radius)*.001:-(d-radius);
         if(score>bestScore){bestScore=score;best=n.id;}
-      }
-      if(bestScore<1e5){
-        let nearest=touch?7.5:4.5;
-        for(const band of this.bandTargets||[]){
-          for(let i=1;i<band.points.length;i++){
-            const a=band.points[i-1],b=band.points[i],vx=b.x-a.x,vy=b.y-a.y;
-            const t=clamp(((x-a.x)*vx+(y-a.y)*vy)/(vx*vx+vy*vy||1),0,1);
-            const distance=Math.hypot(x-a.x-t*vx,y-a.y-t*vy);
-            if(distance<nearest){nearest=distance;best=band.id;}
-          }
-        }
       }
       return best;
     }
