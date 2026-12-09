@@ -123,7 +123,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const wide=w>=890 && h>=490;
     const landscape=w/h>=1.25 && w>=650;
     const radius=landscape?Math.min(w*.364,h*.59):Math.min(w*.445,h*.465);
-    const vertical=landscape ? .79 : .945;
+    const vertical=landscape ? .72 : .945;
     const cx=left+w*.5,cy=top+h*.5;
     const position=new Map(),tags=[],edges=[];
     const modeKind=route.browseMode==='people'?'person':route.browseMode==='projects'?'project':null;
@@ -171,7 +171,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const center=at(cx,cy,0);
     // A shared spatial plane gives every orbit the same center and tilt. The tilted
     // normal and finite camera distance produce actual parallax when the camera rotates.
-    const right=at(cx+radius,cy,radius/w*4),north=at(cx,cy-radius*vertical,radius/w*28);
+    // A small roll on the observer’s image plane makes the shared plane legible at rest.
+    const roll=landscape ? -.17 : -.055, cos=Math.cos(roll),sin=Math.sin(roll);
+    const right=at(cx+radius*cos,cy+radius*sin,radius/w*4);
+    const north=at(cx+radius*vertical*sin,cy-radius*vertical*cos,radius/w*28);
     function polar(angle,r){
       const u=Math.sin(angle)*r,v=Math.cos(angle)*r;
       return {x:center.x+u*(right.x-center.x)+v*(north.x-center.x),
@@ -187,7 +190,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       orbitalGuide.classification.push({from,to,color,emphasis,muted});
     }
     function nameAlignment(kind,angle) {
-      const x=Math.sin(angle),y=-Math.cos(angle);
+      const x=Math.sin(angle)*cos+Math.cos(angle)*vertical*sin,y=Math.sin(angle)*sin-Math.cos(angle)*vertical*cos;
       if(Math.abs(x)<.28)return y<0?'above':'below';
       if(kind==='project'||kind==='application')return x>0?'left':'side';
       return x<0?'left':'side';

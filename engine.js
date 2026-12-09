@@ -26,36 +26,9 @@
   // Fixed astrophotographic dust is contextual texture. None of these pixels
   // enters the dataset, ray hit list or semantic relationship graph.
   function makeSky(doc){
-    const width=1536,height=1024, canvas=brushSurface(doc,width,height);
-    const c=canvas.getContext('2d'), rng=seeded(8391553);
-    c.fillStyle='#031322';c.fillRect(0,0,width,height);
-    function cloud(x,y,rx,ry,angle,color,alpha){
-      c.save();c.translate(x*width,y*height);c.rotate(angle);c.scale(rx*width,ry*height);
-      const gradient=c.createRadialGradient(0,0,0,0,0,1);
-      gradient.addColorStop(0,css(color,alpha));gradient.addColorStop(.48,css(color,alpha*.46));gradient.addColorStop(1,css(color,0));
-      c.fillStyle=gradient;c.fillRect(-1,-1,2,2);c.restore();
-    }
-    cloud(.54,.49,.59,.54,-.20,[19,57,79],.46);
-    cloud(.53,.48,.38,.30,-.21,[23,71,91],.31);
-    cloud(.51,.51,.22,.21,.16,[24,61,78],.17);
-    cloud(.43,.52,.46,.22,-.41,[24,58,81],.24);
-    cloud(.30,.61,.24,.12,-.5,[47,58,88],.14);
-    cloud(.72,.34,.34,.15,-.35,[27,72,92],.24);
-    for(let i=0;i<24;i++){
-      const x=.05+rng()*.9;
-      cloud(x,.79-.58*x+(rng()-.5)*.22,.045+rng()*.15,.015+rng()*.08,-.4,
-        i%3?[37,70,105]:[64,57,107],.035+rng()*.05);
-    }
-    for(let i=0;i<730;i++){
-      const x=rng()*width,y=rng()*height,bright=Math.pow(rng(),2);
-      const radius=.32+bright*.60, alpha=.11+bright*.30;
-      c.fillStyle=css(i%7===0?[162,149,181]:[146,172,199],alpha);
-      c.beginPath();c.arc(x,y,radius,0,TAU);c.fill();
-      if(i%151===0){
-        c.strokeStyle=css([165,182,210],.13);c.lineWidth=.64;c.beginPath();
-        c.moveTo(x-2.3,y);c.lineTo(x+2.3,y);c.moveTo(x,y-2.3);c.lineTo(x,y+2.3);c.stroke();
-      }
-    }
+    const width=1536,height=1024,canvas=brushSurface(doc,width,height),c=canvas.getContext('2d');
+    c.fillStyle='#070d1b';c.fillRect(0,0,width,height);
+    if(window.AtlasNightSky)window.AtlasNightSky.paint(c,width,height);
     return canvas;
   }
   function makeDust(){
@@ -76,66 +49,117 @@
     c.beginPath();c.ellipse(0,0,r*1.52,r*.49,-.46,front?0:Math.PI,front?Math.PI:TAU);
     c.lineWidth=1.65;c.strokeStyle=css(tone,alpha);c.stroke();
   }
-  const BODY_RADIUS={hub:.9,discipline:.88,section:.74,domain:.87,direction:.86,person:.85,project:.92,student:.95,application:.58};
-  // A texture contains the halo, the lit hemisphere and the marker's thin limb.
-  // GPU rendering also evaluates the sphere normal per fragment; the bitmap
-  // carries the same material when a WebGL context is unavailable.
+  const BODY_RADIUS={discipline:.78,section:.68,domain:.78,direction:.79,person:.81,project:.88,student:.91,application:.58};
+
+  // A single high-resolution tile gives the primary its own optical scale.
+  // Its granular surface is completely opaque. The corona is painted behind
+  // that surface so it cannot soften the silhouette, even at high zoom.
+  function solarTexture(doc){
+    const size=1024, canvas=brushSurface(doc,size,size), c=canvas.getContext('2d');
+    const radius=size/(2*EXTENT), center=size/2;
+    c.save();c.translate(center,center);c.scale(radius,radius);
+    const corona=c.createRadialGradient(0,0,.96,0,0,2.08);
+    corona.addColorStop(0,'rgba(255,216,151,.31)');
+    corona.addColorStop(.10,'rgba(248,205,140,.12)');
+    corona.addColorStop(.34,'rgba(239,196,132,.032)');
+    corona.addColorStop(1,'rgba(239,196,132,0)');
+    circle(c,0,0,2.08,corona);
+    function ray(angle,length,halfWidth,alpha){
+      c.save();c.rotate(angle);
+      const ink=c.createLinearGradient(.9,0,length,0);
+      ink.addColorStop(0,css([255,242,209],alpha));
+      ink.addColorStop(.50,css([253,223,163],alpha*.57));
+      ink.addColorStop(1,css([233,213,178],0));
+      c.fillStyle=ink;c.beginPath();c.moveTo(.9,-halfWidth);
+      c.lineTo(length,0);c.lineTo(.9,halfWidth);c.closePath();c.fill();c.restore();
+    }
+    for(let i=0;i<4;i++)ray(-.14+i*Math.PI/2,i%2?1.60:2.94,i%2 ? .027 : .037,i%2 ? .69 : .86);
+    for(let i=0;i<4;i++)ray(.65+i*Math.PI/2,1.28,.022,.35);
+    // Low, discontinuous prominences at the limb leave the disc visible.
+    for(const [angle,span,height] of [[.47,.19,.055],[2.16,.23,.10],[3.84,.16,.073],[5.39,.32,.082]]){
+      c.save();c.rotate(angle);c.strokeStyle='rgba(255,205,132,.71)';c.lineWidth=.012;
+      c.beginPath();c.moveTo(Math.cos(-span),Math.sin(-span));
+      c.bezierCurveTo(1+height,-span*.95,1+height*1.8,span*.6,Math.cos(span*.50),Math.sin(span*.50));
+      c.stroke();c.restore();
+    }
+    c.restore();
+
+    const side=Math.ceil(radius*2)+4, centerPx=side/2;
+    const disc=brushSurface(doc,side,side), dc=disc.getContext('2d'), pixels=dc.createImageData(side,side);
+    const random=seeded(88193), stride=64, grid=new Float32Array(stride*stride);
+    for(let i=0;i<grid.length;i++)grid[i]=random();
+    const mix=(a,b,t)=>a+(b-a)*t;
+    function noise(x,y){
+      const ix=Math.floor(x), iy=Math.floor(y);
+      const fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+      const top=(iy&63)*stride,bottom=((iy+1)&63)*stride,l=ix&63,r=(ix+1)&63;
+      return mix(mix(grid[top+l],grid[top+r],u),mix(grid[bottom+l],grid[bottom+r],u),v);
+    }
+    const pigment=[[149,81,35],[196,125,52],[230,166,82],[249,203,123],[255,230,167],[255,248,213]];
+    for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+      const nx=(x+.5-centerPx)/radius,ny=(y+.5-centerPx)/radius,rr=nx*nx+ny*ny;
+      if(rr>=1)continue;
+      const nz=Math.sqrt(1-rr);
+      // Map the grain to a hemisphere so granules compress at the limb.
+      const ax=Math.atan2(nx,nz)*.86,ay=Math.asin(ny);
+      const warp=noise(ax*2.8+13,ay*2.8+21);
+      const qx=ax+warp*.23,qy=ay+noise(ax*3.5+5,ay*3.5+17)*.23;
+      const broad=noise(qx*4.2+35,qy*4.2+9),mid=noise(qx*13+17,qy*13+33);
+      const grain=noise(qx*36+22,qy*36+7);
+      const filaments=1-Math.min(1,Math.abs(Math.sin(qx*11+qy*5+broad*9+mid*1.5))*3.8);
+      const lum=clamp(.49+.22*nz-.096*nx-.086*ny+.46*(broad-.5)+.30*(mid-.5)+.25*(grain-.5)-.077*filaments,0,.99999);
+      const t=lum*(pigment.length-1),j=Math.floor(t),o=(y*side+x)*4;
+      for(let k=0;k<3;k++)pixels.data[o+k]=mix(pigment[j][k],pigment[j+1][k],t-j);
+      pixels.data[o+3]=Math.round(255*clamp((1-Math.sqrt(rr))*radius,0,1));
+    }
+    dc.putImageData(pixels,0,0);c.drawImage(disc,center-centerPx,center-centerPx);
+    circle(c,center,center,radius-.15,null,'rgba(255,235,182,.93)',radius*.020);
+    c.save();c.translate(center,center);c.scale(radius,radius);
+    circle(c,0,0,1.022,null,'rgba(255,222,154,.64)',.011,2.78,4.95);
+    circle(c,0,0,1.026,null,'rgba(255,221,157,.41)',.010,-1.05,-.11);
+    c.restore();
+    return {page:{canvas,revision:1,mipmap:true},x:0,y:0,tile:size,u0:0,v0:0,u1:1,v1:1};
+  }
+
   function glyph(c,kind,tone,active,x,y){
     const r=TILE/(2*EXTENT);
     c.save();c.translate(x+TILE/2,y+TILE/2);
     if(kind==='dust'){
-      const haze=c.createRadialGradient(0,0,0,0,0,r*1.65);
-      haze.addColorStop(0,css(tone,.95));haze.addColorStop(.37,css(tone,.69));haze.addColorStop(1,css(tone,0));
-      circle(c,0,0,r*1.65,haze);c.restore();return;
+      const haze=c.createRadialGradient(0,0,0,0,0,r*1.2);
+      haze.addColorStop(0,css(tone,.88));haze.addColorStop(.29,css(tone,.52));haze.addColorStop(1,css(tone,0));
+      circle(c,0,0,r*1.2,haze);c.restore();return;
     }
-    const sun=kind==='hub',satellite=kind==='application'||kind==='student';
-    const body=r*(BODY_RADIUS[kind]||.85);
-    const light=tint(tone,pale,.52),dark=tint(tone,[4,17,32],.76);
-    const corona=c.createRadialGradient(0,0,body*.76,0,0,r*(sun?3.15:2.55));
-    corona.addColorStop(0,sun?'rgba(255,195,73,.52)':css(tone,active ? .34 : .26));
-    corona.addColorStop(.22,sun?'rgba(239,173,54,.25)':css(tone,active ? .19 : .10));
-    corona.addColorStop(.52,sun?'rgba(226,155,44,.095)':css(tone,.036));
-    corona.addColorStop(1,css(tone,0));
-    circle(c,0,0,r*(sun?3.15:2.55),corona);
-    if(satellite)tiltedRing(c,r,light,.49);
-    const surface=c.createRadialGradient(-body*.34,-body*.34,body*.025,body*.04,body*.06,body*1.11);
-    surface.addColorStop(0,sun?'#fff2ba':css(tint(tone,pale,.81)));
-    surface.addColorStop(.24,sun?'#ffe29a':css(tint(tone,pale,.39)));
-    surface.addColorStop(.49,sun?'#f2bf69':css(tone));
-    surface.addColorStop(.77,sun?'#c78b39':css(tint(tone,dark,.42)));
-    surface.addColorStop(.94,sun?'#9a642c':css(dark));
-    surface.addColorStop(1,sun?'#d6a254':css(tint(dark,tone,.24)));
-    circle(c,0,0,body,surface,sun?'rgba(255,221,151,.85)':css(light,.59),sun?1.05:.85);
-    if(sun){
-      // Fine, deterministic photospheric texture, clipped to the solar disc.
-      const rand=seeded(188026);
-      c.save();c.beginPath();c.arc(0,0,body*.98,0,TAU);c.clip();
-      for(let i=0;i<110;i++){
-        const a=rand()*TAU,rho=body*Math.sqrt(rand());
-        circle(c,Math.cos(a)*rho,Math.sin(a)*rho,rand()*.72+.15,i%4?'rgba(255,239,179,.22)':'rgba(144,91,32,.17)');
-      }
-      c.restore();
-      circle(c,0,0,body*1.13,null,'rgba(254,219,145,.63)',.93);
-      circle(c,0,0,body*1.40,null,'rgba(234,192,107,.24)',.93,-1.35,3.55);
-    }else if(kind==='discipline'||kind==='domain'){
-      circle(c,0,0,r*1.18,null,css(tone,active ? .88 : .67),1.45);
-    }else if(kind==='section'){
-      circle(c,0,0,r*1.02,null,css(tone,.52),1.2);
+    const satellite=kind==='application'||kind==='student', field=kind==='discipline'||kind==='domain';
+    const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.40);
+    const corona=c.createRadialGradient(0,0,body*.96,0,0,body*(active?1.92:1.52));
+    corona.addColorStop(0,css(tone,active ? .24 : .14));corona.addColorStop(.34,css(tone,active ? .085 : .035));corona.addColorStop(1,css(tone,0));
+    circle(c,0,0,body*(active?1.92:1.52),corona);
+    if(satellite)tiltedRing(c,r,light,.65);
+    const surface=c.createLinearGradient(-body*.83,-body*.65,body*.68,body*.86);
+    surface.addColorStop(0,css(tint(tone,pale,.69)));
+    surface.addColorStop(.36,css(tint(tone,pale,.32)));
+    surface.addColorStop(.65,css(tone));surface.addColorStop(1,css(tint(tone,[17,26,48],.44)));
+    circle(c,0,0,body,surface,css(tint(tone,pale,.49),.84),1.12);
+    if(field){
+      // A tiny asymmetric arc is clear at overview scale and leaves the
+      // discipline colour visible instead of adding another filled halo.
+      circle(c,0,0,body*1.26,null,css(light,active ? .88 : .61),1.24,-2.91,-.72);
     }
-    if(satellite)tiltedRing(c,r,light,kind==='student' ? .94 : .79,true);
-    if(active&&!sun)circle(c,0,0,r*(satellite?1.78:1.43),null,css(light,.49),1.15);
+    if(satellite)tiltedRing(c,r,light,kind==='student' ? .93 : .77,true);
+    if(active)circle(c,0,0,r*(satellite?1.68:1.29),null,css(light,.59),1.25);
     c.restore();
   }
   class GlyphAtlas{
     constructor(doc){this.doc=doc;this.pages=[];this.entries=new Map();}
     get(kind,value,active){
+      if(kind==='hub')return this.sun||(this.sun=solarTexture(this.doc));
       const key=kind+':'+value+':'+Number(active);
       if(this.entries.has(key))return this.entries.get(key);
       const index=this.entries.size, slot=index%(COLS*COLS), pageIndex=Math.floor(index/(COLS*COLS));
-      if(!this.pages[pageIndex])this.pages.push({canvas:brushSurface(this.doc,TILE*COLS,TILE*COLS),revision:0});
+      if(!this.pages[pageIndex])this.pages.push({canvas:brushSurface(this.doc,TILE*COLS,TILE*COLS),revision:0,mipmap:true});
       const page=this.pages[pageIndex],x=slot%COLS*TILE,y=Math.floor(slot/COLS)*TILE;
       glyph(page.canvas.getContext('2d'),kind,parseColor(value),active,x,y);page.revision++;
-      const e={page,x,y,u0:x/page.canvas.width,v0:y/page.canvas.height,u1:(x+TILE)/page.canvas.width,v1:(y+TILE)/page.canvas.height};
+      const e={page,x,y,tile:TILE,u0:x/page.canvas.width,v0:y/page.canvas.height,u1:(x+TILE)/page.canvas.width,v1:(y+TILE)/page.canvas.height};
       this.entries.set(key,e);return e;
     }
   }
@@ -156,7 +180,11 @@
       gl_Position=p; vUV=aUV; vAlpha=aAlpha; vBodyRadius=aBodyRadius;
     }`;
   const SPRITE_FS=`
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
     uniform sampler2D uImage;
     uniform mat3 uWorldBasis;
     varying vec2 vUV;
@@ -164,7 +192,7 @@
     varying float vBodyRadius;
     void main() {
       vec4 c=texture2D(uImage,vUV);
-      if(abs(vBodyRadius)>.01){
+      if(vBodyRadius>.01){
         // The projected unit disc intersects the visible hemisphere at +Z.
         // Transform its normals back into world space so surface texture and
         // directional lighting respond to the real camera, including export.
@@ -174,9 +202,8 @@
         if(rr<1.0){
           vec3 normal=uWorldBasis*vec3(disc,sqrt(1.0-rr));
           float lit=max(0.0,dot(normal,normalize(vec3(-.47,.86,-.18))));
-          float grain=sin(31.0*normal.x+7.0*normal.y)*sin(25.0*normal.y-11.0*normal.z);
           float rim=pow(rr,4.0);
-          c.rgb*=.88+.20*lit+(vBodyRadius<0.0 ? .04 : .012)*grain;
+          c.rgb*=.93+.12*lit;
           c.rgb+=.023*rim*c.rgb;
         }
       }
@@ -326,7 +353,7 @@
         const hover=e.from===scene.hoverId||e.to===scene.hoverId;
         const active=Boolean(e.active||hover), cross=Boolean(e.dashed), muted=a.muted||b.muted;
         const strength=hover?1:clamp(e.opacity??1,0,1);
-        const alpha=(active ? .91 : muted ? .32 : cross ? .46 : .56)*Math.max(hover ? .54:0,Math.min(a.opacity,b.opacity))*strength;
+        const alpha=(active ? .91 : muted ? .27 : cross ? .44 : .51)*Math.max(hover ? .54:0,Math.min(a.opacity,b.opacity))*strength;
         const sourceColor=parseColor(e.color||(active?'#a0d2f3':cross?'#baa0d5':'#718ba2'));
         const lineColor=hover?tint(sourceColor,pale,.25):sourceColor;
         const distance=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -337,26 +364,24 @@
           const t=i/steps,v=between(a,b,t),bend=4*t*(1-t)*curve;
           v.y+=bend;v.z-=bend*.38;points.push(v);
         }
-        this.strokes.push({points,color:lineColor,width:active?1.3:.85,alpha,dashed:cross});
+        this.strokes.push({points,color:lineColor,width:active?1.18:.80,alpha,dashed:cross});
       }
     }
     orbitalFrame(guide,seen){
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.025,9,19)*unit*this.camera.zoom/(1-p.depth/FAR);
+      const r=clamp(Math.min(v.width,v.height)/unit*.035,11,23.5)*unit*this.camera.zoom/(1-p.depth/FAR);
       this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#efbc65',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
       const orbitTones=['#91a9bc','#879fc0','#79a5be','#83b8bb'];
       for(const [i,points] of (guide.rings||[]).entries()){
-        this.track(points,orbitTones[i]||orbitTones[0],.92,i===0 ? .57 : .48,guide.focus);
+        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .50 : .43,guide.focus);
       }
       this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
       this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
       if(guide.haloRing?.length){
-        this.track(guide.haloRing,'#5897aa',6.5,.035,guide.focus);
-        this.track(guide.haloRing,'#6fa8b5',3,.075,guide.focus);
-        this.track(guide.haloRing,'#88b7c0',.98,.15,guide.focus);
+        this.track(guide.haloRing,'#969fc1',.68,.19,guide.focus);
       }
       for(const s of guide.satellites||[]){
         if(s.from&&s.to)this.strokes.push({points:[s.from,s.to],color:parseColor(s.color||'#e1bd80'),width:1,
@@ -379,8 +404,8 @@
         }
         const points=[];
         for(let i=0;i<=10;i++){const t=i/10;points.push(between(between(a,ctrl,t),between(ctrl,b,t),t));}
-        const alpha=active ? .77 : relation.muted ? .12 : fromHub ? .24 : .26;
-        this.strokes.push({points,color:parseColor(relation.color),width:active?1.45:.86,
+        const alpha=active ? .78 : relation.muted ? .10 : fromHub ? .20 : .245;
+        this.strokes.push({points,color:parseColor(relation.color),width:active?1.23:.78,
           alpha,dashed:true,dashPattern:[2.0,3.1],classification:true});
       }
     }
@@ -451,7 +476,7 @@
       for(const n of this.bodies){
         const t=n.sprite,side=EXTENT*n.r;
         if(side<.12)continue;
-        c.globalAlpha=n.opacity;c.drawImage(t.page.canvas,t.x,t.y,TILE,TILE,n.p.x-side,n.p.y-side,2*side,2*side);
+        c.globalAlpha=n.opacity;c.drawImage(t.page.canvas,t.x,t.y,t.tile,t.tile,n.p.x-side,n.p.y-side,2*side,2*side);
       }
       c.globalAlpha=1;
     }
@@ -460,10 +485,12 @@
       if(!record){record={tex:gl.createTexture(),revision:-1};this.textures.set(page,record);}
       gl.bindTexture(gl.TEXTURE_2D,record.tex);
       if(record.revision===page.revision)return;
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,page.mipmap?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,page.canvas);record.revision=page.revision;
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,page.canvas);
+      if(page.mipmap)gl.generateMipmap(gl.TEXTURE_2D);
+      record.revision=page.revision;
     }
     draw(vertices,g,format){
       if(!vertices.length)return;
@@ -513,13 +540,13 @@
         const t=n.sprite,s=n.r*EXTENT;
         if(page!==t.page){flush();page=t.page;}
         const radius=BODY_RADIUS[n.material]||.85;
-        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity,n.kind==='hub'?-radius:radius);
+        quad(vertices,n.x,n.y,n.z,-s,-s,s,s,t.u0,t.v0,t.u1,t.v1,n.opacity,n.kind==='hub'?0:radius);
       }
       flush();
     }
     render(scene){
       this.scene=scene;this.setView(scene.camera,scene.viewport);
-      const ratio=this.ratio??Math.min(window.devicePixelRatio||1,2);
+      const ratio=this.ratio??Math.min(window.devicePixelRatio||1,3,Math.sqrt(10000000/(this.cssWidth*this.cssHeight)));
       const width=Math.max(1,Math.round(this.cssWidth*ratio)),height=Math.max(1,Math.round(this.cssHeight*ratio));
       if(this.surface.width!==width||this.surface.height!==height){this.surface.width=width;this.surface.height=height;}
       this.build(scene);if(this.mode==='webgl')this.gpu();else this.software(ratio);return this;

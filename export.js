@@ -167,7 +167,6 @@
     if(single && s.textOverflow==="ellipsis" && part.scrollWidth>part.clientWidth+1)output[0]=fitText(ctx,text,width);
     const top=r.y+(r.h-(output.length-1)*lh)/2;
     ctx.fillStyle=s.color;
-    if(s.textShadow!=="none"){ctx.shadowBlur=2;ctx.shadowColor="#071725";}
     output.forEach((row,i)=>ctx.fillText(row,x,top+i*lh,width+.75));
     ctx.restore();
   }
@@ -270,15 +269,18 @@
       const cx=x+7;
       const radius={hub:4.5,discipline:4.6,section:2.6,direction:3.4,person:2.8,project:3.2,student:4.2,application:2.2}[type];
       if(type==="hub"){
-        const halo=ctx.createRadialGradient(cx,y,2,cx,y,9);
-        halo.addColorStop(0,"#ebbc667a");halo.addColorStop(1,"rgba(235,188,102,0)");
-        ctx.fillStyle=halo;ctx.fillRect(cx-9,y-9,18,18);
+        ctx.save();ctx.translate(cx,y);ctx.rotate(-.14);
+        ctx.lineWidth=.6;ctx.strokeStyle="#f2d49c";
+        ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,0);
+        ctx.moveTo(0,-6);ctx.lineTo(0,6);ctx.stroke();ctx.restore();
       }
-      const surface=ctx.createRadialGradient(cx-radius*.35,y-radius*.4,0,cx,y,radius*1.12);
-      surface.addColorStop(0,type==="hub"?"#fff4bb":"#e7f0ed");surface.addColorStop(.55,color);
-      surface.addColorStop(1,type==="hub"?"#a37841":"#43586b");
+      const surface=ctx.createLinearGradient(cx-radius,y-radius,cx+radius,y+radius);
+      surface.addColorStop(0,type==="hub"?"#fff6cb":"#e7f0ed");surface.addColorStop(.55,color);
+      surface.addColorStop(1,type==="hub"?"#be8744":"#485a6c");
       ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
-      if(type==="discipline"||type==="section"||type==="hub"){
+      if(type==="hub"){
+        ctx.strokeStyle="#f8ddb0";ctx.lineWidth=.7;ctx.stroke();
+      }else if(type==="discipline"||type==="section"){
         ctx.lineWidth=type==="section"?.7:.9;
         ctx.beginPath();ctx.arc(cx,y,radius+1.8,0,2*Math.PI);ctx.stroke();
       }
@@ -380,7 +382,7 @@
         'ui-monospace,"SFMono-Regular",Consolas,monospace');
       paragraph(liveText(".mast h1")||label(options.title)||"香港科技大学 CSE 研究脉络拓扑图",
         w<510?21:30,"#f1eee5",600,w<510?30:42,heading?getComputedStyle(heading).fontFamily:fontStack);
-      paragraph(liveText("#scope-stats")||countLabel(options.counts),w<510?11.5:12.5,"#b3c2ce");
+      paragraph(countLabel(options.counts)||liveText("#scope-stats"),w<510?11.5:12.5,"#b3c2ce");
       y+=3;
       paragraph(viewLabel(options),w<510?12:13,"#e4ccaa",520);
       paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
@@ -481,7 +483,7 @@
     const density=Math.min(3.5,Math.max(2,2800/w),Math.sqrt(14000000/(w*pageH)),8192/Math.max(w,pageH));
     out.width=Math.max(1,Math.round(w*density));out.height=Math.max(1,Math.round(pageH*density));
     ctx.scale(out.width/w,out.height/pageH);
-    ctx.fillStyle="#0b1520";ctx.fillRect(0,0,w,pageH);
+    ctx.fillStyle="#090e17";ctx.fillRect(0,0,w,pageH);
     ctx.save();ctx.translate(0,header);
     ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
     const targetW=Math.round(sr.w*density), targetH=Math.round(sr.h*density);
@@ -494,7 +496,7 @@
     ctx.restore();
 
     paintBlock(ctx,headerBlock,0);paintBlock(ctx,footerBlock,header+h);
-    ctx.fillStyle="#334556";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
+    ctx.fillStyle="#494741";ctx.fillRect(0,header-1,w,1);ctx.fillRect(0,header+h,w,1);
     const path=label(options.path);
     const blob=await encodePng(out,ctx);
     const component=(detail||path||"全景").replace(/[\\/:*?"<>|\s]+/gu,"-").slice(0,42);

@@ -126,8 +126,8 @@
     for(const t of tagList){
       t.w=t.element.offsetWidth;t.h=t.element.offsetHeight;
       if(t.style==='hub'){
-        const heading=t.element.querySelector('.hub-name'),caption=t.element.querySelector('.hub-subtitle');
-        t.coreOffset=(heading.offsetTop+heading.offsetHeight+caption.offsetTop)/2;
+        t.headingHeight=t.element.querySelector('.hub-name').offsetHeight;
+        t.captionHeight=t.element.querySelector('.hub-subtitle').offsetHeight;
       }
       if(t.style!=='note'&&t.style!=='hub'){const line=document.createElementNS(svgNS,'line');line.setAttribute('class','label-leader');leaderGroup.append(line);t.line=line}
     }
@@ -149,7 +149,13 @@
       const n=world.get(t.id),pos=t.anchor||n;if(!pos)continue;
       const p=engine.project(pos.x,pos.y,pos.z);
       let x=p.x,y=p.y;
-      if(t.style==='hub'){x-=t.w/2;y-=t.coreOffset}
+      if(t.style==='hub'){
+        // Anchor the two pieces of type to the projected photosphere, including at high zoom.
+        const gap=Math.round((engine.hub?.r||14)*2.82+8);
+        if(gap!==t.gap){t.element.style.setProperty('--core-gap',gap+'px');t.gap=gap;}
+        t.h=t.headingHeight+t.captionHeight+gap;
+        x-=t.w/2;y-=t.headingHeight+gap/2;
+      }
       else if(t.style==='note'){y-=t.h/2}
       else if(t.align==='above'){x-=t.w/2;y-=t.h+8}
       else if(t.align==='below'){x-=t.w/2;y+=9}
@@ -181,7 +187,10 @@
       }
       t.element.style.visibility=chosen?'visible':'hidden';
       if(chosen){
-        t.element.style.transform='translate('+chosen.x.toFixed(1)+'px,'+chosen.y.toFixed(1)+'px)';
+        // Glyph strokes stay aligned to physical pixels on high-density screens.
+        const density=Math.max(1,window.devicePixelRatio||1);
+        const px=Math.round(chosen.x*density)/density,py=Math.round(chosen.y*density)/density;
+        t.element.style.transform='translate('+px+'px,'+py+'px)';
         used.push(chosen);
       }
       if(t.line){

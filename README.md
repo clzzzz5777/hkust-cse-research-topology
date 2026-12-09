@@ -6,6 +6,8 @@
 
 ![研究星图全景](screenshots/overview.png)
 
+[旋转后的星盘](screenshots/rotation.png) · [主星原大细节（高清导出）](screenshots/stellar-core.png) · [手机窄屏全景](screenshots/mobile.png)
+
 ## 星盘怎么读
 
 | 从中心向外 | 图上可以查到什么 |
@@ -41,6 +43,6 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-`data/` 保存原始资料与人员索引。`tools/build_layers.py` 核验和生成 `atlas-data.js`。`taxonomy.js` 保存浏览用的学科分类和原站方向映射。`orbit-applications.js` 保存应用展示归类及依据。完成更新后运行 `python3 tools/package.py` 重建离线网页和 ZIP。GitHub Pages 发布 `main` 分支根目录的 `index.html`。
+`sky.js` 绘制本地生成的星野背景，供实时星盘与高清导出共用。`data/` 保存原始资料与人员索引。`tools/build_layers.py` 核验和生成 `atlas-data.js`。`taxonomy.js` 保存浏览用的学科分类和原站方向映射。`orbit-applications.js` 保存应用展示归类及依据。完成更新后运行 `python3 tools/package.py` 重建离线网页和 ZIP。GitHub Pages 发布 `main` 分支根目录的 `index.html`。
 
 [操作说明](START.txt) · [实际验收记录](QA.txt) · [原始研究脉络](https://yehongxu1.github.io/hkust-cse-research-atlas/)

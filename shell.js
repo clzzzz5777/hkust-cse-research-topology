@@ -47,7 +47,14 @@
     for(const id of [rel.from,rel.to]) { if(!neighbours.has(id)) neighbours.set(id,[]); neighbours.get(id).push(rel); }
   }
   const counts=Object.fromEntries(Object.keys(kinds).map(kind=>[kind,entries.filter(n=>n.kind===kind).length]));
-  $('scope-stats').textContent=counts.discipline+' 个学科大类 · '+counts.direction+' 个原始方向 · '+counts.person+' 位教师 · '+counts.project+' 项课题与成果';
+  const scopeStats=$('scope-stats');
+  const scopeMeasures=[['discipline','学科大类'],['direction','原始方向'],['person','教师'],['project','课题与成果']];
+  scopeStats.setAttribute('aria-label','本期收录，'+scopeMeasures.map(([kind,label])=>counts[kind]+' '+label).join('，'));
+  for(const [kind,label] of scopeMeasures){
+    const item=document.createElement('span'),value=document.createElement('b'),name=document.createElement('small');
+    item.className='scope-stat';value.textContent=counts[kind];name.textContent=label;
+    item.append(value,' ',name);scopeStats.append(item);
+  }
   const statsSentence='本期收录 '+counts.person+' 位教师、'+counts.project+' 项课题与成果及 '+counts.application+' 个有来源的应用场景。原站的 '+counts.direction+' 个研究方向在星图中归入 '+counts.discipline+' 个学科大类和 '+counts.section+' 个技术分支。';
   let state={browseMode:'discipline',disciplineId:null,sectionId:null,directionId:null,selectedId:null,all:false,cross:false,top:false,spin:false,canBack:false};
   let toastId = 0;
