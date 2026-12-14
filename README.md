@@ -1,48 +1,35 @@
 # 香港科技大学 CSE 研究脉络拓扑图
 
-[打开交互星图](https://clzzzz5777.github.io/hkust-cse-research-topology/) · [下载离线版与源码](downloads/HKUST-CSE-3D.zip)
+[打开图谱](https://clzzzz5777.github.io/hkust-cse-research-topology/) · [直接进入浅色全景](https://clzzzz5777.github.io/hkust-cse-research-topology/#topology) · [3D 星图](https://clzzzz5777.github.io/hkust-cse-research-topology/#atlas) · [资料管理](https://clzzzz5777.github.io/hkust-cse-research-topology/#manage)
 
-中心的小圆点代表 **HKUST-CSE**，点它或下方的署名可回到全景。沿同心轨道向外，依次找到学科、研究方向、研究人员和课题成果。点选学科可展开技术分支，再进入具体方向。研究人员和成果同属各自的研究方向，材料支持的署名、参与角色和用途可从相应条目查看。
+![浅色研究全景](screenshots/topology.jpg)
 
-![研究星图全景](screenshots/overview.png)
+## 从方向查到资料
 
-[旋转后的星盘](screenshots/rotation.png) · [中心节点与署名（高清导出）](screenshots/stellar-core.png) · [手机窄屏全景](screenshots/mobile.png)
+首次打开首页，三维研究星图播放约 3 秒，随后进入浅色全景。可直接进入全景或留在 3D 星图。系统开启减少动态效果时跳过开场。
 
-## 星盘怎么读
+- 点学科看方向。点「数据库与数据管理」，并排查看教授、项目与成果、相关应用。姓名与项目在同一方向下表示归类。选择 GEM 后，周晓方旁显示「论文作者」。点「关联依据」和「资料来源」可核对角色和论文出处。
+- 学科与方向是两级阅读入口。8 个学科和 14 个技术分支为本图归纳，保留资料中原有的 20 个方向。全景的代表条目和位置只用于排版。点加号数字或方向名称看其余条目，点击左上角标题回到全景。
+- 桌面全景支持拖动画布、加减号、触控板缩放和适合窗口。手机先显示学科和方向，再按「教授」「项目与成果」「应用场景」切换。3D 星图支持拖动旋转、右键平移、滚轮与双指操作，可演示、复位和导出当前图像。
+- 用搜索框或 ⌘ K / Ctrl K 定位中文、英文、课题或技术关键词。教授名录和项目与成果页单独保留筛选条件。选择学生团队项目可找到 AeroRelief，学生团队科研与评测工具可找到 Toolathlon。
+- 覆盖以 [HKUST-CSE 研究脉络](https://yehongxu1.github.io/hkust-cse-research-atlas/) 和交接资料为限，含关联院系。原始 52 位人员、36 组课题与成果中，学生团队项目、企业线索、研究课题、工具和论文按材料标识。公开成果、联系方式、基金储备和投资状态各自核对。
 
-| 从中心向外 | 图上可以查到什么 |
-| --- | --- |
-| 学科轨道 | 8 个学科的入口。选择学科后可查看其中的技术分支。 |
-| 方向轨道 | 原材料中的研究问题，例如「数据库与数据管理」。 |
-| 研究人员轨道 | 该方向收录的教师和研究人员，点姓名查研究内容与来源。 |
-| 课题与成果轨道 | 论文、工具、研究课题和企业线索，点名称查类型与参与角色。 |
+[数据库方向](screenshots/database.jpg) · [论文来源](screenshots/source.jpg) · [学生项目](screenshots/aero.jpg) · [手机全景](screenshots/mobile.jpg) · [旋转后视角](screenshots/rotation.jpg)
 
-## 查学科、人员与课题
+## 日常补录
 
-8 个学科分布在主星附近。金色学生项目卫星可打开 AeroRelief 的学生团队资料。桌面总览还会标出少数研究方向、人员和成果，供直接点选。每次选择只展开相应分支，保留可返回的上级路径。全部 8 个学科下共有 14 个技术分支，覆盖原站的 20 个方向。8 个学科与 14 个分支是为本图编排的导航层次，各方向保留原名称和原站入口。
+1. 「资料管理」中选「添加教授」或「添加项目」。先选主方向，按需补其他方向。企业、论文、学生项目分别选择对应类型。
+2. 对关联人填写其具体角色和资料出处。暂时缺少来源的独立记录可先保存为待核验。个人核验状态由录入人维护。
+3. 保存后会刷新，点名称进入图谱。本机补录可搜索、编辑及删除，删除时同步清除相应关联。公开基础条目只读。
+4. 本机补录保存在当前浏览器、当前站点的 localStorage 中，清除站点数据会丢失。定期导出 JSON 备份。换浏览器或换设备时打开资料管理并导入备份，先查看待合并数量再确认。遇到同名或版本冲突时保留现有记录。
+5. 发布站点只包含公开基线与页面代码。本机录入不会自动发布。导出文件含个人补录信息，分享前请核对内容。公开版和离线版分开保存。
 
-原站目录前 16 个方向共收录 48 人，其后机器人、水文气象、金融、光电材料四项各收录一人。资料页保留各自的院系信息。
+![资料管理](screenshots/manage.jpg)
 
-在「教授」中可输入中文名、英文名或研究主题，例如周晓方、Xiaofang Zhou 或数据库。在「项目」中可搜 GEM，也可查「学生团队」或「产业」，再按条目类型细分。从某一方向切换视图时，列表沿用当前范围。「清除筛选」可返回全部 52 位人员或 36 组课题与成果。资料里的条目类型保留了具体角色。AeroRelief 有学生团队项目记录，Toolathlon 是学生参与的科研评测工具。SING Cloud 的创业者是毕业生，Better IoT Solutions 的创业者是团队前成员。
+## 运行与更新
 
-[教授视图截图](screenshots/professors.png) · [项目筛选截图](screenshots/projects.png) · [数据库分支截图](screenshots/database.png)
+可直接双击 [离线单页](downloads/HKUST-CSE-3D.html)，或解压 [完整包](downloads/HKUST-CSE-3D.zip) 后打开包内同名单页。若本地文件存储受限，可在项目根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，再访问 <http://127.0.0.1:8000/>。
 
-## 从一个研究问题开始
+公开数据位于 data/，运行 `python3 tools/build_layers.py` 生成 atlas-data.js。taxonomy.js 维护学科映射，orbit-applications.js 维护应用依据。records.js 校验和合并本机补录，atlas-index.js 构建统一检索索引。topology.js、scene.js、directory.js 和 editor.js 分别控制全景、星图、名录及录入。shell.js 维护导航、详情与检索。
 
-- **图像怎样用于数字病理？** 沿「视觉、交互与机器人 → 视觉与图形计算 → 计算机视觉」进入。在分支中查看 mSTAR 和陈浩，打开 mSTAR 的资料可查论文链接与作者关系。
-- **数据库怎样高效检索相似对象？** 沿「数据管理与安全 → 数据存储与查询 → 数据库与数据管理」进入，或直接搜索 GEM。打开成果资料能追到论文及与周晓方的署名关系。
-- **怎样查应用？** 打开 mSTAR 可查看数字病理用途及其来源。同一用途可关联多项成果，具体关系由相应成果的材料支持。基金联系记录、团队入储状态与商业化阶段需要各自核实。
-
-## 数据与运行
-
-原始资料包括 **116 个唯一条目、158 条有出处的关系**。原数据保留 8 个展示领域、20 个原始方向，以及 52 个人员条目和 36 组课题与成果。另有 16 个应用场景由逐项材料归纳，通过 32 条有依据的关联连接到其中 30 组课题与成果。其余 6 组保留原始资料与方向归属。
-
-解压下载包后用浏览器打开 `HKUST-CSE-3D.html` 即可离线操作。也可以在仓库根目录运行以下命令，在浏览器访问 `http://127.0.0.1:8000/`。
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-`sky.js` 绘制极淡的深蓝背景，供实时星盘与高清导出共用。`data/` 保存原始资料与人员索引。`tools/build_layers.py` 核验和生成 `atlas-data.js`。`taxonomy.js` 保存浏览用的学科分类和原站方向映射。`orbit-applications.js` 保存应用展示归类及依据。完成更新后运行 `python3 tools/package.py` 重建离线网页和 ZIP。GitHub Pages 发布 `main` 分支根目录的 `index.html`。
-
-[操作说明](START.txt) · [实际验收记录](QA.txt) · [原始研究脉络](https://yehongxu1.github.io/hkust-cse-research-atlas/)
+更新后运行 `python3 tools/package.py` 重建下载文件。GitHub Pages 从 main 分支根目录发布。数据核对与测试范围见 [QA.txt](QA.txt)。

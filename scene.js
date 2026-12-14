@@ -117,6 +117,10 @@
       const maxLabel=t.style==='lod'?Math.max(105,t.maxW||0):t.maxW||160;
       el.style.maxWidth=Math.min(box.width-10,Math.max(t.n.kind==='direction'?132:105,maxLabel))+'px';el.setAttribute('aria-label',t.n.title);
       const head=document.createElement('span');head.className='tag-title';head.textContent=t.style==='overview-direction' ? shortDirections[t.id]||title(t.n) : title(t.n);
+      if(t.n.local){
+        head.textContent='本机 · '+head.textContent;
+        el.setAttribute('aria-label',head.textContent);
+      }
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
@@ -346,7 +350,7 @@
     visibleResultIds=next;
     if(!filterFrame)filterFrame=requestAnimationFrame(()=>{filterFrame=0;if(layout&&arrangedResultIds!==visibleResultIds)rebuild(false);});
   }
-  function go(id,originView='map'){
+  function go(id,originView='map',contextId=null){
     const n=nodes.get(id);if(!n)return false;
     if(n.kind==='discipline')return selectGroup(id,'discipline',originView);
     if(n.kind==='section')return selectGroup(id,'section',originView);
@@ -354,8 +358,9 @@
     if(n.kind==='domain')Object.assign(next,{domainId:id,disciplineId:null,sectionId:null,directionId:null,selectedId:null});
     else if(n.kind==='direction')Object.assign(next,{domainId:domainOf(id)?.id,directionId:id,selectedId:null});
     else{
-      const sameDir=state.directionId&&(links.some(e=>e.from===state.directionId&&e.to===id)||n.directionIds?.includes(state.directionId));
-      const dir=sameDir?nodes.get(state.directionId):directionOf(id);
+      const preferred=originView==='topology'?contextId:state.directionId;
+      const dir=preferred&&n.directionIds?.includes(preferred)?nodes.get(preferred):directionOf(id);
+      if(n.secondaryDirectionIds?.includes(dir?.id))next.cross=true;
       if(!dir)return false;
       Object.assign(next,{domainId:domainOf(dir.id)?.id,directionId:dir.id,selectedId:id});
     }
@@ -431,7 +436,7 @@
     const path=[state.disciplineId||state.domainId,state.sectionId,state.directionId,state.selectedId].map(id=>nodes.get(id)?.title).filter(Boolean).join('  ›  ');
     if(frameId)cancelAnimationFrame(frameId);frameId=0;draw(performance.now());
     return window.saveAtlasView({canvas,viewport,labels,title:'香港科技大学 CSE 研究脉络拓扑图',path:path||'全景总览',
-      counts:catalog.groups.length+' 个学科大类 · '+directions.length+' 个原方向 · '+people.length+' 位教师 · '+projects.length+' 组课题与成果',
+      counts:catalog.groups.length+' 个学科大类 · '+directions.length+' 个原方向 · '+people.length+' 位教师 · '+projects.length+' 组课题与成果'+(data.nodes.some(n=>n.local)?' · 含本机补录':''),
       detail:state.selectedId?nodes.get(state.selectedId):null,renderCanvas:engine.capture?(w,h)=>engine.capture(w,h):undefined});
   }
   let gesture=null,labelDrag=null,suppressClickUntil=0;

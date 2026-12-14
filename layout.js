@@ -21,7 +21,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const domainsOf = new Map(directions.map(d=>[d.id,d.domainId || parents(d.id,'contains')[0]?.id]));
   const cells=new Map(),branches=new Map(),slots={person:new Map(),project:new Map()};
   for(const d of directions){
-    const person=children(d.id,'indexed-person'),project=children(d.id,'primary');
+    const person=children(d.id,'indexed-person').filter(n=>!n.local || n.directionIds[0]===d.id);
+    const project=children(d.id,'primary');
     branches.set(d.id,{direction:[d],person,project});
     cells.set(d.id,{weight:Math.max(2,person.length,1.2*project.length)});
   }

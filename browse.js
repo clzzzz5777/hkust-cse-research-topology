@@ -8,7 +8,7 @@
   const root = document.getElementById('browse-root');
   const heading = document.querySelector('.index-heading h2');
   const {groups, records} = catalog;
-  const glyphs = {
+  const glyphs = window.AtlasSubjectIcons = {
     'disc-ai': '<path d="M12 6a3 3 0 0 0-6 0 4 4 0 0 0-2 7 4 4 0 0 0 2 5 3 3 0 0 0 6 0V6a3 3 0 0 1 6 0 4 4 0 0 1 2 7 4 4 0 0 1-2 5 3 3 0 0 1-6 0M6 6v2m12-2v2M7 13a4 4 0 0 0 5-4m5 6a4 4 0 0 1-5-4"/>',
     'disc-perception': '<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="4"/>',
     'disc-systems': '<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 9h6v6H9zM9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/>',
@@ -39,7 +39,7 @@
       button.append(icon);
     }
     const title = element('span', '', 'nav-caption');
-    title.append(element('strong', n.title));
+    title.append(element('strong', (n.local?'本机 · ':'')+n.title));
     if (hint) title.append(element('small', hint));
     button.append(title);
     if (!options.current) button.append(element('span', '', 'nav-next'));
@@ -95,7 +95,7 @@
         }
       }
     } else {
-      addList('原站收录教授',dir.personIds,s.selectedId,'人员资料待补充');
+      addList('方向收录教授',dir.personIds,s.selectedId,'人员资料待补充');
       addList('项目与成果',dir.projectIds,s.selectedId,'项目待梳理');
       if (s.cross && dir.secondaryProjectIds?.length) addList('交叉方向',dir.secondaryProjectIds,s.selectedId);
       const source = window.ATLAS_TAXONOMY.sourceDirections.find(d => d.id === dir.id);

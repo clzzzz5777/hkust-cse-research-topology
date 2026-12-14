@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08111f">
-<meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
+<meta name="description" content="从全景拓扑和三维星图探索港科大 CSE 及关联院系的研究方向、教师、项目和成果，核对资料来源。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=atlas-1214-v1"><link rel="stylesheet" href="browse.css?v=atlas-1214-v1"><link rel="stylesheet" href="directory.css?v=atlas-1214-v1"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-1214-v1">
+<link rel="stylesheet" href="shell.css?v=atlas-1214-v5"><link rel="stylesheet" href="browse.css?v=atlas-1214-v5"><link rel="stylesheet" href="directory.css?v=atlas-1214-v5"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-1214-v5">
+<link rel="stylesheet" href="topology.css?v=atlas-1214-v5">
+<link rel="stylesheet" href="editor.css?v=atlas-1214-v5">
 </head>
-<body>
+<body data-view="map">
+<script>
+if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.dataset.intro='true';
+</script>
 <div id="atlas-shell">
 <header class="mast">
   <button id="identity" aria-label="香港科技大学 CSE 研究脉络拓扑图 · 回到全景">
@@ -19,17 +24,49 @@
     <h1>香港科技大学 <span>CSE</span> 研究脉络拓扑图</h1>
   </button>
   <nav id="workspace-tabs" aria-label="视图切换">
-    <button data-view="map" aria-current="page"><span data-icon="galaxy"></span>研究星图</button>
+    <button data-view="topology"><span data-icon="tree"></span>全景图谱</button>
     <button data-view="people"><span data-icon="people"></span>教授名录</button>
     <button data-view="projects"><span data-icon="box"></span>项目与成果</button>
+    <button data-view="map" aria-current="page"><span data-icon="galaxy"></span>3D 星图</button>
   </nav>
   <div class="mast-actions">
     <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索方向、教授或项目</span><kbd>⌘ K</kbd></button>
+    <button id="manage" data-view="manage" aria-label="资料管理" title="资料管理"><span data-icon="manage"></span><span>资料管理</span></button>
     <button id="about-open" class="symbol-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
     <button id="fullscreen" class="symbol-button" aria-label="全屏" title="全屏"><span data-icon="fullscreen"></span></button>
   </div>
 </header>
 <section id="directory" hidden></section>
+<section id="editor" aria-label="资料管理" hidden></section>
+<section id="topology" aria-label="研究全景图谱" hidden>
+  <div id="tree-area">
+    <div class="tree-toolbar">
+      <div id="tree-path"></div>
+      <div id="tree-modes" aria-label="全景显示内容">
+        <button data-mode="all" aria-pressed="true">综合</button>
+        <button data-mode="person">教授</button>
+        <button data-mode="project">项目与成果</button>
+      </div>
+      <button id="tree-star"><span data-icon="galaxy"></span>在 3D 中查看</button>
+    </div>
+    <div id="tree-frame" tabindex="0" aria-label="可缩放的纵向拓扑">
+      <div id="tree-space"><div id="tree"></div></div>
+    </div>
+    <div class="tree-bottom">
+      <div id="tree-key"><span><i></i>研究方向</span><span><span data-icon="person"></span>教授</span><span><span data-icon="box"></span>项目与成果</span><span><span data-icon="student"></span>学生团队项目</span></div>
+      <div class="tree-zoom">
+        <button id="tree-out" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button>
+        <button id="tree-scale" title="切换原始大小和适合窗口"></button>
+        <button id="tree-in" title="放大" aria-label="放大"><span data-icon="plus"></span></button>
+        <button id="tree-fit" title="适合窗口" aria-label="适合窗口"><span data-icon="target"></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="intro" aria-label="三维研究网络开场" hidden>
+  <div class="intro-caption"><span>HKUST &nbsp; / &nbsp; CSE</span><h2>香港科技大学 CSE 研究脉络拓扑图</h2></div>
+  <div class="intro-actions"><button id="keep-star"><span data-icon="galaxy"></span>留在 3D 星图</button><button id="enter-light">进入全景<span id="seconds">3s</span><span data-icon="forward"></span></button></div>
+</section>
 <main id="atlas-main">
   <aside id="direction-index" aria-label="学科导航">
     <div class="index-heading"><h2>学科导航</h2><button id="index-close" class="symbol-button" aria-label="收起学科导航" title="收起学科导航"><span data-icon="collapse"></span></button></div>
@@ -79,6 +116,6 @@
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=atlas-1214-v1"></script><script src="orbit-applications.js?v=atlas-1214-v1"></script><script src="taxonomy.js?v=atlas-1214-v1"></script><script src="atlas-index.js?v=atlas-1214-v1"></script><script src="sky.js?v=atlas-1214-v1"></script><script src="engine.js?v=atlas-1214-v1"></script><script src="export.js?v=atlas-1214-v1"></script><script src="layout.js?v=atlas-1214-v1"></script><script src="scene.js?v=atlas-1214-v1"></script><script src="directory.js?v=atlas-1214-v1"></script><script src="shell.js?v=atlas-1214-v1"></script>
-<script src="browse.js?v=atlas-1214-v1"></script>
+<script src="atlas-data.js?v=atlas-1214-v5"></script><script src="orbit-applications.js?v=atlas-1214-v5"></script><script src="taxonomy.js?v=atlas-1214-v5"></script><script src="records.js?v=atlas-1214-v5"></script><script src="atlas-index.js?v=atlas-1214-v5"></script><script src="sky.js?v=atlas-1214-v5"></script><script src="engine.js?v=atlas-1214-v5"></script><script src="export.js?v=atlas-1214-v5"></script><script src="layout.js?v=atlas-1214-v5"></script><script src="scene.js?v=atlas-1214-v5"></script><script src="directory.js?v=atlas-1214-v5"></script><script src="editor.js?v=atlas-1214-v5"></script><script src="topology.js?v=atlas-1214-v5"></script><script src="shell.js?v=atlas-1214-v5"></script>
+<script src="browse.js?v=atlas-1214-v5"></script>
 </body></html>

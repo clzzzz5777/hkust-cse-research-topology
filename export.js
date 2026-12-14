@@ -219,7 +219,7 @@
     }
     const section=(key,value)=>{if(!value || y+35>last)return;y+=10;write(key,11,"#a6bbcf",600,1);write(value,13,"#dde6f1",400,3);};
     write(label(document.getElementById("detail-kind")) || "资料",11,"#a6bbcf",600);
-    y+=5;write(label(record),20,"#ecf1f8",650);
+    y+=5;write((record.local?'本机补录 · ':'')+label(record),20,"#ecf1f8",650);
     const kind=record.category||record.typeLabel||record.projectType||record.identity;
     write(kind,12,"#c6bbdc",550,2);
     if(record.kind==="person") {

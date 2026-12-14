@@ -86,8 +86,8 @@
     if(sourceDir) add([sourceDir.english,...(sourceDir.aliases||[])],2,'方向译名');
     const faculty=taxonomy.facultyTopics?.[node.id];
     if(faculty){
-      add(faculty.keywords||[],2,'原站研究主题');
-      add(faculty.summary,5,'原站研究简介');
+      add(faculty.keywords||[],2,node.local?'本机研究主题':'原站研究主题');
+      add(faculty.summary,5,node.local?'本机研究简介':'原站研究简介');
     }
     add([node.category,node.identity,node.subtitle,node.description],4,'条目资料');
     if(node.kind==='project') add(projectWords.get(node.category)||[],3,'成果类型');
