@@ -3,8 +3,13 @@
   const $ = (id) => document.getElementById(id);
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('.search-open kbd').textContent='Ctrl K';
   const iconPaths = {
-    tree:'<rect x="8" y="2.5" width="8" height="5" rx="1.2"/><rect x="2" y="16" width="7" height="5" rx="1.2"/><rect x="15" y="16" width="7" height="5" rx="1.2"/><path d="M12 8v4m-6.5 4v-4h13v4"/>',
-    manage:'<path d="M3 20V5h6l2 3h10v6M3 20h10M18 15v7m-3.5-3.5h7"/>',
+    tree:'<rect x="8" y="3" width="8" height="6" rx="1.7"/><rect x="2" y="15" width="7" height="6" rx="1.7"/><rect x="15" y="15" width="7" height="6" rx="1.7"/><path d="M12 9v3m-6.5 3v-1.6q0-1.4 1.5-1.4h10q1.5 0 1.5 1.4V15"/>',
+    invest:'<path d="M4 19V12m6 7V8m6 11V5M3 21h18"/><path d="m3 8 5-4 4 1 6-3"/>',
+    deals:'<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/>',
+    manage:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
+    external:'<path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M10 14 21 3m-8 0h8v8"/>',
+    present:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4m-6-8V7l5 3-5 3Z"/>',
+    copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/>',
     person:'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/>',
     student:'<path d="m2 9 10-5 10 5-10 5zM6 12v5q6 5 12 0v-5m4-3v8"/>',
     galaxy:'<circle cx="12" cy="12" r="2.3"/><ellipse cx="12" cy="12" rx="11" ry="5.4" transform="rotate(-36 12 12)"/><circle cx="19" cy="5" r="2" fill="currentColor"/>',
@@ -130,13 +135,23 @@
       topology.close();
       column.append($('detail'));
     }
+    if (activeView!==view) {
+      if (activeView==='deals') window.AtlasDeals.close();
+      if (activeView==='submit') window.AtlasIntake.close();
+      if (['invest','brief'].includes(activeView)) window.AtlasInvestment.close();
+    }
     activeView = view;
     document.body.dataset.view=view;
+    const pageName={brief:'科研转化与联合孵化 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化与联合孵化'}[view];
+    document.title=pageName?pageName+' | HKUST CSE':'香港科技大学 CSE 研究脉络拓扑图';
     $('atlas-main').inert = view !== 'map';
     $('atlas-main').setAttribute('aria-hidden',String(view!=='map'));
     document.querySelector('meta[name="theme-color"]').content=view==='map'?'#08111f':'#ffffff';
     if (view==='people' || view==='projects') directory.open(view);
     else directory.close();
+    if (view==='deals') window.AtlasDeals.open();
+    if (view==='submit') window.AtlasIntake.open();
+    if (view==='invest'||view==='brief') window.AtlasInvestment.open(view);
     if (view==='manage') editor.open();
     else editor.close();
     if (view==='topology'){
@@ -176,7 +191,14 @@
     $('detail').hidden=!id;
     if(id) drawDetail(records.get(id));
   }
-  window.AtlasUI={locate:openObject,switchView,showRecord,openStar,icon};
+  function track(id) {
+    const item=records.get(id);
+    if(!item || !['person','project'].includes(item.kind))return;
+    if (activeView!=='deals') switchView('deals');
+    if(item.kind==='person') window.AtlasDeals.addFromPerson(id);
+    else window.AtlasDeals.addFromProject(id);
+  }
+  window.AtlasUI={locate:openObject,switchView,showRecord,openStar,icon,track,toast};
   for (const tab of tabs) tab.onclick = () => switchView(tab.dataset.view);
   $('identity').onclick = () => { switchView('topology'); topology.home(); };
   function startIntro(){
@@ -262,11 +284,13 @@
       const work=addSection(groups[0].panel,'涉及成果');
       for(const id of n.projectIds) work.append(jump(id,records.get(id).title));
     } else {
-      const assessment=addSection(groups[0].panel,'核验进度');
+      const assessment=addSection(groups[0].panel,'图谱资料核验');
       const research=n.kind==='person';
+      const tracking=window.DealStore.list().some(d=>research?d.personId===n.id:d.projectId===n.id);
+      const verification=tracking?'见项目管理的核验记录':'待核验';
       pairList(assessment,research?
-        [['研究依据',n.sources?.length?(n.local?'本机补录来源':'有公开资料'):'待补充'],['联系或引荐','待核验']]:
-        [['技术对标','待补充'],['团队完备性','待核验'],['联系或引荐','待核验'],['基金储备','待核验'],['融资与 BP','待补充']]);
+        [['研究依据',n.sources?.length?(n.local?'本机补录来源':'有公开资料'):'待补充'],['联系或引荐',verification]]:
+        [['技术对标','待补充'],['团队完备性','待核验'],['联系或引荐',verification],['基金储备',verification],['融资与 BP',tracking?'见项目管理的项目资料':'待补充']]);
     }
     out.append(nav,...groups.map(g=>g.panel));
     function select(tab) {
@@ -289,6 +313,22 @@
     tags.append(node('span',present(n.category)||kinds[n.kind]));
     if(n.local)tags.append(node('span','本机补录 · '+statusNames[n.status]));
     out.append(tags);
+    if(n.kind==='person'||n.kind==='project'){
+      const existing=n.kind==='project' && window.DealStore.list().some(d=>d.projectId===n.id);
+      const action=node('button',existing?'查看项目跟进':n.kind==='person'?'从该教授创建线索':'加入项目管理','track-record');
+      action.onclick=()=>track(n.id);
+      out.append(action);
+      const proof=window.TransferData.results.find(item=>item.id===n.id);
+      const patent=window.TransferData.patents.find(item=>item.personId===n.id);
+      const item=proof||patent;
+      if(item){
+        const entry=addSection(out,proof?'转化证据':'关联专利');
+        entry.append(node('p',proof?item.proof:item.title+' · '+item.id+' · '+item.stage));
+        const read=node('button','查看原文与核验要点','read-proof');
+        read.onclick=()=>window.AtlasInvestment.inspect(item);
+        entry.append(read);
+      }
+    }
     if(n.kind==='project' && n.subtitle && n.subtitle!==n.title)out.append(node('p',n.subtitle));
     const topics=taxonomy.facultyTopics?.[n.id];
     if(n.summary && n.summary!==n.subtitle && !topics?.summary)out.append(node('p',n.summary));
@@ -542,7 +582,7 @@
   });
   $('search-input').addEventListener('input',results);
   document.addEventListener('keydown',e=>{
-    if(document.querySelector('#editor dialog[open]'))return;
+    if(document.querySelector('dialog[open]') || ['brief','submit'].includes(activeView))return;
     if(!$('intro').hidden){
       if(e.key==='Escape'||e.key==='Enter')switchView('topology');
       return;
@@ -584,7 +624,7 @@
   }
   $('share').hidden = location.protocol==='file:';
   $('share').onclick=async()=>{
-    if(records.get(state.selectedId)?.local)return toast('本机补录仅在此浏览器可见，请在资料管理中导出备份。');
+    if(records.get(state.selectedId)?.local)return toast('本机补录仅在此浏览器可见，请在图谱资料中导出备份。');
     const url=shareUrl();
     try { await navigator.clipboard.writeText(url); toast('已复制当前图谱链接'); }
     catch { window.prompt('复制当前图谱链接',url); }
@@ -595,7 +635,9 @@
     const n=records.get(id);
     const view=params.get('catalog');
     if (view==='people' || view==='projects') {switchView(view);return;}
-    if (params.has('manage')) return switchView('manage');
+    for(const route of ['invest','brief','deals','submit','manage']){
+      if(params.has(route)) return switchView(route);
+    }
     if (params.has('topology')||!location.hash) return switchView('topology');
     switchView('map',false);
     scene().home();

@@ -9,14 +9,14 @@
   const heading = document.querySelector('.index-heading h2');
   const {groups, records} = catalog;
   const glyphs = window.AtlasSubjectIcons = {
-    'disc-ai': '<path d="M12 6a3 3 0 0 0-6 0 4 4 0 0 0-2 7 4 4 0 0 0 2 5 3 3 0 0 0 6 0V6a3 3 0 0 1 6 0 4 4 0 0 1 2 7 4 4 0 0 1-2 5 3 3 0 0 1-6 0M6 6v2m12-2v2M7 13a4 4 0 0 0 5-4m5 6a4 4 0 0 1-5-4"/>',
-    'disc-perception': '<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="4"/>',
-    'disc-systems': '<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 9h6v6H9zM9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/>',
-    'disc-data': '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
-    'disc-theory': '<path d="m9 5-7 7 7 7m6-14 7 7-7 7M14 3l-4 18"/>',
-    'disc-climate': '<path d="M6 19a4 4 0 1 1 .3-8A6 6 0 0 1 18 10a4.5 4.5 0 1 1 0 9H6Z"/><path d="M3 8a4 4 0 0 1 5-5"/>',
-    'disc-finance': '<path d="M3 3v17h18M6 14l5-6 4 4 6-8M16 4h5v5"/>',
-    'disc-materials': '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10m-5-17 9 5"/>'
+    'disc-ai': '<path d="M12 3C7 3 6 7 6 9c-5 2-4 10 1 10 2 3 5 2 5 0V3c5 0 6 4 6 6 5 2 4 10-1 10-2 3-5 2-5 0M6 9l2 1m10-1-2 1m-8 5q4 0 4-4m4 4q-4 0-4-4"/>',
+    'disc-perception': '<path d="M3 8V6q0-3 3-3h2m8 0h2q3 0 3 3v2M3 16v2q0 3 3 3h2m8 0h2q3 0 3-3v-2M3 12q9-12 18 0-9 12-18 0Z"/><circle cx="12" cy="12" r="2.6"/>',
+    'disc-systems': '<rect x="4" y="4" width="16" height="16" rx="4"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/><path d="M9 1.5V4m6-2.5V4M9 20v2.5m6-2.5v2.5M1.5 9H4m-2.5 6H4m16-6h2.5M20 15h2.5"/>',
+    'disc-data': '<path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><circle cx="12" cy="10.5" r="2.1"/><path d="M12 13v2.5"/>',
+    'disc-theory': '<path d="M3 7h18M7 3v3m10 12v3M3 17h18M12 3v18"/><circle cx="7" cy="12" r="2.25"/><circle cx="17" cy="12" r="2.25"/>',
+    'disc-climate': '<path d="M4 11a5 5 0 1 1 8-5M3 17q3-2 6 0t6 0 6 0M3 21q3-2 6 0t6 0 6 0M8 13a3 3 0 0 1 2-4 5 5 0 0 1 9 1q3 0 3 3"/>',
+    'disc-finance': '<path d="M3 3v15q0 3 3 3h15M7 15l5-6 3 3 6-8M15 4h6v6"/>',
+    'disc-materials': '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7 5.5 16 10"/>',
   };
   const element = (tag, text, className) => {
     const el = document.createElement(tag);

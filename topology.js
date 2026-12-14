@@ -365,7 +365,7 @@
     logicalWidth=tree.offsetWidth;
     logicalHeight=tree.offsetHeight;
     fit=Math.min(1,frame.clientWidth/logicalWidth);
-    if(!phone&&!focus)fit=Math.max(.72,Math.min(fit,frame.clientHeight/logicalHeight));
+    if(!focus)fit=Math.max(phone ? .92 : .72,Math.min(fit,frame.clientHeight/logicalHeight));
 
   }
   function scaleTo(scale){

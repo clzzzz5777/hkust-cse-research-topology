@@ -8,14 +8,14 @@
   const feedbackKey = 'hkust.atlas.editor.feedback';
   const statuses = {pending:'待核验', stated_in_source:'材料记载', verified:'已核实'};
   const icons = {
-    person:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0m3-14v6m-3-3h6"/>',
-    project:'<path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+    person:'<circle cx="12" cy="7.7" r="4"/><path d="M4 20v-1.1c0-3 3.2-4.8 8-4.8s8 1.8 8 4.8V20Z"/>',
+    project:'<path d="M5.5 7.5V6c0-1.5 1-2.5 2.5-2.5h10.5A2.5 2.5 0 0 1 21 6v9.5"/><rect x="3" y="7.5" width="14.5" height="13" rx="2.5"/><path d="M6.5 12h7.5m-7.5 4H11"/>',
     plus:'<path d="M5 12h14M12 5v14"/>',
-    close:'<path d="M5 5l14 14M5 19 19 5"/>',
-    search:'<circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/>',
-    upload:'<path d="M4 15v5h16v-5M12 4v11m-5-6 5-5 5 5"/>',
-    download:'<path d="M4 15v5h16v-5M12 4v11m-5-5 5 5 5-5"/>',
-    folder:'<path d="M3 19V5a1 1 0 0 1 1-1h5l2.5 3H20a1 1 0 0 1 1 1v3M3 19h16l3-8H6z"/>'
+    close:'<path d="M6 6l12 12M6 18 18 6"/>',
+    search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+    upload:'<path d="M3.5 14v4a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5v-4M12 14V3.5m-4.5 4.5L12 3.5l4.5 4.5"/>',
+    download:'<path d="M3.5 14v4a2.5 2.5 0 0 0 2.5 2.5h12a2.5 2.5 0 0 0 2.5-2.5v-4M12 3.5V14m-4.5-4.5L12 14l4.5-4.5"/>',
+    folder:'<path d="M2.5 6.5A2.5 2.5 0 0 1 5 4h4l2.5 2.5H19A2.5 2.5 0 0 1 21.5 9v8.5A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5ZM3 10h18"/>'
   };
 
   function el(tag, text, className) {
@@ -107,7 +107,7 @@
 
   function edit(kind, record) {
     const person = kind === 'person';
-    const entity = person ? '教授' : '项目';
+    const entity = person ? '教授' : '项目或成果';
     const box = dialog((record ? '编辑' : '添加') + entity,'form');
     const form = el('form');
     const body = el('div',null,'form-body');
@@ -334,7 +334,7 @@
     root.append(page);
     const toolbar = el('div',null,'toolbar');
     const intro = el('div',null,'intro');
-    intro.append(el('h2','资料管理'),el('p','补录内容仅保存在当前浏览器。更换设备前，请先导出备份。'));
+    intro.append(el('h2','图谱资料'),el('p','补录的教授与成果仅保存在当前浏览器。换设备前请先导出备份。'));
     toolbar.append(intro);
     page.append(toolbar,notice);
     if (!store || !index || store.error) {
@@ -359,7 +359,7 @@
     toolbar.append(actions);
     const entries = el('div',null,'entries');
     entries.append(addEntry('person','添加教授','登记所属机构、研究方向和代表成果'),
-      addEntry('project','添加项目','录入学生项目、论文、工具或企业线索'));
+      addEntry('project','添加项目或成果','收录学生项目、论文、工具和企业线索'));
     page.append(entries);
     const section = el('section',null,'list');
     const filters = el('div',null,'filters');
@@ -383,7 +383,7 @@
         const empty = el('div',null,'empty');
         empty.append(icon('folder'),el('strong',records.length?'没有符合条件的记录':'还没有本机补录'));
         if (records.length) empty.append(button('清除筛选','change',()=>{ input.value=''; kind=''; render(); }));
-        else empty.append(el('p','添加或导入后，可在这里查看、编辑和删除记录。'));
+        else empty.append(el('p','可在教授名录和项目与成果中查看已有资料，或在上方添加新条目。'));
         list.append(empty);
         return;
       }

@@ -77,6 +77,11 @@
       }
     }
     add(node.title,0,'名称');
+    if(node.kind==='person'){
+      for(const item of window.TransferData?.patents||[]){
+        if(item.personId===node.id) add([item.title,item.id,item.sameFamily,item.application],1,'关联专利');
+      }
+    }
     add(names(node).slice(1),2,'别名');
     if(node.kind==='person' && node.nameEn){
       const parts=node.nameEn.trim().split(/\s+/);

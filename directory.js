@@ -6,6 +6,7 @@
   const index = window.AtlasIndex;
   const taxonomy = window.ATLAS_TAXONOMY;
   const panels = new Map();
+  const patents = window.TransferData?.patents || [];
   let active = 'map';
 
   function open(view) {
@@ -58,7 +59,9 @@
     search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     filter: '<path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>',
-    arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>'
+    arrow: '<path d="m9 5 7 7-7 7"/>',
+    plus: '<path d="M5 12h14m-7-7v14"/>',
+    linked: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7 5.4-5.4"/>'
   };
   function icon(name) {
     const symbol = el('span', 'dir-icon dir-' + name);
@@ -94,7 +97,16 @@
     directions.append(...person.directionIds.map(directionLabel));
     const words = taxonomy.facultyTopics[person.id]?.keywords;
     const research = el('span', 'dir-topics', words?.join(' · ') || person.summary);
-    const works = el('span', 'dir-related', relatedNames(person.projectIds) || '—');
+    const works = el('span', 'dir-related');
+    for (const patent of patents) {
+      if (patent.personId !== person.id) continue;
+      const proof = el('span', 'dir-proof', patent.title);
+      proof.prepend(el('span', '', patent.stage));
+      works.append(proof);
+    }
+    if (person.projectIds.length || !works.childElementCount) {
+      works.append(el('span', 'dir-work-titles', relatedNames(person.projectIds) || '—'));
+    }
     row.append(identity, el('span', 'dir-role', person.identity), directions, research, works, icon('arrow'));
     return row;
   }
@@ -120,7 +132,6 @@
     if (project.category === '学生团队项目') category.classList.add('dir-student');
     top.append(category);
     if (project.local) top.append(localLabel(project));
-    top.append(icon('arrow'));
     const content = el('span', 'dir-card-body');
     content.append(el('strong', '', project.title), el('span', 'dir-description', project.summary));
     const details = el('span', 'dir-card-foot');
@@ -132,6 +143,7 @@
     if (project.secondaryDirectionIds.length) {
       fields.append(el('span', 'dir-secondary', '交叉 · ' + relatedNames(project.secondaryDirectionIds)));
     }
+    fields.append(icon('arrow'));
     card.append(top, content, details, fields);
     return card;
   }
@@ -158,7 +170,7 @@
     const input = el('input');
     input.type = 'search';
     input.autocomplete = 'off';
-    input.placeholder = people ? '搜索中英文姓名、方向或关键词' : '搜索项目、成果或关联人员';
+    input.placeholder = people ? '搜索姓名、方向、专利或关键词' : '搜索项目、成果或关联人员';
     input.setAttribute('aria-label', input.placeholder);
     search.append(icon('search'), input);
     const toggle = el('button', 'dir-toggle');
@@ -205,6 +217,9 @@
     }
     const type = filter(people ? '职称' : '类型', types.map(title => ({title, id: title})));
     const app = people ? null : filter('应用', apps);
+    const evidence = people && patents.length ? filter('成果', [
+      {id: 'patent', title: '收录专利'}, {id: 'project', title: '关联项目与成果'}
+    ]) : null;
     const source = records.some(item => item.local) ? filter('来源', [
       {id: 'public', title: '公开条目'}, {id: 'local', title: '本机补录'}
     ]) : null;
@@ -223,12 +238,38 @@
       if (group.value && !record.directionIds.some(id => index.byDirection.get(id)?.group.id === group.value)) return false;
       if (direction.value && !record.directionIds.includes(direction.value)) return false;
       if (type.value && entryType(record) !== type.value) return false;
+      if (evidence?.value === 'patent' && !patents.some(item => item.personId === record.id)) return false;
+      if (evidence?.value === 'project' && !record.projectIds.length) return false;
       if (source?.value && Boolean(record.local) !== (source.value === 'local')) return false;
       return !app?.value || appMap.get(record.id).some(entry => entry.id === app.value);
     }
 
     let scroll = 0;
     let selected = null;
+    let tracked = new Set();
+
+    function entry(record) {
+      const wrapper = el('article', 'dir-entry');
+      const item = people ? personRow(record) : projectCard(record, appMap.get(record.id));
+      item.dataset.id = record.id;
+      item.addEventListener('click', () => {
+        selected = record.id;
+        window.AtlasUI.locate(record.id);
+      });
+      const existing = tracked.has(record.id);
+      const caption = existing ? '查看跟进' : people ? '新建线索' : '加入跟进';
+      const action = el('button', 'dir-track', caption);
+      action.type = 'button';
+      action.prepend(icon(existing ? 'linked' : 'plus'));
+      action.setAttribute('aria-label', caption + ' · ' + record.title);
+      action.addEventListener('click', () => {
+        selected = record.id;
+        window.AtlasUI.track(record.id);
+      });
+      wrapper.append(item, action);
+      return wrapper;
+    }
+
     const sorted = records.slice();
     if (!people) {
       // Surface student work first without mixing student research with team projects.
@@ -251,15 +292,7 @@
       list.hidden = !results.length;
       empty.hidden = Boolean(results.length);
       labels.hidden = !results.length;
-      list.replaceChildren(...results.map(record => {
-        const item = people ? personRow(record) : projectCard(record, appMap.get(record.id));
-        item.dataset.id = record.id;
-        item.addEventListener('click', () => {
-          selected = item;
-          window.AtlasUI.locate(record.id);
-        });
-        return item;
-      }));
+      list.replaceChildren(...results.map(entry));
       list.scrollTop = 0;
     }
     function clear() {
@@ -274,19 +307,20 @@
       if (event.isComposing || event.keyCode === 229) return;
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        list.firstElementChild?.focus();
+        list.querySelector('button')?.focus();
       }
-      if (event.key === 'Enter') list.firstElementChild?.click();
+      if (event.key === 'Enter') list.querySelector('button')?.click();
     });
     filters.addEventListener('change', () => { updateDirections(); render(); });
     reset.addEventListener('click', clear);
     retry.addEventListener('click', clear);
-    render();
     return {
       show() {
         panel.hidden = false;
+        if (!people) tracked = new Set(window.DealStore?.list().map(row => row.projectId));
+        if (!people || !list.childElementCount) render();
         list.scrollTop = scroll;
-        selected?.focus({preventScroll: true});
+        if (selected) list.querySelector('[data-id="' + CSS.escape(selected) + '"]')?.focus({preventScroll: true});
         selected = null;
       },
       hide() {
