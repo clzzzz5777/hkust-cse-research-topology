@@ -42,10 +42,15 @@
   function hubTexture(doc){
     const size=512,canvas=brushSurface(doc,size,size),c=canvas.getContext('2d');
     const r=size/(2*EXTENT),center=size/2;
+    const halo=c.createRadialGradient(center,center,.6*r,center,center,3.18*r);
+    halo.addColorStop(0,'rgba(255,203,122,.38)');
+    halo.addColorStop(1,'rgba(255,201,108,0)');
+    circle(c,center,center,3.18*r,halo);
+    circle(c,center,center,1.44*r,null,'rgba(255,212,160,.46)',r*.06);
     const surface=c.createRadialGradient(center-r*.30,center-r*.38,r*.10,center,center,r);
-    surface.addColorStop(0,'#eeddb9');
-    surface.addColorStop(.56,'#d9c39b');
-    surface.addColorStop(1,'#ad9775');
+    surface.addColorStop(0,'#fffce4');
+    surface.addColorStop(.56,'#ffdd9c');
+    surface.addColorStop(1,'#df9950');
     circle(c,center,center,r,surface,'#e5d2ac',r*.05);
     return {page:{canvas,revision:1,mipmap:true},x:0,y:0,tile:size,u0:0,v0:0,u1:1,v1:1};
   }
@@ -55,12 +60,20 @@
     c.save();c.translate(x+TILE/2,y+TILE/2);
     const satellite=kind==='application'||kind==='student';
     const body=r*(BODY_RADIUS[kind]||.85),light=tint(tone,pale,.32);
+    const aura=c.createRadialGradient(0,0,body*.73,0,0,3.14*r);
+    aura.addColorStop(0,css(tone,active ? .37:kind==='discipline' ? .28:.13));
+    aura.addColorStop(.55,css(tone,active ? .095:.032));
+    aura.addColorStop(1,css(tone,0));
+    circle(c,0,0,3.15*r,aura);
+    if(kind==='discipline'&&!active)circle(c,0,0,r*1.16,null,css(tone,.50),1.75);
     if(satellite)tiltedRing(c,r,light,.65);
     const surface=c.createLinearGradient(-body*.83,-body*.65,body*.68,body*.86);
     surface.addColorStop(0,css(tint(tone,pale,.69)));
     surface.addColorStop(.36,css(tint(tone,pale,.32)));
     surface.addColorStop(.65,css(tone));surface.addColorStop(1,css(tint(tone,[17,26,48],.44)));
-    circle(c,0,0,body,surface,css(tint(tone,pale,.49),.84),1.12);
+    if(kind==='direction'){
+      circle(c,0,0,body,'#142439',css(light,.99),r*.30);
+    }else circle(c,0,0,body,surface,css(tint(tone,pale,.49),.84),1.12);
     if(satellite)tiltedRing(c,r,light,kind==='student' ? .93 : .77,true);
     if(active)circle(c,0,0,r*(satellite?1.68:1.29),null,css(light,.59),1.25);
     c.restore();
@@ -280,12 +293,12 @@
       const center=guide.center;
       if(!center)return;
       const p=this.project(center.x,center.y,center.z),unit=this.exportScale,v=this.viewport;
-      const r=clamp(Math.min(v.width,v.height)/unit*.0205,8,12.5)*unit*this.camera.zoom/(1-p.depth/FAR);
-      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#d9c39b',false)};
+      const r=clamp(Math.min(v.width,v.height)/unit*.0145,6,10.5)*unit*this.camera.zoom/(1-p.depth/FAR);
+      this.hub={id:'__hub__',kind:'hub',material:'hub',...center,p,r,opacity:1,sprite:this.atlas.get('hub','#ffdd9c',false)};
       this.bodies.push(this.hub);seen.set(this.hub.id,this.hub);
-      const orbitTones=['#8496aa','#8395a9','#8496aa','#8496aa'];
+      const orbitTones=['#86aeec','#91bbfc','#729dd6','#59b2cc'];
       for(const [i,points] of (guide.rings||[]).entries()){
-        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? .82 : .74,i===0 ? .43 : .37,guide.focus);
+        this.track(points,orbitTones[i]||orbitTones[0],i===0 ? 1.05 : .95,i===0 ? .54 : .41,guide.focus);
       }
       this.track(guide.sectionRing,'#95afc0',.74,.34,guide.focus);
       this.track(guide.applicationRing,'#8dc5b7',.71,.32,guide.focus);
@@ -310,7 +323,7 @@
         }
         const points=[];
         for(let i=0;i<=10;i++){const t=i/10;points.push(between(between(a,ctrl,t),between(ctrl,b,t),t));}
-        const alpha=active ? .78 : relation.muted ? .10 : fromHub ? .20 : .245;
+        const alpha=active ? .78 : relation.muted ? .10 : fromHub ? .32 : .38;
         this.strokes.push({points,color:parseColor(relation.color),width:active?1.23:.78,
           alpha,dashed:true,dashPattern:[2.0,3.1],classification:true});
       }

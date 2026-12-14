@@ -3,68 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090e19">
+<meta name="theme-color" content="#08111f">
 <meta name="description" content="以学科、教授或项目浏览香港科技大学 CSE 及其他院系的研究资料；搜索方向、姓名或成果并在三维星盘上定位。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=quiet-20261209"><link rel="stylesheet" href="browse.css?v=quiet-20261209"><link id="scene-css" rel="stylesheet" href="scene.css?v=quiet-20261209">
+<link rel="stylesheet" href="shell.css?v=atlas-1214-v1"><link rel="stylesheet" href="browse.css?v=atlas-1214-v1"><link rel="stylesheet" href="directory.css?v=atlas-1214-v1"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-1214-v1">
 </head>
 <body>
 <div id="atlas-shell">
 <header class="mast">
-  <div class="identity">
-    <div class="brand-name"><h1>香港科技大学 CSE 研究脉络拓扑图</h1><p id="scope-stats" aria-label="本期收录"></p></div>
-  </div>
+  <button id="identity" aria-label="香港科技大学 CSE 研究脉络拓扑图 · 回到全景">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="none" stroke="#8cbcff" stroke-width="1.6"><ellipse cx="20" cy="20" rx="19" ry="8.2" transform="rotate(-36 20 20)"/><ellipse cx="20" cy="20" rx="19" ry="8.2" transform="rotate(36 20 20)"/></g>
+      <circle cx="20" cy="20" r="3.6" fill="#e4f5ff"/><circle cx="34" cy="8" r="2.65" fill="#91f0e3"/>
+    </svg>
+    <h1>香港科技大学 <span>CSE</span> 研究脉络拓扑图</h1>
+  </button>
+  <nav id="workspace-tabs" aria-label="视图切换">
+    <button data-view="map" aria-current="page"><span data-icon="galaxy"></span>研究星图</button>
+    <button data-view="people"><span data-icon="people"></span>教授名录</button>
+    <button data-view="projects"><span data-icon="box"></span>项目与成果</button>
+  </nav>
   <div class="mast-actions">
-    <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索图谱</span><kbd>⌘ K</kbd></button>
+    <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索方向、教授或项目</span><kbd>⌘ K</kbd></button>
+    <button id="about-open" class="symbol-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
     <button id="fullscreen" class="symbol-button" aria-label="全屏" title="全屏"><span data-icon="fullscreen"></span></button>
   </div>
 </header>
+<section id="directory" hidden></section>
 <main id="atlas-main">
-  <aside id="direction-index" aria-label="学科、教授与项目检索">
-    <div class="index-heading"><h2>研究索引</h2><button id="index-close" class="symbol-button" aria-label="收起研究索引" title="收起研究索引"><span data-icon="collapse"></span></button></div>
+  <aside id="direction-index" aria-label="学科导航">
+    <div class="index-heading"><h2>学科导航</h2><button id="index-close" class="symbol-button" aria-label="收起学科导航" title="收起学科导航"><span data-icon="collapse"></span></button></div>
     <div id="browse-root"></div>
+    <div class="index-foot">
+      <button id="demo" class="demo-button"><span id="demo-icon" data-icon="play"></span><span id="demo-label">播放演示</span></button>
+      <button id="replay" class="symbol-button" title="重新播放演示" aria-label="重新播放演示" hidden><span data-icon="restart"></span></button>
+    </div>
   </aside>
-  <button id="index-scrim" tabindex="-1" aria-label="关闭研究索引" hidden></button>
+  <button id="index-scrim" tabindex="-1" aria-label="关闭学科导航" hidden></button>
   <section class="chart-column" aria-label="研究星图">
-  <nav class="pathbar" aria-label="探索路径">
-    <button id="index-open" class="fields-open" aria-label="打开学科、教授与项目索引" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>研究索引</span></button>
-    <button id="back" class="back-control" title="返回上一级" aria-label="返回上一级" disabled><span data-icon="back"></span></button>
-    <div id="crumbs"></div><a id="direction-source" target="_blank" rel="noopener noreferrer" title="查看原站的研究方向" hidden>原站 ↗</a><span class="path-spacer"></span>
-    <div id="mobile-views" aria-label="切换视图"><button data-browse-view="people">教授</button><button data-browse-view="projects">项目</button></div>
-    <button id="renderer-info" type="button" title="查看 WebGL 恢复方式" hidden>兼容视图</button>
-    <button id="about-open" class="about-button" title="收录范围与来源" aria-label="收录范围与来源"><span data-icon="info"></span></button>
-  </nav>
-  <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
-    <div id="map-key" aria-label="当前读图方式"><span id="map-key-text">点击学科，查看研究方向</span></div>
-  </div>
- <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
+    <div id="viewport"><canvas id="stage" aria-label="交互式三维研究星图"></canvas><div id="labels"></div>
+    <nav class="pathbar" aria-label="探索路径">
+      <button id="index-open" class="fields-open" aria-label="打开学科导航" aria-controls="direction-index" aria-expanded="false"><span data-icon="fields"></span><span>学科导航</span></button>
+      <button id="back" class="back-control" title="返回上一级" aria-label="返回上一级" disabled><span data-icon="back"></span></button>
+      <div id="crumbs"></div><a id="direction-source" target="_blank" rel="noopener noreferrer" title="查看原站的研究方向" hidden>原站</a>
+      <button id="renderer-info" type="button" title="查看 WebGL 恢复方式" hidden>兼容视图</button>
+      <div class="path-end">
+        <button id="quick-demo" class="tool" title="播放演示" aria-label="播放演示"><span data-icon="play"></span></button>
+        <button id="share" class="tool" aria-label="复制当前视图链接" title="复制当前视图链接"><span data-icon="share"></span><span>分享</span></button>
+        <button id="export" class="tool" aria-label="导出图片" title="导出当前视图为高清 PNG"><span data-icon="download"></span><span>导出图片</span></button>
+      </div>
+    </nav>
+    <div id="map-key"><span id="map-key-text"></span></div>
+    <button id="featured-student" hidden></button>
+    <div class="zoom-tools">
+      <button class="symbol-button" id="zoom-in" aria-label="放大" title="放大"><span data-icon="plus"></span></button>
+      <button class="symbol-button" id="zoom-out" aria-label="缩小" title="缩小"><span data-icon="minus"></span></button>
+      <button class="symbol-button" id="reset" aria-label="重置视角" title="重置视角"><span data-icon="target"></span></button>
+    </div>
+    <div class="map-foot">
+      <button id="legend-open" aria-label="图例与关系" aria-expanded="false" title="图例与关系"><span id="scope-stats"></span><span data-icon="legend"></span></button>
+      <div class="view-tools">
+        <button id="top" class="tool" aria-label="俯视" aria-pressed="false" title="切换俯视与斜视"><span data-icon="zenith"></span><span>俯视</span></button>
+        <button id="spin" class="tool" aria-label="自动旋转" aria-pressed="false" title="自动旋转"><span data-icon="orbit"></span><span>旋转</span></button>
+        <button id="all" class="tool" aria-label="展开全图" aria-pressed="false" title="展开全图"><span data-icon="network"></span><span>展开全图</span></button>
+      </div>
+    </div>
+    </div>
+  <aside id="detail" class="detail" aria-label="资料详情" hidden><div class="detail-scroll"><div class="detail-top"><span id="detail-kind"></span><button id="detail-close" class="symbol-button" aria-label="关闭资料" title="关闭资料"><span data-icon="close"></span></button></div><div id="detail-content"></div></div></aside>
  <div id="scene-error" hidden class="scene-error" role="status"><strong>图谱暂时无法打开</strong><span id="error-message">请重新加载图谱。</span><button id="retry">重新加载</button></div>
   </section>
 </main>
-<footer class="dock">
-  <div class="demo-tools">
-    <button id="demo" class="demo-button"><span id="demo-icon" data-icon="play"></span><span id="demo-label">播放演示</span></button>
-    <button id="replay" class="symbol-button" title="重新播放演示" aria-label="重新播放演示" hidden><span data-icon="restart"></span></button>
-  </div>
-  <div class="view-tools">
-    <button id="top" class="tool" aria-label="俯视" aria-pressed="false" title="切换俯视与斜视" data-short="俯视"><span data-icon="zenith"></span><span>俯视</span></button>
-    <button id="spin" class="tool" aria-label="自动旋转" aria-pressed="false" title="自动旋转" data-short="旋转"><span data-icon="orbit"></span><span>旋转</span></button>
-    <button id="all" class="tool" aria-label="展开全图" aria-pressed="false" title="展开全图" data-short="全图"><span data-icon="network"></span><span>展开全图</span></button>
-    <button id="reset" class="tool" aria-label="重置视角" title="重置视角" data-short="复位"><span data-icon="target"></span><span>复位</span></button>
-  </div>
-    <div class="mini-key" aria-label="星图节点"><span><i class="discipline-shape"></i>学科</span><span><i class="direction-shape"></i>方向</span><span><i class="person-shape"></i>教授</span><span><i class="project-shape"></i>成果</span></div>
-  <div id="gesture-hint">拖动旋转<span>·</span>滚轮缩放<span>·</span>右键平移</div>
-  <div class="output-tools">
-    <button id="legend-open" class="tool" aria-label="图例与关系" aria-expanded="false" title="图例与关系" data-short="图例"><span data-icon="legend"></span><span>图例</span></button>
-    <button id="export" class="tool" aria-label="导出图片" title="导出当前视图为高清 PNG" data-short="导出"><span data-icon="download"></span><span>导出图片</span></button>
-  </div>
-</footer>
-<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>外围金色星球代表材料明确的学生团队项目</p><div class="edge-key orbit"><i></i>同一轨道上的星体属于同一类条目</div><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
+<section id="legend" class="floating legend" aria-label="图例与关系" hidden><div class="popover-heading"><h2>图例与关系</h2><button data-dismiss="legend" class="symbol-button" aria-label="关闭图例"><span data-icon="close"></span></button></div><div class="legend-line"><i class="discipline-shape"></i>学科大类<i class="direction-shape"></i>研究方向</div><div class="legend-line"><i class="person-shape"></i>研究人员<i class="project-shape"></i>课题与成果</div><div class="legend-line"><i class="application-shape"></i>应用场景</div><p class="student-key"><i></i>金色带环节点代表学生团队项目</p><div class="edge-key orbit"><i></i>同一轨道表示相同的条目类型</div><div class="edge-key editorial"><i></i>星图编排的学科与分支</div><div class="edge-key"><i></i>原材料记载的直接关系</div><div class="edge-key role"><i></i>人员在成果中的角色，见关联依据</div><div class="edge-key dashed"><i></i>研究内容涉及其他方向</div><label class="toggle-line"><input id="cross" type="checkbox">显示跨方向关联</label></section>
 <div id="modal-shade" class="shade" hidden></div>
 <section id="search-dialog" role="dialog" aria-modal="true" aria-label="搜索图谱" class="floating search-dialog" hidden><div class="search-line"><span data-icon="search"></span><input id="search-input" autocomplete="off" type="search" placeholder="搜索研究问题、教授或成果" aria-label="图谱关键词"><button class="symbol-button" data-dismiss="search" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div id="search-kinds" aria-label="筛选搜索类型"></div><div id="search-meta" class="small-label" aria-live="polite"></div><div id="results" role="list" aria-label="搜索结果"></div></section>
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=quiet-20261209"></script><script src="orbit-applications.js?v=quiet-20261209"></script><script src="taxonomy.js?v=quiet-20261209"></script><script src="atlas-index.js?v=quiet-20261209"></script><script src="sky.js?v=quiet-20261209"></script><script src="engine.js?v=quiet-20261209"></script><script src="export.js?v=quiet-20261209"></script><script src="layout.js?v=quiet-20261209"></script><script src="scene.js?v=quiet-20261209"></script><script src="shell.js?v=quiet-20261209"></script>
-<script src="browse.js?v=quiet-20261209"></script>
+<script src="atlas-data.js?v=atlas-1214-v1"></script><script src="orbit-applications.js?v=atlas-1214-v1"></script><script src="taxonomy.js?v=atlas-1214-v1"></script><script src="atlas-index.js?v=atlas-1214-v1"></script><script src="sky.js?v=atlas-1214-v1"></script><script src="engine.js?v=atlas-1214-v1"></script><script src="export.js?v=atlas-1214-v1"></script><script src="layout.js?v=atlas-1214-v1"></script><script src="scene.js?v=atlas-1214-v1"></script><script src="directory.js?v=atlas-1214-v1"></script><script src="shell.js?v=atlas-1214-v1"></script>
+<script src="browse.js?v=atlas-1214-v1"></script>
 </body></html>

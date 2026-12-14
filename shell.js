@@ -1,7 +1,13 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('.search-open kbd').textContent='Ctrl K';
   const iconPaths = {
+    galaxy:'<circle cx="12" cy="12" r="2.3"/><ellipse cx="12" cy="12" rx="11" ry="5.4" transform="rotate(-36 12 12)"/><circle cx="19" cy="5" r="2" fill="currentColor"/>',
+    people:'<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M17 14a6 6 0 0 1 4.5 6"/>',
+    box:'<path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+    share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2m-6.8 7 6.8 4.2"/>',
+    plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
     search:'<circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.4 15.4 4.8 4.8"/>',
     fullscreen:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
     unfullscreen:'<path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/>',
@@ -47,8 +53,14 @@
     for(const id of [rel.from,rel.to]) { if(!neighbours.has(id)) neighbours.set(id,[]); neighbours.get(id).push(rel); }
   }
   const counts=Object.fromEntries(Object.keys(kinds).map(kind=>[kind,entries.filter(n=>n.kind===kind).length]));
+  const studentProject=entries.find(n=>n.kind==='project'&&n.category==='学生团队项目');
+  const studentButton=$('featured-student');
+  if(studentProject){
+    studentButton.textContent='学生项目 · '+studentProject.shortTitle;
+    studentButton.onclick=()=>openObject(studentProject.id);
+  }
   const scopeStats=$('scope-stats');
-  const scopeMeasures=[['discipline','学科大类'],['direction','原始方向'],['person','教师'],['project','课题与成果']];
+  const scopeMeasures=[['discipline','学科'],['direction','方向'],['person','教授'],['project','项目与成果']];
   scopeStats.setAttribute('aria-label','本期收录，'+scopeMeasures.map(([kind,label])=>counts[kind]+' '+label).join('，'));
   for(const [kind,label] of scopeMeasures){
     const item=document.createElement('span'),value=document.createElement('b'),name=document.createElement('small');
@@ -75,12 +87,37 @@
       const name=heading+(page&&heading.includes('第')&&heading.includes('页')?'':page);
       const key=name+'|'+(url||'');if(seen.has(key))return;seen.add(key);
       const line=node('div',null,'source-item');
-      if(url) line.append(link(name+' ↗',url)); else line.textContent=name;
+      if(url) line.append(link(name+'',url)); else line.textContent=name;
       host.append(line);
     });
     if(!seen.size)host.append(node('p','来源待补充','muted'));
   }
-  function openObject(id) { manual(); scene()?.go(id); }
+  const directory = window.AtlasDirectory;
+  const tabs = [...document.querySelectorAll('#workspace-tabs button')];
+  function switchView(view) {
+    if(!directory) return;
+    manual();
+    closePopup(false);
+    if (state.spin) scene().setSpin(false);
+    if (mobileIndex.matches) setIndex(false);
+    if (view === 'map') directory.close();
+    else directory.open(view);
+    $('atlas-main').inert = view !== 'map';
+    for (const tab of tabs) {
+      if (view===tab.dataset.view) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+  function openObject(id) {
+    manual();
+    const origin = directory?.view() || 'map';
+    if (origin!=='map') switchView('map');
+    if (id) scene()?.go(id, origin);
+    else scene()?.home();
+  }
+  window.AtlasUI={locate:openObject,switchView};
+  for (const tab of tabs) tab.onclick = () => switchView(tab.dataset.view);
+  $('identity').onclick = () => { switchView('map'); scene()?.home(); };
   function jump(id,text){const b=node('button',text,'link-button');b.onclick=()=>openObject(id);return b;}
   function relationCard(n,rel){
     const other=records.get(rel.from===n.id?rel.to:rel.from);
@@ -90,7 +127,7 @@
     if(rel.evidence)d.append(node('p',rel.evidence));
     if(rel.status)d.append(node('p',statusNames[rel.status]||rel.status,'muted'));
     if(rel.sources?.length)sourcesTo(d,rel.sources);
-    d.append(jump(other.id,'定位到'+shortKind[other.kind]+' ↗'));return d;
+    d.append(jump(other.id,'定位到'+shortKind[other.kind]+''));return d;
   }
   function pairList(host,pairs){
     const dl=node('dl',null,'detail-key');
@@ -108,7 +145,7 @@
       row.append(jump(group.id,group.shortTitle||group.title),node('span',' › '),jump(branch.id,branch.title),node('span',' › '),jump(id,records.get(id).title));
       if(n.secondaryDirectionIds?.includes(id))row.append(node('small','交叉归类'));
       section.append(row);
-      if(original?.sourceUrl)section.append(link('查看原站「'+original.title+'」方向表 ↗',original.sourceUrl));
+      if(original?.sourceUrl)section.append(link('查看原站「'+original.title+'」方向表',original.sourceUrl));
     }
   }
   function applicationRecords(out,n){
@@ -118,7 +155,7 @@
       const items=(app.evidence||[]).filter(e=>e.projectId===n.id);
       if(!items.length && !app.projectIds.includes(n.id))continue;
       found=true;
-      const item=node('div',null,'evidence-item');item.append(jump(app.id,app.title+' ↗'));
+      const item=node('div',null,'evidence-item');item.append(jump(app.id,app.title));
       for(const evidence of items){
         if(evidence.text)item.append(node('p',evidence.text));
         const refs=(evidence.sourceIndices||[]).map(i=>app.sources?.[i]).filter(Boolean);
@@ -131,9 +168,44 @@
     }
     if(!found)section.append(node('p','本期资料尚未收录具体应用场景。','muted'));
   }
+  function recordTabs(out,n) {
+    const nav=node('div',null,'record-tabs');
+    nav.setAttribute('aria-label','资料栏目');
+    const groups=['概览','关联依据','资料来源'].map(label=> {
+      const button=node('button',label), panel=node('div',null,'record-body');
+      nav.append(button);
+      return {button,panel};
+    });
+    for (const section of out.querySelectorAll(':scope > .record-section')) {
+      const name=section.querySelector('h3').textContent;
+      const index=['资料来源','材料原文','归类依据'].includes(name)?2:
+        ['有关成果与角色','相关人员与角色','技术归类与交叉方向','研究方向','场景依据','学科归属与原站方向'].includes(name)?1:0;
+      groups[index].panel.append(section);
+    }
+    if (n.kind==='application') {
+      const work=addSection(groups[0].panel,'涉及成果');
+      for(const id of n.projectIds) work.append(jump(id,records.get(id).title));
+    } else {
+      const assessment=addSection(groups[0].panel,'核验进度');
+      const research=n.kind==='person';
+      pairList(assessment,research?
+        [['研究依据',n.sources?.length?'有公开资料':'待补充'],['联系或引荐','待核验']]:
+        [['技术对标','待补充'],['团队完备性','待核验'],['联系或引荐','待核验'],['基金储备','待核验'],['融资与 BP','待补充']]);
+    }
+    out.append(nav,...groups.map(g=>g.panel));
+    function select(tab) {
+      for(const g of groups) {
+        g.panel.hidden = g!==tab;
+        g.button.setAttribute('aria-pressed',String(g===tab));
+      }
+      $('detail').querySelector('.detail-scroll').scrollTop=0;
+    }
+    for(const g of groups) g.button.onclick=()=>select(g);
+    select(groups[0]);
+  }
   function drawDetail(n){
     const out=$('detail-content');out.replaceChildren();
-    $('detail-kind').textContent=kinds[n.kind]+'资料';
+    $('detail-kind').textContent=n.kind==='person'?'教授资料':n.kind==='application'?'应用场景':'项目与成果';
     out.append(node('h2',n.title));
     const eng=n.englishName||n.nameEn||n.english||n.name_en || (n.kind==='person' && (n.aliases||[]).find(a=>typeof a==='string'&&/[a-z]{2}/i.test(a)));
     if(eng&&eng!==n.title)out.append(node('p',eng));
@@ -147,7 +219,7 @@
       const bio=addSection(out,'研究问题');
       if(topics.summary)bio.append(node('p',topics.summary));
       if(topics.keywords?.length)bio.append(node('p',topics.keywords.join(' · '),'muted'));
-      if(href(topics.url))bio.append(link('查看原站教师研究条目 ↗',topics.url));
+      if(href(topics.url))bio.append(link('查看原站教师研究条目',topics.url));
     }
     if(n.kind==='application'){
       if(n.subtitle&&n.subtitle!==n.title)out.append(node('p',n.subtitle));
@@ -156,7 +228,7 @@
       for(const evidence of n.evidence||[]){
         const project=records.get(evidence.projectId);
         const item=node('div',null,'evidence-item');
-        if(project)item.append(jump(project.id,project.title+' ↗'));
+        if(project)item.append(jump(project.id,project.title));
         if(evidence.text)item.append(node('p',evidence.text));
         const refs=(evidence.sourceIndices||[]).map(index=>n.sources?.[index]).filter(Boolean);
         if(refs.length){
@@ -170,7 +242,7 @@
         for(const id of n.projectIds||[]){const project=records.get(id);if(project)applicationsSection.append(jump(id,project.title));}
       }
       sourcesTo(addSection(out,'资料来源'),n.sources);
-      $('detail').querySelector('.detail-scroll').scrollTop=0;
+      recordTabs(out,n);
       return;
     }
     directionPaths(out,n);
@@ -179,10 +251,20 @@
       const descr = addSection(out,'成果资料');
       if(n.team)descr.append(node('p',n.team));
       if(n.roleNote)descr.append(node('p',n.roleNote));
-      pairList(descr,[['成果阶段',n.stage],['核验状态',statusNames[n.status]],['原始人员记录',n.relatedPeopleText||n.related_people_text||n.peopleText||'待补充'],['核验日期',n.checkedAt||n.updatedAt||n.lastVerified]]);
+      pairList(descr,[['成果阶段',n.stage],['核验状态',statusNames[n.status]],['核验日期',n.checkedAt||n.updatedAt||n.lastVerified]]);
       applicationRecords(out,n);
     }else if(n.kind==='person'){
       pairList(addSection(out,'人员资料'),[['身份 / 职称',n.identity||n.role||n.position||n.affiliationTitle||'待核验'],['所属机构',n.institution||n.affiliation||'待核验'],['身份依据',n.identityStatus||statusNames[n.status]],['核验日期',n.checkedAt||n.updatedAt||n.lastVerified]]);
+    }
+    if(n.kind==='person'||n.kind==='project'){
+      const key=n.kind==='person'?'相关成果':'相关人员';
+      const roles=linked.filter(r=>r.type==='person-project');
+      const summary=addSection(out,key);
+      for(const role of roles){
+        const other=records.get(role.to===n.id?role.from:role.to);
+        summary.append(jump(other.id,other.title+' · '+role.label));
+      }
+      if(!roles.length)summary.append(node('p','本期资料尚未收录。','muted'));
     }
     const grouping=n.kind==='person' ? [['研究方向',['indexed-person']],['有关成果与角色',['person-project']]] : [['相关人员与角色',['person-project']],['技术归类与交叉方向',['primary','secondary']]];
     for(const [name,types] of grouping){
@@ -194,10 +276,10 @@
     if(n.sourceText){const raw=addSection(out,'材料原文');raw.append(node('p',n.sourceText));}
     const note=n.mappingNote||n.mapping_note;if(note) addSection(out,'归类依据').append(node('p',note));
     sourcesTo(addSection(out,'资料来源'),n.sources);
-    $('detail').querySelector('.detail-scroll').scrollTop=0;
+    recordTabs(out,n);
   }
   function reserve(){
-    const d=$('detail'),mobile=matchMedia('(max-width:700px)').matches;
+    const d=$('detail'),mobile=matchMedia('(max-width:700px) and (min-height:521px)').matches;
     const rect=d.getBoundingClientRect(), canvas=$('viewport').getBoundingClientRect();
     const right=Math.max(0,Math.min(canvas.width,canvas.right-rect.left));
     const bottom=Math.max(0,Math.min(canvas.height,canvas.bottom-rect.top));
@@ -206,7 +288,7 @@
   function crumbs(){
     const host=$('crumbs');host.replaceChildren();
     const steps=[state.disciplineId,state.sectionId,state.directionId,state.selectedId].filter(id=>records.has(id));
-    const trail=[['','星图全景'],...steps.map(id=>[id,getTitle(id)])];
+    const trail=[['','全景总览'],...steps.map(id=>[id,getTitle(id)])];
     const original=originalDirections.get(state.directionId);
     const source=$('direction-source');
     if(source){
@@ -232,9 +314,10 @@
   $('stage')?.addEventListener('layerenginechange',e=>rendererStatus(e.detail));
   function updateReadingKey(){
     const key=$('map-key');
+    studentButton.hidden=!studentProject||!!state.disciplineId||!!state.all;
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let hint='点击学科，查看研究方向';
+    let hint='点选学科深入探索';
     if(state.all){
       hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
@@ -243,21 +326,25 @@
     }else if(state.directionId){
       hint='点选外轨的教授或成果，查看资料';
     }else if(state.sectionId){
-      hint='沿分支继续向外，查看对应的教授与成果';
+      hint='点选方向，查看相关教授与成果';
     }else if(state.disciplineId){
-      hint='点选学科旁的分支，查看原始研究方向';
+      hint='点选分支或方向，查看相关研究';
     }
     $('map-key-text').textContent=hint;
   }
+  window.addEventListener('atlashover',e=>{
+    const item=records.get(e.detail.id);
+    if(!item || state.selectedId){updateReadingKey();return;}
+    const key=$('map-key-text');
+    key.textContent=shortKind[item.kind]+' · '+item.title;
+  });
   function refresh(newState={}){
     state={...state,...newState};updateReadingKey();rendererStatus(scene()?.getRenderer?.()||state.renderer); crumbs();$('back').disabled=!state.canBack;
     $('all').setAttribute('aria-pressed',String(!!state.all));
     $('all').setAttribute('aria-label',state.all?'收起全图':'展开全图');
     $('top').setAttribute('aria-pressed',String(!!state.top));
     $('spin').setAttribute('aria-pressed',String(!!state.spin));
-    for(const b of document.querySelectorAll('#mobile-views [data-browse-view]')){
-      b.setAttribute('aria-pressed',String(b.dataset.browseView===state.browseMode));
-    }
+
     $('all').querySelector('span:last-child').textContent=state.all?'收起全图':'展开全图';$('cross').checked=!!state.cross;
     const n=records.get(state.selectedId);
     const id=n && ['person','project','application'].includes(n.kind)?n.id:null;
@@ -275,10 +362,11 @@
   help.append(node('h3','WebGL 暂不可用'),node('p','当前使用软件投影绘制，仍可展开图谱并查看资料。开启浏览器图形加速后重新加载，即可恢复 WebGL 渲染。'));
   const retryRenderer=node('button','重新加载图谱','link-button');retryRenderer.onclick=()=>location.reload();help.append(retryRenderer);about.append(help);
   about.append(node('p',statsSentence));
+  about.append(node('h3','探索星图'),node('p','点选节点逐层查看。拖动旋转，滚轮缩放，右键拖动或双指移动可平移。点选中心回到全景。金色连线标出人物与成果之间的具体角色，可在「关联依据」查看原文与出处。'));
   about.append(node('h3','学科与研究方向'),node('p',taxonomy.note));
   about.append(node('h3','项目与成果的收录范围'),node('p','课题、论文、工具、企业案例与学生团队项目按材料中的实际类型分列。基金储备、融资与引荐关系需另有记录支持。点选条目可查看角色、阶段与来源。'));
   const source=taxonomy.source;
-  if(source?.url)about.append(link('打开《'+source.title+'》原站 ↗',source.url),node('p','目录核对日期 · '+source.checkedAt,'muted'));
+  if(source?.url)about.append(link('打开《'+source.title+'》原站',source.url),node('p','目录核对日期 · '+source.checkedAt,'muted'));
   let activeModal=null, oldFocus=null, searchHits=[], cursor=-1, searchKind='all';
   const searchTypes=[
     ['all','全部',null],['discipline','学科',['discipline','section']],['direction','方向',['direction']],
@@ -300,7 +388,9 @@
       searchKind='all';$('search-input').value='';$('search-input').placeholder='搜索学科、教师、项目或技术关键词';
       results();$('search-input').focus();
     }
-    if(id==='legend'){$('legend-open').setAttribute('aria-expanded','true');$('legend').querySelector('button').focus();}
+    if(id==='legend'){
+      $('legend').style.setProperty('--legend-x',Math.max(12,$('legend-open').getBoundingClientRect().left)+'px');
+      $('legend-open').setAttribute('aria-expanded','true');$('legend').querySelector('button').focus();}
     if(id==='about')$('about').querySelector('button').focus();
   }
   for(const [key,label] of searchTypes){
@@ -361,9 +451,6 @@
   window.AtlasShellIndex={open:()=>setIndex(true),close:()=>setIndex(false,true)};
   $('index-open').onclick=()=>{closePopup(false);setIndex(true,true);};
   $('index-close').onclick=$('index-scrim').onclick=()=>setIndex(false,true);
-  for(const button of document.querySelectorAll('#mobile-views [data-browse-view]')){
-    button.onclick=()=>{closePopup(false);manual();setIndex(true);window.AtlasBrowse?.setMode(button.dataset.browseView);window.AtlasBrowse?.focusSearch();};
-  }
   mobileIndex.addEventListener('change',syncIndex);syncIndex();
   $('renderer-info').onclick=()=>popup('about');
   $('search-open').onclick=()=>popup('search');$('about-open').onclick=()=>popup('about');$('legend-open').onclick=()=>popup('legend');
@@ -388,10 +475,45 @@
       if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}
       else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}
     }
+    if(e.key==='Escape'&&!activeModal&&directory?.view()!=='map'){switchView('map');return;}
     if(e.key==='Escape'&&!activeModal&&!$('detail').hidden){manual();if(scene()?.closeDetail)scene().closeDetail();else scene()?.back();}
   });
   $('detail-close').onclick=()=>{manual();if(scene()?.closeDetail)scene().closeDetail();else scene()?.back();};
   $('back').onclick=()=>{manual();scene()?.back();};
+  $('zoom-in').onclick=()=>scene()?.zoomBy(1.23);
+  $('zoom-out').onclick=()=>scene()?.zoomBy(1/1.23);
+  function shareUrl() {
+    const params=new URLSearchParams();
+    const id=state.selectedId||state.directionId||state.sectionId||state.disciplineId;
+    if(id)params.set('node',id);
+    if(state.cross)params.set('cross','1');
+    if(state.all)params.set('all','1');
+    if(state.top)params.set('top','1');
+    const url=new URL(location.href);
+    url.hash=params.toString();
+    return url.href;
+  }
+  $('share').hidden = location.protocol==='file:';
+  $('share').onclick=async()=>{
+    const url=shareUrl();
+    try { await navigator.clipboard.writeText(url); toast('已复制当前图谱链接'); }
+    catch { window.prompt('复制当前图谱链接',url); }
+  };
+  function openLink() {
+    const params=new URLSearchParams(location.hash.slice(1));
+    const id=params.get('node');
+    const n=records.get(id);
+    const view=params.get('catalog');
+    if (view==='people' || view==='projects') {switchView(view);return;}
+    switchView('map');
+    scene().home();
+    scene().setCross(params.get('cross')==='1');
+    if(n && n.kind!=='domain')scene().go(n.id);
+    else if(params.get('all')==='1')scene().setAll(true);
+    else if(id)toast('这条记录暂未收录，已显示全景');
+    if(params.get('top')==='1')scene().setTop(true);
+  }
+  window.addEventListener('hashchange',openLink);
   $('reset').onclick=()=>{manual();scene()?.resetCamera();};
   $('all').onclick=()=>{manual();scene()?.setAll(!state.all);};
   $('top').onclick=()=>{manual();scene()?.setTop(!state.top);};
@@ -446,6 +568,10 @@
   const frames=demoFrames();
   function demoUI(){
     const label={idle:'播放演示',playing:'暂停演示',paused:'继续演示',ended:'重新演示'}[demoMode];
+    const quick=$('quick-demo');
+    quick.setAttribute('aria-label',label);
+    quick.title=label;
+    icon(quick.firstElementChild,demoMode==='playing'?'pause':'play');
     $('demo-label').textContent=label;icon($('demo-icon'),demoMode==='playing'?'pause':'play');$('demo').setAttribute('aria-label',label);$('replay').hidden=!['playing','paused'].includes(demoMode);
   }
   function schedule(){
@@ -468,11 +594,13 @@
   }
   window.addEventListener('atlasmanual',manual);
   $('demo').onclick=()=>{
+    if(mobileIndex.matches) setIndex(false);
     closePopup(false);
     if(demoMode==='playing'){elapsed=performance.now()-startAt;clearTimeout(timer);demoMode='paused';demoUI();}
     else play();
   };
+  $('quick-demo').onclick=()=>$('demo').click();
   $('replay').onclick=()=>play(true);
   refresh(scene()?.getState?.()||{});demoUI();
-  window.addEventListener('load',()=>{if(!scene())fail('三维程序未能启动。请检查本地文件是否完整，或刷新页面重试。');else refresh(scene()?.getState?.()||{});});
+  window.addEventListener('load',()=>{if(!scene())fail('三维程序未能启动。请检查本地文件是否完整，或刷新页面重试。');else {refresh(scene()?.getState?.()||{});if(location.hash)openLink();}});
 })();

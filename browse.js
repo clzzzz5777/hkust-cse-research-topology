@@ -1,410 +1,133 @@
+/* The left rail follows the selected academic branch. All membership counts
+   come from explicit index edges, including on routes entered via search. */
 (() => {
   'use strict';
+  const catalog = window.AtlasIndex;
+  const graph = window.AtlasScene;
+  if (!catalog || !graph) return;
   const root = document.getElementById('browse-root');
-  if (!root) return;
-
-  const data = window.LAYER_ATLAS, taxonomy = window.ATLAS_TAXONOMY, index = window.AtlasIndex;
-  if (!data?.nodes || !Array.isArray(taxonomy?.groups) || !index?.search) {
-    root.textContent = '研究索引未能加载，请刷新页面重试。';
-    return;
-  }
-  const groups = taxonomy.groups;
-  const records = new Map(data.nodes.map(record => [record.id, record]));
-  const people = data.nodes.filter(record => record.kind === 'person');
-  const projects = data.nodes.filter(record => record.kind === 'project');
-  const directions = data.nodes.filter(record => record.kind === 'direction');
-  const groupsById = new Map(groups.map(group => [group.id, group]));
-  const sectionsById = new Map();
-  const membership = new Map();
-  for (const group of groups) {
-    for (const section of group.sections) {
-      sectionsById.set(section.id, {group, section});
-      for (const id of section.directionIds) membership.set(id, {group, section});
-    }
-  }
-
-  // Display facets preserve the distinctions made by the record's original category.
-  const types = [
-    ['student-project', '学生团队项目', category => category === '学生团队项目'],
-    ['student-research', '学生参与科研', category => category.includes('学生团队科研')],
-    ['alumni-company', '毕业生创办企业', category => category.includes('毕业生创办')],
-    ['former-company', '团队前成员创办企业', category => category.includes('前成员创办')],
-    ['company-case', '企业案例', category => category === '企业案例'],
-    ['paper', '论文与研究成果', category => /论文|研究成果/.test(category)],
-    ['prototype', '研究原型与工具', category => /工具|原型/.test(category)],
-    ['research', '研究课题与主题', category => /课题|研究主题/.test(category)],
-    ['lead', '方案线索', category => category === '方案线索'],
-    ['other', '其他记录', () => true]
-  ];
-  const categoryOf = new Map(projects.map(n => [n.id, types.find(([, , matches]) => matches(n.category || ''))[0]]));
-  const directionIds = new Map(data.nodes.map(n => [n.id, new Set([...(n.directionIds || []), ...(n.secondaryDirectionIds || []), n.primaryDirectionId].filter(Boolean))]));
-  const peopleFor = new Map(directions.map(n => [n.id, new Set()]));
-  const worksFor = new Map(directions.map(n => [n.id, new Set()]));
-  for (const relation of data.relations || []) {
-    if (relation.type === 'indexed-person') peopleFor.get(relation.from)?.add(relation.to);
-    if (relation.type === 'primary') worksFor.get(relation.from)?.add(relation.to);
-  }
-
-  const scene = () => window.AtlasScene;
-  const modes = {discipline:'学科', people:'教授', projects:'项目 / 成果'};
-  const emptyRoster = () => ({query:'', group:'', section:'', direction:'', type:'', custom:false, scroll:0});
-  let mode = 'discipline';
-  let state = scene()?.getState?.() || {};
-  let tree = {query:'', opened:new Set(), sections:new Set(), scroll:0};
-  let rosters = {people:emptyRoster(), projects:emptyRoster()};
-  let visibleKey = '';
-  let selectionKey = '';
-  let restoring = false;
-
-  function element(tag, className, text) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text != null) el.textContent = text;
-    return el;
-  }
-  function button(className, text) {
-    const el = element('button', className, text); el.type = 'button'; return el;
-  }
-  function symbol(name) {
-    const path = {
-      find:'<circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.2 15.2 4.5 4.5"/>',
-      close:'<path d="m6 6 12 12M18 6 6 18"/>',
-      next:'<path d="m9 5 7 7-7 7"/>',
-      clear:'<path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/>'
-    }[name];
-    const el = element('span', 'browse-icon');
-    el.setAttribute('aria-hidden','true');
-    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
-    return el;
-  }
-  const tabs = element('div', 'browse-tabs');
-  tabs.setAttribute('role','tablist'); tabs.setAttribute('aria-label','浏览方式');
-  const tabButtons = new Map();
-  for (const [id, label] of Object.entries(modes)) {
-    const tab = button('browse-tab', label);
-    tab.id = 'browse-tab-'+id; tab.dataset.mode = id; tab.setAttribute('role','tab');
-    tab.setAttribute('aria-controls','browse-panel');
-    tab.addEventListener('click', () => setMode(id));
-    tab.addEventListener('keydown', event => {
-      const keys = Object.keys(modes), at = keys.indexOf(id);
-      let next;
-      if (event.key === 'ArrowRight') next = keys[(at + 1) % keys.length];
-      if (event.key === 'ArrowLeft') next = keys[(at + keys.length - 1) % keys.length];
-      if (event.key === 'Home') next = keys[0];
-      if (event.key === 'End') next = keys[keys.length - 1];
-      if (next) { event.preventDefault(); setMode(next); tabButtons.get(next).focus(); }
-    });
-    tabs.append(tab); tabButtons.set(id,tab);
-  }
-  const panel = element('div', 'browse-panel'); panel.id = 'browse-panel'; panel.setAttribute('role','tabpanel');
-  const searchBox = element('div','browse-search');
-  const query = element('input'); query.type = 'search'; query.id = 'browse-query'; query.autocomplete = 'off';
-  const clearQuery = button('browse-clear-query'); clearQuery.setAttribute('aria-label','清空搜索词'); clearQuery.append(symbol('close'));
-  searchBox.append(symbol('find'), query, clearQuery);
-  const facets = element('div','browse-facets');
-  const status = element('div','browse-status');
-  const summary = element('span'); summary.id = 'browse-count'; summary.setAttribute('aria-live','polite');
-  const clearAll = button('browse-clear'); clearAll.append(symbol('clear'),document.createTextNode('清除筛选'));
-  status.append(summary,clearAll);
-  const list = element('div','browse-list'); list.id = 'browse-list'; list.setAttribute('aria-label','浏览结果');
-  const outside = element('p','browse-outside'); outside.hidden = true;
-  panel.append(searchBox,facets,status,outside,list); root.replaceChildren(tabs,panel);
-
-  const current = () => mode === 'discipline' ? tree : rosters[mode];
-  const allGroupDirections = group => group.sections.flatMap(section => section.directionIds);
-  const closeMobile = () => {
-    if (matchMedia('(max-width:820px)').matches) window.AtlasShellIndex?.close?.();
+  const heading = document.querySelector('.index-heading h2');
+  const {groups, records} = catalog;
+  const glyphs = {
+    'disc-ai': '<path d="M12 6a3 3 0 0 0-6 0 4 4 0 0 0-2 7 4 4 0 0 0 2 5 3 3 0 0 0 6 0V6a3 3 0 0 1 6 0 4 4 0 0 1 2 7 4 4 0 0 1-2 5 3 3 0 0 1-6 0M6 6v2m12-2v2M7 13a4 4 0 0 0 5-4m5 6a4 4 0 0 1-5-4"/>',
+    'disc-perception': '<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="4"/>',
+    'disc-systems': '<rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 9h6v6H9zM9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2"/>',
+    'disc-data': '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
+    'disc-theory': '<path d="m9 5-7 7 7 7m6-14 7 7-7 7M14 3l-4 18"/>',
+    'disc-climate': '<path d="M6 19a4 4 0 1 1 .3-8A6 6 0 0 1 18 10a4.5 4.5 0 1 1 0 9H6Z"/><path d="M3 8a4 4 0 0 1 5-5"/>',
+    'disc-finance': '<path d="M3 3v17h18M6 14l5-6 4 4 6-8M16 4h5v5"/>',
+    'disc-materials': '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10m-5-17 9 5"/>'
   };
-  function publishVisible(ids) {
-    const key = ids == null ? 'all' : 'ids:'+ids.join('|');
-    if (key === visibleKey) return;
-    visibleKey = key;
-    scene()?.setVisibleResults?.(ids);
+  const element = (tag, text, className) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+  function open(id) {
+    if (matchMedia('(max-width:820px)').matches) window.AtlasShellIndex.close();
+    window.AtlasUI.locate(id);
   }
-  function syncScroll() { current().scroll = list.scrollTop; }
-  list.addEventListener('scroll',syncScroll,{passive:true});
-  function setQuery(value) {
-    window.dispatchEvent(new CustomEvent('atlasmanual'));
-    current().query = value; current().scroll = 0;
-    if (mode !== 'discipline') rosters[mode].custom = true;
-    render();
-  }
-  query.addEventListener('input', () => setQuery(query.value));
-  query.addEventListener('keydown',event=>{
-    if (!['Enter','ArrowDown'].includes(event.key) || event.isComposing) return;
-    const first = list.querySelector('button');
-    if (!first) return;
-    event.preventDefault();
-    if (event.key==='Enter' && mode!=='discipline') first.click(); else first.focus();
-  });
-  clearQuery.addEventListener('click', () => { setQuery(''); query.focus(); });
-  clearAll.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('atlasmanual'));
-    if (mode === 'discipline') { tree.query = ''; tree.scroll = 0; }
-    else { rosters[mode] = emptyRoster(); rosters[mode].custom = true; }
-    render();
-  });
-  function scopeFromScene(roster) {
-    if (roster.custom) return;
-    const branch = membership.get(state.directionId);
-    roster.group = branch?.group.id || (groupsById.has(state.disciplineId) ? state.disciplineId : '');
-    roster.section = branch?.section.id || (sectionsById.has(state.sectionId) ? state.sectionId : '');
-    roster.direction = records.get(state.directionId)?.kind === 'direction' ? state.directionId : '';
-  }
-  function setMode(value) {
-    if (!modes[value] || value === mode) return;
-    // Scene history captures the previous mode's live filters before emitting atlaschange.
-    if (scene()?.setBrowseMode) scene().setBrowseMode(value);
-    if (mode !== value) {syncScroll();mode=value;if (mode!=='discipline') scopeFromScene(rosters[mode]);render();}
-  }
-  function selectNode(id) {
-    window.dispatchEvent(new CustomEvent('atlasmanual'));
-    scene()?.go(id);
-    closeMobile();
-  }
-  function renderHeader() {
-    for (const [id, tab] of tabButtons) {
-      tab.setAttribute('aria-selected',String(id === mode)); tab.tabIndex = id === mode ? 0 : -1;
+  function row(n, hint, options = {}) {
+    const button = element('button', '', 'nav-entry ' + n.kind);
+    button.dataset.id = n.id;
+    if (n.color) button.style.setProperty('--tone', n.color);
+    if (options.current) button.setAttribute('aria-current', 'true');
+    if (n.kind === 'discipline') {
+      const icon = element('span', '', 'nav-symbol');
+      icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + glyphs[n.id] + '</svg>';
+      button.append(icon);
     }
-    panel.setAttribute('aria-labelledby','browse-tab-'+mode);
-    const label = {discipline:'筛选学科与研究方向', people:'搜索教授姓名、英文名或方向', projects:'搜索成果、团队或应用场景'}[mode];
-    query.setAttribute('aria-label',label); query.placeholder = label;
-    if (query.value !== current().query) query.value = current().query;
-    clearQuery.hidden = !query.value;
+    const title = element('span', '', 'nav-caption');
+    title.append(element('strong', n.title));
+    if (hint) title.append(element('small', hint));
+    button.append(title);
+    if (!options.current) button.append(element('span', '', 'nav-next'));
+    button.onclick = () => open(n.id);
+    button.onpointerenter = e => { if (e.pointerType !== 'touch') graph.setHoverDirection(n.id); };
+    button.onpointerleave = () => graph.setHoverDirection(null);
+    return button;
   }
-  function emptyList() {
-    const content = element('div','browse-empty');
-    content.append(element('strong','',mode === 'discipline' ? '没有匹配的学科或方向' : '没有符合条件的记录'),element('span','','可缩短关键词或清除筛选。'));
-    list.append(content);
+  function groupInfo(group) {
+    const staff = new Set(group.directionIds.flatMap(id => records.get(id).personIds));
+    return group.directionIds.length + ' 个方向　' + staff.size + ' 位教授';
   }
-
-  function treeButton(id, title, note, color, level, expanded, active, activate) {
-    const row = button('browse-tree-row browse-level-'+level);
-    row.dataset.nodeId = id; row.style.setProperty('--branch',color || '#8bbcc5');
-    const mark = element('i','browse-tree-mark'); mark.setAttribute('aria-hidden','true');
-    const text = element('span','browse-tree-label');
-    text.append(element('span','browse-row-title',title));
-    if (note) text.append(element('small','browse-row-note',note));
-    row.append(mark,text);
-    if (expanded != null) {
-      row.setAttribute('aria-expanded',String(expanded)); row.append(symbol('next'));
+  function addList(label, ids, selected, emptyText) {
+    const h = element('h3', label);
+    h.append(element('span', String(ids.length)));
+    root.append(h);
+    if (!ids.length) root.append(element('p', emptyText, 'nav-desc'));
+    for (const id of ids) {
+      const n = records.get(id);
+      const meta = n.kind === 'person' ? n.nameEn : n.category;
+      root.append(row(n, meta, {current: selected === id}));
     }
-    if (active) row.setAttribute('aria-current','true');
-    row.addEventListener('click',activate);
-    if (level === 'direction') {
-      const enter = () => scene()?.setHoverDirection?.(id);
-      const leave = () => scene()?.setHoverDirection?.(null);
-      row.addEventListener('pointerenter',enter); row.addEventListener('pointerleave',leave);
-      row.addEventListener('focus',enter); row.addEventListener('blur',leave);
-    }
-    return row;
   }
-  function toggleBranch(group, section) {
-    const id = section?.id || group.id;
-    const opened = section ? tree.sections : tree.opened;
-    const activeId = section ? state.sectionId : state.disciplineId;
-    const origin = list.querySelector('[data-node-id="'+CSS.escape(id)+'"]');
-    const restoreFocus = document.activeElement === origin;
-    const atBranch = activeId === id && !state.directionId && (section || !state.sectionId);
-    if (atBranch && opened.has(id)) {
-      opened.delete(id);
-    } else {
-      window.dispatchEvent(new CustomEvent('atlasmanual'));
-      if (section) scene()?.selectSection?.(id);
-      else scene()?.selectDiscipline?.(id);
-      tree.opened.add(group.id); opened.add(id);
+  function draw(s) {
+    const group = records.get(s.disciplineId);
+    const section = records.get(s.sectionId);
+    const dir = records.get(s.directionId);
+    root.replaceChildren();
+    root.scrollTop = 0;
+    root.classList.toggle('overview', !group);
+    heading.textContent = !group ? '学科导航' : dir ? '方向概览' : '研究方向';
+    if (!group) {
+      for (const g of groups) root.append(row(g, groupInfo(g)));
+      return;
     }
-    render();
-    if (restoreFocus) list.querySelector('[data-node-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
-  }
-  function renderTree() {
-    const term = tree.query.trim(), found = term
-      ? new Set(index.search(term,{kinds:['discipline','section','direction']}).map(hit => hit.node.id))
-      : null;
-    let groupCount = 0, directionCount = 0;
-    for (const group of groups) {
-      const groupHit = !found || found.has(group.id);
-      const branches = group.sections.map(section => ({
-        section,
-        ids:section.directionIds.filter(id => records.has(id) && (groupHit || found.has(section.id) || found.has(id)))
-      })).filter(branch => branch.ids.length);
-      if (!branches.length) continue;
-      groupCount++;
-      const ids = branches.flatMap(branch => branch.ids);
-      directionCount += ids.length;
-      const groupOpen = !!term || tree.opened.has(group.id);
-      const unit = element('div','browse-branch');
-      const peopleCount = new Set(ids.flatMap(id => [...(peopleFor.get(id)||[])])).size;
-      unit.append(treeButton(group.id,group.title,ids.length+' 个方向 · '+peopleCount+' 位教师',group.color,'discipline',groupOpen,state.disciplineId === group.id,() => toggleBranch(group)));
-      if (groupOpen) {
-        const branchList = element('div','browse-children');
-        for (const {section,ids:sectionIds} of branches) {
-          const sectionOpen = !!term || tree.sections.has(section.id);
-          branchList.append(treeButton(section.id,section.title,sectionIds.length+' 个方向',group.color,'section',sectionOpen,state.sectionId === section.id,() => toggleBranch(group,section)));
-          if (sectionOpen) {
-            for (const id of sectionIds) {
-              const dir = records.get(id), peopleCount = peopleFor.get(id)?.size || 0, worksCount = worksFor.get(id)?.size || 0;
-              const row = treeButton(id,dir.title,peopleCount+' 位教师 · '+worksCount+' 组课题与成果',group.color,'direction',null,state.directionId === id,() => selectNode(id));
-              branchList.append(row);
-            }
-          }
+    root.style.setProperty('--group', group.color);
+    const home = element('button', '全部学科', 'nav-home');
+    home.onclick = () => open('');
+    root.append(home);
+    const headline = dir || group;
+    root.append(element('h2', headline.title), element('p', dir ? dir.summary : group.description,'nav-desc'));
+    if (!dir) {
+      for (const branch of group.sections) {
+        const current = branch.id === section?.id;
+        const button = element('button', branch.title,'branch-link');
+        if (current) button.setAttribute('aria-current','true');
+        button.dataset.id = branch.id;
+        button.onclick = () => open(current ? group.id : branch.id);
+        root.append(button);
+        for (const id of branch.directionIds) {
+          const n = records.get(id);
+          root.append(row(n, n.personIds.length+' 位教授　'+n.projectIds.length+' 项成果与课题'));
         }
-        unit.append(branchList);
       }
-      list.append(unit);
-    }
-    summary.textContent = groupCount+' 个学科 · '+directionCount+' 个方向';
-    clearAll.hidden = !term;
-    if (!groupCount) emptyList();
-  }
-
-  function addSelect(id, title, options, value, change) {
-    const control = element('label','browse-facet');
-    const label = element('span','',title), select = element('select'); select.id = id;
-    select.setAttribute('aria-label',title);
-    for (const [key,name] of options) {
-      const option = element('option','',name); option.value = key; select.append(option);
-    }
-    select.value = value; select.addEventListener('change',() => change(select.value));
-    control.append(label,select); facets.append(control);
-  }
-  function changeFacet(name,value) {
-    window.dispatchEvent(new CustomEvent('atlasmanual'));
-    const f = rosters[mode]; f.custom = true; f.scroll = 0; f[name] = value;
-    if (name === 'group') { f.section = ''; f.direction = ''; }
-    render();
-    const id = {group:'browse-discipline',direction:'browse-direction',type:'browse-project-type'}[name];
-    if (id) document.getElementById(id)?.focus({preventScroll:true});
-  }
-  function renderFacets(f) {
-    addSelect('browse-discipline','学科',[['','全部学科'],...groups.map(g=>[g.id,g.shortTitle || g.title])],f.group,id=>changeFacet('group',id));
-    const dirs = f.section ? sectionsById.get(f.section)?.section.directionIds || [] : f.group ? allGroupDirections(groupsById.get(f.group)) : directions.map(n=>n.id);
-    addSelect('browse-direction','研究方向',[['','全部方向'],...dirs.filter(id=>records.has(id)).map(id=>[id,records.get(id).title])],f.direction,id=>changeFacet('direction',id));
-    if (mode === 'projects') {
-      const used = new Set(categoryOf.values());
-      addSelect('browse-project-type','条目类型',[['','全部类型'],...types.filter(([id])=>used.has(id)).map(([id,label])=>[id,label])],f.type,id=>changeFacet('type',id));
-    }
-    if (f.section && !f.direction) {
-      const chip = button('browse-scope',sectionsById.get(f.section)?.section.title || '');
-      chip.append(symbol('close')); chip.setAttribute('aria-label','取消分组筛选 '+chip.textContent);
-      chip.onclick = () => changeFacet('section',''); facets.append(chip);
-    }
-  }
-  function matchesFacets(n, f) {
-    if (f.type && mode === 'projects' && categoryOf.get(n.id) !== f.type) return false;
-    const dirs = directionIds.get(n.id);
-    if (f.direction) return dirs?.has(f.direction);
-    if (f.section) return [...(dirs || [])].some(id => membership.get(id)?.section.id === f.section);
-    if (f.group) return [...(dirs || [])].some(id => membership.get(id)?.group.id === f.group);
-    return true;
-  }
-  function recordCard(n, reason, searching) {
-    const isPerson = n.kind === 'person';
-    const row = button('browse-card'); row.dataset.nodeId = n.id;
-    const primary = n.primaryDirectionId || n.directionIds?.[0];
-    row.style.setProperty('--branch',membership.get(primary)?.group.color || '#83b9bf');
-    const top = element('span','browse-card-heading'), title = element('strong','browse-card-name',n.title);
-    top.append(title, symbol('next')); row.append(top);
-    const type = isPerson ? n.identity || n.category || '职称待核验' : n.category || '类型待核验';
-    if (isPerson) {
-      if (n.nameEn && n.nameEn !== n.title) row.append(element('span','browse-card-alias',n.nameEn));
-      row.append(element('span','browse-card-desc',[type,n.institution||n.affiliation].filter(Boolean).join(' · ')));
-      const topics=taxonomy.facultyTopics?.[n.id]?.keywords;
-      if (topics?.length) row.append(element('span','browse-card-topics',topics.slice(0,3).join(' · ')));
     } else {
-      if (n.subtitle && n.title !== n.subtitle) row.append(element('span','browse-card-desc',n.subtitle));
-      row.append(element('span','browse-card-type',type));
-      const facts=element('span','browse-card-facts');
-      for (const [label,value] of [['团队',n.team||'待补充'],['阶段',n.stage||'待核验']]) {
-        const info=element('span','browse-fact-value',value); info.title=value;
-        facts.append(element('small','',label),info);
+      addList('原站收录教授',dir.personIds,s.selectedId,'人员资料待补充');
+      addList('项目与成果',dir.projectIds,s.selectedId,'项目待梳理');
+      if (s.cross && dir.secondaryProjectIds?.length) addList('交叉方向',dir.secondaryProjectIds,s.selectedId);
+      const source = window.ATLAS_TAXONOMY.sourceDirections.find(d => d.id === dir.id);
+      if (source?.sourceUrl) {
+        const ref = element('a','查看原始方向表','nav-source');
+        ref.href = source.sourceUrl;
+        ref.target = '_blank';
+        ref.rel = 'noopener noreferrer';
+        root.append(ref);
       }
-      row.append(facts);
     }
-    const relevant = searching && reason && typeof reason === 'string' ? reason : records.get(primary)?.title;
-    if (relevant && relevant !== n.title && relevant !== n.subtitle) row.append(element('span','browse-card-context',relevant));
-    if (state.selectedId === n.id) row.setAttribute('aria-current','true');
-    row.onclick = () => selectNode(n.id);
-    return row;
+    root.querySelector('.nav-entry[aria-current],.branch-link[aria-current]')?.scrollIntoView({block:'nearest'});
   }
-  function renderRoster() {
-    const f = rosters[mode], source = mode === 'people' ? people : projects;
-    renderFacets(f);
-    const hasFilter = !!(f.group || f.section || f.direction || f.type || f.query.trim());
-    const candidates = source.filter(n=>matchesFacets(n,f)).map(n=>n.id);
-    const result = index.search(f.query,{kinds:[mode === 'people' ? 'person' : 'project'],ids:new Set(candidates)});
-    for (const {node,reason} of result) list.append(recordCard(node,reason,!!f.query.trim()));
-    const active=records.get(state.selectedId);
-    if(hasFilter && active?.kind===(mode==='people'?'person':'project') && !result.some(hit=>hit.node.id===active.id)){
-      outside.textContent='当前查看的“'+active.title+'”在筛选范围外。';
-      outside.hidden=false;
-    }
-    summary.textContent = (hasFilter ? result.length+' / '+source.length : String(source.length))+(mode==='people' ? ' 位教师' : ' 组课题与成果');
-    clearAll.hidden = !hasFilter;
-    if (!result.length) emptyList();
-    return hasFilter ? result.map(hit=>hit.node.id) : null;
-  }
-  function render(updatePlot=true) {
-    const targetScroll = current().scroll;
-    renderHeader(); facets.replaceChildren(); list.replaceChildren();outside.hidden=true;
-    facets.hidden = mode === 'discipline';
-    let plotIds = null;
-    if (mode === 'discipline') renderTree(); else plotIds = renderRoster();
-    list.scrollTop = targetScroll;
-    if (updatePlot) publishVisible(plotIds);
-  }
-
-  function applyScene(next) {
-    const previous=state;
-    state = {...state,...next};
-    const child = membership.get(state.directionId);
-    const pathChanged=!selectionKey || state.disciplineId!==previous.disciplineId || state.sectionId!==previous.sectionId || state.directionId!==previous.directionId;
-    if(pathChanged){
-      if (state.disciplineId || child) tree.opened.add(state.disciplineId || child.group.id);
-      if (state.sectionId || child) tree.sections.add(state.sectionId || child.section.id);
-    }
-    const modeChanged=modes[state.browseMode] && state.browseMode !== mode;
-    if (modeChanged) {
-      syncScroll(); mode = state.browseMode;
-    }
-    if (mode !== 'discipline' && !state.selectedId && (modeChanged || pathChanged)) scopeFromScene(rosters[mode]);
-    const key = JSON.stringify([mode,state.disciplineId,state.sectionId,state.directionId,state.selectedId,rosters[mode]?.group,rosters[mode]?.direction]);
-    if (selectionKey === key) return;
-    selectionKey = key;
-    render(!restoring);
-    if (state.selectedId && state.selectedId!==previous.selectedId && list.clientHeight) {
-      list.querySelector('.browse-card[aria-current]')?.scrollIntoView({block:'nearest'});
-    }
-  }
-  window.addEventListener('atlaschange',event=>applyScene(event.detail||{}));
-  window.addEventListener('atlashover',event=>{
-    const id = event.detail?.directionId || '';
-    for (const row of list.querySelectorAll('.browse-level-direction')) row.classList.toggle('browse-hover',row.dataset.nodeId===id);
-  });
-  function snapshot() {
-    syncScroll();
-    return {mode,tree:{query:tree.query,opened:[...tree.opened],sections:[...tree.sections],scroll:tree.scroll},people:{...rosters.people},projects:{...rosters.projects}};
-  }
-  function restore(saved) {
-    if (!saved || !modes[saved.mode]) return;
-    restoring = true;
-    try {
-      mode = saved.mode;
-      const t = saved.tree || {};
-      tree = {query:t.query||'',opened:new Set(t.opened||[]),sections:new Set(t.sections||[]),scroll:t.scroll||0};
-      rosters = {people:{...emptyRoster(),...saved.people},projects:{...emptyRoster(),...saved.projects}};
-      selectionKey = ''; render();
-    } finally {restoring = false;}
-  }
-  function reset() {
-    mode='discipline';tree={query:'',opened:new Set(),sections:new Set(),scroll:0};
-    rosters={people:emptyRoster(),projects:emptyRoster()};
-    selectionKey='';render();
+  let route;
+  function refresh(s) {
+    const next = [s.disciplineId,s.sectionId,s.directionId,s.selectedId,s.cross].join('/');
+    if (route === next) return;
+    route = next;
+    draw(s);
   }
   window.AtlasBrowse = {
-    setMode, snapshot, restore, reset, getState:snapshot,
-    focusSearch(){query.focus({preventScroll:true});},
-    open(value){window.AtlasShellIndex?.open?.();if(value)setMode(value);query.focus({preventScroll:true});}
+    snapshot: () => ({scroll: root.scrollTop}),
+    restore: snap => { root.scrollTop = snap.scroll; },
+    focusSearch: () => root.querySelector('button')?.focus({preventScroll:true})
   };
-  applyScene(state);
+  refresh(graph.getState());
+  window.addEventListener('atlaschange', e => refresh(e.detail));
+  window.addEventListener('atlashover', e => {
+    const id = e.detail.id;
+    const group = catalog.byDirection.get(e.detail.directionId)?.group.id;
+    for (const el of root.querySelectorAll('.nav-entry')) {
+      el.classList.toggle('hovering', el.dataset.id === id || el.dataset.id === group);
+    }
+  });
 })();

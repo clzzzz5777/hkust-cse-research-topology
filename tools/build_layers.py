@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve()
 ROOT = HERE.parents[2] / 'dist' / 'layers' if (HERE.parents[2] / 'dist' / 'layers' / 'data').is_dir() else HERE.parents[1]
 DATA = ROOT / 'data'
 REVIEWED = '2026-12-03'
+PROJECT_REVIEWS = {'aero': '2026-12-14'}
 PDF = 'HKUST-CSE 研究脉络.pdf'
 WEB = 'https://yehongxu1.github.io/hkust-cse-research-atlas/'
 
@@ -52,7 +53,7 @@ PROJECT_ROLES = {
     'space': {'周晓方':'相关研究人员'}, 'sing': {'陈凯':'创办者的博士培养关联'},
     'gpu': {'袁彬航':'相关研究人员'}, 'castle': {'张成志':'团队研究关联条目'},
     'program': {'Lionel Parreaux':'相关研究人员'}, 'edge': {'李朝鉴':'相关研究人员'},
-    'iot': {'李默':'原团队关联条目'}, 'fint': {}, 'aero': {'李默':'来源提及'},
+    'iot': {'李默':'原团队关联条目'}, 'fint': {}, 'aero': {'李默':'项目牵头人'},
     '3d': {'权龙':'三维重建相关研究','徐旦':'动态场景与新视角相关研究','辛达德':'图形学与新视角相关研究'},
     'reef': {'张福民':'相关研究人员'}, 'sense': {'张黔':'相关研究人员'},
     'privacy': {'王帅':'共同创办人'}, 'agora': {'王帅':'来源提及'},
@@ -84,7 +85,7 @@ PROJECT_DETAILS = {
     'edge': ('研究课题', '待核验', '研究视觉和机器人系统如何在显存、算力与能量受限时完成任务。'),
     'iot': ('团队前成员创办企业', '材料记载已创办', '李默团队前成员创办的企业案例，具体产品与本期资料的关联仍待补充。'),
     'fint': ('系统研究论文与开源代码', '论文发表于 IEEE T-RO，已有公开代码', '研究无人机如何在狭窄隧道内感知环境并自主飞行。'),
-    'aero': ('学生团队项目', '材料记载团队已开展试验', '学生团队试验用无人机向郊野求助者递送急救物资。'),
+    'aero': ('学生团队项目', '入选香港首批低空经济监管沙盒试点', '通过短信定位郊野求助者，根据求助内容推荐急救器材，并调度无人机送达。'),
     '3d': ('相关研究主题', '待核验', '在有限图像或动态场景中恢复三维信息，并合成从其他位置或时刻看到的画面。'),
     'reef': ('研究课题', '待核验', '研究水下机器人怎样在礁区持续观测海洋环境。'),
     'sense': ('研究课题', '待核验', '利用声音、反射信号或光谱等弱信号，观测生理和材料特征。'),
@@ -108,10 +109,10 @@ TEAMS = {
     'mstar':'陈浩等论文作者', 'tool':'Toolathlon 学生团队', 'smart':'EmergingX（SmartPath）；SmartCare 研究条目',
     'gem':'Yao Tian、Zhoujin Tian、Xi Zhao、Ruiyuan Zhang、Xiaofang Zhou',
     'sing':'Kaiqiang Xu（创办者，陈凯博士毕业生）', 'iot':'李默团队前成员（创办者，姓名待补充）',
-    'aero':'AeroRelief 学生团队', 'fint':'沈劭劼等论文作者（项目组署名 Shaojie Shen）',
+    'aero':'李默教授与 CSE、ISD 学生及研究人员', 'fint':'沈劭劼等论文作者（项目组署名 Shaojie Shen）',
     'castle':'CASTLE 研究团队', 'agora':'Agora OS 团队', 'privacy':'王帅与其博士毕业生（共同创办人）',
 }
-ROLE_SCOPE = {'aero':'李默的材料条目收录了该学生团队；其项目角色待核验。',
+ROLE_SCOPE = {'aero':'港科大工程学院确认，李默教授牵头 AeroRelief，CSE 和 ISD 的学生及研究人员参与。2026 年 3 月 15 日，该项目获第 51 届日内瓦国际发明展评审团嘉许金奖。',
     'agora':'王帅的材料条目提及试点线索；其具体项目角色待核验。',
     'sing':'由 Kaiqiang Xu 创办；陈凯记录的是对创办者的博士培养关系。',
     'iot':'材料指出创办者为李默团队的前成员，个人姓名和李默在企业中的角色待核验。',
@@ -121,8 +122,16 @@ ROLE_SCOPE = {'aero':'李默的材料条目收录了该学生团队；其项目�
     'kg':'两位研究人员的相关课题合并展示，协作关系待核验。',
     'human':'两位研究人员的研究主题合并展示，协作关系待核验。',
 }
-PUBLIC_PRIMARY = {'mstar': [('PubMed · 论文与作者','https://pubmed.ncbi.nlm.nih.gov/41387679/')],
-                  'fint': [('IEEE · 系统论文','https://doi.org/10.1109/TRO.2025.3548525')]}
+PUBLIC_PRIMARY = {
+    'mstar': [('PubMed · 论文与作者','https://pubmed.ncbi.nlm.nih.gov/41387679/')],
+    'fint': [('IEEE · 系统论文','https://doi.org/10.1109/TRO.2025.3548525')],
+    'aero': [
+        ('港科大工程学院 · 项目牵头人、团队与试点',
+         'https://seng.hkust.edu.hk/news/20251125/uav-based-emergency-rescue-system-delivers-vital-medical-aid-remote-areas'),
+        ('港科大研究门户 · 第 51 届日内瓦国际发明展获奖记录',
+         'https://researchportal.hkust.edu.hk/en/prizes/aerorelief-autonomous-uav-first-responder-system/'),
+    ],
+}
 
 def read(filename):
     return json.loads((DATA / filename).read_text())
@@ -139,8 +148,8 @@ def uniq(items):
     return result
 
 
-def source(title, url=None, file=None, page=None):
-    item = {'title': title, 'checkedAt': REVIEWED}
+def source(title, url=None, file=None, page=None, checked_at=REVIEWED):
+    item = {'title': title, 'checkedAt': checked_at}
     if url:
         item['url'] = url
     if file:
@@ -218,21 +227,23 @@ def make_model():
         k = s['id']
         category, stage, summary = PROJECT_DETAILS[k]
         names = PROJECT_ROLES[k]
+        reviewed = PROJECT_REVIEWS.get(k, REVIEWED)
         sources = []
         for u in s.get('source_urls', []):
             sources.append(source({'mstar':'Nature Communications · 论文','gem':'arXiv · 论文及录用说明',
                                    'fint':'研究团队 · 论文与代码'}[k],u))
         for name, url in PUBLIC_PRIMARY.get(k, []):
-            sources.append(source(name,url))
+            sources.append(source(name, url, checked_at=reviewed))
         for name in names:
             # mSTAR and GEM are supported by the paper, not by the PDF paragraphs themselves.
             if k not in ['mstar','gem']:
-                sources.extend([pdf(notes[name]['page']),source(name+' · 研究脉络', notes[name]['source'])])
+                sources.extend([pdf(notes[name]['page']),source(name+' · 研究脉络', notes[name]['source'], checked_at=reviewed)])
         sources.append(brief_data_ref(k,'samples'))
-        status = 'verified' if k in ['mstar','gem','fint'] else 'stated_in_source'
+        status = 'verified' if k in ['mstar','gem','fint','aero'] else 'stated_in_source'
         add(node(k, 'project', s['full_title'],s['domain_id'],[s['primary_direction_id'],*s['secondary_direction_ids']],
                  shortTitle=s['short_title'], subtitle=s['technical_subtitle'], summary=summary, sources=uniq(sources),
                  category=category, stage=stage, primaryDirectionId=s['primary_direction_id'],
+                 checkedAt=reviewed, lastChecked=reviewed,
                  secondaryDirectionIds=s['secondary_direction_ids'], relatedPeopleText=s['related_people_text'],
                  sourceText=s['source_text'], sourceRefs=s['source_refs'], mappingNote=s['mapping_note'],
                  team=TEAMS.get(k,''), roleNote=ROLE_SCOPE.get(k,''), status=status,verificationStatus=status,
@@ -282,7 +293,7 @@ def make_model():
     source_pairs={(l['source'],l['target']) for l in raw['links']}
     assert source_pairs=={(r['from'],r['to']) for r in relations if r['type'] in ['contains','primary','secondary']}
     assert not any(r['to']=='fint' and r['type']=='person-project' for r in relations)
-    assert next(r['label'] for r in relations if r['to']=='aero' and r['type']=='person-project')=='来源提及'
+    assert [(r['from'],r['label']) for r in relations if r['to']=='aero' and r['type']=='person-project']==[(roster['李默'],'项目牵头人')]
     assert '寻找试点' in by_id['agora']['stage']
     return {'title':'香港科技大学 CSE 研究脉络拓扑图','edition':REVIEWED,'scope':raw['scope_note'],
             'nodes':list(by_id.values()),'relations':relations,

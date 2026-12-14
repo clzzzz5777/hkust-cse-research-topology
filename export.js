@@ -272,7 +272,9 @@
       surface.addColorStop(0,type==="hub"?"#eeddb9":"#e7f0ed");surface.addColorStop(.55,color);
       surface.addColorStop(1,type==="hub"?"#ad9775":"#485a6c");
       ctx.fillStyle=surface;ctx.beginPath();ctx.arc(cx,y,radius,0,2*Math.PI);ctx.fill();
-      if(type==="hub"){
+      if(type==="direction"){
+        ctx.fillStyle="#142439";ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();
+      }else if(type==="hub"){
         ctx.strokeStyle="#e5d2ac";ctx.lineWidth=.7;ctx.stroke();
       }else if(type==="discipline"||type==="section"){
         ctx.lineWidth=type==="section"?.7:.9;
@@ -292,20 +294,9 @@
   function viewLabel(options){
     const trail=[...document.querySelectorAll("#crumbs button")].map(b=>b.textContent.trim()).filter(Boolean);
     const path=trail.join(" › ")||label(options.path)||"星图全景";
-    const view=document.querySelector("#browse-root [aria-selected=true]")?.textContent.trim();
-    const variant=document.querySelector("#all")?.getAttribute("aria-pressed")==="true"?"完整网络":
-      view && view!=="学科"?view+"视图":"";
+    const variant=document.querySelector("#all")?.getAttribute("aria-pressed")==="true"?"完整网络":"";
     const angle=document.querySelector("#top")?.getAttribute("aria-pressed")==="true"?"俯视":"";
     return ["当前视野",path,variant,angle].filter(Boolean).join("  ·  ");
-  }
-
-  function visibleFacets(){
-    const active=document.querySelector("#browse-root [aria-selected=true]")?.dataset.mode;
-    if(active!=="people" && active!=="projects")return "";
-    const picked=[...document.querySelectorAll("#browse-root select")].filter(s=>s.value).map(s=>s.selectedOptions[0]?.textContent);
-    const section=liveText("#browse-root .browse-scope");if(section)picked.push(section);
-    const query=document.getElementById("browse-query")?.value.trim();if(query)picked.unshift("“"+query+"”");
-    return picked.length?["当前筛选",...picked,liveText("#browse-count")].filter(Boolean).join(" · "):"";
   }
 
   function citations(record) {
@@ -377,7 +368,7 @@
       paragraph(countLabel(options.counts)||liveText("#scope-stats"),w<510?11.5:12.5,"#b3c2ce");
       y+=3;
       paragraph(viewLabel(options),w<510?12:13,"#c7d0d9",500);
-      paragraph(visibleFacets(),w<510?11:12,"#b3c2ce");
+      paragraph(document.getElementById("cross")?.checked?"含跨方向归类":"",w<510?11:12,"#b3c2ce");
     }else{
       paragraph("图例",w<510?14:16,"#dce4eb",550);
       paragraph("从中心向外依次是学科、研究方向、教授和课题成果。",
