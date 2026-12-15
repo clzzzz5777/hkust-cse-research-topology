@@ -173,6 +173,7 @@
     checkFresh();
     try { window.localStorage.setItem(storageKey, raw); }
     catch { throw new Error('本机保存失败，请检查浏览器存储权限或可用空间。'); }
+    window.AtlasGuide?.track('records', rows, records);
     snapshot = raw;
     rows = records;
   }

@@ -1,0 +1,80 @@
+/* A4 portrait with a little clearance for browser rounding at sheet boundaries. */
+.ar-report {display:none}
+.ar-sheet {
+  width:100%;
+  min-height:265mm;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  color:#172337;
+  font:10pt/1.6 var(--display);
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+  break-inside:avoid;
+}
+.ar-sheet + .ar-sheet {break-before:page}
+.ar-sheet :is(h1,h2,p) {margin:0}
+.ar-sheet :is(header,footer),.ar-caption {
+  display:flex;align-items:center;justify-content:space-between;
+  color:#52667e;font-size:9pt;
+}
+.ar-sheet header {padding-bottom:3mm;border-bottom:1px solid #cad5e4}
+.ar-sheet header b {color:#175fb6;font-size:10pt}
+.ar-sheet footer {margin-top:auto;border-top:1px solid #cad5e4;padding-top:3mm}
+.ar-sheet footer b {color:#172337;letter-spacing:.09em}
+.ar-sheet h1 {margin:7mm 0 2mm;font-weight:620;font-size:24pt;line-height:1.24;letter-spacing:-.03em}
+.ar-sheet h2 {font-size:13pt;line-height:1.35;margin:6mm 0 2.5mm;font-weight:610}
+.ar-sheet p {color:#344257}
+.ar-sheet p.ar-lead {color:#42536b;font-size:11pt;margin-bottom:4.5mm}
+.ar-sheet p.ar-note {color:#53647a;font-size:9.5pt;margin:3mm 0}
+.ar-sheet a {text-decoration:none;color:#1561b8}
+.ar-sheet p+a {display:inline-block;margin-top:3mm}
+.ar-figures {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:3.5mm 0;background:#f1f6fc;
+  border-radius:2.5mm;
+}
+.ar-figures div {display:grid;gap:.5mm;padding-left:6mm}
+.ar-figures div+div {border-left:1px solid #ccd8e8}
+.ar-figures strong {font-size:20pt;font-weight:590;line-height:1.2;letter-spacing:-.03em}
+.ar-figures span {color:#475d77;font-size:9.5pt}
+.ar-sheet table {width:100%;border-collapse:collapse;line-height:1.52;font-size:9.8pt}
+.ar-sheet tr {break-inside:avoid}
+.ar-sheet th,.ar-sheet td {padding:2.3mm 3mm;border-bottom:1px solid #dce4ee;vertical-align:top}
+.ar-sheet th {color:#475d77;background:#f1f5fa;font-weight:550;white-space:nowrap}
+.ar-sheet td:first-child {font-weight:560;white-space:nowrap}
+.ar-sheet td:not(:first-child) {color:#37465b}
+.ar-disciplines td:nth-last-child(-n+2) {text-align:center}
+.ar-disciplines td {padding-block:3mm}
+.ar-caption {padding:1.5mm 0 4mm;color:#344257}
+.ar-sheet .iv-flow {--chart-h:72mm;grid-template-columns:32mm minmax(0,1fr) 32mm;margin-bottom:7mm}
+.ar-sheet .iv-flow .iv-mark,.ar-sheet .iv-flow .iv-mark b {font-size:10pt;gap:2mm}
+.ar-sheet .iv-flow path {transition:none}
+.ar-sheet article {padding:3mm 0;border-top:1px solid #d5dfeb;font-size:9.5pt;line-height:1.48}
+.ar-sheet article h2 {display:flex;align-items:center;gap:3mm;margin:0 0 1mm;font-size:13pt}
+.ar-sheet article h2 span {font-weight:530;color:#155aab;font-size:9.5pt}
+.ar-sheet article p+p {margin-top:.75mm}
+.ar-next b {color:#152c48;font-weight:560}
+.ar-links {display:flex;gap:1mm 4mm;flex-wrap:wrap;margin-top:1mm;font-size:8.8pt}
+.ar-sheet:nth-child(4) td {padding-block:1.7mm}
+.ar-sheet:nth-child(4) table :nth-child(2) {white-space:nowrap}
+.ar-sheet:nth-child(5) h2 {margin-top:4.5mm}
+.ar-sheet:nth-child(5) td {padding-block:1.85mm}
+.ar-sheet:nth-child(5) table:first-of-type {table-layout:fixed}
+.ar-sheet:nth-child(5) table:first-of-type th:first-child {width:28mm}
+@media print {
+  @page {size:A4 portrait;margin:14mm}
+  html:has(body[data-view=brief]),body[data-view=brief],body[data-view=brief] :is(#atlas-shell,#investment) {
+    position:static;
+    display:block;
+    width:auto;
+    height:auto;
+    overflow:visible;
+    background:#fff;
+    margin:0;
+    padding:0;
+  }
+  body[data-view=brief] #atlas-shell>:not(#investment),
+  body[data-view=brief] #investment>:not(.ar-report) {display:none!important}
+  body[data-view=brief] .ar-report {display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

@@ -21,14 +21,6 @@ body[data-view=brief] #investment {top:0}
 .iv-band h3,.iv-heading {font-weight:580;font-size:17px;line-height:1.7}
 .iv-band .iv-note {margin-top:2px}
 .iv-band .iv-actions {flex-shrink:0}
-.iv-section>.iv-heading {margin:18px 0 10px}
-.iv-leads {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 12px}
-.iv-leads .iv-card {padding:18px 22px}
-.iv-leads .iv-meta {margin-bottom:4px}
-.iv-leads .iv-card p {padding:3px 0 8px}
-.iv-leads .iv-card strong {padding-top:10px}
-.iv-cell {display:flex;flex-direction:column;min-width:0}
-.iv-cell>.iv-card {flex:1;width:100%}
 .iv-events {padding:4px 24px;background:white;border:1px solid #10102f08;border-radius:18px}
 .iv-events .iv-row {width:100%;text-align:left;padding:16px 0;gap:15px}
 .iv-events .iv-row+.iv-row {border-top:1px solid #ebebed}
@@ -51,8 +43,8 @@ body[data-view=brief] #investment {top:0}
 .iv-primary:hover,.track-record:hover {background:#0063c7}
 .iv-soft:hover {background:#e5e7ec}
 .iv-actions svg {width:16px;height:16px}
-.iv-plot {width:52%;padding-top:18px}
-.iv-flow {--chart-h:260px;height:var(--chart-h);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:113px minmax(0,1fr) 144px}
+.iv-plot {width:52%;padding-top:0}
+.iv-flow {--chart-h:238px;height:var(--chart-h);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:113px minmax(0,1fr) 114px}
 .iv-flow>svg {width:100%;height:100%;min-width:0;min-height:0;overflow:visible}
 .iv-flow path {cursor:pointer;opacity:.54;transition:opacity .2s}
 .iv-flow path:hover {opacity:.95}
@@ -64,13 +56,13 @@ body[data-view=brief] #investment {top:0}
 .iv-side.to .iv-mark {padding:0 0 0 11px;left:0}
 .iv-mark:after {content:"";width:5px;height:calc(var(--weight) * var(--chart-h));min-height:6px;position:absolute;right:0;border-radius:2px;background:var(--ink);top:50%;transform:translateY(-50%)}
 .iv-side.to .iv-mark:after {pointer-events:none;right:auto;left:0}
-.iv-plot .iv-note {margin-top:22px;text-align:center}
+.iv-plot .iv-note {margin-top:14px;text-align:center}
 .iv-tabs {gap:30px;border-bottom:1px solid #dfdfe4;overflow:auto;scrollbar-width:none}
 .iv-tabs button {color:#68686d;position:relative;padding:11px 0 15px;font-size:16px;font-weight:500;white-space:nowrap}
 .iv-tabs button:hover {color:#06c}
 .iv-tabs button[aria-pressed=true] {font-weight:600;color:#151517}
 .iv-tabs button[aria-pressed=true]:after {content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#1d1d1f;border-radius:3px}
-.iv-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 14px}
+.iv-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 14px}
 .iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
 button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f12}
 .iv-meta {gap:12px;font-size:14px;color:#53535b;width:100%;margin-bottom:9px}
@@ -109,11 +101,10 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-row strong {font-size:16px;font-weight:550}
 .iv-row small {display:block;color:#727278;font-size:13px}
 .iv-row:hover {color:#06c}
-.iv-print {display:none}
 @media screen and (min-width:1200px) and (max-height:940px) {
   .iv-hero {padding:34px 0 26px}
   .iv-grid {margin:18px 0 12px}
-  .iv-card {padding:21px 24px}
+  .iv-card {padding:19px 20px}
   .iv-campus {padding-top:10px;margin-top:14px}
   .iv-page {padding-bottom:12px}
 }
@@ -121,7 +112,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-flow {grid-template-columns:97px minmax(0,1fr) 132px}
   .iv-mark,.iv-mark b {font-size:13px;gap:5px}
   .iv-card {padding:18px}
-  .iv-grid {gap:12px}
+  .iv-grid {gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .iv-stats {gap:4%}
   .iv-stats>*+* {padding-left:4%}
   .iv-hero {gap:4%}
@@ -142,7 +133,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-stats>*+* {padding-left:7%}
   .iv-stats.iv-progress {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
   .iv-stats.iv-progress>* {padding:0;font-size:12px}
-  .iv-leads {grid-template-columns:1fr}
   .iv-band {flex-direction:column;align-items:flex-start}
   .iv-band .iv-actions {gap:6px}
   .iv-events {padding:2px 16px}
@@ -159,42 +149,55 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-stats>*+* {padding-left:4%}
   .iv-stats strong {font-size:29px}
   .iv-stats span,.iv-note,.iv-bar span {font-size:12px}
-  .iv-flow {grid-template-columns:89px minmax(0,1fr) 120px}
+  .iv-flow {grid-template-columns:89px minmax(0,1fr) 92px}
   .iv-mark,.iv-mark b {font-size:12px;gap:3px}
   .iv-lead h2 {font-size:clamp(27px,8.3vw,34px)}
-  .iv-tabs {gap:0;justify-content:space-between}
+  .iv-tabs {gap:30px;justify-content:flex-start}
   .iv-tabs button {font-size:clamp(12px,3.5vw,15px)}
   .iv-primary,.iv-soft {padding:0 13px;font-size:13px}
   .iv-dialog {padding:25px 20px}
   .iv-dialog .iv-dismiss {top:15px;right:14px}
 }
-@media print {
-  @page {margin:12mm; size:A4 portrait}
-  body[data-view=brief],html:has(body[data-view=brief]),body[data-view=brief] :is(#atlas-shell,#investment) {display:block;position:static;height:auto;overflow:visible;background:white}
-  body[data-view=brief] #atlas-shell>:not(#investment),body[data-view=brief] :is(.iv-tabs,.iv-actions,.iv-meta>span:last-child,.iv-plot .iv-note,.iv-return) {display:none!important}
-  body[data-view=brief] :is(.iv-section[hidden],.iv-print){display:block!important}
-  .iv-page {width:auto}
-  .iv-bar {height:34px}
-  .iv-hero {display:flex;gap:12px;padding:20px 0}
-  .iv-plot {width:52%}
-  .iv-leads {grid-template-columns:1fr 1fr}
-  .iv-leads .iv-card {padding:9px}
-  .iv-events .iv-row small {font-size:10px}
-  .iv-events .iv-row {padding:5px 0}
-  .iv-band h3,.iv-heading {font-size:12px}
-  .iv-cell .iv-print a {font-size:10px}
-  .iv-lead h2 {font-size:24px}
-  .iv-lead p,.iv-stats span,.iv-note,.iv-card p,.iv-card small,.iv-card strong,.iv-source,.iv-campus {font-size:10px}
-  .iv-stats strong {font-size:22px}
-  .iv-flow {grid-template-columns:83px 1fr 104px}
-  .iv-flow {--chart-h:186px}
-  .iv-mark,.iv-mark b {font-size:11px}
-  .iv-section {break-inside:avoid;margin-top:18px}
-  h2.iv-print {font-size:18px}
-  .iv-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-  .iv-card {padding:10px;border-radius:10px;box-shadow:none;border:1px solid #ddd}
-  .iv-card h3 {font-size:16px}
-  .iv-card p,.iv-card strong {padding:2px 0}
-  .iv-meta {margin:0;font-size:11px}
-  .iv-campus {display:flex}
+
+.iv-plot-title,.iv-link,.iv-consent {display:flex;align-items:center}
+.iv-consent {gap:6px;cursor:pointer}
+.iv-plot-title {justify-content:space-between;padding-bottom:16px}
+.iv-plot-title h3 {font-size:16px;font-weight:600;color:#2f333b}
+.iv-link {font-size:13px;padding:3px 0;gap:5px;color:#06c}
+.iv-link svg {width:15px;height:15px}
+.iv-link:hover {text-decoration:underline}
+.iv-campus .iv-link {margin-left:auto;white-space:nowrap}
+.iv-checks {margin:16px 0 0;display:grid;grid-template-columns:88px 1fr;background:#f5f6f8;border-radius:14px;gap:7px;padding:16px;font-size:14px}
+.iv-checks dt {color:#63636a}
+.iv-checks dd {margin:0}
+.iv-definition {padding:0 0 16px}
+.iv-progress:has(>:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.iv-progress button:hover {color:#06c}
+.iv-tabs button {font-weight:550}
+.iv-card .iv-meta {margin-bottom:6px}
+.iv-card h3 {font-size:21px}
+.iv-card p {padding:3px 0 8px;line-height:1.65;font-size:14px}
+.iv-card strong {padding-top:11px}
+.iv-card .iv-symbol {width:35px;height:35px;border-radius:10px}
+.iv-symbol svg {width:23px;height:23px}
+.iv-color-3 {color:#a2600b;background:#fff1db}
+.iv-page .iv-campus {margin-top:14px}
+.iv-bar .iv-return {padding:6px 0}
+.iv-bar .iv-return svg {width:16px;height:16px}
+@media(max-width:820px){
+  .iv-page .iv-plot {padding-top:28px}
+  .iv-page .iv-hero {padding-bottom:15px}
+  .iv-plot-title {padding:0 0 16px}
+  .iv-plot-title h3 {font-size:15px}
+  .iv-campus .iv-link {margin:0}
+  .iv-band .iv-primary,.iv-band .iv-soft {min-height:35px}
+  .iv-page .iv-bar:has(.iv-consent) {height:auto;gap:4px 12px;flex-wrap:wrap;padding:9px 0}
+  .iv-consent {font-size:12px}
+}
+@media(max-width:480px){
+  .iv-page .iv-tabs button {font-size:15px}
+  .iv-page .iv-plot .iv-note {font-size:12px;text-align:left}
+  .iv-stats.iv-progress span {font-size:11px}
+  .iv-progress strong {font-size:23px}
+  .iv-hero .iv-actions {gap:7px}
 }

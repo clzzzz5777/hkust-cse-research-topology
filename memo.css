@@ -1,0 +1,55 @@
+.project-memo {
+  width:min(920px,96vw);
+  max-width:none;
+  height:92dvh;
+  max-height:none;
+  border:0;
+  border-radius:22px;
+  padding:0;
+  color:#1d2430;
+  background:white;
+  overscroll-behavior:contain;
+  overflow:auto;
+  box-shadow:0 20px 80px #10182836;
+}
+.project-memo::backdrop {background:#10182833;backdrop-filter:blur(4px)}
+.project-memo>header {display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#fffffff5;border-bottom:1px solid #e0e5ec;padding:14px 24px}
+.project-memo button {font-size:14px;font-weight:500;padding:8px 15px;border-radius:24px;color:#06c;background:#f2f6fb}
+.project-memo button:first-child {margin-right:auto}
+.project-memo button:last-child {background:#0071e3;color:white}
+.memo-paper {padding:28px 36px 48px;overflow-wrap:anywhere;font-size:14px;line-height:1.65}
+.memo-paper small {color:#145ec2;font-weight:600}
+.memo-paper h1 {margin:5px 0 22px;font-size:26px;letter-spacing:-.025em}
+.memo-paper h2 {font-size:16px;margin:23px 0 8px}
+.memo-paper table {table-layout:fixed;border-collapse:collapse;font-size:14px;width:100%}
+.memo-paper :is(p,td,th) {white-space:pre-wrap}
+.memo-paper td,.memo-paper th {text-align:left;padding:9px;vertical-align:top;border:1px solid #e0e4ec}
+.memo-paper th {background:#f5f7fa;font-weight:550}
+.memo-paper tbody th {width:24%}
+.memo-paper .memo-scores {font-size:12px}
+.memo-scores th:nth-child(1){width:10%}
+.memo-scores th:nth-child(2){width:16%}
+.memo-scores th:nth-child(3),.memo-scores th:nth-child(5){width:8%}
+.memo-scores th:nth-child(4){width:26%}
+.memo-scores th:nth-child(6){width:10%}
+@media screen and (max-width:700px){
+  .project-memo>header {gap:6px;padding:11px}
+  .project-memo button {padding:8px;font-size:12px}
+  .memo-paper {padding:16px}
+  .memo-paper section {overflow:auto}
+  .memo-paper .memo-scores {min-width:680px}
+  .memo-paper tbody th {width:32%}
+}
+@media print {
+  html:has(.project-memo[open]),body:has(.project-memo[open]),#atlas-shell:has(.project-memo[open]),.project-memo[open] {
+    margin:0;padding:0;width:auto;height:auto;max-height:none;overflow:visible;position:static;display:block;background:white;box-shadow:none
+  }
+  #atlas-shell:has(.project-memo[open])>:not(.project-memo),.project-memo>header {display:none!important}
+  .project-memo::backdrop {display:none}
+  .memo-paper {padding:0}
+  .memo-paper,.memo-paper table {font-size:10pt}
+  .memo-paper .memo-scores {font-size:9pt}
+  .memo-paper th,.memo-paper td {padding:1.7mm}
+  .memo-paper h2 {break-after:avoid}
+  .memo-paper tr {break-inside:avoid}
+}

@@ -1,0 +1,68 @@
+#deals .score-panel {
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:18px 26px 24px;
+  font-variant-numeric:tabular-nums;
+}
+#deals .score-panel input[hidden] {display:none}
+#deals .score-tools,#deals .score-totals {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 14px;
+}
+#deals .score-tools {justify-content:space-between;margin-bottom:7px}
+#deals .score-tools strong {font-size:15px;overflow-wrap:anywhere;margin-right:auto}
+#deals .score-import {display:grid;gap:8px;margin-block:12px}
+#deals .score-import textarea {width:100%}
+#deals .score-import button {justify-self:end}
+#deals :is(.score-tools,.score-import) button {font-size:13px;color:var(--blue);background:var(--quiet-bg);border-radius:20px;padding:8px 14px}
+#deals .score-tools button:hover,#deals .score-import button {background:#e7f1ff}
+#deals .score-tools button[aria-expanded=true] {color:white;background:var(--blue)}
+#deals .score-message:not(:empty){margin:6px 0;font-size:13px;color:var(--blue)}
+#deals .score-panel .score-error {color:#b02215}
+#deals .score-totals {
+  position:sticky;top:-18px;z-index:1;
+  margin:14px 0 5px;
+  padding:12px 13px;
+  border-radius:10px;
+  background:#edf5ff;
+  color:#214467;
+  font-size:13px;
+}
+#deals .score-totals strong {color:#0058ac;font-size:15px}
+#deals .score-totals span:last-child{margin-left:auto}
+#deals .score-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 70px 70px minmax(0,1.3fr);
+  align-items:center;
+  gap:9px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+#deals .score-name {font-weight:500;overflow-wrap:anywhere}
+#deals .score-name small {display:block;margin-top:3px;font-weight:400;font-size:12px}
+#deals .score-head,#deals .score-limit {font-size:13px;color:var(--dim)}
+#deals .score-head :is(span:nth-child(2),span:nth-child(3)),#deals .score-limit{text-align:center}
+#deals .score-row input {text-align:center;padding:7px 4px}
+#deals .score-row input[aria-invalid=true] {border-color:#bc201e}
+#deals .score-row textarea {min-height:42px;line-height:1.45;resize:vertical;field-sizing:content;max-height:160px}
+#deals .score-entries .score-group {
+  padding:8px 10px;
+  font-size:13px;
+  font-weight:600;
+  color:#264c72;
+  background:#f3f6fa;
+  border-radius:8px;
+}
+#deals .score-row:has(+.score-group){border-bottom:none}
+#deals .score-row:not(.score-head)+.score-group,#deals .score-entries p {margin-top:12px}
+@media(max-width:620px){
+  #deals .score-panel {padding:16px}
+  #deals .score-row {grid-template-columns:minmax(0,1fr) 62px 62px}
+  #deals .score-row textarea {grid-column:1/-1}
+  #deals .score-row :is(input,textarea){font-size:16px}
+  #deals .score-head span:nth-child(4){display:none}
+  #deals .score-totals {top:-16px;padding:10px}
+  #deals .score-totals span:last-child{width:100%;margin-left:0}
+}

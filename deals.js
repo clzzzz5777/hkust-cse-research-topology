@@ -10,6 +10,7 @@
   const entries = kind => index.entries.filter(row => row.kind === kind);
   const lookup = id => index.records.get(id);
   const projects = entries('project');
+  const phases = new Map((window.TransferData.phases||[]).flatMap(phase=>phase.ids.map(id=>[id,phase.name])));
   const people = entries('person').sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'));
   const directions = entries('direction');
   const icons = {
@@ -93,7 +94,7 @@
   const content = el('div','content');
   const notice = el('p','notice');
   notice.setAttribute('role','status');
-  const defaults = () => ({stage:'', priority:'', owner:'', due:'', search:'', action:''});
+  const defaults = (stage='新线索') => ({stage, origin:'', priority:'', owner:'', due:'', search:'', action:''});
   let filter = defaults();
   let display = 'list';
   const archivedStage = store.stages.at(-1);
@@ -106,8 +107,9 @@
     notice.classList.toggle('deal-error',error);
     if (text) root.scrollTop = 0;
   }
-  function committed(text) {
-    filter=defaults();
+  function committed(text,stage) {
+    filter=defaults(stage);
+    display='list';
     render();
     notify(text);
   }
@@ -175,11 +177,12 @@
     const citation=project.sources?.find(src=>/^https?:\/\//i.test(src?.url||''));
     return {
       title:project.title, summary:project.summary, team:project.team,
-      source:(project.local?'本机补录':'研究图谱')+' · '+project.category,
+      origin:'资料库发掘', notes:project.roleNote||'',
+      source:(project.local?'本机补录':'研究图谱')+' · '+(phases.get(project.id)||project.category),
       projectId:project.id, directionId:project.primaryDirectionId||project.directionIds[0],
       personId:project.personIds.length===1?project.personIds[0]:'',
       teamStage:project.stage, evidenceUrl:example?.sources[0][1]||citation?.url||'',
-      evidence:example?.proof||'', nextStep:example?.next||''
+      evidence:example?.proof||project.sourceText||'', nextStep:example?.next||''
     };
   }
   function ensureActive(){
@@ -195,13 +198,13 @@
     ensureActive();
     const project=lookup(id);
     if(project?.kind!=='project')return notify('找不到该成果，请刷新后重试。',true);
-    edit(store.list().find(d=>d.projectId===id) || sourceDraft(project));
+    edit(linkedDeal(store.list(),project) || sourceDraft(project));
   }
   function addFromPerson(id) {
     ensureActive();
     const person=lookup(id);
     if(person?.kind!=='person')return notify('找不到该教师，请刷新后重试。',true);
-    edit({personId:person.id,directionId:person.directionIds[0],source:'教授名录 · '+person.title});
+    edit({origin:'资料库发掘',personId:person.id,directionId:person.directionIds[0],source:'教授名录 · '+person.title});
   }
 
   function addFromPatent(item) {
@@ -224,7 +227,7 @@
     if(patent.application!==patent.id)evidence.push('申请公开 · '+patent.application);
     if(patent.sameFamily)evidence.push('同族 · '+patent.sameFamily);
     edit({
-      title:'技术线索 · '+patent.title, source:'专利线索 · '+patent.id,
+      origin:'资料库发掘', title:'技术线索 · '+patent.title, source:'专利线索 · '+patent.id,
       summary:patent.summary, nextStep:patent.next,
       directionId:patent.directionId, personId:patent.personId,
       ipStatus:granted?'已授权':'待核验', patentNo:patent.id,
@@ -259,6 +262,7 @@
     tabs.setAttribute('aria-label','项目信息');
     const controls={};
     const sections=[];
+    const tabIds=new Map();
     const error=el('p','error');
     error.setAttribute('role','alert');
     let dirty=false;
@@ -271,6 +275,7 @@
     }
     function tab(name,panel=el('section','fields')){
       const i=sections.length;
+      tabIds.set(name,i);
       const b=button(name,'tab',()=>selectTab(i));
       tabs.append(b);
       currentPanel=panel;
@@ -304,7 +309,8 @@
         input.addEventListener('input',()=>{anchor.hidden=input.value!==record[name];});
       }
       wrap.append(caption,input);
-      currentPanel.append(wrap);
+      const host=options.host||currentPanel;
+      host.append(wrap);
       controls[name]=input;
       return input;
     }
@@ -319,7 +325,7 @@
         try{
           store.remove(record.id);
           box.close();
-          committed('已删除「'+record.title+'」。');
+          committed('已删除「'+record.title+'」。',filter.stage);
         }catch(e){error.textContent=e.message;}
       },true);
     }
@@ -331,32 +337,31 @@
     tab('跟进');
     const associations=['projectId','personId','directionId'];
     if(associations.some(key=>record[key]&&!lookup(record[key]))){
-      const review=button('图谱关联已失效，前往核验','link',()=>selectTab(2),'right');
+      const review=button('图谱关联已失效，前往核验','link',()=>selectTab(tabIds.get('核验')),'right');
       const tip=el('p','hint');
       tip.append(review);
       currentPanel.append(tip);
     }
     field('title','项目名称',{wide:true,placeholder:'先记下名称，其他资料可以稍后补充'});
+    field('origin','线索渠道',{items:store.origins});
     field('source','项目来源',{placeholder:'如导师推荐、校内路演'});
     field('owner','负责人',{placeholder:'谁来推进'});
     field('stage','当前阶段',{items:store.stages});
-    field('priority','优先级',{items:store.priorities});
-    field('nextStep','下一步',{placeholder:'如约谈学生团队，确认原型测试结果'});
-    field('dueDate','下次跟进',{type:'date'});
-    field('note','本次推进记录',{wide:true,rows:2,placeholder:'本次沟通结论、风险和待核实事项'});
-    if(editing){
-      field('milestone','孵化里程碑',{wide:true,placeholder:'下一次判断是否投入资源的可验证目标'});
-    } else {
-      hint('保存在当前浏览器。阶段反映内部推进进度，入储与孵化需在「核验」中确认。');
+    if(record.timeline?.[0].stage==='孵化中'){
+      hint('旧版「孵化中」已移至「投资决策」，请核对并单独记录决策结果。');
     }
+    field('priority','优先级',{items:store.priorities});
+    field('dueDate','下次跟进',{type:'date'});
+    field('nextStep','下一步',{wide:true,placeholder:'如约谈学生团队，确认原型测试结果'});
+    field('note','本次推进记录',{wide:true,rows:2,placeholder:'本次沟通结论、风险和待核实事项'});
+    if(!editing)hint('保存在当前浏览器。完成来源核对后，可把当前阶段改为「初筛中」。');
     tab('项目资料');
-    field('summary','解决的问题与方案',{wide:true,rows:3});
+    field('summary','公司概况与业务方案',{wide:true,rows:3,placeholder:'项目或公司背景、解决的问题与方案'});
     field('team','团队与成员角色',{rows:2});
     field('contact','联系人与联系方式',{rows:2});
     field('teamStage','技术成熟度',{placeholder:'如原型测试、试点验证'});
     field('funding','融资需求');
     field('needs','所需孵化资源',{wide:true,rows:2,placeholder:'如临床场景、算力、市场验证伙伴'});
-    if(!editing)field('milestone','孵化里程碑',{wide:true});
     field('bpStatus','BP 状态',{items:store.bpStatuses});
     field('bpUrl','BP 链接',{type:'url',placeholder:'https://'});
     field('notes','内部备注',{wide:true,rows:3});
@@ -394,11 +399,108 @@
     field('reserveStatus','确认状态',{items:store.reserveStatuses,wide:true});
     field('reserveEvidence','入储或孵化依据',{wide:true,rows:2,placeholder:'如内部确认日期、记录名称或批准人'});
     hint('填写确认依据后，项目将列入本机项目储备。');
+    tab('初筛');
+    hint('依次核对四项事实。材料未提及时保留「待核验」，确定结论后填写对应依据。');
+    const references=store.screening.map(item=>{
+      const status=field(item.key,item.label,{items:item.options});
+      const reference=el('small','reference');
+      status.after(reference);
+      field(item.evidence,item.label+'依据',{placeholder:item.hint,rows:2});
+      return reference;
+    });
+    function refreshReferences(){
+      const project=controls.projectId.value;
+      const checks=window.TransferData.results.find(row=>row.id===project)?.checks;
+      references.forEach((reference,i)=>{
+        const label=checks?.[i];
+        reference.hidden=!label||label==='待核验';
+        reference.textContent=reference.hidden?'':'公开资料 · '+label;
+      });
+    }
+    controls.projectId.addEventListener('change',refreshReferences);
+    refreshReferences();
+    tab('项目调研',el('section','research'));
+    const groups=new Map();
+    for(const item of store.researchFields){
+      if(!groups.has(item.group))groups.set(item.group,[]);
+      groups.get(item.group).push(item);
+    }
+    const opinionGroup='投资与孵化意见';
+    const researchHints={
+      roundValuation:'轮次、币种及投前或投后估值',
+      productPricing:'产品规格、测试条件、单价与币种',
+      barriers:'关键技术、可替代性及验证依据',
+      production:'产能、良率、交付或部署能力',
+      customers:'目标客户、试用进展与付费订单',
+      roadmap:'下一项产品或商业化目标及预计时间',
+      forecast:'预测期、收入、利润及关键假设',
+      marketSize:'市场范围、规模、统计年份及出处',
+      techPath:'现有方案与替代路线的性能及成本差异',
+      competition:'主要竞争者、市场份额与竞争优势',
+      capitalUse:'本轮金额、估值口径及资金分配计划',
+      exits:'历史融资、可比交易及退出案例',
+      strengths:'核心优势和已验证事实',
+      risks:'关键风险、影响及待核事项',
+      researchSource:'如 BP 版本与页码、访谈日期、原文链接'
+    };
+    hint('点击分组展开填写。公司概况和团队取自「项目资料」，投资与孵化意见在「投研与决策」填写。');
+    for(const [group,items] of groups){
+      if(group===opinionGroup)continue;
+      const basic=group==='项目基本信息';
+      const details=el('details','research-group');
+      details.open=basic;
+      const summary=el('summary');
+      const progress=el('small');
+      summary.append(el('strong','',group),progress,icon('right'));
+      const host=el('div','fields');
+      details.append(summary,host);
+      currentPanel.append(details);
+      const fields=[];
+      if(group==='一、主营业务描述'){
+        fields.push(controls.summary,controls.team);
+        const editBasics=button('编辑公司概况与团队','link',()=>{
+          selectTab(tabIds.get('项目资料'));
+          controls.summary.focus();
+        },'arrow');
+        host.append(editBasics);
+      }
+      for(const {key,label} of items){
+        const options={host,placeholder:researchHints[key]};
+        if(key==='reviewDate')options.type='date';
+        if(!basic){options.rows=3;options.wide=true;}
+        fields.push(field(key,label,options));
+      }
+      const updateProgress=()=>{
+        const count=fields.filter(input=>input.value.trim()).length;
+        progress.textContent='已填 '+count+' / '+fields.length;
+      };
+      for(const input of fields)input.addEventListener('input',updateProgress);
+      updateProgress();
+    }
+    if(window.AtlasScoring)tab('项目评分',window.AtlasScoring.panel(record.reviewCard));
+    tab('投研与决策');
+    field('interview','访谈记录',{wide:true,rows:3,placeholder:'访谈日期、参与人、关键问答与待补材料'});
+    field('assessment','深度评估',{wide:true,rows:3,placeholder:'市场验证、技术风险、可转化条件和评估意见'});
+    section(opinionGroup);
+    for(const {key,label} of groups.get(opinionGroup))field(key,label,{rows:3});
+    field('milestone','里程碑跟踪',{wide:true,rows:2,placeholder:'下一次判断是否投入资源的可验证目标与核对日期'});
+    section('投资决策');
+    hint('请在投资决策或已归档阶段填写结论。「拟投」与资金实际投入分开统计。');
+    field('decision','决策结果',{items:store.decisions});
+    field('decisionDate','决策日期',{type:'date'});
+    field('decisionEvidence','决策依据',{wide:true,rows:2,placeholder:'请填写决议编号或会议记录。「已投资」请注明出资凭证。'});
     if(editing)tab('推进记录',historyPanel(record));
     selectTab(0);
 
     const footer=el('footer','actions');
     if(editing)footer.append(button('删除项目','remove',deleteDeal));
+    footer.append(button('预览调研表','link',()=>{
+      try{
+        window.ProjectMemo.open(Object.fromEntries(new FormData(form)));
+      }catch(cause){
+        error.textContent='无法预览调研表。'+cause.message;
+      }
+    },'file'));
     const save=button(editing?'保存修改':'保存项目','main');
     save.type='submit';
     footer.append(button('取消','minor',discard),save);
@@ -407,6 +509,8 @@
     function problem(key,message) {
       const input=controls[key];
       selectTab(sections.findIndex(panel=>panel.contains(input)));
+      const group=input.closest('details');
+      if(group)group.open=true;
       error.textContent=message;
       input.focus();
     }
@@ -428,9 +532,18 @@
       try{
         const saved=store.save(input,note);
         box.close();
-        committed('已保存「'+saved.title+'」。');
+        committed('已保存「'+saved.title+'」至'+saved.stage+'。',saved.stage);
       }catch(e){
-        if(/教授|专利|入储|孵化|学生|依据|关联|已有跟进/.test(e.message))selectTab(2);
+        const missing=store.screening.find(item=>e.message.startsWith('请填写'+item.label));
+        if(missing)return problem(missing.evidence,e.message);
+        if(e.message.includes('评分日期'))return problem('reviewDate',e.message);
+        if(e.message.includes('项目评分'))selectTab(tabIds.get('项目评分'));
+        else if(e.message.includes('当前阶段'))return problem('stage',e.message);
+        else if(e.message.includes('决策')){
+          const target=!input.decisionDate||e.message.includes('晚于')?'decisionDate':'decisionEvidence';
+          return problem(target,e.message);
+        }
+        else if(/教授|专利|入储|孵化|学生|依据|关联|已有跟进/.test(e.message))selectTab(tabIds.get('核验'));
         else if(/同名|名称|日期/.test(e.message))selectTab(0);
         error.textContent=e.message;
       }
@@ -451,54 +564,79 @@
     label.append(icon('search'),input);
     return label;
   }
+  function linkedDeal(items,project) {
+    const key=title=>title.normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+    return items.find(d=>d.projectId===project.id) || items.find(d=>key(d.title)===key(project.title));
+  }
+  function isCandidate(project){
+    if(!project.sources?.some(source=>source.url || source.fileName))return false;
+    if(phases.has(project.id))return phases.get(project.id)!=='研究课题';
+    return project.stage && project.stage!=='待核验' && !/研究课题|研究主题/.test(project.category);
+  }
   function candidates(items,modal){
     const panel=el('section','candidates');
     const head=el('div','toolbar');
     const title=el('div');
-    if(!modal)title.append(el('h3','','从图谱发现线索'));
-    title.append(el('p','hint','选择成果并保存后，项目才进入本机跟进清单。'));
     const rows=el('div','options');
-    const choicesById=new Map(items.map(d=>[d.projectId,d]));
-    const first=['aero','tool','mstar','sql','gem'];
-    const order=n=>n.local ? -1 : first.includes(n.id)?first.indexOf(n.id):first.length;
-    const prospects=projects.slice().sort((a,b)=>order(a)-order(b));
+    const first=['agora','aero','tool','mstar'];
+    const order=n=>first.includes(n.id)?first.indexOf(n.id):first.length;
+    const available=projects.filter(p=>isCandidate(p)&&!linkedDeal(items,p)).sort((a,b)=>order(a)-order(b));
+    if(!modal&&!available.length)return null;
+    const scope=modal?choices(['待登记候选','全部成果']):null;
     function filterOptions(query){
-      const matches=query.trim()?index.search(query,{kinds:'project'}).map(hit=>hit.node):prospects;
+      const listing=scope?.value==='全部成果'?projects:available;
+      let matches=modal?listing:listing.slice(0,3);
+      if(query.trim()){
+        const hits=index.search(query,{kinds:'project'}).map(hit=>hit.node);
+        matches=hits.filter(p=>listing.includes(p));
+      }
       rows.replaceChildren();
       if(!matches.length)rows.append(el('p','empty','未找到相关条目'));
-      for(const project of matches) {
+      for(const project of matches){
         const row=el('article','candidate');
         const show=button('','source',()=>{
-          if(modal)modal.close();
-          window.AtlasUI.locate(project.id);
+          modal?.close();
+          window.AtlasDirectory.inspect(project.id,'deals');
         });
         show.title='查看图谱资料与来源';
         const title=el('div','source-name');
         const name=el('strong','',project.title);
         name.append(icon('right'));
-        title.append(name,el('small','',project.category+(project.local?' · 本机补录':'')));
+        const faculty=project.personIds.map(id=>lookup(id)?.title).filter(Boolean);
+        title.append(name,el('small','',faculty.length?'关联教师 · '+faculty.join('、'):project.category));
         const description=el('span','source-info');
         description.append(el('span','',project.summary));
         const stage=project.stage&&project.stage!=='待核验'?project.stage:'阶段待核验';
-        description.append(el('small','',[lookup(project.primaryDirectionId)?.title,stage].filter(Boolean).join(' · ')));
+        description.append(el('small','',[phases.get(project.id),lookup(project.primaryDirectionId)?.title,stage].filter(Boolean).join(' · ')));
         show.append(title,description);
-        const tracked=choicesById.has(project.id);
-        const open=button(tracked?'查看跟进':'加入跟进','outline',()=>{
-          if(modal)modal.close();
+        const tracked=linkedDeal(items,project);
+        const action=tracked?'查看跟进':'登记新线索';
+        const open=button(action,'outline',()=>{
+          modal?.close();
           addFromProject(project.id);
         },tracked?'arrow':'add');
-        open.setAttribute('aria-label',(tracked?'查看跟进':'加入跟进')+' · '+project.title);
+        open.setAttribute('aria-label',action+' · '+project.title);
         row.append(show,open);
         rows.append(row);
       }
     }
-    head.append(title,searchInput('搜索成果、团队或技术','',filterOptions));
+    if(modal){
+      scope.setAttribute('aria-label','成果范围');
+      if(!available.length)scope.value='全部成果';
+      const search=searchInput('搜索成果、团队或技术','',filterOptions);
+      scope.onchange=()=>filterOptions(search.querySelector('input').value);
+      head.append(scope,search);
+    }else{
+      title.append(el('h3','','资料库候选 · '+available.length+' 项'),
+        el('p','hint','列出有出处和明确进展的成果，排除一般课题与已登记项目。保存后计入新线索。'));
+      head.append(title,button('查看全部候选','link',()=>prospectPicker(items),'search'));
+    }
     panel.append(head,rows);
     filterOptions('');
     return panel;
   }
   function prospectPicker(items){
-    const box=dialog('从图谱选择','picker');
+    const box=dialog('从资料库选择项目与成果','picker');
     box.firstElementChild.append(namedIcon('close','关闭选择窗口',()=>box.close()));
     box.append(candidates(items,box));
     box.showModal();
@@ -509,21 +647,23 @@
     name.dataset.i=store.stages.indexOf(stage);
     return name;
   }
+  function showStage(stage) {
+    ensureActive();
+    if(store.error)return;
+    filter=defaults(stage);
+    display='list';
+    notify('');
+    render();
+    root.scrollTop=0;
+  }
   function flow(items) {
-    const bar=el('div','flow');
-    bar.setAttribute('aria-label','按阶段筛选');
+    const bar=el('nav','flow');
+    bar.setAttribute('aria-label','跟进清单 · 按阶段查看');
     for(const stage of store.stages){
-      const choose=()=>{
-        filter.stage=filter.stage===stage?'':stage;
-        listPage(items);
-      };
-      const child=items.length?button('','step',choose):el('span','step');
-      child.append(stageName(stage));
-      if(items.length){
-        const count=items.filter(d=>d.stage===stage).length;
-        child.append(el('b','',count));
-        child.setAttribute('aria-pressed',String(filter.stage===stage));
-      }
+      const child=button('','step',()=>showStage(stage));
+      const count=items.filter(d=>d.stage===stage).length;
+      child.append(stageName(stage),el('b','',count));
+      child.setAttribute('aria-pressed',String(filter.stage===stage));
       bar.append(child);
     }
     return bar;
@@ -538,7 +678,17 @@
   function dealItem(deal, date, board=false){
     const item=button('',board?'card':'row',()=>edit(deal));
     const project=el('div','name');
-    project.append(el('strong','',deal.title),el('small','',deal.source||'来源待补充'));
+    const detail=[deal.origin,deal.source].filter(Boolean).join(' · ');
+    project.append(el('strong','',deal.title),el('small','',detail));
+    if(deal.stage==='初筛中'||deal.stage==='深度评估'){
+      const known=store.screening.filter(field=>deal[field.key]!=='待核验').length;
+      const score=window.AtlasScoring?.summary(deal.reviewCard);
+      project.append(el('small','review','已核 '+known+'/'+store.screening.length+' · '+(score||'待评分')));
+    }
+    if(deal.stage==='投资决策'||deal.stage===archivedStage){
+      const result=deal.stage===archivedStage && deal.decision==='待决策'?'未记录决策':deal.decision;
+      project.append(el('small','review',[result,deal.decisionDate].filter(Boolean).join(' · ')));
+    }
     const priority=el('span','priority',deal.priority);
     priority.dataset.priority=deal.priority;
     const owner=el('span','owner',deal.owner || '待分配');
@@ -581,17 +731,92 @@
     for(const row of rows)table.append(dealItem(row,date));
     return table;
   }
+  function weeklyReport(items) {
+    const now=new Date();
+    const monday=new Date(now);
+    monday.setDate(now.getDate()-(now.getDay()+6)%7);
+    monday.setHours(0,0,0,0);
+    const recent=stamp=>new Date(stamp)>=monday && new Date(stamp)<=now;
+    const added=items.filter(d=>recent(d.createdAt));
+    const updated=items.filter(d=>!recent(d.createdAt)&&recent(d.updatedAt));
+    const lines=['种子基金线索周报',monday.toLocaleDateString('sv-SE')+' 至 '+today()];
+    for(const [label,rows] of [['本周新增',added],['存量更新',updated]]){
+      lines.push('',label+' · '+rows.length+' 项');
+      for(const d of rows){
+        const detail=[d.title,d.origin,d.stage];
+        if(d.decision!=='待决策')detail.push(d.decision);
+        lines.push(detail.join(' · '));
+        if(d.stage!==archivedStage)lines.push('下一步　'+(d.nextStep||'待安排')+(d.dueDate?'（'+d.dueDate+'）':''));
+      }
+    }
+    return lines.join('\n');
+  }
+  function screeningReport(items){
+    const rows=items.filter(d=>d.stage==='初筛中');
+    const byDirection=new Map();
+    for(const d of rows){
+      const key=lookup(d.directionId)?.title||'待分类';
+      if(!byDirection.has(key))byDirection.set(key,[]);
+      byDirection.get(key).push(d);
+    }
+    const lines=['种子基金初筛汇总 · '+today(),'初筛中 '+rows.length+' 项，供讨论约谈名单。'];
+    for(const [heading,group] of byDirection){
+      lines.push('',heading+' · '+group.length+' 项');
+      for(const d of group){
+        lines.push(d.title+'（'+d.origin+'）');
+        lines.push(store.screening.map(field=>field.label+' '+d[field.key]).join(' / '));
+        const score=window.AtlasScoring?.summary(d.reviewCard);
+        lines.push('项目评分 '+(score||'待评')+' / BP '+d.bpStatus);
+      }
+    }
+    return lines.join('\n');
+  }
+  function report(items,screening) {
+    const box=dialog(screening?'初筛汇总':'线索周报','report');
+    box.firstElementChild.append(namedIcon('close','关闭汇总',()=>box.close()));
+    const text=el('textarea');
+    text.setAttribute('aria-label','待复制内容');
+    text.value=screening?screeningReport(items):weeklyReport(items);
+    const help=screening?'按研究方向汇总全部初筛项目。':'按本机时间，从本周一统计至今，新增和存量更新分别去重。';
+    const status=el('p','hint',help+' 仅供内部讨论，复制前可直接编辑。');
+    status.setAttribute('role','status');
+    const footer=el('footer','actions');
+    footer.append(button('复制内容','main',async()=>{
+      try{
+        await navigator.clipboard.writeText(text.value);
+        status.textContent='已复制，可粘贴到内部工作群。';
+      }catch{
+        text.focus();
+        text.select();
+        status.textContent='已选中文字，请手动复制。';
+      }
+    }));
+    box.append(status,text,footer);
+    box.showModal();
+  }
+
+  const stageGuide={
+    '新线索':'从资料库发掘，或手工登记、接收团队自荐。核对项目来源后，转入初筛。',
+    '初筛中':'核对团队构成、政府资助、公司注册与论文发表。汇总提交讨论，确定约谈名单。',
+    '已约谈':'在「投研与决策」记录访谈要点，核对 BP、团队意愿与待补材料，再进入深度评估。',
+    '深度评估':'补充技术验证、知识产权与市场依据，完成项目评分和评估意见后提交投资决策。',
+    '投资决策':'在「投研与决策」登记结论、日期和依据。拟投与已投资分开记录，完成后归档。',
+    '已归档':'保留已结束的项目、决策和推进记录。需要重启时，打开项目调整当前阶段。'
+  };
   function listPage(items) {
     const top=el('div','toolbar');
     const nav=el('div','views');
     const tools=el('div','controls');
     const body=el('section','results');
+    const leads=filter.stage==='新线索';
+    const current=items.filter(d=>!filter.stage||filter.stage===d.stage);
+    const section=el('div');
     const title=el('div','subhead');
     const count=el('span','count');
     count.setAttribute('aria-live','polite');
-    title.append(el('h3','','跟进清单'),count);
-    const sources=button('从图谱选择','link',()=>prospectPicker(items),'file');
-    const reset=()=>{filter=defaults();listPage(items);};
+    title.append(el('h3','',filter.stage||'全部阶段'),count);
+    section.append(title,el('p','hint',stageGuide[filter.stage]||'按登记阶段查看项目，点击记录可更新负责人、进度和依据。'));
+    const reset=()=>{filter=defaults(filter.stage);listPage(items);};
     const clear=button('清除筛选','link',reset);
     const compare=(a,b)=>{
       // Upcoming work is sorted by date; archived records stay at the bottom.
@@ -611,8 +836,8 @@
     function update(){
       const date=today();
       const text=filter.search.trim().toLowerCase();
-      const rows=items.filter(d=>{
-        if(filter.stage&&d.stage!==filter.stage)return false;
+      const rows=current.filter(d=>{
+        if(filter.origin&&d.origin!==filter.origin)return false;
         if(filter.action&&(d.stage===archivedStage||!tasks[filter.action](d)))return false;
         if(filter.owner&&d.owner!==filter.owner)return false;
         if(filter.priority&&d.priority!==filter.priority)return false;
@@ -621,14 +846,30 @@
           lookup(d.personId)?.title,lookup(d.directionId)?.title,lookup(d.projectId)?.title];
         return values.join(' ').toLowerCase().includes(text);
       }).sort(compare);
-      clear.hidden=!Object.values(filter).some(Boolean);
-      count.textContent=rows.length+' 项';
+      const limited=filter.search||filter.action||filter.owner||filter.priority||filter.due;
+      const filtered=filter.origin||limited;
+      const showSuggestions=leads&&!limited&&filter.origin!=='外部征集';
+      clear.hidden=!filtered;
+      count.textContent=filtered?'显示 '+rows.length+' / '+current.length+' 项':'已登记 '+rows.length+' 项';
       body.replaceChildren();
-      if(!rows.length){
-        const message=el('div','empty','未找到匹配项目');
-        message.append(button('查看全部','link',reset));
+      if(display==='board')body.append(boardView(rows,date));
+      else if(rows.length)body.append(listView(rows,date));
+      else if(filtered&&!showSuggestions){
+        const message=el('div','empty',leads&&filter.origin==='外部征集'&&!current.some(d=>d.origin===filter.origin)
+          ?'暂无外部线索，可用上方「收集项目」接收自荐，或「添加项目」手工登记。'
+          :'暂无符合条件的登记记录。');
         body.append(message);
-      }else body.append(display==='board'?boardView(rows,date):listView(rows,date));
+      }else if(!leads){
+        const message=el('div','empty',filter.stage?'此阶段暂无登记项目。':'暂无登记项目。');
+        const previous=store.stages[store.stages.indexOf(filter.stage)-1];
+        message.append(button(previous?'查看'+previous:'查看新线索','link',()=>showStage(previous||'新线索')));
+        body.append(message);
+      }
+      if(showSuggestions){
+        const suggestions=candidates(items);
+        if(suggestions)body.append(suggestions);
+        else body.append(button('检索全部成果','link',()=>prospectPicker(items),'search'));
+      }
     }
     function selector(key,prompt,options) {
       const input=choices(options,prompt);
@@ -638,45 +879,60 @@
       return input;
     }
     for(const key of ['list','board']){
-      const t=button(key==='list'?'清单':'看板','view',()=>{display=key;listPage(items);},key);
+      const t=button(key==='list'?'清单':'看板','view',()=>{
+        if(key===display)return;
+        display=key;
+        filter=defaults('');
+        listPage(items);
+      },key);
       t.setAttribute('aria-pressed',String(key===display));
       nav.append(t);
     }
     const actions=el('div','actions');
-    actions.append(sources,nav);
-    top.append(title,actions);
-    const owners=[...new Set(items.map(d=>d.owner).filter(Boolean))];
-    tools.append(
-      searchInput('搜索项目、团队、教授或来源',filter.search,value=>{filter.search=value;update();}),
-      selector('action','在跟事项',Object.keys(tasks)),
-      selector('due','跟进日期',['已逾期','今天','待跟进','未排期']),
-      selector('owner','负责人',owners),
-      selector('priority','优先级',store.priorities),clear
-    );
+    if(leads)actions.append(button('线索周报','link',()=>report(items,false),'file'));
+    if(filter.stage==='初筛中')actions.append(button('初筛汇总','link',()=>report(items,true),'file'));
+    if(filter.stage)actions.append(button('全部阶段','link',()=>showStage('')));
+    actions.append(nav);
+    top.append(section,actions);
+    const owners=[...new Set(current.map(d=>d.owner).filter(Boolean))];
+    if(leads){
+      const channels=el('div','views');
+      for(const origin of ['','资料库发掘','外部征集']){
+        const option=button(origin||'全部来源','view',()=>{
+          filter=defaults(filter.stage);
+          filter.origin=origin;
+          listPage(items);
+        });
+        option.setAttribute('aria-pressed',String(origin===filter.origin));
+        channels.append(option);
+      }
+      tools.append(channels);
+    }
+    if(current.length){
+      tools.append(searchInput('搜索项目、团队、教授或来源',filter.search,value=>{filter.search=value;update();}));
+      if(!leads)tools.append(selector('origin','全部来源',store.origins));
+      if(filter.stage!==archivedStage){
+        tools.append(selector('action','在跟事项',Object.keys(tasks)),
+          selector('due','跟进日期',['已逾期','今天','待跟进','未排期']));
+      }
+      if(owners.length)tools.append(selector('owner','负责人',owners));
+      tools.append(selector('priority','优先级',store.priorities),clear);
+    }
     update();
     content.replaceChildren(flow(items),top,tools,body);
   }
 
   function render(){
-    const items=store.list();
-    if(items.length){
-      listPage(items);
-    }else{
-      const section=el('section','intro');
-      const heading=el('h3','','跟进清单');
-      const note=el('p','hint','目前还没有跟进项目。可直接添加，或向团队发送收集表。');
-      section.append(heading,note,flow(items));
-      content.replaceChildren(section,candidates(items));
-    }
+    listPage(store.list());
   }
   function build(){
     const header=el('div','toolbar');
     const title=el('div','title');
     const local=el('small','','仅保存在本机浏览器');
     local.prepend(icon('lock'));
-    title.append(el('h2','','项目管理'),local);
+    title.append(el('h2','','项目跟进清单'),local);
     const actions=el('div','actions');
-    const backup=namedIcon('backup','备份与恢复',backups);
+    const backup=button('备份与恢复','link',backups,'backup');
     const intake=button('收集项目','minor',collect,'collect');
     const add=button('添加项目','main',()=>edit(),'add');
     for(const b of [backup,intake,add])b.disabled=!!store.error;
@@ -695,5 +951,5 @@
     for(const box of root.querySelectorAll('dialog[open]'))box.close();
     root.hidden=true;
   }
-  window.AtlasDeals={open,close,openRecord,addFromProject,addFromPerson,addFromPatent,collect};
+  window.AtlasDeals={open,close,showStage,linkedDeal,openRecord,addFromProject,addFromPerson,addFromPatent,collect};
 })();

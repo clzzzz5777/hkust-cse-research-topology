@@ -78,6 +78,8 @@
     }
     add(node.title,0,'名称');
     if(node.kind==='person'){
+      const phonetic={'person-mengqian-lu':['陆梦倩','陆梦茜'],'person-lei-chen':['陈磊']};
+      if(phonetic[node.id])add(phonetic[node.id],15,'近音匹配，姓名请核对');
       for(const item of window.TransferData?.patents||[]){
         if(item.personId===node.id) add([item.title,item.id,item.sameFamily,item.application],1,'关联专利');
       }
@@ -95,7 +97,11 @@
       add(faculty.summary,5,node.local?'本机研究简介':'原站研究简介');
     }
     add([node.category,node.identity,node.subtitle,node.description],4,'条目资料');
-    if(node.kind==='project') add(projectWords.get(node.category)||[],3,'成果类型');
+    if(node.kind==='project'){
+      add(projectWords.get(node.category)||[],3,'成果类型');
+      const phase=window.TransferData?.phases?.find(p=>p.ids.includes(node.id));
+      if(phase)add(phase.name,3,'成果阶段');
+    }
     add([node.summary,node.institution,node.affiliation,node.team,node.stage],7,'条目资料');
 
     for(const dirId of node.directionIds||[]){

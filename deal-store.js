@@ -7,7 +7,38 @@
   const version = 1;
   const storageKey = format + '.v' + version;
   const maxBytes = 2 * 1024 * 1024;
-  const stages = Object.freeze(['新线索', '初筛中', '已约谈', '深度评估', '孵化中', '已归档']);
+  const stages = Object.freeze(['新线索', '初筛中', '已约谈', '深度评估', '投资决策', '已归档']);
+  const origins = Object.freeze(['外部征集', '资料库发掘']);
+  const decisions = Object.freeze(['待决策', '暂缓', '不投', '拟投', '已投资']);
+  const screening = Object.freeze([
+    {key:'teamType', label:'团队构成', options:['待核验','师生共同参与','学生独立团队','其他团队'], evidence:'teamEvidence', hint:'成员名单、各自角色及核实日期'},
+    {key:'grantStatus', label:'政府资助', options:['待核验','申请中','已获资助','确认未获资助'], evidence:'grantEvidence', hint:'计划名称、获批公告或核实记录'},
+    {key:'companyStatus', label:'公司注册', options:['待核验','筹备中','已注册','确认未注册'], evidence:'companyEvidence', hint:'公司全称、注册号或核实记录'},
+    {key:'publicationStatus', label:'论文发表', options:['待核验','预印本','已录用','已发表','确认未发表'], evidence:'publicationEvidence', hint:'论文题名、期刊或会议、链接或核实记录'}
+  ]);
+  // The editor and the private project memo share the same ordered fields.
+  const researchFields = Object.freeze([
+    {key:'roundValuation', label:'轮次及估值', group:'项目基本信息'},
+    {key:'presenter', label:'汇报人', group:'项目基本信息'},
+    {key:'reviewer', label:'评分人', group:'项目基本信息'},
+    {key:'reviewDate', label:'评分日期', group:'项目基本信息'},
+    {key:'productPricing', label:'产品指标及售价', group:'一、主营业务描述'},
+    {key:'barriers', label:'技术壁垒', group:'一、主营业务描述'},
+    {key:'production', label:'生产能力', group:'一、主营业务描述'},
+    {key:'customers', label:'主要客户', group:'一、主营业务描述'},
+    {key:'roadmap', label:'后续规划', group:'一、主营业务描述'},
+    {key:'forecast', label:'财务预测', group:'一、主营业务描述'},
+    {key:'marketSize', label:'市场规模', group:'二、市场与壁垒'},
+    {key:'techPath', label:'技术路径', group:'二、市场与壁垒'},
+    {key:'competition', label:'竞争格局', group:'二、市场与壁垒'},
+    {key:'capitalUse', label:'融资规模、估值与资金用途', group:'三、交易动态与估值'},
+    {key:'exits', label:'历史融资与退出对标', group:'三、交易动态与估值'},
+    {key:'strengths', label:'投资亮点', group:'四、投资亮点与风险'},
+    {key:'risks', label:'投资风险', group:'四、投资亮点与风险'},
+    {key:'researchSource', label:'资料来源', group:'四、投资亮点与风险'},
+    {key:'investmentOpinion', label:'投资意见', group:'投资与孵化意见'},
+    {key:'incubationOpinion', label:'孵化意见', group:'投资与孵化意见'}
+  ]);
   const priorities = Object.freeze(['普通', '重点', '紧急']);
   const studentStatuses = Object.freeze(['待核验', '已确认港科大学生', '其他身份']);
   const validationStatuses = Object.freeze(['待核验', '已验证']);
@@ -16,11 +47,17 @@
   const contactStatuses = Object.freeze(['待核验', '待联系', '已联系', '已确认合作']);
   const reserveStatuses = Object.freeze(['未确认', '已确认入储', '已确认孵化']);
   const choices = {
-    stage: stages, priority: priorities, studentStatus: studentStatuses, ipStatus: ipStatuses,
+    stage: stages, origin: origins, decision: decisions,
+    ...Object.fromEntries(screening.map(item => [item.key, item.options])),
+    priority: priorities, studentStatus: studentStatuses, ipStatus: ipStatuses,
     validationStatus: validationStatuses,
     bpStatus: bpStatuses, contactStatus: contactStatuses, reserveStatus: reserveStatuses
   };
   const limits = Object.freeze({
+    ...Object.fromEntries(researchFields.map(item => [item.key, 4000])),
+    roundValuation: 300, presenter: 100, reviewer: 100, reviewDate: 10,
+    ...Object.fromEntries(screening.map(item => [item.evidence, 1000])),
+    interview: 3000, assessment: 3000, decisionEvidence: 1500, reviewCard: 16000,
     title: 100, summary: 1200, team: 400, contact: 240, source: 240, owner: 80,
     nextStep: 500, studentInfo: 500, teamStage: 200, needs: 1000, evidence: 1500,
     evidenceUrl: 1500, bpUrl: 1500, patentUrl: 1500, funding: 500, patentNo: 300,
@@ -28,6 +65,9 @@
     reserveEvidence: 1000, studentEvidence: 1000, patentEvidence: 1000, note: 1500
   });
   const descriptions = {
+    ...Object.fromEntries(researchFields.map(item => [item.key, item.label])),
+    ...Object.fromEntries(screening.map(item => [item.evidence, item.label + '依据'])),
+    interview: '访谈记录', assessment: '投研评估', decisionEvidence: '决策依据', reviewCard: '项目评分',
     title: '项目名称', summary: '项目简介', team: '团队', contact: '联系方式', source: '来源',
     owner: '负责人', nextStep: '下一步', studentInfo: '学生身份', teamStage: '项目阶段',
     needs: '资源需求', evidence: '验证依据', evidenceUrl: '证据链接', bpUrl: 'BP 链接',
@@ -39,7 +79,7 @@
   const linkTypes = {projectId: 'project', directionId: 'direction', personId: 'person'};
   const dataFields = Object.keys(limits).filter(key => key !== 'note');
   const recordKeys = [
-    'id', 'createdAt', 'updatedAt', 'timeline', 'dueDate',
+    'id', 'createdAt', 'updatedAt', 'timeline', 'dueDate', 'decisionDate',
     ...dataFields, ...Object.keys(linkTypes), ...Object.keys(choices)
   ];
   const activityKeys = ['at', 'note', 'stage', 'owner', 'nextStep', 'dueDate'];
@@ -74,10 +114,10 @@
     return clean;
   }
 
-  function dueDate(value = '') {
+  function dueDate(value = '', field = '跟进日期') {
     if (value === '') return '';
     requireValue(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value, '请填写有效的跟进日期。');
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value, '请填写有效的' + field + '。');
     return value;
   }
 
@@ -95,7 +135,7 @@
   function validateActivity(entry) {
     validateKeys(entry, activityKeys);
     return {
-      at: timestamp(entry.at), note: text('note', entry.note), stage: choice('stage', entry.stage),
+      at: timestamp(entry.at), note: text('note', entry.note), stage: entry.stage === '孵化中' ? entry.stage : choice('stage', entry.stage),
       owner: text('owner', entry.owner), nextStep: text('nextStep', entry.nextStep), dueDate: dueDate(entry.dueDate)
     };
   }
@@ -105,7 +145,23 @@
     for (const key of dataFields) data[key] = text(key, input[key]);
     requireValue(data.title, '请填写项目名称。');
     data.dueDate = dueDate(input.dueDate);
+    data.decisionDate = dueDate(input.decisionDate, '决策日期');
+    data.reviewDate = dueDate(data.reviewDate, '评分日期');
     for (const key in choices) data[key] = choice(key, input[key]);
+    for (const item of screening) {
+      if (data[item.key] !== '待核验') {
+        requireValue(data[item.evidence], '请填写' + item.label + '的核验依据。');
+      }
+    }
+    if (data.reviewCard) window.AtlasScoring?.validate(data.reviewCard);
+    if (data.decision !== '待决策') {
+      requireValue(data.stage === '投资决策' || data.stage === '已归档',
+        '请先将当前阶段调整为投资决策或已归档。');
+      requireValue(data.decisionDate && data.decisionEvidence, '请填写决策日期与决策依据。');
+      if (!restoring) {
+        requireValue(data.decisionDate <= new Date().toLocaleDateString('sv-SE'), '决策日期不能晚于今天。');
+      }
+    }
     for (const [key, kind] of Object.entries(linkTypes)) {
       const id = input[key] ?? '';
       if (id) {
@@ -143,10 +199,19 @@
     const updatedAt = timestamp(input.updatedAt);
     requireValue(Array.isArray(input.timeline) && input.timeline.length, '备份缺少项目跟进记录。');
     const timeline = input.timeline.map(validateActivity);
-    const data = validateFields(input, null, true);
+    // Keep the original event history. A legacy incubation entry is awaiting
+    // a decision unless the team explicitly records a subsequent outcome.
+    const legacyStage = input.stage === '孵化中';
+    requireValue(!legacyStage || !input.decision || input.decision === '待决策', '旧版孵化记录须重新核验投资决策。');
+    const origin = /^(研究图谱|本机补录|教授名录|专利线索) · /.test(input.source) ? '资料库发掘' : '外部征集';
+    const data = validateFields({
+      ...input, origin: input.origin ?? origin,
+      stage: legacyStage ? '投资决策' : input.stage
+    }, null, true);
     requireValue(timeline[0].at === updatedAt && timeline.at(-1).at === createdAt &&
       timeline.every((event, i) => !i || event.at < timeline[i - 1].at) &&
-      ['stage', 'owner', 'nextStep', 'dueDate'].every(key => data[key] === timeline[0][key]),
+      data.stage === (timeline[0].stage === '孵化中' ? '投资决策' : timeline[0].stage) &&
+      ['owner', 'nextStep', 'dueDate'].every(key => data[key] === timeline[0][key]),
       '跟进记录与项目状态不一致，请核对备份文件。');
     return {id: input.id, createdAt, updatedAt, ...data, timeline};
   }
@@ -205,6 +270,7 @@
     checkFresh();
     try { window.localStorage.setItem(storageKey, raw); }
     catch { throw new Error('项目保存失败，请检查可用空间与站点存储权限。'); }
+    window.AtlasGuide?.track('deals', rows, next);
     rows = next;
     snapshot = raw;
   }
@@ -226,8 +292,10 @@
     const createdAt = previous?.createdAt || updatedAt;
     const change = !previous ? '收录项目线索' : previous.stage !== data.stage ?
       previous.stage + ' → ' + data.stage : '更新项目资料';
+    const decisionChange = (previous?.decision || '待决策') !== data.decision
+      ? ' · 决策' + data.decision + (data.decisionDate ? '（' + data.decisionDate + '）' : '') : '';
     const activity = {
-      at: updatedAt, note: text('note', note) || change, stage: data.stage,
+      at: updatedAt, note: text('note', note) || change + decisionChange, stage: data.stage,
       owner: data.owner, nextStep: data.nextStep, dueDate: data.dueDate
     };
     const timeline = [activity, ...(previous?.timeline || [])];
@@ -265,6 +333,10 @@
     const confirmed = active.filter(row => row.reserveEvidence && row.reserveStatus !== '未确认');
     const contacts = active.filter(row => row.contactEvidence && window.AtlasIndex?.records.get(row.personId)?.kind === 'person');
     return {
+      invested: rows.filter(row => row.decision === '已投资').length,
+      proposed: rows.filter(row => row.decision === '拟投').length,
+      paused: rows.filter(row => row.decision === '暂缓').length,
+      rejected: rows.filter(row => row.decision === '不投').length,
       reserved: confirmed.length,
       incubating: confirmed.filter(row => row.reserveStatus === '已确认孵化').length,
       validated: active.filter(row => row.validationStatus === '已验证' && (row.evidence || row.evidenceUrl)).length,
@@ -282,7 +354,7 @@
   }
 
   window.DealStore = Object.freeze({
-    stages, priorities, studentStatuses, validationStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
+    stages, origins, decisions, screening, researchFields, priorities, studentStatuses, validationStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
     limits, maxBytes, error, validateText: text,
     list: () => clone(rows),
     get(id) { const match = rows.find(row => row.id === id); return match && clone(match); },

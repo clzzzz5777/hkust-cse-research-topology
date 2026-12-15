@@ -90,7 +90,6 @@ window.TransferData = {
       "id": "aero",
       "personId": "person-mo-li",
       "title": "AeroRelief",
-      "type": "师生联合试点",
       "team": "李默牵头，计算机科学与工程学系、综合系统与设计学部学生及研究人员参与",
       "summary": "通过短信定位和 AI 调度，让无人机向救护车难以抵达的地区运送急救物资。",
       "proof": "2025 年入选香港首批低空经济监管沙盒试点，2026 年获第 51 届日内瓦国际发明展评审团嘉许金奖。",
@@ -104,13 +103,19 @@ window.TransferData = {
           "港科大工学院 · 2026 日内瓦发明展",
           "https://seng.hkust.edu.hk/news/20260331/hkust-innovations-shine-international-exhibition-inventions-geneva"
         ]
-      ]
+      ],
+      "checks": [
+        "师生共同参与",
+        "待核验",
+        "待核验",
+        "待核验"
+      ],
+      "type": "试点探索"
     },
     {
       "id": "tool",
       "personId": "person-junxian-he",
       "title": "Toolathlon",
-      "type": "公开科研工具",
       "team": "港科大 NLP 团队，何俊贤为论文通讯作者",
       "summary": "让 AI 智能体在真实软件环境中连续调用工具，再用脚本检查任务是否完成。",
       "proof": "ICLR 2026 论文报告 32 款软件、604 个工具及 108 项可验证任务，团队已公开代码。",
@@ -128,13 +133,19 @@ window.TransferData = {
           "团队代码仓库",
           "https://github.com/hkust-nlp/Toolathlon"
         ]
-      ]
+      ],
+      "checks": [
+        "学生团队，教师参与论文",
+        "待核验",
+        "待核验",
+        "ICLR 2026"
+      ],
+      "type": "工具与原型"
     },
     {
       "id": "mstar",
       "personId": "person-hao-chen",
       "title": "mSTAR",
-      "type": "科研成果",
       "team": "陈浩团队",
       "summary": "结合病理切片、专家报告和基因表达数据训练模型，辅助病理图像分析。",
       "proof": "Nature Communications 论文报告 26,169 对切片级多模态数据，覆盖 32 种癌症和 97 项肿瘤学评测任务。港科大 2025 年技术转移手册标注 TRL 6。",
@@ -148,7 +159,112 @@ window.TransferData = {
           "港科大知识转移办公室 · 2025 年手册第 59 页 BMH38",
           "https://okt.hkust.edu.hk/sites/default/files/e-book/HKUST_OOKT_Deep-tech%20Playbook_2025_EN_Single%20Page_Ver_0603.pdf#page=61"
         ]
-      ]
+      ],
+      "checks": [
+        "陈浩研究团队",
+        "待核验",
+        "待核验",
+        "Nature Communications，2025"
+      ],
+      "type": "工具与原型"
+    },
+    {
+      "id": "privacy",
+      "personId": "person-shuai-wang",
+      "title": "密察科技",
+      "team": "王帅与其指导的博士毕业生共同创办，港科大工学院确认王帅的创办人身份。",
+      "summary": "在保护原始数据的前提下开展数据分析，为金融机构处理敏感数据提供计算工具。",
+      "proof": "香港公司注册处记载密察科技有限公司于 2024 年 11 月 1 日注册。其隐私计算技术获 2025 年香港资讯及通讯科技奖金融科技组铜奖。",
+      "next": "核实当前团队、客户试用结果与技术许可范围，确认是否符合学生种子基金的对象要求。",
+      "checks": [
+        "教师与博士毕业生共同创办",
+        "待核验",
+        "已注册，编号 77268273",
+        "待核验"
+      ],
+      "sources": [
+        [
+          "港科大工学院 · 创办人及获奖项目",
+          "https://seng.hkust.edu.hk/news/20251215/hkust-engineering-teams-achieved-remarkable-success-hkict-awards-2025"
+        ],
+        [
+          "香港公司注册处 · 第 458 项",
+          "https://www.cr.gov.hk/docs/wrpt/RNC063_2024.10.28-2024.11.03.pdf#page=26"
+        ],
+        [
+          "王帅 · 研究脉络",
+          "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-shuai-main"
+        ]
+      ],
+      "type": "企业创办"
+    }
+  ],
+  "phases": [
+    {
+      "name": "研究课题",
+      "ids": [
+        "learn",
+        "video",
+        "plan",
+        "kg",
+        "space",
+        "gpu",
+        "castle",
+        "program",
+        "edge",
+        "3d",
+        "reef",
+        "sense",
+        "verify",
+        "human",
+        "rain",
+        "monsoon",
+        "weather",
+        "defect",
+        "solar",
+        "module",
+        "fire",
+        "trade",
+        "fx",
+        "trajectory",
+        "coding"
+      ],
+      "definition": "已记录研究问题或研究团队，后续成果形态待补充。"
+    },
+    {
+      "name": "论文发表",
+      "ids": [
+        "gem"
+      ],
+      "definition": "公开材料提供了论文发表或录用信息。GEM 的论文页注明获 SIGMOD 2026 录用。"
+    },
+    {
+      "name": "工具与原型",
+      "ids": [
+        "tool",
+        "fint",
+        "mstar",
+        "smart",
+        "sql"
+      ],
+      "definition": "已形成模型、软件、公开代码或可测试原型，可进一步核对性能和应用条件。"
+    },
+    {
+      "name": "试点探索",
+      "ids": [
+        "agora",
+        "aero"
+      ],
+      "definition": "团队正在寻找试点或已入选试点。具体进度以各条记录为准。"
+    },
+    {
+      "name": "企业创办",
+      "ids": [
+        "privacy",
+        "sing",
+        "iot"
+      ],
+      "definition": "来源明确记载企业已创办。以登记文件核对主体和时间，当前经营情况另行核实。"
     }
   ]
 };

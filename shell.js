@@ -4,6 +4,9 @@
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('.search-open kbd').textContent='Ctrl K';
   const iconPaths = {
     tree:'<rect x="8" y="3" width="8" height="6" rx="1.7"/><rect x="2" y="15" width="7" height="6" rx="1.7"/><rect x="15" y="15" width="7" height="6" rx="1.7"/><path d="M12 9v3m-6.5 3v-1.6q0-1.4 1.5-1.4h10q1.5 0 1.5 1.4V15"/>',
+    help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1 1-1.8 1-1.8 2.7M12 16.7v.1"/>',
+    book:'<path d="M4 4h5q3 0 3 3 0-3 3-3h5v15h-5q-3 0-3 2 0-2-3-2H4zM12 7v14"/>',
+    history:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/>',
     invest:'<path d="M4 19V12m6 7V8m6 11V5M3 21h18"/><path d="m3 8 5-4 4 1 6-3"/>',
     deals:'<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/>',
     manage:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
@@ -50,6 +53,7 @@
   $('retry').onclick = () => location.reload();
   function fail(message) {
     document.body.removeAttribute('data-intro');
+    document.body.dataset.view='map';
     $('error-message').textContent=message;
     $('scene-error').hidden=false;
   }
@@ -142,7 +146,7 @@
     }
     activeView = view;
     document.body.dataset.view=view;
-    const pageName={brief:'科研成果与项目储备 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研成果与项目储备'}[view];
+    const pageName={brief:'科研转化总览 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化总览'}[view];
     document.title=pageName?pageName+' | HKUST CSE':'香港科技大学 CSE 研究脉络拓扑图';
     $('atlas-main').inert = view !== 'map';
     $('atlas-main').setAttribute('aria-hidden',String(view!=='map'));
@@ -200,7 +204,7 @@
   }
   window.AtlasUI={locate:openObject,switchView,showRecord,openStar,icon,track,toast};
   for (const tab of tabs) tab.onclick = () => switchView(tab.dataset.view);
-  $('identity').onclick = () => { switchView('topology'); topology.home(); };
+  $('identity').onclick = () => switchView('invest');
   function startIntro(){
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return switchView('topology');
     document.body.dataset.intro='true';
@@ -314,8 +318,8 @@
     if(n.local)tags.append(node('span','本机补录 · '+statusNames[n.status]));
     out.append(tags);
     if(n.kind==='person'||n.kind==='project'){
-      const existing=n.kind==='project' && window.DealStore.list().some(d=>d.projectId===n.id);
-      const action=node('button',existing?'查看项目跟进':n.kind==='person'?'从该教授创建线索':'加入项目管理','track-record');
+      const existing=n.kind==='project' && window.AtlasDeals.linkedDeal(window.DealStore.list(),n);
+      const action=node('button',existing?'查看项目跟进':n.kind==='person'?'从该教授创建线索':'登记新线索','track-record');
       action.onclick=()=>track(n.id);
       out.append(action);
       const proof=window.TransferData.results.find(item=>item.id===n.id);
@@ -549,6 +553,10 @@
     const hit=searchHits[i];if(!hit)return;
     closePopup(false);
     if(mobileIndex.matches)setIndex(false);
+    if(!['map','topology'].includes(activeView) && ['person','project'].includes(hit.node.kind)){
+      directory.inspect(hit.node.id);
+      return;
+    }
     openObject(hit.node.id);
     $('search-open').focus({preventScroll:true});
   }
@@ -572,6 +580,22 @@
   $('index-open').onclick=()=>{closePopup(false);setIndex(true,true);};
   $('index-close').onclick=$('index-scrim').onclick=()=>setIndex(false,true);
   mobileIndex.addEventListener('change',syncIndex);syncIndex();
+  const toolsButton=$('tools-open'), toolsList=$('tools-list');
+  function toolsMenu(visible){
+    toolsButton.setAttribute('aria-expanded',String(visible));
+    toolsList.hidden=!visible;
+  }
+  toolsButton.onclick=()=>toolsMenu(toolsList.hidden);
+  toolsList.addEventListener('click',()=>toolsMenu(false));
+  document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.workspace-tools'))toolsMenu(false);
+  });
+  document.addEventListener('focusin',e=>{
+    if(!e.target.closest('.workspace-tools'))toolsMenu(false);
+  });
+  $('guide-open').onclick=()=>window.AtlasGuide.open();
+  $('history-open').onclick=()=>window.AtlasGuide.open('history');
+  $('play-intro').onclick=()=>{switchView('map');startIntro();};
   $('renderer-info').onclick=()=>popup('about');
   $('search-open').onclick=()=>popup('search');$('about-open').onclick=()=>popup('about');$('legend-open').onclick=()=>popup('legend');
   document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>closePopup());
@@ -583,6 +607,7 @@
   $('search-input').addEventListener('input',results);
   document.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]') || ['brief','submit'].includes(activeView))return;
+    if(e.key==='Escape' && !toolsList.hidden){toolsMenu(false);toolsButton.focus();return;}
     if(!$('intro').hidden){
       if(e.key==='Escape'||e.key==='Enter')switchView('topology');
       return;
@@ -602,7 +627,7 @@
     }
     if(e.key==='Escape'&&!activeModal&&activeView!=='map'){
       if(activeView==='topology')topology.back();
-      else switchView('topology');
+      else switchView('invest');
       return;
     }
     if(e.key==='Escape'&&!activeModal&&!$('detail').hidden){manual();if(scene()?.closeDetail)scene().closeDetail();else scene()?.back();}
@@ -618,13 +643,14 @@
     if(state.cross)params.set('cross','1');
     if(state.all)params.set('all','1');
     if(state.top)params.set('top','1');
+    if(state.distribution && state.distribution!=='project')params.set('distribution',state.distribution);
     const url=new URL(location.href);
     url.hash=params.toString()||'atlas';
     return url.href;
   }
   $('share').hidden = location.protocol==='file:';
   $('share').onclick=async()=>{
-    if(records.get(state.selectedId)?.local)return toast('本机补录仅在此浏览器可见，请在图谱资料中导出备份。');
+    if(records.get(state.selectedId)?.local)return toast('本机补录仅在此浏览器可见，请在资料维护中导出备份。');
     const url=shareUrl();
     try { await navigator.clipboard.writeText(url); toast('已复制当前图谱链接'); }
     catch { window.prompt('复制当前图谱链接',url); }
@@ -634,13 +660,23 @@
     const id=params.get('node');
     const n=records.get(id);
     const view=params.get('catalog');
-    if (view==='people' || view==='projects') {switchView(view);return;}
+    if (view==='people' || view==='projects') {
+      if (n && !n.local && n.kind === (view==='people'?'person':'project')) return directory.inspect(id);
+      return switchView(view);
+    }
     for(const route of ['invest','brief','deals','submit','manage']){
       if(params.has(route)) return switchView(route);
     }
-    if (params.has('topology')||!location.hash) return switchView('topology');
+    if(!location.hash) return switchView('invest');
+    if(params.has('topology')) return switchView('topology');
+    if(params.has('guide')||params.has('history')){
+      switchView('invest');
+      window.AtlasGuide.open(params.has('history')?'history':undefined);
+      return;
+    }
     switchView('map',false);
     scene().home();
+    scene().setDistribution(params.get('distribution')||'project');
     scene().setCross(params.get('cross')==='1');
     if(n && n.kind!=='domain')scene().go(n.id);
     else if(params.get('all')==='1')scene().setAll(true);
@@ -675,7 +711,7 @@
   function fullUI(){
     const immersive=!!(document.fullscreenElement||document.webkitFullscreenElement||pageFocus);
     const label=pageFocus?'退出专注视图':immersive?'退出全屏':'全屏';
-    icon($('fullscreen').firstElementChild,immersive?'unfullscreen':'fullscreen');$('fullscreen').setAttribute('aria-label',label);$('fullscreen').title=label;
+    icon($('fullscreen').firstElementChild,immersive?'unfullscreen':'fullscreen');$('fullscreen').setAttribute('aria-label',label);$('fullscreen').title=label;$('fullscreen').lastElementChild.textContent=label;
   }
   document.addEventListener('fullscreenchange',fullUI);document.addEventListener('webkitfullscreenchange',fullUI);
   let demoMode='idle',elapsed=0,startAt=0,timer=0,nextStep=0;
@@ -736,5 +772,5 @@
   $('quick-demo').onclick=()=>$('demo').click();
   $('replay').onclick=()=>play(true);
   refresh(scene()?.getState?.()||{});demoUI();
-  window.addEventListener('load',()=>{if(!scene())fail('三维程序未能启动。请检查本地文件是否完整，或刷新页面重试。');else {refresh(scene()?.getState?.()||{});if(location.hash)openLink();else startIntro();}});
+  window.addEventListener('load',()=>{if(!scene())fail('三维程序未能启动。请检查本地文件是否完整，或刷新页面重试。');else {refresh(scene()?.getState?.()||{});openLink();}});
 })();

@@ -25,6 +25,37 @@
   const domainOf = dir => parents(dir, 'contains')[0];
   const directionOf = id => parents(id, 'primary','indexed-person')[0] || parents(id,'secondary')[0] || nodes.get(nodes.get(id)?.directionIds?.[0]);
   const directionColors=new Map(directions.map(n=>[n.id,catalog.byDirection.get(n.id).group.color]));
+  // Count each catalogue record once. Secondary topics and the angular spacing
+  // reserved for labels have no bearing on the distribution.
+  function distributionFor(name,unit,rule,items){
+    const counts=new Map(catalog.groups.map(g=>[g.id,0]));
+    for(const item of items){
+      const direction=item.kind==='direction'?item.id:item.primaryDirectionId||item.directionIds[0];
+      const group=catalog.byDirection.get(direction)?.group;
+      if(group)counts.set(group.id,counts.get(group.id)+1);
+    }
+    const total=items.length;
+    const shares=new Map();
+    for(const [id,count] of counts){
+      const percentage=total?count*100/total:0;
+      shares.set(id,{count,percentage,text:parseFloat(percentage.toFixed(1))+'%'});
+    }
+    return {name,unit,rule,shares,total,local:items.some(n=>n.local)};
+  }
+  const distributions=new Map([
+    ['direction',distributionFor('方向','个','每个方向计一次',directions)],
+    ['person',distributionFor('教师','位','按首个收录方向统计',people)],
+    ['project',distributionFor('课题与成果','组','按成果主方向统计',projects)]
+  ]);
+  let distribution='project';
+  function setDistribution(kind){
+    if(!distributions.has(kind)||kind===distribution)return;
+    manual();
+    distribution=kind;
+    writeTags();
+    requestFrame();
+    signal();
+  }
   const baseCam = () => ({yaw:0,pitch:1.10,zoom:1,panX:0,panY:0});
   const blank = () => ({browseMode:'discipline',disciplineId:null,sectionId:null,domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false});
   let visibleResultIds=null,arrangedResultIds=null,filterFrame=0;
@@ -40,7 +71,7 @@
   const mix=(a,b,t)=>a+(b-a)*t, lerpPos=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),z:mix(a.z,b.z,t)});
   const title=n=>n?.shortTitle||n?.title||'';
   const snap=(view='map')=>({view,state:{...state},camera:{...camera},browse:window.AtlasBrowse?.snapshot?.()});
-  const apiState=()=>({...state,spin:spinning,canBack:previous.length>0,renderer:engine.mode});
+  const apiState=()=>({...state,distribution,spin:spinning,canBack:previous.length>0,renderer:engine.mode});
   function event(name,detail){window.dispatchEvent(new CustomEvent(name,{detail}));}
   function manual(){if(spinning)setSpin(false);event('atlasmanual',{});}
   function currentBox(){
@@ -99,11 +130,19 @@
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
+    const overview=!state.disciplineId&&!state.domainId&&!state.all&&state.browseMode==='discipline';
+    const metric=distributions.get(distribution);
     if(layout.orbitalGuide){
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
       el.append(titleEl);labels.append(el);
+      if(overview){
+        const total=document.createElement('span');
+        total.className='tag-line distribution-total';
+        total.textContent=metric.name+' · '+metric.total+' '+metric.unit;
+        el.append(total);
+      }
       el.classList.toggle('compact',box.width<560||box.height<365);
       allowLabelDrag(el);el.onclick=()=>{manual();home()};
       tagList.push({id:'__hub__',style:'hub',align:'below',anchor:layout.orbitalGuide.center,element:el,priority:200});
@@ -123,6 +162,16 @@
       }
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
+      if(overview&&t.style==='discipline'){
+        const share=metric.shares.get(t.id);
+        const quantity=share.count+' '+metric.unit;
+        el.setAttribute('aria-label',t.n.title+'，'+metric.name+quantity+'，占 '+share.text);
+        if(box.width<640||box.height<480){
+          el.classList.add('compact-share');
+          head.textContent+=' '+share.text;
+        }
+        else lines.push(quantity+' · '+share.text);
+      }
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
       for(let i=0;i<lines.length;i++){
         const s=document.createElement('span');s.className='tag-line tag-line-'+i;
@@ -511,6 +560,7 @@
     zoomBy(Math.exp(-e.deltaY*.0012),e.clientX-rect.left,e.clientY-rect.top);
   },{passive:false});
   const api={go,back,home,zoomBy,closeDetail,resetCamera,setAll,setCross,setTop,setSpin,setDetailWidth,selectDiscipline,selectSection,setBrowseMode,setVisibleResults,exportPNG,getState:apiState,
+    distributions,setDistribution,
     getCamera:()=>({...camera}),getRenderer:()=>engine.mode,getDomainColor:id=>appearance('domain',id),
     getDirectionColor:id=>appearance('direction',id),setHoverDirection};
   window.AtlasScene=api;

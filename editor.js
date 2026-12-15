@@ -334,7 +334,7 @@
     root.append(page);
     const toolbar = el('div',null,'toolbar');
     const intro = el('div',null,'intro');
-    intro.append(el('h2','图谱资料'),el('p','补录的教授与成果仅保存在当前浏览器。换设备前请先导出备份。'));
+    intro.append(el('h2','资料维护'),el('p','补录的教授与成果仅保存在当前浏览器。换设备前请先导出备份。'));
     toolbar.append(intro);
     page.append(toolbar,notice);
     if (!store || !index || store.error) {
