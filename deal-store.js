@@ -10,12 +10,14 @@
   const stages = Object.freeze(['新线索', '初筛中', '已约谈', '深度评估', '孵化中', '已归档']);
   const priorities = Object.freeze(['普通', '重点', '紧急']);
   const studentStatuses = Object.freeze(['待核验', '已确认港科大学生', '其他身份']);
+  const validationStatuses = Object.freeze(['待核验', '已验证']);
   const ipStatuses = Object.freeze(['待核验', '申请中', '已授权', '无需专利']);
   const bpStatuses = Object.freeze(['待补充', '待索取', '已收到', '已审阅']);
   const contactStatuses = Object.freeze(['待核验', '待联系', '已联系', '已确认合作']);
   const reserveStatuses = Object.freeze(['未确认', '已确认入储', '已确认孵化']);
   const choices = {
     stage: stages, priority: priorities, studentStatus: studentStatuses, ipStatus: ipStatuses,
+    validationStatus: validationStatuses,
     bpStatus: bpStatuses, contactStatus: contactStatuses, reserveStatus: reserveStatuses
   };
   const limits = Object.freeze({
@@ -118,6 +120,9 @@
     }
     if (data.studentStatus === '已确认港科大学生') {
       requireValue(data.studentEvidence, '请填写港科大学生身份的独立核验依据。');
+    }
+    if (data.validationStatus === '已验证') {
+      requireValue(data.evidence || data.evidenceUrl, '请填写技术验证依据或证明链接。');
     }
     if (['申请中', '已授权'].includes(data.ipStatus)) {
       requireValue(data.patentNo && (data.patentUrl || data.patentEvidence), '请填写申请号或专利号，以及专利链接或专利及权属依据。');
@@ -262,6 +267,7 @@
     return {
       reserved: confirmed.length,
       incubating: confirmed.filter(row => row.reserveStatus === '已确认孵化').length,
+      validated: active.filter(row => row.validationStatus === '已验证' && (row.evidence || row.evidenceUrl)).length,
       professors: new Set(contacts.filter(row => ['已联系', '已确认合作'].includes(row.contactStatus)).map(row => row.personId)).size,
       partners: new Set(contacts.filter(row => row.contactStatus === '已确认合作').map(row => row.personId)).size,
       reviewedStudents: active.filter(row => row.studentStatus === '已确认港科大学生' && row.studentEvidence).length
@@ -276,7 +282,7 @@
   }
 
   window.DealStore = Object.freeze({
-    stages, priorities, studentStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
+    stages, priorities, studentStatuses, validationStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
     limits, maxBytes, error, validateText: text,
     list: () => clone(rows),
     get(id) { const match = rows.find(row => row.id === id); return match && clone(match); },

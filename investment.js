@@ -1,5 +1,5 @@
 /* Public brief is built entirely from published, non-local records.
-   Only the explicit internal progress tab reads the local deal ledger. */
+   Local fund information is loaded on demand in the internal view only. */
 (() => {
   'use strict';
   const root = document.getElementById('investment');
@@ -27,11 +27,8 @@
     '<path d="m4 10 12-6 12 6-12 6zM4 16l12 6 12-6M4 22l12 6 12-6"/><circle cx="16" cy="10" r="1" fill="currentColor"/>',
     '<path d="M13 22H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v12l-2 2M10 10h12m-12 5h4m4 8v6l3-2 3 2v-6"/><circle cx="21" cy="20" r="4"/>'
   ];
-  const plan = [
-    ['第 1–30 天','确认学生团队与权属','基金走访课题组，核对学生负责人、创业意愿、技术来源及校方授权路径。','团队确认单与知识产权清单'],
-    ['第 31–60 天','共同设计场景验证','产业投资人提出真实需求，学生团队提供原型，三方约定测试基线、成本上限与验收标准。','有负责人和截止日的试点方案'],
-    ['第 61–90 天','复盘并决定下一步','对照实测结果、用户反馈和许可条件，决定继续孵化、补做验证或暂缓，并记录原因。','试点报告与下一阶段资源需求']
-  ];
+  const publicLeads = results.filter(item=>records.get(item.id).category.startsWith('学生'));
+  const directions = new Set(groups.flatMap(g=>g.directionIds));
   let brief = false;
   let returnToInvest = false;
   const el = (tag, name, text) => {
@@ -228,8 +225,8 @@
     const head=el('div','iv-hero');
     const lead=el('div','iv-lead');
     lead.append(el('span','iv-kicker','香港科技大学 CSE 及关联院系 · 学生种子基金筹备研究'),
-      el('h2','','科研转化与联合孵化'),
-      el('p','','从课题组寻找有创业意愿的学生团队，与产业投资人共同设计试点，用实测数据决定是否继续孵化。'));
+      el('h2','','科研成果与项目储备'),
+      el('p','','图谱覆盖 '+groups.length+' 个学科、'+directions.size+' 个研究方向。沿着教授与成果的关联，查看专利、学生团队和技术验证进展。'));
     const stats=el('div','iv-stats');
     for(const [value,name,action] of [
       [people.length,'收录教师',()=>listPeople(people,'收录教师')],
@@ -261,23 +258,98 @@
     const arrow=el('span');
     ui().icon(arrow,'forward');
     const isPatent=!!item.stage;
-    meta.append(symbol(isPatent?3:i),el('span','',item.stage||item.type),arrow);
+    const subject=isPatent?item.stage:records.get(records.get(item.id).primaryDirectionId).title;
+    meta.append(symbol(isPatent?3:i),el('span','',subject),arrow);
     const person=records.get(item.personId);
     b.append(meta,el('h3','',item.title),el('small','',isPatent?person.title+' · '+item.id:person.title+' · '+caseLines[i][0]),
       el('p','',item.summary),el('strong','',isPatent?item.date+' · 查看公告与实验依据':caseLines[i][1]));
     return b;
   }
+  function evidencePanel(part,items,note){
+    const grid=el('div','iv-grid');
+    for(const [i,item] of items.entries()){
+      const cell=el('div','iv-cell');
+      const printable=el('div','iv-print');
+      printable.append(el('p','',item.proof),el('p','','待核验事项　'+item.next),source(...item.sources[0]));
+      cell.append(evidenceCard(item,i),printable);
+      grid.append(cell);
+    }
+    part.append(grid,el('p','iv-note',note));
+  }
+  function band(title,note){
+    const bar=el('div','iv-band');
+    const copy=el('div');
+    copy.append(el('h3','',title),el('p','iv-note',note));
+    bar.append(copy);
+    return bar;
+  }
+  function listReserves(){
+    const d=dialog('已确认入储的项目','内部资料 · 仅本机');
+    for(const deal of window.DealStore.list()){
+      if(deal.stage==='已归档'||!deal.reserveEvidence||deal.reserveStatus==='未确认')continue;
+      const fields=[deal.team||'团队待补充',deal.teamStage||'技术阶段待核验','BP '+deal.bpStatus,deal.reserveStatus];
+      row(d,deal.title,fields.join(' · '),()=>{
+        d.close();
+        ui().switchView('deals');
+        window.AtlasDeals.openRecord(deal.id);
+      });
+    }
+    d.showModal();
+  }
+  function reserveHeader(part){
+    const store=window.DealStore;
+    if(store.error){part.append(el('p','iv-note',store.error));return;}
+    const total=store.summary().reserved;
+    const bar=total
+      ?band('基金已确认入储 · '+total+' 项','按本机入储依据统计，含已确认孵化项目。')
+      :band('基金项目储备','本机暂无确认入储记录。可在项目管理中登记团队、BP 和入储依据。');
+    const actions=el('div','iv-actions');
+    if(total)actions.append(button('查看本机清单',listReserves,'iv-soft','deals'));
+    actions.append(button('收集学生项目',()=>{
+      ui().switchView('deals');
+      window.AtlasDeals.collect();
+    },'iv-primary','plus'));
+    bar.append(actions);
+    part.append(bar);
+  }
+  function reserves(part){
+    if(!brief)reserveHeader(part);
+    const leads=el('div','iv-leads');
+    for(const item of publicLeads){
+      const n=records.get(item.id);
+      const card=button('',()=>inspect(item),'iv-card');
+      const meta=el('div','iv-meta');
+      const arrow=el('span');
+      ui().icon(arrow,'forward');
+      meta.append(symbol(results.indexOf(item)),el('span','',n.category),arrow);
+      card.append(meta,el('h3','',item.title),el('small','',n.team),el('p','',item.summary),
+        el('strong','',n.stage+'　·　BP 待核验'));
+      leads.append(card);
+    }
+    part.append(el('h3','iv-heading','公开学生项目与科研线索'),leads,
+      el('p','iv-note','公开材料记录了学生参与情况。团队创业意愿、BP 和基金接洽情况须另行核实。'));
+  }
   function progress(part){
+    if(!brief)fundProgress(part);
+    const bar=band('公开成果的验证进展','下列记录来自校方公告、论文和技术转移手册。基金跟进状态由团队另行核实。');
+    const list=el('div','iv-events');
+    for(const item of results)row(list,item.title,item.proof,()=>inspect(item));
+    part.append(bar,list);
+  }
+  function fundProgress(part){
     if(window.DealStore.error){part.append(el('p','',window.DealStore.error));return;}
-    const {professors,partners,reviewedStudents,reserved,incubating}=window.DealStore.summary();
+    const {professors,partners,reviewedStudents,validated,reserved,incubating}=window.DealStore.summary();
     const active=window.DealStore.list().filter(d=>d.stage!=='已归档');
+    const bar=band('基金跟进 · 本机记录',active.length
+      ?'统计范围为在跟项目。教授按人去重，技术验证和入储分别按核验依据统计。'
+      :'本机暂无在跟项目。登记后可查看教授接洽、技术验证和孵化进展。');
     const stats=el('div','iv-stats iv-progress');
-    for(const [name,count] of [['已联系教授',professors],['其中确认合作',partners],['已核实学生身份的项目',reviewedStudents],['已入储项目',reserved],['其中孵化中',incubating]]){
+    for(const [name,count] of [['已联系教授',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]){
       const b=el('div');
       b.append(el('strong','',count),el('span','',name));
       stats.append(b);
     }
-    part.append(stats,el('p','iv-note','仅汇总本机在跟项目的核验记录。教授按人去重，确认合作人数包含在已联系人数内。'));
+
     const actions=el('div','iv-actions');
     actions.append(button('进入项目管理',()=>ui().switchView('deals'),'iv-primary','deals'));
     if(active.length){
@@ -285,6 +357,7 @@
       const text='学生种子基金跟进摘要 · '+stamp+'（本机在跟记录）'+
         '\n有联系记录的教授 '+professors+' 位，其中确认合作 '+partners+' 位。'+
         '\n在跟线索 '+active.length+' 条，其中有港科大学生身份核验依据的项目 '+reviewedStudents+' 项。'+
+        '\n有技术验证依据并经团队确认的项目 '+validated+' 项。'+
         '\n有入储确认依据的项目 '+reserved+' 项，其中已确认孵化 '+incubating+' 项。'+
         '\n以上各项独立核验，按团队登记统计，已归档记录除外。';
       actions.append(button('预览匿名进展',()=>{
@@ -298,7 +371,9 @@
         d.showModal();
       },'iv-soft','copy'));
     }
-    part.append(actions);
+    bar.append(actions);
+    part.append(bar);
+    if(active.length)part.append(stats);
   }
   function open(mode){
     brief=mode==='brief';
@@ -314,53 +389,39 @@
     page.append(hero());
     const panel=el('section','iv-panel');
     const tabs=el('div','iv-tabs');
-    const names=['转化案例','专利样本','联合孵化计划'];
-    if(!brief)names.push('本机进展');
-    const nav=[];
-    const sections=[];
-    function select(index){
-      nav.forEach((b,i)=>{
-        b.setAttribute('aria-pressed',String(i===index));
-        sections[i].hidden=i!==index;
-      });
-      if(index===3){sections[index].replaceChildren();progress(sections[index]);}
-    }
-    names.forEach((name,i)=>{
-      const b=button(name,()=>select(i));
-      nav.push(b);tabs.append(b);
-      const section=el('div','iv-section');
-      sections.push(section);
-      section.append(el('h2','iv-print',name));
-      if(i===3)return;
-      const grid=el('div','iv-grid');
-      const items=[results,patents,plan][i];
-      items.forEach((item,j)=>{
-        if(i!==2){
-          const card=evidenceCard(item,j);
-          const printable=el('div','iv-print');
-          printable.append(el('p','',item.proof),el('p','','待核验事项　'+item.next),source(...item.sources[0]));
-          card.append(printable);
-          grid.append(card);
-        }else{
-          const card=el('article','iv-card');
-          card.append(el('small','',item[0]),el('h3','',item[1]),el('p','',item[2]),el('strong','',item[3]));
-          grid.append(card);
-        }
-      });
-      section.append(grid,el('p','iv-note',[
-        '公开资料仅说明研究与试点进展。学生创业意愿、基金接洽及入储状态待团队核验。',
-        scope,'以上为建议流程。投资人可提供试点场景、行业导师与评测资源，按实际进展共同复盘。'
-      ][i]));
+    const views=[
+      ['科研实力',part=>evidencePanel(part,results,'点选成果查看研究团队、公开证据和原文。图谱收录范围为 CSE 及关联院系。')],
+      ['专利与技术储备',part=>evidencePanel(part,patents,scope)],
+      ['项目储备',reserves],
+      ['转化进展',progress]
+    ];
+    const sections=views.map(([name,render])=>{
+      const part=el('div','iv-section');
+      part.hidden=true;
+      const heading=el('h2','iv-print',name);
+      const tab=button(name,()=>select(tab));
+      tabs.append(tab);
+      function show(){
+        part.replaceChildren(heading);
+        render(part);
+      }
+      // Printing the public brief includes all four sections, even those not opened.
+      if(brief)show();
+      return {part,tab,show};
     });
-    panel.append(tabs,...sections);
-    select(0);
+    function select(selected){
+      for(const {part,tab,show} of sections){
+        const active=tab===selected;
+        tab.setAttribute('aria-pressed',String(active));
+        part.hidden=!active;
+        if(active&&!brief)show();
+      }
+    }
+    panel.append(tabs,...sections.map(s=>s.part));
+    select(sections[0].tab);
     const campus=el('footer','iv-campus');
     campus.append(el('strong','','全校转化背景'),el('span','','2024/25 年度，港科大与 InnoHK 中心持有的 2,085 项专利中，639 项已获应用。'),
       source('校方年报','https://publications.hkust.edu.hk/Annual_Report/2024-2025/eng/Supplement/4/'));
-    const pilotLabel=el('div','iv-pilot');
-    pilotLabel.append(el('strong','','邀请产业伙伴参与试点'),
-      el('p','','请提供一个真实业务问题、一位试点负责人和一个可量化的验收指标。基金团队据此寻找合适的学生团队，安排首次技术交流。'));
-    sections[2].append(pilotLabel);
     page.append(panel,campus);
     root.replaceChildren(page);
   }

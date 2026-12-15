@@ -142,7 +142,7 @@
     }
     activeView = view;
     document.body.dataset.view=view;
-    const pageName={brief:'科研转化与联合孵化 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化与联合孵化'}[view];
+    const pageName={brief:'科研成果与项目储备 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研成果与项目储备'}[view];
     document.title=pageName?pageName+' | HKUST CSE':'香港科技大学 CSE 研究脉络拓扑图';
     $('atlas-main').inert = view !== 'map';
     $('atlas-main').setAttribute('aria-hidden',String(view!=='map'));

@@ -17,11 +17,24 @@ body[data-view=brief] #investment {top:0}
 .iv-bar strong {font-size:16px;color:#1d1d1f}
 .iv-return {display:inline-flex;align-items:center;gap:3px;color:#06c;padding:5px 0}
 .iv-summary {line-height:2;white-space:pre-wrap;padding-bottom:18px}
-.iv-pilot {margin:20px 0;font-size:15px;line-height:1.75}
-.iv-pilot p {color:#56565c}
-.iv-progress~.iv-actions {margin-top:16px}
-@media(max-width:960px){.iv-stats.iv-progress {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .iv-stats.iv-progress>* {padding:0;border:0}}
+.iv-band {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.iv-band h3,.iv-heading {font-weight:580;font-size:17px;line-height:1.7}
+.iv-band .iv-note {margin-top:2px}
+.iv-band .iv-actions {flex-shrink:0}
+.iv-section>.iv-heading {margin:18px 0 10px}
+.iv-leads {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 12px}
+.iv-leads .iv-card {padding:18px 22px}
+.iv-leads .iv-meta {margin-bottom:4px}
+.iv-leads .iv-card p {padding:3px 0 8px}
+.iv-leads .iv-card strong {padding-top:10px}
+.iv-cell {display:flex;flex-direction:column;min-width:0}
+.iv-cell>.iv-card {flex:1;width:100%}
+.iv-events {padding:4px 24px;background:white;border:1px solid #10102f08;border-radius:18px}
+.iv-events .iv-row {width:100%;text-align:left;padding:16px 0;gap:15px}
+.iv-events .iv-row+.iv-row {border-top:1px solid #ebebed}
+.iv-events .iv-row>span:first-child {display:grid;grid-template-columns:135px 1fr;align-items:center;gap:10px;flex:1;line-height:1.55}
+.iv-events .iv-row small {color:#515155;font-size:14px}
+.iv-events .iv-row [data-icon] {color:#86868b}
 .iv-hero {gap:5%;padding:clamp(30px,4.8vh,70px) 0 clamp(28px,4.2vh,66px)}
 .iv-lead {flex:1;min-width:0}
 .iv-kicker {font-size:14px;color:#0063c9;font-weight:550;letter-spacing:.04em;display:block}
@@ -78,7 +91,10 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-source:hover {text-decoration:underline}
 .iv-campus .iv-source {margin-left:auto;white-space:nowrap;font-size:13px}
 .iv-source svg {width:15px;height:15px}
-.iv-progress {background:white;justify-content:space-around;border-radius:18px;padding:28px 16px;margin:20px 0 10px;gap:0}
+.iv-stats.iv-progress {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:white;border-radius:18px;padding:22px 0;margin:15px 0;gap:0}
+.iv-stats.iv-progress>* {padding:0 3px;border-left:0;text-align:center;font-size:13px}
+.iv-stats.iv-progress strong {font-size:28px}
+.iv-progress+.iv-band {margin-top:26px}
 .iv-page .iv-source:focus-visible {outline-offset:3px}
 .iv-dialog {color-scheme:light;background:#fff;color:#1d1d1f;max-width:min(93vw,554px);width:100%;border:0;box-shadow:0 15px 85px #16172f2e;border-radius:26px;padding:32px;max-height:86dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;font-size:15px;line-height:1.7}
 .iv-dialog::backdrop {background:#1b1d2738;backdrop-filter:blur(8px)}
@@ -124,8 +140,14 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-campus .iv-source {margin:0}
   .iv-stats {gap:7%;margin:20px 0}
   .iv-stats>*+* {padding-left:7%}
-  .iv-progress {display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .iv-progress>*+* {border:0;padding:0}
+  .iv-stats.iv-progress {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .iv-stats.iv-progress>* {padding:0;font-size:12px}
+  .iv-leads {grid-template-columns:1fr}
+  .iv-band {flex-direction:column;align-items:flex-start}
+  .iv-band .iv-actions {gap:6px}
+  .iv-events {padding:2px 16px}
+  .iv-events .iv-row>span:first-child {grid-template-columns:1fr;gap:4px}
+  .iv-band .iv-note {font-size:13px}
   .iv-bar {height:50px}
   .iv-bar:has(button)>span {display:none}
   .iv-kicker {font-size:12px;letter-spacing:0}
@@ -155,7 +177,12 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-bar {height:34px}
   .iv-hero {display:flex;gap:12px;padding:20px 0}
   .iv-plot {width:52%}
-  .iv-pilot {font-size:11px}
+  .iv-leads {grid-template-columns:1fr 1fr}
+  .iv-leads .iv-card {padding:9px}
+  .iv-events .iv-row small {font-size:10px}
+  .iv-events .iv-row {padding:5px 0}
+  .iv-band h3,.iv-heading {font-size:12px}
+  .iv-cell .iv-print a {font-size:10px}
   .iv-lead h2 {font-size:24px}
   .iv-lead p,.iv-stats span,.iv-note,.iv-card p,.iv-card small,.iv-card strong,.iv-source,.iv-campus {font-size:10px}
   .iv-stats strong {font-size:22px}

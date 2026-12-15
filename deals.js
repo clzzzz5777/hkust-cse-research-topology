@@ -185,6 +185,12 @@
   function ensureActive(){
     if(root.hidden)window.AtlasUI.switchView('deals');
   }
+  function openRecord(id) {
+    ensureActive();
+    const record=store.get(id);
+    if(!record)return notify('找不到该跟进记录，请刷新后重试。',true);
+    edit(record);
+  }
   function addFromProject(id) {
     ensureActive();
     const project=lookup(id);
@@ -364,8 +370,11 @@
     field('studentInfo','学生背景',{placeholder:'院系、学籍与项目角色'});
     field('studentStatus','身份核验',{items:store.studentStatuses});
     field('studentEvidence','学生身份依据',{wide:true,placeholder:'确认学生身份时，填写独立核验依据'});
+    section('技术验证');
+    field('validationStatus','技术验证状态',{wide:true,items:store.validationStatuses});
     field('evidence','技术验证依据',{wide:true,rows:2,placeholder:'如原型测试、试点结果或技术验证报告'});
     field('evidenceUrl','证明链接',{wide:true,type:'url',placeholder:'https://'});
+    hint('核对测试结果后手动选择「已验证」，并填写依据或证明链接。');
     section('教授与联系路径');
     const person=field('personId','关联教授',{items:people,prompt:'未关联'});
     field('contactStatus','教授联系状态',{items:store.contactStatuses});
@@ -384,7 +393,7 @@
     section('基金储备');
     field('reserveStatus','确认状态',{items:store.reserveStatuses,wide:true});
     field('reserveEvidence','入储或孵化依据',{wide:true,rows:2,placeholder:'如内部确认日期、记录名称或批准人'});
-    hint('确认后仅计入本机匿名统计，需填写确认依据。');
+    hint('填写确认依据后，项目将列入本机项目储备。');
     if(editing)tab('推进记录',historyPanel(record));
     selectTab(0);
 
@@ -686,5 +695,5 @@
     for(const box of root.querySelectorAll('dialog[open]'))box.close();
     root.hidden=true;
   }
-  window.AtlasDeals={open,close,addFromProject,addFromPerson,addFromPatent,collect};
+  window.AtlasDeals={open,close,openRecord,addFromProject,addFromPerson,addFromPatent,collect};
 })();
