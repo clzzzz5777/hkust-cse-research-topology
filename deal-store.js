@@ -150,7 +150,7 @@
     for (const key in choices) data[key] = choice(key, input[key]);
     for (const item of screening) {
       if (data[item.key] !== '待核验') {
-        requireValue(data[item.evidence], '请填写' + item.label + '的核验依据。');
+        requireValue(data[item.evidence], '请填写' + item.label + '的信息来源。');
       }
     }
     if (data.reviewCard) window.AtlasScoring?.validate(data.reviewCard);
@@ -175,7 +175,7 @@
       data[key] = id;
     }
     if (data.studentStatus === '已确认港科大学生') {
-      requireValue(data.studentEvidence, '请填写港科大学生身份的独立核验依据。');
+      requireValue(data.studentEvidence, '请填写确认港科大学生身份的依据。');
     }
     if (data.validationStatus === '已验证') {
       requireValue(data.evidence || data.evidenceUrl, '请填写技术验证依据或证明链接。');

@@ -146,7 +146,7 @@
     }
     activeView = view;
     document.body.dataset.view=view;
-    const pageName={brief:'科研转化总览 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化总览'}[view];
+    const pageName={brief:'科研转化全景 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化全景'}[view];
     document.title=pageName?pageName+' | HKUST CSE':'香港科技大学 CSE 研究脉络拓扑图';
     $('atlas-main').inert = view !== 'map';
     $('atlas-main').setAttribute('aria-hidden',String(view!=='map'));
@@ -291,7 +291,7 @@
       const assessment=addSection(groups[0].panel,'图谱资料核验');
       const research=n.kind==='person';
       const tracking=window.DealStore.list().some(d=>research?d.personId===n.id:d.projectId===n.id);
-      const verification=tracking?'见项目管理的核验记录':'待核验';
+      const verification=tracking?'见项目跟进记录':'待核验';
       pairList(assessment,research?
         [['研究依据',n.sources?.length?(n.local?'本机补录来源':'有公开资料'):'待补充'],['联系或引荐',verification]]:
         [['技术对标','待补充'],['团队完备性','待核验'],['联系或引荐',verification],['基金储备',verification],['融资与 BP',tracking?'见项目管理的项目资料':'待补充']]);
@@ -593,6 +593,7 @@
   document.addEventListener('focusin',e=>{
     if(!e.target.closest('.workspace-tools'))toolsMenu(false);
   });
+  $('rank-open').onclick=()=>window.AtlasDeals.showRanking();
   $('guide-open').onclick=()=>window.AtlasGuide.open();
   $('history-open').onclick=()=>window.AtlasGuide.open('history');
   $('play-intro').onclick=()=>{switchView('map');startIntro();};
@@ -663,6 +664,10 @@
     if (view==='people' || view==='projects') {
       if (n && !n.local && n.kind === (view==='people'?'person':'project')) return directory.inspect(id);
       return switchView(view);
+    }
+    if(params.has('ranking')){
+      switchView('deals');
+      return window.AtlasDeals.showRanking();
     }
     for(const route of ['invest','brief','deals','submit','manage']){
       if(params.has(route)) return switchView(route);

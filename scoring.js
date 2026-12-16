@@ -68,7 +68,9 @@
     const scores=card.scores.map((s,i)=>{
       const max=i<9?100:template.bonuses[i-9].max;
       check(s?.points===null || (Number.isFinite(s?.points) && s.points>=0 && s.points<=max),'分数超出可填范围。');
-      return {points:s.points,reason:plain(s.reason,250)};
+      const entry={points:s.points,reason:plain(s.reason,250)};
+      if(i===10 && s.counterEvidence!=null)entry.counterEvidence=plain(s.counterEvidence,250);
+      return entry;
     });
     return {template,scores};
   }
@@ -111,12 +113,16 @@
     });
     const scale=Math.max(...decimals.map(d=>d.places));
     const units=decimals.map(d=>d.value*10n**BigInt(scale-d.places));
-    const base=criteria.reduce((sum,c,i)=>sum+BigInt(c.weight)*units[i],0n);
+    const groups=[0n,0n,0n];
+    criteria.forEach((item,i)=>{
+      groups[i<4?0:i<6?1:2]+=BigInt(item.weight)*units[i];
+    });
+    const base=groups.reduce((sum,n)=>sum+n,0n);
     const bonus=(units[9]+units[10])*100n;
     // Weights are percentages, so a tenth of a point is 10 scaled units.
     const tenth=10n**BigInt(scale+1);
     const rounded=value=>Number((value+tenth/2n)/tenth)/10;
-    return {base:rounded(base),bonus:rounded(bonus),total:rounded(base+bonus)};
+    return {parts:groups.map(rounded),base:rounded(base),bonus:rounded(bonus),total:rounded(base+bonus)};
   }
   function calculate({template,scores}){
     const weight=weightTotal(template.criteria);
@@ -128,10 +134,13 @@
     const extras=scores.slice(9);
     if(extras.some(s=>s.points>0 && !s.reason.trim()))
       return {progress,weight,detail:'请补充加分依据。'};
-    const {base,bonus,total}=weightedTotals(template.criteria,scores);
+    const exception=extras[1];
+    if(exception.points>0 && template.bonuses[1].name==='非共识机会' && exception.counterEvidence?.trim()==='')
+      return {progress,weight,detail:'请写下什么证据会推翻你的判断。'};
+    const {base,bonus,total,parts}=weightedTotals(template.criteria,scores);
     const band=template.bands.find(b=>total>=b.min)?.label||'';
     return {
-      weight,base,bonus,total,band,progress:'总评 '+total.toFixed(1)+(band?' · '+band:''),
+      weight,base,bonus,total,parts,band,progress:'总评 '+total.toFixed(1)+(band?' · '+band:''),
       detail:'基础分 '+base.toFixed(1)+'　加分 '+bonus.toFixed(1)
     };
   }
@@ -192,11 +201,21 @@
     const totals=element('div','score-totals');
     totals.setAttribute('aria-live','polite');
     const entries=element('div','score-entries');
-    panel.append(top,area,message,element('p','deal-hint','每项 0–100 分。可保存草稿，分数仅供内部评估。导入的模板会保存在本机。'),totals,entries);
+    const guide=element('p','deal-hint');
+    panel.append(top,area,message,guide,totals,entries);
 
     function update(){
       title.textContent=card.template.name+' · v'+card.template.version+(card.template.adjusted?' · 权重已调整':'');
       const result=calculate(card);
+      guide.textContent=(result.weight===100?'各项按百分制填写，附上判断依据。':'导入评分模板或填写权重。')+'评完保存后可在「评分排行」查看。';
+      const weights=card.template.criteria.map(item=>item.weight??0);
+      const groupWeights=[weights.slice(0,4),weights.slice(4,6),weights.slice(6)]
+        .map(list=>list.reduce((sum,n)=>sum+n,0));
+      entries.querySelectorAll('.score-group').forEach((heading,i)=>{
+        if(i>=3)return;
+        heading.textContent=headings[[0,4,6][i]]+(groupWeights[i]?'　'+groupWeights[i]+'%':'');
+        if(result.parts)heading.append(element('span','score-part',result.parts[i].toFixed(1)+' / '+groupWeights[i]+' 分'));
+      });
       totals.replaceChildren(element('strong','',result.progress),element('span','','权重 '+result.weight+'%'),element('span','',result.detail));
     }
     function saveDraft(){
@@ -252,14 +271,32 @@
             c.weight=value;
           },true);
         const score=scores[i];
-        const points=numberInput(c.name+'得分',score.points,c.max||100,value=>{score.points=value;});
+        const split=i===10 && c.name==='非共识机会';
+        const counter=element('textarea');
+        const points=numberInput(c.name+'得分',score.points,c.max||100,value=>{
+          score.points=value;
+          if(split){
+            score.counterEvidence=counter.value;
+            counter.hidden=!(value>0 || counter.value);
+          }
+        });
         const note=element('textarea');
         note.rows=1;
         note.maxLength=250;
         note.placeholder=bonus?'加分时请填写理由':'证据、出处或判断';
-        if(i===10){
-          note.placeholder='请写明观点和证伪条件';
-          note.rows=2;
+        if(split){
+          const legacy=score.points>0 && score.counterEvidence==null;
+          note.placeholder=legacy?'观点与证伪条件':'我看到了什么？';
+          counter.rows=1;
+          counter.maxLength=250;
+          counter.placeholder='什么证据会证明我错了？';
+          counter.setAttribute('aria-label','非共识机会证伪条件');
+          counter.value=score.counterEvidence||'';
+          counter.hidden=legacy||!(score.points>0 || counter.value);
+          counter.oninput=()=>{
+            score.counterEvidence=counter.value;
+            saveDraft();
+          };
         }
         note.setAttribute('aria-label',c.name+'评分依据');
         note.value=score.reason;
@@ -267,11 +304,15 @@
           score.reason=note.value;
           saveDraft();
         };
-        row.append(head,weight,points,note);
+        if(split){
+          const pair=element('div','score-judgement');
+          pair.append(note,counter);
+          row.append(head,weight,points,pair);
+        }else row.append(head,weight,points,note);
         entries.append(row);
       });
-      if(template.bands.length){
-        entries.append(element('p','deal-hint','分档下限　'+template.bands.map(b=>b.label+' '+b.min).join('　')));
+      if(card.template.bands.length){
+        entries.append(element('p','deal-hint','分档下限　'+card.template.bands.map(b=>b.label+' '+b.min).join('　')));
       }
       update();
     }

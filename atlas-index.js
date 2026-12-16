@@ -99,8 +99,19 @@
     add([node.category,node.identity,node.subtitle,node.description],4,'条目资料');
     if(node.kind==='project'){
       add(projectWords.get(node.category)||[],3,'成果类型');
-      const phase=window.TransferData?.phases?.find(p=>p.ids.includes(node.id));
-      if(phase)add(phase.name,3,'成果阶段');
+      const scenario=window.MarketAtlas.forProject(node.id);
+      if(scenario)add([scenario.scene,scenario.sector],2,'潜在应用');
+      for(const article of window.MarketAtlas.papersFor(node.id))add(article.title,5,'研究论文');
+    }
+    if(node.kind==='direction')add(window.MarketAtlas.sceneForDirection(node.id),5,'可能应用');
+    if(node.kind==='person'||node.kind==='project'){
+      for(const fact of window.MarketAtlas.factsFor(node.id)){
+        add([fact.org,fact.title,...window.MarketAtlas.companyNames(fact.org)],3,fact.kind==='role'?'企业经历':'关联资料');
+      }
+      for(const record of window.MarketAtlas.piFor(node.id)){
+        add([record.org,record.title,record.originalTitle,...window.MarketAtlas.companyNames(record.org)],4,'主持项目');
+      }
+      add(window.MarketAtlas.tags(node.id),4,'收录依据');
     }
     add([node.summary,node.institution,node.affiliation,node.team,node.stage],7,'条目资料');
 

@@ -14,7 +14,7 @@
 }
 .ar-sheet + .ar-sheet {break-before:page}
 .ar-sheet :is(h1,h2,p) {margin:0}
-.ar-sheet :is(header,footer),.ar-caption {
+.ar-sheet :is(header,footer) {
   display:flex;align-items:center;justify-content:space-between;
   color:#52667e;font-size:9pt;
 }
@@ -45,11 +45,14 @@
 .ar-sheet td:first-child {font-weight:560;white-space:nowrap}
 .ar-sheet td:not(:first-child) {color:#37465b}
 .ar-disciplines td:nth-last-child(-n+2) {text-align:center}
-.ar-disciplines td {padding-block:3mm}
-.ar-caption {padding:1.5mm 0 4mm;color:#344257}
-.ar-sheet .iv-flow {--chart-h:72mm;grid-template-columns:32mm minmax(0,1fr) 32mm;margin-bottom:7mm}
-.ar-sheet .iv-flow .iv-mark,.ar-sheet .iv-flow .iv-mark b {font-size:10pt;gap:2mm}
-.ar-sheet .iv-flow path {transition:none}
+.ar-sheet .ar-disciplines td {padding-block:2.1mm}
+.ar-scenes {table-layout:fixed}
+.ar-scenes th:first-child {width:39mm}
+.ar-scenes th:nth-child(2) {width:34mm}
+.ar-scenes th:nth-child(3) {width:35mm}
+.ar-sheet .ar-scenes td {padding-block:2.4mm;overflow-wrap:anywhere}
+.ar-sheet .ar-scenes td:first-child {white-space:normal}
+.ar-scenes small {display:block;color:#62738c;font-size:8.7pt;font-weight:400}
 .ar-sheet article {padding:3mm 0;border-top:1px solid #d5dfeb;font-size:9.5pt;line-height:1.48}
 .ar-sheet article h2 {display:flex;align-items:center;gap:3mm;margin:0 0 1mm;font-size:13pt}
 .ar-sheet article h2 span {font-weight:530;color:#155aab;font-size:9.5pt}
@@ -57,9 +60,14 @@
 .ar-next b {color:#152c48;font-weight:560}
 .ar-links {display:flex;gap:1mm 4mm;flex-wrap:wrap;margin-top:1mm;font-size:8.8pt}
 .ar-sheet:nth-child(4) td {padding-block:1.7mm}
-.ar-sheet:nth-child(4) table :nth-child(2) {white-space:nowrap}
-.ar-sheet:nth-child(5) h2 {margin-top:4.5mm}
-.ar-sheet:nth-child(5) td {padding-block:1.85mm}
+.ar-sheet:nth-child(4) tr > :nth-child(2) {white-space:nowrap}
+.ar-sheet:nth-child(4) .ar-figures div {padding-left:4.5mm}
+.ar-sheet:nth-child(4) .ar-figures strong {font-size:17pt}
+.ar-sheet:nth-child(n+4) h2 {margin:4mm 0 2mm}
+.ar-sheet:nth-child(n+4) p.ar-note {margin:2mm 0}
+.ar-sheet:nth-child(5) td {padding-block:1.6mm}
+.ar-sheet:nth-child(5) .ar-figures {padding:2.5mm 0}
+.ar-sheet:nth-child(5) .ar-figures strong {font-size:17pt}
 .ar-sheet:nth-child(5) table:first-of-type {table-layout:fixed}
 .ar-sheet:nth-child(5) table:first-of-type th:first-child {width:28mm}
 @media print {

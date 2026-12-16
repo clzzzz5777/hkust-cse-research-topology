@@ -6,17 +6,18 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="从全景拓扑和三维星图探索港科大 CSE 及关联院系的研究方向、教师、项目和成果，核对资料来源。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=atlas-review-1215c"><link rel="stylesheet" href="browse.css?v=atlas-review-1215c"><link rel="stylesheet" href="directory.css?v=atlas-review-1215c"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="topology.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="editor.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="deals.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="intake.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="investment.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="workspace.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="guide.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="scoring.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="report.css?v=atlas-review-1215c">
-<link rel="stylesheet" href="memo.css?v=atlas-review-1215c">
+<link rel="stylesheet" href="shell.css?v=atlas-market-1217"><link rel="stylesheet" href="browse.css?v=atlas-market-1217"><link rel="stylesheet" href="directory.css?v=atlas-market-1217"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-market-1217">
+<link rel="stylesheet" href="topology.css?v=atlas-market-1217">
+<link rel="stylesheet" href="editor.css?v=atlas-market-1217">
+<link rel="stylesheet" href="deals.css?v=atlas-market-1217">
+<link rel="stylesheet" href="intake.css?v=atlas-market-1217">
+<link rel="stylesheet" href="investment.css?v=atlas-market-1217">
+<link rel="stylesheet" href="workspace.css?v=atlas-market-1217">
+<link rel="stylesheet" href="market.css?v=atlas-market-1217">
+<link rel="stylesheet" href="guide.css?v=atlas-market-1217">
+<link rel="stylesheet" href="scoring.css?v=atlas-market-1217">
+<link rel="stylesheet" href="report.css?v=atlas-market-1217">
+<link rel="stylesheet" href="memo.css?v=atlas-market-1217">
 </head>
 <body data-view="map">
 <script>
@@ -40,20 +41,20 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
   <nav id="workspace-tabs" aria-label="总览与资料检索">
     <button data-view="invest">总览</button>
     <div class="retrieval" role="group" aria-label="资料检索">
-      <span class="nav-caption">资料检索</span>
-      <button data-view="topology">全景图谱</button>
       <button data-view="people">教授名录</button>
       <button data-view="projects">项目与成果</button>
+      <button data-view="topology">全景图谱</button>
       <button data-view="map">3D 分布</button>
     </div>
   </nav>
   <div class="mast-actions">
     <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索</span><kbd>⌘ K</kbd></button>
-    <button id="manage" data-view="manage" aria-label="资料维护" title="补录教授、项目与成果"><span data-icon="manage"></span><span>资料维护</span></button>
+    <button id="rank-open" aria-label="评分排行"><span data-icon="invest"></span><span>评分排行</span></button>
     <button id="deal-open" data-view="deals"><span data-icon="deals"></span>项目管理</button>
     <div class="workspace-tools">
       <button id="tools-open" aria-label="帮助" aria-expanded="false" aria-controls="tools-list"><span data-icon="help"></span><span>帮助</span></button>
       <div id="tools-list" hidden>
+        <button id="manage" data-view="manage"><span data-icon="manage"></span>资料维护</button>
         <button id="guide-open"><span data-icon="book"></span>使用说明</button>
         <button id="history-open"><span data-icon="history"></span>更新记录</button>
         <button id="about-open"><span data-icon="info"></span>收录范围与来源</button>
@@ -64,7 +65,7 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
   </div>
 </header>
 <section id="directory" hidden></section>
-<section id="investment" aria-label="科研转化总览" hidden></section>
+<section id="investment" aria-label="科研转化全景" hidden></section>
 <section id="deals" aria-label="项目管理" hidden></section>
 <section id="intake" aria-label="学生项目自荐" hidden></section>
 <section id="editor" aria-label="资料维护" hidden></section>
@@ -146,16 +147,24 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=atlas-review-1215c"></script><script src="orbit-applications.js?v=atlas-review-1215c"></script><script src="taxonomy.js?v=atlas-review-1215c"></script><script src="records.js?v=atlas-review-1215c"></script><script src="transfer-data.js?v=atlas-review-1215c"></script>
-<script src="atlas-index.js?v=atlas-review-1215c"></script><script src="sky.js?v=atlas-review-1215c"></script><script src="engine.js?v=atlas-review-1215c"></script><script src="export.js?v=atlas-review-1215c"></script><script src="layout.js?v=atlas-review-1215c"></script><script src="scene.js?v=atlas-review-1215c"></script><script src="directory.js?v=atlas-review-1215c"></script><script src="editor.js?v=atlas-review-1215c"></script><script src="topology.js?v=atlas-review-1215c"></script><script src="scoring.js?v=atlas-review-1215c"></script>
-<script src="deal-store.js?v=atlas-review-1215c"></script>
-<script src="intake.js?v=atlas-review-1215c"></script>
-<script src="memo-docx.js?v=atlas-review-1215c"></script>
-<script src="memo.js?v=atlas-review-1215c"></script>
-<script src="deals.js?v=atlas-review-1215c"></script>
-<script src="guide.js?v=atlas-review-1215c"></script>
-<script src="report.js?v=atlas-review-1215c"></script>
-<script src="investment.js?v=atlas-review-1215c"></script>
-<script src="shell.js?v=atlas-review-1215c"></script>
-<script src="browse.js?v=atlas-review-1215c"></script>
+<script src="atlas-data.js?v=atlas-market-1217"></script><script src="orbit-applications.js?v=atlas-market-1217"></script><script src="taxonomy.js?v=atlas-market-1217"></script><script src="records.js?v=atlas-market-1217"></script><script src="transfer-data.js?v=atlas-market-1217"></script>
+<script src="industry-vision.js?v=atlas-market-1217"></script>
+<script src="industry-data.js?v=atlas-market-1217"></script>
+<script src="industry-other.js?v=atlas-market-1217"></script>
+<script src="pi-index.js?v=atlas-market-1217"></script>
+<script src="research-papers.js?v=atlas-market-1217"></script>
+<script src="market.js?v=atlas-market-1217"></script>
+<script src="evidence.js?v=atlas-market-1217"></script>
+<script src="atlas-index.js?v=atlas-market-1217"></script><script src="sky.js?v=atlas-market-1217"></script><script src="engine.js?v=atlas-market-1217"></script><script src="export.js?v=atlas-market-1217"></script><script src="layout.js?v=atlas-market-1217"></script><script src="scene.js?v=atlas-market-1217"></script><script src="directory.js?v=atlas-market-1217"></script><script src="editor.js?v=atlas-market-1217"></script><script src="topology.js?v=atlas-market-1217"></script><script src="scoring.js?v=atlas-market-1217"></script>
+<script src="deal-store.js?v=atlas-market-1217"></script>
+<script src="intake.js?v=atlas-market-1217"></script>
+<script src="memo-docx.js?v=atlas-market-1217"></script>
+<script src="memo.js?v=atlas-market-1217"></script>
+<script src="deals.js?v=atlas-market-1217"></script>
+<script src="guide.js?v=atlas-market-1217"></script>
+<script src="report.js?v=atlas-market-1217"></script>
+<script src="market-overview.js?v=atlas-market-1217"></script>
+<script src="investment.js?v=atlas-market-1217"></script>
+<script src="shell.js?v=atlas-market-1217"></script>
+<script src="browse.js?v=atlas-market-1217"></script>
 </body></html>

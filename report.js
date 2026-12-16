@@ -39,15 +39,14 @@
     return stats;
   }
 
-  function build({flow, snapshot = null}) {
+  function build({snapshot = null} = {}) {
     const {groups, entries, records} = window.AtlasIndex;
-    const {phases, results, checkedAt} = window.TransferData;
+    const {results} = window.TransferData;
+    const market = window.MarketAtlas;
     const teachers = entries.filter(n => n.kind === 'person' && !n.local);
     const works = entries.filter(n => n.kind === 'project' && !n.local);
     const contributors = new Set(window.LAYER_ATLAS.relations
       .filter(r => !r.local && r.type === 'person-project').map(r => r.from));
-    const candidates = phases.slice(1).flatMap(phase =>
-      phase.ids.map(id => ({work: records.get(id), phase: phase.name})));
     const report = element('div', null, 'ar-report');
 
     function page(title, lead) {
@@ -56,7 +55,7 @@
       const head = element('header');
       head.append(element('b', 'HKUST CSE　学生种子基金研究'), element('span', '投资人简报'));
       const foot = element('footer');
-      const date = '公开资料核对日　' + checkedAt + (snapshot ? '　　 项目统计日　' + snapshot.date : '');
+      const date = '资料版本　2026-12-17' + (snapshot ? '　　 本机匿名统计日　' + snapshot.date : '');
       foot.append(element('span', date), element('b', index + ' / 5'));
       const body = element('div');
       body.append(element('h1', title), element('p', lead, 'ar-lead'));
@@ -67,10 +66,10 @@
 
     const overview = page('科研转化总览',
       '本期覆盖香港科技大学计算机科学及工程学系和部分关联院系。收录的 ' + teachers.length +
-      ' 位教师中，有 ' + contributors.size + ' 位可查到具体的课题或成果关联。');
+      ' 位教师中，有 ' + contributors.size + ' 位与下表所列的课题或成果存在可查的关联。');
     overview.append(figures([
       ['学科大类', groups.length], ['研究方向', new Set(groups.flatMap(g => g.directionIds)).size],
-      ['收录教师', teachers.length], ['课题与成果', works.length]
+      ['收录教师', teachers.length], ['课题与成果选编', works.length]
     ]));
     const groupRows = groups.map(group => [
       group.title,
@@ -78,78 +77,99 @@
       teachers.filter(person => group.directionIds.includes(person.directionIds[0])).length,
       works.filter(work => group.directionIds.includes(work.primaryDirectionId)).length
     ]);
-    const disciplines = table(['学科', '研究方向', '教师', '条目'], groupRows);
+    const disciplines = table(['学科', '研究方向', '教师', '选编条目'], groupRows);
     disciplines.className = 'ar-disciplines';
     const catalogue = window.ATLAS_TAXONOMY.source;
     overview.append(element('h2', '各学科覆盖范围'), disciplines,
       element('h2', '统计口径'),
-      element('p', '学科大类用于归并原目录中的方向。教师按首个收录方向统计，成果按主方向统计，跨方向关联只计一次。教师与成果的关系包括作者、创办人、导师和资料提及等角色，接洽及合作情况需单独核验。'),
+      element('p', '教师按首个收录方向统计，成果按主方向统计。跨方向的同一条目只计一次。具体关联包括作者、创办人、导师和资料提及等角色。'),
+      element('p', '另从原目录提取 ' + market.pi.length + ' 项教师主持或共同主持的研究课题，用于分析企业合作和资助。两组资料可能重合，分别统计。', 'ar-note'),
       link('查阅原始目录《' + catalogue.title + '》', catalogue.url));
 
-    const stages = page('学科与成果阶段',
-      '左侧按学科统计，右侧按已有证据归类。连线越宽，对应的条目越多。每条成果只归入一个阶段。');
-    const caption = element('div', null, 'ar-caption');
-    caption.append(element('b', '学科分布'), element('b', '成果阶段'));
-    const phaseRows = phases.map(phase => [
-      phase.name, phase.ids.length, (100 * phase.ids.length / works.length).toFixed(1) + '%', phase.definition
-    ]);
-    stages.append(caption, flow(), element('h2', '阶段判定依据'),
-      table(['阶段', '条目', '占比', '定义'], phaseRows),
-      element('p', '同一成果可能兼有论文、原型或试点记录。图中采用当前材料能支持的最具体阶段。寻找试点与已入选试点分别标注，企业注册和股权关系需另查登记材料。', 'ar-note'));
+    const sectors = page('从应用场景寻找研究机会',
+      '把 ' + works.length + ' 条课题与成果按潜在用途归入 ' + market.sectors.length +
+      ' 个产业领域。每个领域选一条研究或企业案例，列出约谈团队和潜在客户时最值得问的问题。');
+    const sectorRows = market.sectors.map(({title, ids}) => {
+      const work = records.get(ids[0]);
+      const {scene, fit} = market.forProject(work.id);
+      const item = results.find(entry => entry.id === work.id);
+      const url = item?.sources[0]?.[1] || work.sources.find(source => source.url)?.url;
+      const heading = element('div', title);
+      heading.append(element('small', ids.length + ' 条'));
+      return [heading, scene, url ? link(work.title, url) : work.title, fit];
+    });
+    const scenarios = table(['产业领域', '场景示例', '成果与来源', '市场验证问题'], sectorRows);
+    scenarios.className = 'ar-scenes';
+    sectors.append(scenarios,
+      element('h2', '如何判断市场匹配'),
+      element('p', '先请目标用户描述现有流程，再用同样的任务比较新方案与现有方案的成本、时间和效果。最后确认谁负责采购，试用达到什么标准才愿意付费。'),
+      element('p', '场景由本图谱按潜在用途归纳。论文、工具、企业合作与试点可以同时存在。实际使用范围和付费情况仍需向团队与客户核实。', 'ar-note'));
 
     const cases = page('转化案例',
       '选取有公开资料可追溯的案例，分别核对团队角色、技术验证和产业应用情况。点击各项来源可查阅原文。');
     for (const item of results) {
       const block = element('article');
       const heading = element('h2', item.title);
-      heading.append(element('span', item.type));
+      heading.append(element('span', market.forProject(item.id)?.scene || item.type));
       block.append(heading, element('p', item.team), element('p', item.summary + item.proof));
       const next = element('p', null, 'ar-next');
-      next.append(element('b', '待核验　'), item.next);
+      next.append(element('b', '下一步　'), item.next);
       const sources = element('div', null, 'ar-links');
       for (const [label, url] of item.sources) sources.append(link(label, url));
       block.append(next, sources);
       cases.append(block);
     }
 
-    const research = page('投研进展',
-      '资料库中有 ' + candidates.length + ' 项已出现论文、原型、试点或企业创办记录，可供团队逐条核查。登记为新线索后，才进入基金跟进清单。');
+    const research = page('企业合作、资助与市场时机',
+      '教师与企业围绕什么问题共同研究？课题有多少资源支持？哪些行业事件值得跟进？以下数据均可回到课题或公告查证。');
+    const median = market.displayedMoney.length ? (market.median / 10000).toFixed(1) + ' 万' : '待补充';
+    research.append(figures([
+      ['企业合作课题', market.enterprise.length + ' 项'], ['资助中位数（港元）', median],
+      ['有创办经历的教师', market.founders.size + ' 位'], ['2026 年收录动态', market.news.length + ' 条']
+    ]));
+    const industry = market.displayedMoney.find(row => row.enterprise);
+    const share = (100 * market.enterprise.length / market.pi.length).toFixed(1);
+    research.append(element('h2', '企业参与了哪些课题'),
+      element('p', '原库教师项目表按课题页面和期限去重后共 ' + market.pi.length + ' 项。列明企业资助或参与联合研究的课题占 ' + share + '%。合作记录可用于寻找行业需求，合同收入需另查。'));
+    if (industry) {
+      const example = element('p', '例如，' + records.get(industry.person).title + '的', 'ar-note');
+      example.append(link('《' + industry.title + '》', industry.url), '列明' + industry.org + '。' +
+        industry.scope + '为 ' + market.formatAmount(industry) + '。');
+      research.append(example);
+    }
+    research.append(element('h2', '资助规模如何计算'),
+      element('p', '中位数取自 ' + market.displayedMoney.length + ' 项已披露港元资助金额的课题。多人合作按整项统计一次，未披露金额、仅列项目总额或建议金额的记录均排除在计算之外。'));
+    const founder = market.roles.find(item => item.person === 'person-jiaya-jia' && market.isFounder(item));
+    if (founder) {
+      const story = element('p', records.get(founder.person).title + ' · ');
+      story.append(link(founder.org + ' ' + founder.title, founder.url), '。' + founder.detail);
+      research.append(element('h2', '教师创业经历'), story);
+    }
+    const news = market.news.filter(item => item.person === 'person-jiaya-jia' || item.project === 'privacy' || item.project === 'solar').slice(0, 3);
+    research.append(element('h2', '行业动态与进入时机'),
+      table(['发布日期', '应用领域', '动态及来源'], news.map(item => [item.date, item.sector, link(item.title, item.url)])),
+      element('p', '动态按本期收录的公开报道链接去重。同一事件可能有多篇报道。判断进入时机还需核对客户采购周期、竞品进展与试点反馈。', 'ar-note'));
+
+    const decisions = page('投研与投资进展',
+      snapshot ? '本页按本机登记的跟进阶段与决策结果匿名汇总。决策统计包含已归档项目。'
+        : '本期公开资料暂未披露基金投资结果。团队从研究资料和外部征集发掘线索，完成初筛、约谈与评估后再提交投决会。');
     if (snapshot) {
       const counts = ['新线索', '初筛中', '已约谈', '深度评估'].map(stage => [stage, snapshot.stages[stage]]);
-      research.append(figures(counts),
-        element('p', '本周新增 ' + snapshot.weekNew + ' 条，更新 ' + snapshot.weekUpdated +
-          ' 条。上方按各项目当前所处阶段统计，下表为公开资料库候选。', 'ar-note'));
-    } else {
-      research.append(element('p', '本页列出公开候选。基金的接洽、初筛、约谈及深度评估记录由项目团队另行确认。', 'ar-note'));
-    }
-    const candidateRows = candidates.map(({work, phase}) => {
-      const evidence = results.find(item => item.id === work.id);
-      const url = evidence?.sources[0]?.[1] || work.sources.find(s => /^https?:/.test(s.url))?.url;
-      return [url ? link(work.title, url) : work.title, phase, work.stage];
-    });
-    research.append(element('h2', '可核查的公开条目'),
-      table(['名称及来源', '阶段', '材料记载'], candidateRows),
-      element('h2', '初筛与约谈'),
-      element('p', '团队主动发掘和外部征集的项目统一登记。先核对学生身份、师生分工、政府资助、公司注册和论文发表情况，汇总给投决会讨论。约谈时记录尚待补证的事项、负责人和下次跟进时间。'));
-
-    const decisions = page('投资进展',
-      snapshot ? '以下汇总按项目最近登记的决策结果统计，包含已归档项目。每项决策均须有日期和依据。'
-        : '本期公开资料暂未披露基金投资结果。研究成果、试点入选和企业创办记录仅用于发现候选项目。');
-    if (snapshot) {
       const {proposed, invested, paused, rejected} = snapshot.summary;
-      decisions.append(figures([['拟投', proposed], ['已投资', invested], ['暂缓', paused], ['不投', rejected]]),
-        element('p', '当前处于投资决策阶段 ' + snapshot.stages['投资决策'] + ' 项，归档 ' +
-          snapshot.stages['已归档'] + ' 项。待决策项目尚无结论，归档项目保留已记录的结论。', 'ar-note'));
+      decisions.append(figures(counts),
+        element('p', '本周新增 ' + snapshot.weekNew + ' 条，更新 ' + snapshot.weekUpdated + ' 条。当前投资决策阶段 ' +
+          snapshot.stages['投资决策'] + ' 项，已归档 ' + snapshot.stages['已归档'] + ' 项。', 'ar-note'),
+        figures([['拟投', proposed], ['已投资', invested], ['暂缓', paused], ['不投', rejected]]));
     }
     decisions.append(element('h2', '深度评估的三条主线'),
-      table(['主线', '核验内容', '可查证材料'], [
+      table(['主线', '评估内容', '可查证材料'], [
         ['科研技术', '学术影响、竞争性资助、技术壁垒与知识产权', '论文与引用来源、资助文件、复现实验、权属或许可文件'],
         ['产业应用', '需求与技术的匹配程度、工程化能力与进入市场的时机', '客户访谈、试点对照、生产成本与部署周期'],
         ['团队转化', '创始人投入、商业合伙人及团队分工', '团队访谈、岗位安排、全职计划与合作协议']
       ]),
       element('p', '九项指标按评审模板加权，产业合作与转化验证、非共识机会可另附加分依据。评审人员需记录判断和可推翻判断的证据，投决会单独记录决策结论。', 'ar-note'),
       element('h2', '投资决策记录'),
-      table(['结论', '后续核验'], [
+      table(['结论', '后续行动'], [
         ['拟投', '列明前置条件、待补材料、复核人和截止时间。'],
         ['已投资', '核验实际投资凭证，保留项目主体、执行时间及后续跟进记录。'],
         ['暂缓', '记录影响判断的关键假设和再次评估的触发条件。'],

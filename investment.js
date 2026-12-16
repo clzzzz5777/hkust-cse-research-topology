@@ -3,16 +3,14 @@
 (() => {
   'use strict';
   const root = document.getElementById('investment');
-  const {patents, results, phases, checkedAt} = window.TransferData;
-  const {records, entries, byDirection, groups} = window.AtlasIndex;
+  const {patents, results, checkedAt} = window.TransferData;
+  const {records, entries} = window.AtlasIndex;
   const ui = () => window.AtlasUI;
   const research = entries.filter(n => !n.local && n.kind === 'project');
   const people = entries.filter(n => !n.local && n.kind === 'person');
   const links = window.LAYER_ATLAS.relations.filter(r => !r.local && r.type === 'person-project');
   const linked = new Set(links.map(r => r.from));
-  const phaseOf=id=>phases.find(p=>p.ids.includes(id));
-  const candidates=research.filter(n=>phaseOf(n.id)&&phaseOf(n.id)!==phases[0]);
-  const colors = ['#6359ec','#3d84ed','#38abd7','#1cb3ae','#686ad2','#53b89c','#c68a51','#ae79d5'];
+  const market = window.MarketAtlas;
   const caseLines = [
     ['应急物资配送','入选香港首批低空经济监管沙盒试点','联合救援机构，比较偏远地点的送达时间与单次配送成本。'],
     ['智能体评测','32 款软件，108 项可验证任务','由企业提供脱敏流程，测试智能体的任务完成率和单次调用成本。'],
@@ -26,7 +24,6 @@
     '<path d="M13 22H8a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v12l-2 2M10 10h12m-12 5h4m4 8v6l3-2 3 2v-6"/><circle cx="21" cy="20" r="4"/>'
   ];
   let snapshot = null;
-  const directions = new Set(groups.flatMap(g=>g.directionIds));
   let brief = false;
   let returnToInvest = false;
   const el = (tag, name, text) => {
@@ -95,22 +92,21 @@
       d.append(facts);
       paragraph(d,'建议验证场景',caseLines[results.indexOf(item)][2]);
     }
-    paragraph(d,'下一步核验',item.next);
+    paragraph(d,'下次访谈建议',item.next);
     if(isPatent)d.append(el('p','iv-note','当前权属、许可可得性及项目采用情况待核验。'));
     d.append(el('h3','','公开来源 · '+checkedAt));
     for(const pair of item.sources)d.append(source(...pair));
+    const actions=el('div','iv-actions');
+    actions.append(button('查看'+researcher.title,()=>showPerson(researcher.id),'iv-soft','person'));
     if(!brief){
-      const actions=el('div','iv-actions');
-      const jump=id=>{d.close();window.AtlasDirectory.inspect(id);};
-      actions.append(button('查看'+researcher.title,()=>jump(researcher.id),'iv-soft','person'));
       if(!isPatent)actions.append(button(window.AtlasDeals.linkedDeal(window.DealStore.list(),records.get(item.id))?'查看跟进记录':'登记新线索',()=>{d.close();ui().track(item.id);},'iv-primary','deals'));
       else actions.append(button('从专利建立线索',()=>{
         d.close();
         ui().switchView('deals');
         window.AtlasDeals.addFromPatent(item);
       },'iv-primary','deals'));
-      d.append(actions);
     }
+    d.append(actions);
     d.showModal();
   }
   function row(d,title,description,action){
@@ -122,160 +118,89 @@
     b.append(text,arrow);
     d.append(b);
   }
-  function listResearch(title,items,definition=''){
+  function cite(d,n){
+    const refs=(n.sources||[]).filter(s=>/^https?:/.test(s.url));
+    if(refs.length)d.append(el('h3','','资料来源'));
+    for(const s of refs)d.append(source(s.title||s.url,s.url));
+  }
+  function showWork(id){
+    const n=records.get(id);
+    const info=market.forProject(id);
+    const d=dialog(n.title,n.category+' · '+info.scene);
+    d.classList.add('mk-popup');
+    d.append(el('p','',n.summary||n.subtitle||'待补充'));
+    const actions=el('div','iv-actions');
+    const example=results.find(x=>x.id===id);
+    if(!brief){
+      const tracked=window.AtlasDeals.linkedDeal(window.DealStore.list(),n);
+      actions.append(button(tracked?'查看跟进记录':'登记新线索',()=>ui().track(id),'iv-primary','deals'));
+    }
+    if(example){
+      actions.append(button('转化案例与资料',()=>inspect(example),'iv-soft','box'));
+      paragraph(d,'公开进展',example.proof);
+    }
+    if(actions.childElementCount)d.append(actions);
+    paragraph(d,'市场匹配 · 建议访谈',info.fit);
+    if(n.personIds.length)d.append(el('h3','','相关教师与角色'));
+    else if(n.team)paragraph(d,'论文作者',n.team+'。'+(n.roleNote||''));
+    for(const r of links.filter(r=>r.to===id)){
+      row(d,records.get(r.from).title+' · '+r.label,r.evidence,()=>showPerson(r.from));
+    }
+    const evidence=market.evidence(id);
+    if(evidence)d.append(evidence);
+    cite(d,n);
+    d.showModal();
+  }
+  function showPerson(id){
+    const n=records.get(id);
+    const d=dialog(n.title,[n.nameEn,n.category].filter(Boolean).join(' · '));
+    d.classList.add('mk-popup');
+    d.append(el('p','',n.summary||n.subtitle||''));
+    const items=links.filter(r=>r.from===id);
+    const actions=el('div','iv-actions');
+    if(items.length)actions.append(button('关联成果 '+items.length,()=>listResearch(n.title,items.map(r=>records.get(r.to))),'iv-soft','box'));
+    if(!brief)actions.append(button('从该教师登记线索',()=>ui().track(id),'iv-primary','deals'));
+    if(actions.childElementCount)d.append(actions);
+    const evidence=market.evidence(id);
+    if(evidence)d.append(evidence);
+    for(const item of patents.filter(p=>p.personId===id))row(d,item.title,item.stage,()=>inspect(item));
+    cite(d,n);
+    d.showModal();
+  }
+  function listResearch(title='课题与成果',items=research){
     const d=dialog(title,'图谱公开资料 · '+items.length+' 条');
-    if(definition)d.append(el('p','iv-definition',definition));
     for(const n of items){
-      const names=links.filter(r=>r.to===n.id).map(r=>records.get(r.from).title);
-      row(d,n.title,[phaseOf(n.id)?.name,...names,n.stage==='待核验'?'':n.stage].filter(Boolean).join(' · '),()=>{
-        if(!brief){d.close();window.AtlasDirectory.inspect(n.id);return;}
-        const evidence=results.find(r=>r.id===n.id);
-        if(evidence)return inspect(evidence);
-        const card=dialog(n.title,n.category);
-        card.append(el('p','',n.summary||n.subtitle||'研究内容待补充'));
-        for(const r of links.filter(r=>r.to===n.id)){
-          paragraph(card,records.get(r.from).title+' · '+r.label,r.evidence);
-        }
-        card.append(el('h3','','资料来源'));
-        for(const s of n.sources||[]){
-          if(/^https?:/.test(s.url))card.append(source(s.title||s.url,s.url));
-          else card.append(el('p','iv-note',s.title||s.file||s));
-        }
-        card.showModal();
-      });
+      const names=n.personIds.map(id=>records.get(id).title);
+      row(d,n.title,[market.forProject(n.id).scene,n.category,...names].join(' · '),()=>showWork(n.id));
     }
     d.showModal();
   }
-  function listPeople(items,title){
+  function listPeople(items=people,title='收录教师'){
     const d=dialog(title,'公开收录 · '+items.length+' 位');
     for(const n of items){
-      const ids=links.filter(r=>r.from===n.id).map(r=>r.to);
-      const caption=[...n.directionIds.map(id=>records.get(id)?.title),ids.length+' 条成果关联'].join(' · ');
-      row(d,n.title,caption,()=>{
-        if(!brief){d.close();window.AtlasDirectory.inspect(n.id);return;}
-        const person=dialog(n.title,n.nameEn||'教师资料');
-        person.append(el('p','',caption));
-        if(ids.length)person.append(button('查看关联课题与成果',()=>listResearch(n.title,research.filter(x=>ids.includes(x.id))),'iv-soft','box'));
-        for(const p of patents.filter(p=>p.personId===n.id))row(person,p.title,p.stage,()=>inspect(p));
-        person.append(el('h3','','资料来源'));
-        for(const s of n.sources||[])if(/^https?:/.test(s.url))person.append(source(s.title||s.url,s.url));
-        person.showModal();
-      });
+      const pi=market.piFor(n.id);
+      const caption=[...n.directionIds.map(id=>records.get(id)?.title),
+        '收录课题 '+pi.length,'企业合作 '+pi.filter(f=>f.enterprise).length].join(' · ');
+      row(d,n.title,caption,()=>showPerson(n.id));
     }
     d.showModal();
-  }
-  // Each published record has exactly one primary discipline and one display bucket.
-  function flow(){
-    const box=el('div','iv-flow');
-    const left=groups.map((g,i)=>({name:g.shortTitle,color:colors[i],items:[]}));
-    const right=phases.map(({name,definition})=>({name,definition,items:[]}));
-    const cells=left.map(()=>right.map(()=>[]));
-    for(const n of research){
-      const i=groups.indexOf(byDirection.get(n.primaryDirectionId).group);
-      const j=phases.indexOf(phaseOf(n.id));
-      if(i<0||j<0)continue;
-      cells[i][j].push(n);
-      left[i].items.push(n);
-      right[j].items.push(n);
-    }
-    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('viewBox','0 0 400 300');
-    svg.setAttribute('preserveAspectRatio','none');
-    svg.setAttribute('aria-hidden','true');
-    const unit=156/research.length;
-    function side(data,name){
-      const wrap=el('div','iv-side '+name);
-      const extra=(300-research.length*unit)/(data.length-1);
-      let y=0;
-      for(const [index,item] of data.entries()){
-        item.pos=y;
-        const size=item.items.length*unit;
-        const mark=button('',()=>listResearch(item.name,item.items,item.definition),'iv-mark');
-        mark.style.top=(y+size/2)/3+'%';
-        mark.style.setProperty('--ink',item.color||'#718aa9');
-        mark.style.setProperty('--weight',size/300);
-        mark.append(el('span','',item.name),el('b','',item.items.length));
-        const focus=()=>{
-          for(const p of svg.children)p.style.opacity=p.dataset[name]===String(index)?'.92':'.10';
-        };
-        const blur=()=>{for(const p of svg.children)p.style.removeProperty('opacity');};
-        mark.onmouseenter=mark.onfocus=focus;
-        mark.onmouseleave=mark.onblur=blur;
-        wrap.append(mark);
-        y+=size+extra;
-      }
-      return wrap;
-    }
-    box.append(side(left,'from'),svg,side(right,'to'));
-    cells.forEach((cols,i)=>cols.forEach((items,j)=>{
-      if(!items.length)return;
-      const a=left[i], b=right[j], h=items.length*unit, y=a.pos, z=b.pos;
-      const p=document.createElementNS(svg.namespaceURI,'path');
-      p.setAttribute('d','M0 '+y+' C180 '+y+' 225 '+z+' 400 '+z+' v'+h+' C225 '+(z+h)+' 180 '+(y+h)+' 0 '+(y+h)+'Z');
-      p.setAttribute('fill',a.color);
-      p.dataset.from=i;p.dataset.to=j;
-      p.onclick=()=>listResearch(a.name+' · '+b.name,items,b.definition);
-      const hint=document.createElementNS(svg.namespaceURI,'title');
-      hint.textContent=a.name+' · '+b.name+' · '+items.length+' 条';
-      p.append(hint);
-      svg.append(p);
-      a.pos+=h;b.pos+=h;
-    }));
-    return box;
   }
   async function copy(text,message){
     try { await navigator.clipboard.writeText(text); ui().toast(message); }
     catch { window.prompt('复制内容',text); }
   }
-  function definitions(){
-    const d=dialog('成果阶段如何划分','统计口径 · '+research.length+' 条公开资料');
-    d.append(el('p','','每个条目按主方向归入一个学科。若有多种成果，按已有资料中最具体的进展归类一次。点击下列阶段可看明细。'));
-    for(const phase of phases){
-      const items=research.filter(n=>phase.ids.includes(n.id));
-      row(d,phase.name+' · '+items.length,phase.definition,()=>{
-        d.close();
-        listResearch(phase.name,items,phase.definition);
-      });
-    }
-    d.append(el('p','iv-note','阶段反映公开资料的覆盖情况。公司注册、技术验证、投资决策均需单独核对。'));
-    d.showModal();
-  }
-  function hero(){
-    const head=el('div','iv-hero');
-    const lead=el('div','iv-lead');
-    lead.append(el('span','iv-kicker','香港科技大学 · 学生种子基金'),
-      el('h2','','科研转化总览'),
-      el('p','','本期覆盖 CSE 及关联院系的 '+groups.length+' 个学科、'+directions.size+' 个研究方向。'+linked.size+' 位教师有可追溯的成果关联。'));
-    const stats=el('div','iv-stats');
-    for(const [value,name,action] of [
-      [people.length,'收录教师',()=>listPeople(people,'收录教师')],
-      [research.length,'课题与成果',()=>listResearch('课题与成果',research)],
-      [candidates.length,'候选线索',()=>candidateList()]
-    ]){
-      const b=button('',action);
-      b.append(el('strong','',value),el('span','',name));
-      stats.append(b);
-    }
+  function pageActions(){
     const actions=el('div','iv-actions');
     if(!brief){
       actions.append(button('投资人简报',()=>{
         returnToInvest=true;
         ui().switchView('brief');
-      },'iv-primary','present'),button('查看关联教师',()=>listPeople(people.filter(p=>linked.has(p.id)),'有成果关联的教师'),'iv-soft','people'));
+      },'iv-primary','present'));
     }else{
       actions.append(button('打印 / 存为 PDF',()=>window.print(),'iv-primary','present'),
         button('复制公开链接',()=>copy('https://clzzzz5777.github.io/hkust-cse-research-topology/#brief','已复制公开简报链接'),'iv-soft','copy'));
     }
-    lead.append(stats,actions);
-    const plot=el('div','iv-plot');
-    const title=el('div','iv-plot-title');
-    title.append(el('h3','','学科与成果阶段'),button('统计口径',definitions,'iv-link','info'));
-    plot.append(title,flow(),el('p','iv-note','左侧为学科，右侧为成果阶段。线越宽，收录条目越多。点击可查明细。'));
-    head.append(lead,plot);
-    return head;
-  }
-  function candidateList(){
-    listResearch('候选线索',candidates,'公开资料已有论文、工具、试点或创办企业的记录。经团队登记后才计入新线索。');
+    return actions;
   }
   function cases(part){
     const grid=el('div','iv-grid');
@@ -284,7 +209,7 @@
       const meta=el('div','iv-meta');
       const arrow=el('span');
       ui().icon(arrow,'forward');
-      meta.append(symbol(i),el('span','',phaseOf(item.id).name),arrow);
+      meta.append(symbol(i),el('span','',item.type),arrow);
       const person=records.get(item.personId);
       b.append(meta,el('h3','',item.title),el('small','',person.title+' · '+caseLines[i][0]),
         el('p','',item.summary),el('strong','',caseLines[i][1]));
@@ -351,15 +276,14 @@
       part.append(bar);
       metrics(part,Object.entries(snapshot.stages),!brief);
     }else if(!brief)part.append(el('p','iv-note',window.DealStore.error));
-    const lead=band('从公开成果筛选线索','已收录 '+research.length+' 条课题与成果，其中 '+candidates.length+' 条有具体产出。登记前先核对团队身份、政府资助、公司注册和论文发表情况。');
-    lead.append(button('查看 '+candidates.length+' 条候选',candidateList,'iv-soft','box'));
+    const lead=band('从科研成果发现项目','从团队与课题出发，访谈学生对创业的投入、成果使用权和第一批潜在客户。');
+    lead.append(button('浏览 '+research.length+' 条课题与成果',()=>listResearch(),'iv-soft','box'));
     part.append(lead);
-    if(!snapshot){
-      const events=el('div','iv-events');
-      for(const phase of phases.slice(1)){
-        row(events,phase.name+' · '+phase.ids.length,phase.definition,()=>listResearch(phase.name,phase.ids.map(id=>records.get(id)),phase.definition));
-      }
-      part.append(events,el('p','iv-note','公开简报展示候选依据。实际接洽和初筛进度以团队登记为准。'));
+    if(!brief&&snapshot){
+      const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
+      const summary=band('评分排行','已评完 '+scores.length+' 项，其中 '+scores.filter(n=>n>=75).length+' 项达到 75 分。可按总分、科研技术、产业或团队转化查看。');
+      summary.append(button('查看 75 分及以上',()=>window.AtlasDeals.showRanking(75),'iv-soft','invest'));
+      part.append(summary);
     }
   }
   function decisions(part){
@@ -368,8 +292,8 @@
       part.append(band('目前暂无公开披露的投资记录','企业创办、获奖和试点可以说明科研转化进度。基金投资需要独立的决策记录和出资凭证。'));
       const events=el('div','iv-events');
       row(events,'研究基础','核对研究人员、论文、技术原型和知识产权。',()=>listPeople(people.filter(p=>linked.has(p.id)),'有成果关联的教师'));
-      row(events,'团队与试点','核对团队角色、试点目标与执行情况。',()=>listResearch('试点探索',research.filter(n=>phaseOf(n.id)?.name==='试点探索')));
-      row(events,'企业主体','核对注册主体、人员关系及成果使用权。',()=>listResearch('企业创办',research.filter(n=>phaseOf(n.id)?.name==='企业创办')));
+      row(events,'团队与试点','核对团队角色、试点目标与执行情况。',()=>listResearch('试点探索',research.filter(n=>n.id==='aero')));
+      row(events,'企业主体','核对注册主体、人员关系及成果使用权。',()=>listResearch('企业创办',research.filter(n=>n.category?.includes('企业'))));
       part.append(events);
       return;
     }
@@ -378,7 +302,7 @@
     if(!brief)bar.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-primary','deals'));
     part.append(bar);
     metrics(part,[['暂缓',paused],['不投',rejected],['拟投',proposed],['已投资',invested]]);
-    const checks=band('在跟项目核验','已联系教授按人去重，其余按在跟项目统计。各项独立核验，已归档项目除外。');
+    const checks=band('项目团队与技术进展','已联系教授按人去重，其余按在跟项目统计。各项分别统计，已归档项目除外。');
     if(!brief){
       const actions=el('div','iv-actions');
       if(reserved)actions.append(button('查看入储项目',listReserves,'iv-soft','box'));
@@ -413,14 +337,16 @@
         };
         label.append(include,'仅本次预览及打印附本机匿名统计');
         bar.append(label);
-      }else bar.append(el('span','','公开资料 · '+checkedAt));
+      }else bar.append(el('span','','公开资料 · 2026-12-17'));
       page.append(bar);
     }
-    page.append(hero());
+    const home=window.MarketOverview.build({brief,dialog,showWork,showPerson,
+      showTeachers:listPeople,showWorks:listResearch,actions:pageActions()});
+    page.append(...home.overview());
     const panel=el('section','iv-panel');
     const tabs=el('div','iv-tabs');
     const body=el('div','iv-section');
-    const views=[['转化案例',cases],['投研进展',researchProgress],['投资进展',decisions]];
+    const views=[['产业应用',home.applications],['研究方向',home.byDirection],['转化案例',cases],['投研进展',researchProgress],['投资进展',decisions]];
     let selected=0;
     function select(i){
       selected=i;
@@ -431,8 +357,8 @@
     views.forEach(([name],i)=>tabs.append(button(name,()=>select(i))));
     panel.append(tabs,body);
     const footer=el('footer','iv-campus');
-    footer.append(el('strong','','公开数据 · '+checkedAt),
-      el('span','','按主方向去重统计。教授与成果的关联以原始资料记载的角色为准。'));
+    footer.append(el('strong','','公开数据 · 2026-12-17'),
+      el('span','','应用场景与访谈问题为投研归纳。教师经历、科研课题与基金跟进项目分别统计。'));
     if(!brief)footer.append(button('使用说明',()=>window.AtlasGuide.open(),'iv-link','book'));
     page.append(panel,footer);
     root.replaceChildren(page);
@@ -440,7 +366,7 @@
       select(selected);
       if(brief){
         root.querySelector('.ar-report')?.remove();
-        root.append(window.AtlasReport.build({flow,snapshot}));
+        root.append(window.AtlasReport.build({snapshot}));
       }
     }
     renderSections();
