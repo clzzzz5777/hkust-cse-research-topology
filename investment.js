@@ -116,9 +116,7 @@
     const b=button('',action,'iv-row');
     const text=el('span');
     text.append(el('strong','',title),el('small','',description));
-    const arrow=el('span');
-    ui().icon(arrow,'forward');
-    b.append(text,arrow);
+    b.append(text);
     d.append(b);
   }
   function cite(d,n){
@@ -210,9 +208,7 @@
     for(const [i,item] of results.entries()){
       const card=button('',()=>inspect(item),'iv-card');
       const title=el('div','iv-meta');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
-      title.append(symbol(i),el('h3','',item.title),arrow);
+      title.append(symbol(i),el('h3','',item.title));
       card.append(title,el('p','iv-description',item.description),el('p','iv-summary-text',item.summary),
         el('small','',item.credit),el('strong','',item.highlight));
       grid.append(card);
@@ -280,10 +276,8 @@
     events.append(header);
     for(const item of results){
       const b=button('',()=>inspect(item),'iv-row');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
       b.append(el('strong','',item.title),el('small','',item.highlight),
-        el('small','iv-question',item.question),arrow);
+        el('small','iv-question',item.question));
       events.append(b);
     }
     part.append(intro,events);
@@ -337,9 +331,7 @@
       const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
       const high=scores.filter(n=>n>=75).length;
       const jump=button('',()=>window.AtlasDeals.showRanking(high?75:0),'iv-rank');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
-      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'),arrow);
+      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'));
       part.append(jump);
     }
     const {professors,partners,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;

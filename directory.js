@@ -122,7 +122,6 @@
     search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     filter: '<path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>',
-    arrow: '<path d="m9 5 7 7-7 7"/>',
     back: '<path d="m15 5-7 7 7 7"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     external: '<path d="M6 18 18 6M7 6h11v11"/>',
@@ -174,7 +173,7 @@
     }
     if (person.projectIds.length) works.append(el('span', 'dir-work-titles', relatedNames(person.projectIds)));
     if (!works.childElementCount) works.append(el('span', 'dir-missing', '本期未收录'));
-    row.append(identity, directions, industrySummary(person, tag, query), works, icon('arrow'));
+    row.append(identity, directions, industrySummary(person, tag, query), works);
     return row;
   }
 
@@ -221,7 +220,6 @@
     if (project.secondaryDirectionIds.length) {
       fields.append(el('span', 'dir-secondary', '交叉 · ' + relatedNames(project.secondaryDirectionIds)));
     }
-    fields.append(icon('arrow'));
     card.append(top, content, details, fields);
     return card;
   }
@@ -278,7 +276,7 @@
   function relatedButton(title, detail, description, handler) {
     const button = action('', 'dir-related-item', handler);
     const heading = el('span');
-    heading.append(el('strong', '', title), icon('arrow'));
+    heading.append(el('strong', '', title));
     button.append(heading, el('small', '', detail));
     if (description) button.append(el('span', 'dir-related-desc', description));
     return button;

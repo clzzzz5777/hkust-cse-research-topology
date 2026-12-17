@@ -5,7 +5,6 @@
 .iv-page {max-width:1240px;width:min(92%,1240px)}
 .mk-signal,.mk-team,.mk-proof,.mk-who,.mk-filters,.mk-options,.e-refs,.mk-sectors button {display:flex;align-items:center}
 .mk-team button:hover,.mk-title:hover b,.mk-scene:hover {color:#0467d4}
-.mk-signal svg {width:14px;height:14px;color:#8490a0}
 .mk-head {
   display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;align-items:center;
   padding:clamp(26px,4vh,52px) 0 clamp(26px,4vh,48px);font-variant-numeric:tabular-nums

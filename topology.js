@@ -166,7 +166,6 @@
   function overviewDirection(d, siblings, mobile, tablet){
     const block=make('article','tree-branch');
     const title=itemButton(d,'branch-title',compact(d));
-    title.append(symbol('forward'));
     block.append(title);
     if(mobile)return block;
     const people=d.personIds.map(get);
@@ -266,7 +265,7 @@
     const branch=make('section','tree-column group-column');
     branch.style.setProperty('--tone',tone(byDirection.get(dir.id).group));
     const header=itemButton(dir,'tree-subject direction-title');
-    header.append(make('strong','',dir.title),symbol('forward'));
+    header.append(make('strong','',dir.title));
     const listing=make('div','twig');
     for(const ids of [dir.personIds,dir.projectIds]){
       for(const id of ids)listing.append(leafCard(get(id),false,dir));

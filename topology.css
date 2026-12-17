@@ -139,7 +139,6 @@ body[data-intro] :is(.mast,#direction-index,#index-scrim,.pathbar,.map-foot,.zoo
 #tree button {transition:background .16s,color .16s,box-shadow .16s,border-color .16s}
 .tree-branch:hover,#tree button:is(.tree-leaf,.tree-subject):hover {border-color:var(--tone);box-shadow:0 5px 12px #283f7012}
 .branch-title {padding:0;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#27272b;font-size:14px;font-weight:600;width:100%;line-height:1.45;gap:1px}
-.branch-title [data-icon] svg {width:13px;color:#8595ae}
 .byline,.outputs,.mini-output {display:flex;gap:5px;align-items:center}
 .byline,.mini-output {font-size:13px;color:#606067;line-height:1.6}
 .byline {margin-top:4px;white-space:nowrap}

@@ -26,8 +26,7 @@ body[data-view=brief] #investment {top:0}
 .iv-events .iv-row+.iv-row {border-top:1px solid #ebebed}
 .iv-events .iv-row>span:first-child {display:grid;grid-template-columns:135px 1fr;align-items:center;gap:10px;flex:1;line-height:1.55}
 .iv-events .iv-row small {color:#515155;font-size:14px}
-.iv-events .iv-row [data-icon] {color:#86868b}
-.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr 20px;gap:15px}
+.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr;gap:15px}
 .iv-milestones .iv-columns {color:#73737b;font-size:13px;padding:12px 0;border-bottom:1px solid #ebebed}
 .iv-milestones .iv-row small {line-height:1.65}
 .iv-milestones .iv-row:hover small {color:#0061b8}
@@ -52,7 +51,6 @@ body[data-view=brief] #investment {top:0}
 .iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
 button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f12}
 .iv-meta {gap:10px;width:100%}
-.iv-meta>span:last-child {margin-left:auto;color:#98989e}
 .iv-symbol {display:grid;flex:none;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
 .iv-symbol svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .iv-color-1 {background:linear-gradient(146deg,#f1eaff,#e8e5ff);color:#6753d5}
@@ -68,7 +66,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-rank {display:flex;width:100%;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:#eaf2fe;color:#1859a2;font-size:14px;text-align:left}
 .iv-rank b {font-weight:560}
 .iv-rank:hover {background:#e3edff}
-.iv-rank span:last-child {margin-left:auto}
 .iv-coverage {padding:12px 0;color:#445467;font-size:14px}
 .iv-coverage summary {cursor:pointer}
 .iv-coverage summary:hover {color:#06c}
@@ -125,9 +122,8 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-band .iv-actions {gap:6px}
   .iv-events {padding:2px 16px}
   .iv-milestones .iv-columns {display:none}
-  .iv-milestones .iv-row {grid-template-columns:1fr 18px;gap:5px}
+  .iv-milestones .iv-row {grid-template-columns:1fr;gap:5px}
   .iv-milestones .iv-row small {grid-column:1/-1}
-  .iv-milestones [data-icon] {grid-column:2;grid-row:1}
   .iv-milestones .iv-row .iv-question {color:#245f94}
   .iv-question::before {content:'建议追问　'}
   .iv-events .iv-row>span:first-child {grid-template-columns:1fr;gap:4px}

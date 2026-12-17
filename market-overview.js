@@ -326,7 +326,6 @@
       function caption(total,label,action){
         const top=node('div','mk-chart-head');
         const details=button('查看明细',action,'iv-link');
-        details.append(icon('forward'));
         top.append(node('b','',total),node('span','',label),details);
         plot.append(top);
       }
@@ -400,7 +399,7 @@
         const feature=feed.find(f=>!f.person)||feed[0];
         const signal=button('',()=>newsDialog(sector.title),'mk-signal');
         if(feed.length){
-          signal.append(node('b','','产业动态'),node('span','',feature.title),node('small','',feature.date+'　·　'+feed.length+' 条'),icon('forward'));
+          signal.append(node('b','','产业动态'),node('span','',feature.title),node('small','',feature.date+'　·　'+feed.length+' 条'));
           main.append(signal);
         }
         const labels=node('div','mk-work mk-columns');
