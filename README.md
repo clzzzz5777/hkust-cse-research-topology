@@ -2,7 +2,7 @@
 
 [科研转化全景](https://clzzzz5777.github.io/hkust-cse-research-topology/#invest) · [投资人简报](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief) · [项目管理](https://clzzzz5777.github.io/hkust-cse-research-topology/#deals) · [评分排行](https://clzzzz5777.github.io/hkust-cse-research-topology/#ranking) · [学生自荐表](https://clzzzz5777.github.io/hkust-cse-research-topology/#submit)
 
-总览的三个数字分别打开 20 个研究方向、52 位收录教师和 237 项教师主持课题。流向图分两组展示 36 项精选课题与成果，每组 4 个学科，右侧数字按本组统计。点「查看全图」看全部学科，点连线查具体条目。也可以切换到 [企业合作](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=partners)、[科研资助](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=funding) 或 [市场动态](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=news)。
+总览的三个数字分别打开 20 个研究方向、52 位收录教师和 237 项教师主持课题。流向图同时展示 8 个学科与 8 个潜在应用领域。点学科、应用或连线查看对应条目，点「查看明细」浏览全部 36 项精选课题与成果。也可以切换到 [企业合作](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=partners)、[科研资助](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=funding) 或 [市场动态](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=news)。
 
 ## 从应用场景找到研究与证据
 

@@ -51,14 +51,12 @@
     items:works.filter(n=>byDirection.get(n.primaryDirectionId)?.group===g)
   })).sort((a,b)=>fieldOrder.indexOf(a.id)-fieldOrder.indexOf(b.id));
 
-  // Both ends and the ribbons use the same subset. The full view and print
-  // report use all fields, even if a different group is open on screen.
-  function flow(showWorks,selection=fields){
+  // Share the complete mapping between the interactive overview and the print report.
+  function flow(showWorks){
     const chart=node('div','mk-flow');
-    const left=selection.map(field=>({...field}));
-    const items=left.flatMap(field=>field.items);
+    const left=fields.map(field=>({...field}));
     const right=m.sectors.map(sector=>({
-      title:sector.title,items:items.filter(n=>sector.ids.includes(n.id))
+      title:sector.title,items:works.filter(n=>sector.ids.includes(n.id))
     })).filter(sector=>sector.items.length);
     // Order application labels by the mean position of their incoming links.
     function centre(group){
@@ -71,13 +69,22 @@
     // Reserve space between adjacent ribbons, including when new records arrive.
     const laneHeight=height/Math.max(left.length,right.length,1);
     const largestGroup=Math.max(1,...left.map(g=>g.items.length),...right.map(g=>g.items.length));
-    const unit=Math.min(5.4,laneHeight*.7/largestGroup);
+    const unit=Math.min(5.4,laneHeight*.56/largestGroup);
     svg.setAttribute('viewBox','0 0 400 '+height);
     svg.setAttribute('preserveAspectRatio','none');
     svg.setAttribute('aria-hidden','true');
     const ribbons=[];
     function highlight(test){
       for(const link of ribbons)link.path.style.opacity=test?(test(link)?'0.88':'0.09'):'';
+    }
+    function highlightOnHover(element,match){
+      element.onpointerenter=event=>{
+        if(event.pointerType!=='touch')highlight(match);
+      };
+      element.onpointerleave=element.onblur=()=>highlight();
+      element.onfocus=()=>{
+        if(element.matches(':focus-visible'))highlight(match);
+      };
     }
     function side(data,key){
       const wrap=node('div','mk-endpoints mk-'+key);
@@ -86,14 +93,10 @@
         const size=group.items.length*unit;
         group.y=(index+.5)*step-size/2;
         const mark=showWorks?button('',()=>showWorks(group.title,group.items),'mk-point'):node('span','mk-point');
-        mark.style.top=(index+.5)*step/height*100+'%';
         mark.style.setProperty('--ink',group.color||'#738ba5');
-        mark.style.setProperty('--size',size/height);
+        mark.style.setProperty('--size',size/step);
         mark.append(node('span','',group.title),node('b','',String(group.items.length)));
-        if(showWorks){
-          mark.onmouseenter=mark.onfocus=()=>highlight(link=>link[key]===group);
-          mark.onmouseleave=mark.onblur=()=>highlight();
-        }
+        if(showWorks)highlightOnHover(mark,link=>link[key]===group);
         wrap.append(mark);
       }
       return wrap;
@@ -114,8 +117,7 @@
           hint.textContent=title+' · '+items.length+' 项';
           path.append(hint);
           path.onclick=()=>showWorks(title,items);
-          path.onmouseenter=()=>highlight(link=>link.path===path);
-          path.onmouseleave=()=>highlight();
+          highlightOnHover(path,link=>link.path===path);
         }
         svg.append(path);
         ribbons.push({path,from,to});
@@ -128,11 +130,7 @@
   function build({brief,dialog,showWork,showPerson,showDirections,showTeachers,showWorks,actions,onChartChange}){
     const date='2026-12-17';
     let chartKey='';
-    const fieldsPerPage=4;
-    const pageCount=Math.ceil(fields.length/fieldsPerPage);
     const params=new URLSearchParams(location.hash.slice(1));
-    const requestedPage=Number(params.get('group'))-1;
-    let groupIndex=Number.isInteger(requestedPage)&&requestedPage>=0&&requestedPage<pageCount ? requestedPage : 0;
     function piDialog(mode,direction=null,scope=null){
       const scopedTitle=scope && (mode===1?scope.label+' · 企业合作课题':'单项资助 '+scope.label+' 万港元');
       const d=dialog(scopedTitle||direction?.title||'教师主持的科研项目',
@@ -320,49 +318,14 @@
         note.replaceChildren();
         view[2]();
       }
-      function fullFlow(){
-        const d=dialog('学科与潜在应用');
-        d.classList.add('mk-flow-dialog');
-        d.append(node('p','iv-note',fields.length+' 个学科 · '+works.length+' 项课题与成果。线宽表示条目数，点选可查明细。'),flow(showWorks));
-        d.showModal();
-      }
       function applicationsChart(){
-        caption(works.length+' 项','精选课题与成果',fullFlow,'查看全图');
-        const pager=node('div','mk-pager');
-        const position=node('span');
-        position.setAttribute('aria-live','polite');
-        function pageButton(label,kind,step){
-          const b=button('',()=>{
-            groupIndex+=step;
-            render();
-            if(b.disabled)(step>0?previous:next).focus({preventScroll:true});
-            onChartChange();
-          });
-          b.setAttribute('aria-label',label);
-          b.title=label;
-          b.append(icon(kind));
-          return b;
-        }
-        const previous=pageButton('上一组学科','back',-1);
-        const next=pageButton('下一组学科','forward',1);
-        pager.append(previous,position,next);
-        note.append(pager);
-        const panel=node('div','mk-flow-stage');
-        plot.append(panel);
-        function render(){
-          const start=groupIndex*fieldsPerPage;
-          const selected=fields.slice(start,start+fieldsPerPage);
-          const size=selected.reduce((total,field)=>total+field.items.length,0);
-          panel.replaceChildren(flow(showWorks,selected));
-          position.textContent=(groupIndex+1)+' / '+pageCount+'　·　本组 '+size+' 项';
-          previous.disabled=groupIndex===0;
-          next.disabled=groupIndex===pageCount-1;
-        }
-        render();
+        caption(works.length+' 项','精选课题与成果',()=>showWorks('精选课题与成果',works));
+        plot.append(flow(showWorks));
+        note.append('按主学科和潜在应用归类，线宽表示课题与成果数。');
       }
-      function caption(total,label,action,link='查看明细'){
+      function caption(total,label,action){
         const top=node('div','mk-chart-head');
-        const details=button(link,action,'iv-link');
+        const details=button('查看明细',action,'iv-link');
         details.append(icon('forward'));
         top.append(node('b','',total),node('span','',label),details);
         plot.append(top);
@@ -497,10 +460,7 @@
       part.append(node('p','mk-explanation','按首位收录主持人的主方向归类，每项课题只计一次。破折号表示尚无符合口径的金额。'),table);
     }
     return {overview,applications,byDirection,
-      get chartParams(){
-        if(chartKey)return '&chart='+chartKey;
-        return groupIndex?'&group='+(groupIndex+1):'';
-      }
+      get chartParams(){return chartKey?'&chart='+chartKey:'';}
     };
   }
   window.MarketOverview={build,flow};
