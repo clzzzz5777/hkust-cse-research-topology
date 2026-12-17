@@ -613,10 +613,9 @@ button:not(:disabled):active {filter:brightness(1.15)}
   overflow-wrap: anywhere;
   transition: background .16s, border-color .16s;
 }
-#directory .dir-arrow { margin-left: auto; color: #9c9ca2; }
 #directory .dir-columns {
   display: grid;
-  grid-template-columns: minmax(146px, 1.05fr) 1.65fr 1.95fr 1.28fr 18px;
+  grid-template-columns: minmax(146px, 1.05fr) 1.65fr 1.95fr 1.28fr;
   gap: 22px;
   align-items: center;
   padding: 16px 134px 16px 22px;
@@ -743,7 +742,6 @@ button:not(:disabled):active {filter:brightness(1.15)}
   #directory .dir-evidence-tabs button:enabled:hover, #directory .dir-export:enabled:hover { color: var(--dir-accent); }
   #directory .dir-project:hover { border-color: #cfd2d9; box-shadow: 0 4px 14px #1d1d1f0a; }
   #directory .dir-track:hover { background: #ddebfb; }
-  #directory button:hover .dir-arrow { color: var(--dir-accent); }
   #directory .dir-select:hover, #directory .dir-query:hover { border-color: #b2b2b8; }
 }
 @media (max-width: 1230px) {
@@ -753,7 +751,7 @@ button:not(:disabled):active {filter:brightness(1.15)}
 }
 @media (max-width: 1120px) {
   #directory .dir-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #directory .dir-columns { grid-template-columns: 124px 1.2fr 1.4fr 1fr 15px; gap: 12px; padding: 14px 116px 14px 14px; }
+  #directory .dir-columns { grid-template-columns: 124px 1.2fr 1.4fr 1fr; gap: 12px; padding: 14px 116px 14px 14px; }
   #directory .dir-people .dir-track { right: 12px; }
 }
 @media (max-width: 900px) {
@@ -782,7 +780,6 @@ button:not(:disabled):active {filter:brightness(1.15)}
     padding: 16px;
   }
   #directory .dir-identity { grid-column: 1; }
-  #directory .dir-person .dir-arrow { display: none; }
   #directory .dir-people .dir-track { top: 15px; right: 14px; }
   #directory .dir-track { min-height: 36px; }
   #directory .dir-directions, #directory .dir-topics { grid-column: 1 / -1; }
@@ -1143,7 +1140,6 @@ body[data-intro] :is(.mast,#direction-index,#index-scrim,.pathbar,.map-foot,.zoo
 #tree button {transition:background .16s,color .16s,box-shadow .16s,border-color .16s}
 .tree-branch:hover,#tree button:is(.tree-leaf,.tree-subject):hover {border-color:var(--tone);box-shadow:0 5px 12px #283f7012}
 .branch-title {padding:0;display:flex;align-items:center;justify-content:space-between;text-align:left;color:#27272b;font-size:14px;font-weight:600;width:100%;line-height:1.45;gap:1px}
-.branch-title [data-icon] svg {width:13px;color:#8595ae}
 .byline,.outputs,.mini-output {display:flex;gap:5px;align-items:center}
 .byline,.mini-output {font-size:13px;color:#606067;line-height:1.6}
 .byline {margin-top:4px;white-space:nowrap}
@@ -2112,8 +2108,7 @@ body[data-view=brief] #investment {top:0}
 .iv-events .iv-row+.iv-row {border-top:1px solid #ebebed}
 .iv-events .iv-row>span:first-child {display:grid;grid-template-columns:135px 1fr;align-items:center;gap:10px;flex:1;line-height:1.55}
 .iv-events .iv-row small {color:#515155;font-size:14px}
-.iv-events .iv-row [data-icon] {color:#86868b}
-.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr 20px;gap:15px}
+.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr;gap:15px}
 .iv-milestones .iv-columns {color:#73737b;font-size:13px;padding:12px 0;border-bottom:1px solid #ebebed}
 .iv-milestones .iv-row small {line-height:1.65}
 .iv-milestones .iv-row:hover small {color:#0061b8}
@@ -2138,7 +2133,6 @@ body[data-view=brief] #investment {top:0}
 .iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
 button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f12}
 .iv-meta {gap:10px;width:100%}
-.iv-meta>span:last-child {margin-left:auto;color:#98989e}
 .iv-symbol {display:grid;flex:none;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
 .iv-symbol svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .iv-color-1 {background:linear-gradient(146deg,#f1eaff,#e8e5ff);color:#6753d5}
@@ -2154,7 +2148,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-rank {display:flex;width:100%;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:#eaf2fe;color:#1859a2;font-size:14px;text-align:left}
 .iv-rank b {font-weight:560}
 .iv-rank:hover {background:#e3edff}
-.iv-rank span:last-child {margin-left:auto}
 .iv-coverage {padding:12px 0;color:#445467;font-size:14px}
 .iv-coverage summary {cursor:pointer}
 .iv-coverage summary:hover {color:#06c}
@@ -2211,9 +2204,8 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-band .iv-actions {gap:6px}
   .iv-events {padding:2px 16px}
   .iv-milestones .iv-columns {display:none}
-  .iv-milestones .iv-row {grid-template-columns:1fr 18px;gap:5px}
+  .iv-milestones .iv-row {grid-template-columns:1fr;gap:5px}
   .iv-milestones .iv-row small {grid-column:1/-1}
-  .iv-milestones [data-icon] {grid-column:2;grid-row:1}
   .iv-milestones .iv-row .iv-question {color:#245f94}
   .iv-question::before {content:'建议追问　'}
   .iv-events .iv-row>span:first-child {grid-template-columns:1fr;gap:4px}
@@ -2343,7 +2335,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-page {max-width:1240px;width:min(92%,1240px)}
 .mk-signal,.mk-team,.mk-proof,.mk-who,.mk-filters,.mk-options,.e-refs,.mk-sectors button {display:flex;align-items:center}
 .mk-team button:hover,.mk-title:hover b,.mk-scene:hover {color:#0467d4}
-.mk-signal svg {width:14px;height:14px;color:#8490a0}
 .mk-head {
   display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;align-items:center;
   padding:clamp(26px,4vh,52px) 0 clamp(26px,4vh,48px);font-variant-numeric:tabular-nums
@@ -11411,7 +11402,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     filter: '<path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/>',
-    arrow: '<path d="m9 5 7 7-7 7"/>',
     back: '<path d="m15 5-7 7 7 7"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     external: '<path d="M6 18 18 6M7 6h11v11"/>',
@@ -11463,7 +11453,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     if (person.projectIds.length) works.append(el('span', 'dir-work-titles', relatedNames(person.projectIds)));
     if (!works.childElementCount) works.append(el('span', 'dir-missing', '本期未收录'));
-    row.append(identity, directions, industrySummary(person, tag, query), works, icon('arrow'));
+    row.append(identity, directions, industrySummary(person, tag, query), works);
     return row;
   }
 
@@ -11510,7 +11500,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     if (project.secondaryDirectionIds.length) {
       fields.append(el('span', 'dir-secondary', '交叉 · ' + relatedNames(project.secondaryDirectionIds)));
     }
-    fields.append(icon('arrow'));
     card.append(top, content, details, fields);
     return card;
   }
@@ -11567,7 +11556,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function relatedButton(title, detail, description, handler) {
     const button = action('', 'dir-related-item', handler);
     const heading = el('span');
-    heading.append(el('strong', '', title), icon('arrow'));
+    heading.append(el('strong', '', title));
     button.append(heading, el('small', '', detail));
     if (description) button.append(el('span', 'dir-related-desc', description));
     return button;
@@ -12603,7 +12592,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function overviewDirection(d, siblings, mobile, tablet){
     const block=make('article','tree-branch');
     const title=itemButton(d,'branch-title',compact(d));
-    title.append(symbol('forward'));
     block.append(title);
     if(mobile)return block;
     const people=d.personIds.map(get);
@@ -12703,7 +12691,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const branch=make('section','tree-column group-column');
     branch.style.setProperty('--tone',tone(byDirection.get(dir.id).group));
     const header=itemButton(dir,'tree-subject direction-title');
-    header.append(make('strong','',dir.title),symbol('forward'));
+    header.append(make('strong','',dir.title));
     const listing=make('div','twig');
     for(const ids of [dir.personIds,dir.projectIds]){
       for(const id of ids)listing.append(leafCard(get(id),false,dir));
@@ -16295,7 +16283,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       function caption(total,label,action){
         const top=node('div','mk-chart-head');
         const details=button('查看明细',action,'iv-link');
-        details.append(icon('forward'));
         top.append(node('b','',total),node('span','',label),details);
         plot.append(top);
       }
@@ -16369,7 +16356,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         const feature=feed.find(f=>!f.person)||feed[0];
         const signal=button('',()=>newsDialog(sector.title),'mk-signal');
         if(feed.length){
-          signal.append(node('b','','产业动态'),node('span','',feature.title),node('small','',feature.date+'　·　'+feed.length+' 条'),icon('forward'));
+          signal.append(node('b','','产业动态'),node('span','',feature.title),node('small','',feature.date+'　·　'+feed.length+' 条'));
           main.append(signal);
         }
         const labels=node('div','mk-work mk-columns');
@@ -16555,9 +16542,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const b=button('',action,'iv-row');
     const text=el('span');
     text.append(el('strong','',title),el('small','',description));
-    const arrow=el('span');
-    ui().icon(arrow,'forward');
-    b.append(text,arrow);
+    b.append(text);
     d.append(b);
   }
   function cite(d,n){
@@ -16649,9 +16634,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     for(const [i,item] of results.entries()){
       const card=button('',()=>inspect(item),'iv-card');
       const title=el('div','iv-meta');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
-      title.append(symbol(i),el('h3','',item.title),arrow);
+      title.append(symbol(i),el('h3','',item.title));
       card.append(title,el('p','iv-description',item.description),el('p','iv-summary-text',item.summary),
         el('small','',item.credit),el('strong','',item.highlight));
       grid.append(card);
@@ -16719,10 +16702,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     events.append(header);
     for(const item of results){
       const b=button('',()=>inspect(item),'iv-row');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
       b.append(el('strong','',item.title),el('small','',item.highlight),
-        el('small','iv-question',item.question),arrow);
+        el('small','iv-question',item.question));
       events.append(b);
     }
     part.append(intro,events);
@@ -16776,9 +16757,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
       const high=scores.filter(n=>n>=75).length;
       const jump=button('',()=>window.AtlasDeals.showRanking(high?75:0),'iv-rank');
-      const arrow=el('span');
-      ui().icon(arrow,'forward');
-      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'),arrow);
+      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'));
       part.append(jump);
     }
     const {professors,partners,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;
