@@ -356,7 +356,7 @@
     part.append(coverage);
   }
   function fragment(){
-    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chart?'&chart='+home.chart:'');
+    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chartParams||'');
   }
   function syncFragment(){
     try{history.replaceState(null,'','#'+fragment());}
@@ -385,7 +385,14 @@
       }else bar.append(el('span','','公开资料 · 2026-12-17'));
       page.append(bar);
     }
-    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,onChartChange:syncFragment,
+    function showDirections(){
+      const index=views.findIndex(([key])=>key==='directions');
+      select(index);
+      syncFragment();
+      tabs.children[index].focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    }
+    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,showDirections,onChartChange:syncFragment,
       showTeachers:listPeople,showWorks:listResearch,actions:pageActions()});
     page.append(...home.overview());
     const panel=el('section','iv-panel');

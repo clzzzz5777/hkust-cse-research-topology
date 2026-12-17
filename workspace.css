@@ -7,7 +7,7 @@
 .mast-actions {gap:9px}
 .mast-actions #manage,.mast-actions #tools-open {display:inline-flex;align-items:center;justify-content:center;gap:6px;height:35px;padding:0 9px;white-space:nowrap;color:var(--sub);border-radius:24px;width:auto;font-size:14px}
 .mast-actions #manage span+span,.mast-actions .search-open span:nth-child(2) {display:inline}
-.mast-actions #search-open {margin:0}
+.mast-actions #search-open {margin:0;font-size:13px;white-space:nowrap}
 .mast-actions .workspace-tools {position:relative}
 #tools-open:is(:hover,[aria-expanded=true]) {background:var(--line)}
 .mast #tools-list {position:absolute;top:calc(100% + 10px);right:0;width:204px;background:var(--raised);color:var(--text);border:1px solid var(--line);padding:7px;border-radius:16px;box-shadow:0 8px 36px #071b3a1c;z-index:12}

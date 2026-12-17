@@ -58,8 +58,6 @@
     const market = window.MarketAtlas;
     const teachers = entries.filter(n => n.kind === 'person' && !n.local);
     const works = entries.filter(n => n.kind === 'project' && !n.local);
-    const contributors = new Set(window.LAYER_ATLAS.relations
-      .filter(r => !r.local && r.type === 'person-project').map(r => r.from));
     const report = element('div', null, 'ar-report');
 
     function page(title, lead) {
@@ -79,9 +77,9 @@
 
     const directionCount = new Set(groups.flatMap(g => g.directionIds)).size;
     const overview = page('科研成果与项目储备',
-      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科、' + directionCount + ' 个研究方向。');
+      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科。');
     overview.append(figures([
-      ['收录教师', teachers.length], ['有成果关联的教师', contributors.size], ['课题与成果', works.length]
+      ['研究方向', directionCount], ['收录教师', teachers.length], ['教师主持课题', market.pi.length]
     ]));
     const groupRows = groups.map(group => [
       group.title,
@@ -91,10 +89,10 @@
     const disciplines = table(['学科', '研究方向', '教师'], groupRows);
     disciplines.className = 'ar-disciplines';
     const catalogue = window.ATLAS_TAXONOMY.source;
-    overview.append(element('h2', '从学科到应用场景'), window.MarketOverview.flow(),
+    overview.append(element('h2', '从学科到应用场景 · ' + works.length + ' 项精选课题与成果'), window.MarketOverview.flow(),
       element('p', '连线越宽，收录的课题与成果越多。每项按主方向和一种潜在应用归类。', 'ar-note'),
       disciplines,
-      element('p', '教师按首个收录方向归类。成果关联包括作者、创办人、导师等角色。', 'ar-note'),
+      element('p', '教师按首个收录方向归类。主持课题按课题页面和研究期限去重，共同主持只计一次。', 'ar-note'),
       link('查阅《' + catalogue.title + '》', catalogue.url));
 
     const sectors = page('从应用场景寻找研究机会',
@@ -131,7 +129,7 @@
     }
 
     const research = page('企业合作、资助与市场时机',
-      '本页汇总 ' + market.pi.length + ' 项教师主持或共同主持的课题，与首页的 ' + works.length + ' 条课题与成果分开统计。');
+      '本页根据 ' + market.pi.length + ' 项教师主持或共同主持的课题，统计企业合作与公开资助。');
     const funding = market.hkd >= 1e8
       ? (market.hkd / 1e8).toFixed(2) + ' 亿'
       : (market.hkd / 1e4).toFixed(2) + ' 万';

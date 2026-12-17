@@ -2273,7 +2273,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .mast-actions {gap:9px}
 .mast-actions #manage,.mast-actions #tools-open {display:inline-flex;align-items:center;justify-content:center;gap:6px;height:35px;padding:0 9px;white-space:nowrap;color:var(--sub);border-radius:24px;width:auto;font-size:14px}
 .mast-actions #manage span+span,.mast-actions .search-open span:nth-child(2) {display:inline}
-.mast-actions #search-open {margin:0}
+.mast-actions #search-open {margin:0;font-size:13px;white-space:nowrap}
 .mast-actions .workspace-tools {position:relative}
 #tools-open:is(:hover,[aria-expanded=true]) {background:var(--line)}
 .mast #tools-list {position:absolute;top:calc(100% + 10px);right:0;width:204px;background:var(--raised);color:var(--text);border:1px solid var(--line);padding:7px;border-radius:16px;box-shadow:0 8px 36px #071b3a1c;z-index:12}
@@ -2337,11 +2337,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 </style>
 <style>
 /* Public overview and shared source sheets */
-.mast-actions #rank-open {
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;
-  color:var(--sub);font-size:14px;white-space:nowrap;height:35px;width:auto;border-radius:24px
-}
-#rank-open:hover {background:var(--line)}
 .mast #tools-list #manage {width:100%;justify-content:flex-start;gap:11px;padding:0 12px;border-radius:10px;color:inherit;height:41px}
 .mast #tools-list #manage [data-icon] {display:inline-flex}
 #investment {background:linear-gradient(180deg,#fff 0,#fff 300px,#f6f8fb 530px);color:#17212f}
@@ -2355,7 +2350,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 }
 .mk-kicker {font-size:15px;font-weight:580;line-height:1.45;color:#0d65be}
 .mk-intro h2 {font-size:clamp(31px,3.2vw,46px);letter-spacing:-.035em;line-height:1.26;font-weight:660;margin:12px 0 17px;color:#111b29}
-.mk-intro .mk-lead {max-width:27em;font-size:clamp(15px,1.22vw,18px);line-height:1.75;color:#5c6776}
+.mk-intro .mk-lead {max-width:27em;text-wrap:balance;font-size:clamp(15px,1.22vw,18px);line-height:1.75;color:#5c6776}
 .mk-totals {display:flex;margin:30px 0 29px}
 .mk-totals button {display:grid;gap:6px;padding:0 7% 0 0;text-align:left;white-space:nowrap;color:#17212f}
 .mk-totals button+button {border-left:1px solid #dfe3ea;padding-left:7%}
@@ -2364,17 +2359,26 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .mk-totals span {font-size:clamp(14px,1.05vw,16px);color:#5d6879}
 .mk-totals button:hover :is(strong,span) {color:#0966ce}
 .mk-head .iv-actions {gap:13px}
-.mk-head .iv-link {color:#526176;margin-left:5px}
+.mk-intro .iv-link {color:#526176;margin-left:5px}
 .mk-head .iv-primary,.mk-head .iv-soft {min-height:40px;padding:0 17px}
 .mk-head button:focus-visible {outline:2px solid #0071e3;outline-offset:2px}
 .mk-chart-tabs {display:flex;align-items:center;width:fit-content;max-width:100%;margin:0 auto;background:#eef1f5;border-radius:12px;padding:3px;gap:2px}
 .mk-chart-tabs button {padding:0 20px;height:32px;font-size:14px;font-weight:510;white-space:nowrap;color:#596577;border-radius:9px}
 .mk-chart-tabs button:hover {color:#1767bd}
 .mk-chart-tabs button[aria-pressed=true] {background:white;color:#165eb7;font-weight:600;box-shadow:0 1px 4px #13233d1e,0 0 0 .5px #203d6820}
-.mk-plot {display:flex;flex-direction:column;height:clamp(240px,28.5vh,285px);margin:25px 0 16px}
-.mk-legend {display:flex;align-items:center;justify-content:center;gap:0 18px;min-height:22px;flex-wrap:wrap;font-size:13px;line-height:1.65;color:#687588;text-align:center}
-.mk-legend button {color:#1766bc;padding:0}
-.mk-legend button:hover {text-decoration:underline}
+.mk-plot {display:flex;flex-direction:column;height:clamp(253px,30vh,300px);margin:21px 0 10px}
+.mk-legend {display:flex;align-items:center;justify-content:center;gap:0 18px;min-height:32px;flex-wrap:wrap;font-size:13px;line-height:1.65;color:#687588;text-align:center}
+.mk-pager {display:flex;align-items:center;gap:8px}
+.mk-pager button {display:grid;place-items:center;padding:0;width:34px;height:32px;border-radius:9px;color:#2765a8}
+.mk-pager button:enabled:hover {background:#eaf1fb}
+.mk-pager button:disabled {cursor:default;color:#8c99a9}
+.mk-pager svg {width:16px;height:16px}
+.mk-flow-stage {flex:1;min-height:0;margin-top:4px}
+.iv-dialog.mk-flow-dialog {max-width:min(94vw,920px);padding:30px 43px 34px}
+.mk-flow-dialog h2 {margin-bottom:6px}
+.mk-flow-dialog .mk-flow {height:clamp(382px,58vh,520px);margin-top:12px}
+.mk-flow-dialog .mk-point {font-size:15px}
+.mk-flow-dialog .mk-point:hover {color:#0064c9}
 .mk-flow {
   position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 166px;
   grid-template-rows:minmax(0,1fr);height:100%;margin:0 auto;width:100%;color:#364153
@@ -2382,7 +2386,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .ar-sheet .mk-flow {height:275px;flex-shrink:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .mk-flow>svg {width:100%;height:100%;min-width:0;overflow:visible}
 .mk-flow path {opacity:.52;transition:opacity .14s}
-.mk-plot path {cursor:pointer}
+.mk-plot path,.mk-flow-dialog path {cursor:pointer}
 .mk-endpoints {position:relative}
 .mk-point {
   position:absolute;right:0;display:flex;align-items:center;gap:8px;transform:translateY(-50%);
@@ -2390,14 +2394,13 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 }
 .mk-point b {font-size:14px;font-weight:590;color:#5e697a}
 .mk-point:before {content:'';position:absolute;height:100%;width:6px;right:0;background:var(--ink);border-radius:2px}
-.mk-point:after {content:'';position:absolute;inset:50% 0 auto 0;height:28px;transform:translateY(-50%)}
+.mk-point:after {content:'';position:absolute;inset:50% 0 auto 0;height:36px;transform:translateY(-50%)}
 .mk-to .mk-point {right:auto;left:0;padding:0 0 0 12px}
 .mk-to .mk-point:before {left:0}
 .mk-plot .mk-point:is(:hover,:focus-visible) {color:#0064c9}
 .mk-chart-head {display:flex;gap:9px;align-items:center;min-height:34px;width:100%;font-size:14px;color:#435267;padding:0 0 6px}
 .mk-chart-head b {font-size:23px;letter-spacing:-.02em;color:#17212f;font-weight:590}
-.mk-chart-head small {margin-left:auto;font-size:13px;color:#1063b4}
-.mk-chart-head:hover b {color:#0864c9}
+.mk-chart-head .iv-link {margin-left:auto;font-size:13px;color:#1063b4;white-space:nowrap;gap:3px}
 .mk-chart-head svg {width:14px;height:14px;color:#1063b4}
 .mk-horizontal {display:grid;flex:1}
 .mk-horizontal button {display:grid;grid-template-columns:6em 1fr 2em;align-items:center;gap:12px;text-align:left;padding:0;font-size:14px}
@@ -2422,7 +2425,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .mk-head .iv-actions {gap:8px}
   .mk-head .iv-primary,.mk-head .iv-soft {padding:0 12px;font-size:13px;min-height:36px}
   .mk-chart-tabs button {padding:0 14px}
-  .mk-plot .mk-flow {grid-template-columns:97px minmax(0,1fr) 148px}
+  .mk-plot .mk-flow {grid-template-columns:98px minmax(0,1fr) 145px}
   .mk-plot .mk-point,.mk-point b {font-size:13px;gap:5px}
 }
 @media screen and (max-width:920px){
@@ -2432,7 +2435,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .mk-intro h2 {font-size:32px;margin:8px 0 10px}
   .mk-intro .mk-lead {max-width:100%;font-size:15px;line-height:1.55}
   .mk-totals {margin:20px 0}
-  .mk-plot {height:245px;margin:20px 0 14px}
+  .mk-plot {height:260px;margin:18px 0 5px}
 }
 @media screen and (max-width:570px){
   .mk-kicker {font-size:13px}
@@ -2444,19 +2447,23 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .mk-totals button+button {padding-left:6%}
   .mk-head .iv-actions {gap:8px}
   .mk-head .iv-primary,.mk-head .iv-soft {font-size:12px;min-height:34px;padding:0 11px;gap:5px}
-  .mk-head .iv-link {font-size:12px;margin:0}
+  .mk-intro .iv-link {font-size:12px;margin:0}
   .mk-head .iv-actions svg {width:14px;height:14px}
   .mk-chart-tabs {width:100%}
   .mk-chart-tabs button {font-size:clamp(12px,3.3vw,14px);flex:1;padding:0 5px}
-  .mk-plot .mk-flow {grid-template-columns:88px minmax(0,1fr) 127px}
-  .mk-plot .mk-point,.mk-plot .mk-point b {font-size:12px;gap:4px}
-  .mk-plot .mk-point {padding-right:9px}
-  .mk-plot .mk-to .mk-point {padding:0 0 0 9px}
+  .iv-dialog.mk-flow-dialog {padding:24px 12px}
+  .mk-flow-dialog h2 {font-size:20px}
+  .mk-flow-dialog .iv-note {font-size:12px}
+  .mk-flow-dialog .mk-flow {height:clamp(360px,57vh,480px)}
+  .mk-plot .mk-flow,.mk-flow-dialog .mk-flow {grid-template-columns:88px minmax(0,1fr) 124px}
+  .mk-plot .mk-point,.mk-flow-dialog .mk-point,.mk-point b {font-size:12px;gap:4px}
+  .mk-plot .mk-point,.mk-flow-dialog .mk-point {padding-right:9px}
+  .mk-plot .mk-to .mk-point,.mk-flow-dialog .mk-to .mk-point {padding:0 0 0 9px}
   .mk-point:before {width:4px}
   .mk-legend {font-size:12px;gap:0 10px}
-  .mk-chart-head {font-size:12px;gap:4px;flex-wrap:wrap;line-height:1.25}
-  .mk-chart-head b {font-size:17px}
-  .mk-chart-head small {font-size:12px}
+  .mk-chart-head {font-size:12px;gap:6px;line-height:1.25}
+  .mk-chart-head b {font-size:17px;white-space:nowrap}
+  .mk-chart-head .iv-link {font-size:12px;gap:1px}
   .mk-columns-plot span {font-size:11px}
   .mk-columns-plot button {font-size:13px}
 }
@@ -2549,8 +2556,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .mk-team button {font-size:13px}
 }
 @media(max-width:980px){
-  #rank-open span:nth-child(2) {display:none}
-  .mast-actions #rank-open {width:32px;padding:0}
   .mk-app {display:block}
   .mk-sectors {border-right:0;border-bottom:1px solid #eaedf2;overflow:auto;flex-direction:row;scrollbar-width:thin}
   .mk-sectors button {height:39px}
@@ -2930,6 +2935,7 @@ if(['submit','brief','invest'].includes(initialView)) document.body.dataset.view
   <nav id="workspace-tabs" aria-label="总览与资料检索">
     <button data-view="invest">总览</button>
     <div class="retrieval" role="group" aria-label="资料检索">
+      <span class="nav-caption">资料检索</span>
       <button data-view="people">教授名录</button>
       <button data-view="projects">项目与成果</button>
       <button data-view="topology">全景图谱</button>
@@ -2937,8 +2943,7 @@ if(['submit','brief','invest'].includes(initialView)) document.body.dataset.view
     </div>
   </nav>
   <div class="mast-actions">
-    <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索</span><kbd>⌘ K</kbd></button>
-    <button id="rank-open" aria-label="评分排行"><span data-icon="invest"></span><span>评分排行</span></button>
+    <button id="search-open" class="search-open" aria-haspopup="dialog" aria-label="搜索图谱"><span data-icon="search"></span><span>搜索教授、专利或项目</span><kbd>⌘ K</kbd></button>
     <button id="deal-open" data-view="deals"><span data-icon="deals"></span>项目管理</button>
     <div class="workspace-tools">
       <button id="tools-open" aria-label="帮助" aria-expanded="false" aria-controls="tools-list"><span data-icon="help"></span><span>帮助</span></button>
@@ -15515,7 +15520,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       id: 'start', label: '系统导航', heading: '从应用场景找到研究团队',
       intro: '投资人可从「总览」查看应用、代表成果及公开依据。团队可从同一条成果登记线索，再到「项目管理」安排跟进。',
       rows: [
-        ['总览', '点击大数字查看名单。点学科与应用之间的连线查看成果，或切换「企业合作」「科研资助」「市场动态」，再点图表查看明细。下方可选择转化案例、产业应用、研究方向和项目进展。'],
+        ['总览', '点击大数字查看研究方向、教师和主持课题。流向图每组显示 4 个学科，点连线看成果，点「查看全图」看全部关联。其他图表点「查看明细」查列表，点柱形筛选记录。'],
         ['教授名录', '用姓名、企业、方向或专利检索，筛选企业创办、任职、合作等经历。点「导出 CSV」保存当前筛选结果和资料出处。'],
         ['项目与成果', '按应用领域、学科或证据标签筛选。打开条目查看研究问题、潜在应用、关联人员与原始资料。'],
         ['全景图谱', '按学科、研究方向逐层展开。点「数据库与数据管理」下的 GEM，查看作者角色、关联依据和论文来源。'],
@@ -15594,7 +15599,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       id: 'history', label: '更新记录', heading: '公开版本记录',
       intro: '下列日期按版本发布顺序排列。条目与关系分别计数，补充已有成果的证据时只计更新。',
       rows: [
-        [version + ' 本版', '总览恢复教师与成果大数字，增加学科与应用、企业合作、科研资助、市场动态四张可切换图表。合并项目进展，调整案例说明和星图学科间距。'],
+        [version + ' 本版', '总览展示研究方向、教师和主持课题总数。流向图可分组浏览或查看全图。顶部恢复小字检索，在项目管理中查看评分排行。'],
+        ['2026.12.17  0aa2bef', '总览恢复教师与成果大数字，增加学科与应用、企业合作、科研资助、市场动态四张可切换图表。合并项目进展，调整案例说明和星图学科间距。'],
         ['2026.12.17  c33900e', '首页增加产业应用与研究方向对照。补充企业经历、企业合作、资助、论文和新闻依据。简化线索登记，新增评分排行与教授名录导出。'],
         ['2026.12.15  f065f93', '增加科研转化总览、项目调研、项目评分、使用说明与本机更新统计。'],
         ['2026.12.15  5d4bd33', '调整概览与简报，补充技术验证依据和入储记录。公开教师与成果数量持平。'],
@@ -15829,8 +15835,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const market = window.MarketAtlas;
     const teachers = entries.filter(n => n.kind === 'person' && !n.local);
     const works = entries.filter(n => n.kind === 'project' && !n.local);
-    const contributors = new Set(window.LAYER_ATLAS.relations
-      .filter(r => !r.local && r.type === 'person-project').map(r => r.from));
     const report = element('div', null, 'ar-report');
 
     function page(title, lead) {
@@ -15850,9 +15854,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
 
     const directionCount = new Set(groups.flatMap(g => g.directionIds)).size;
     const overview = page('科研成果与项目储备',
-      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科、' + directionCount + ' 个研究方向。');
+      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科。');
     overview.append(figures([
-      ['收录教师', teachers.length], ['有成果关联的教师', contributors.size], ['课题与成果', works.length]
+      ['研究方向', directionCount], ['收录教师', teachers.length], ['教师主持课题', market.pi.length]
     ]));
     const groupRows = groups.map(group => [
       group.title,
@@ -15862,10 +15866,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const disciplines = table(['学科', '研究方向', '教师'], groupRows);
     disciplines.className = 'ar-disciplines';
     const catalogue = window.ATLAS_TAXONOMY.source;
-    overview.append(element('h2', '从学科到应用场景'), window.MarketOverview.flow(),
+    overview.append(element('h2', '从学科到应用场景 · ' + works.length + ' 项精选课题与成果'), window.MarketOverview.flow(),
       element('p', '连线越宽，收录的课题与成果越多。每项按主方向和一种潜在应用归类。', 'ar-note'),
       disciplines,
-      element('p', '教师按首个收录方向归类。成果关联包括作者、创办人、导师等角色。', 'ar-note'),
+      element('p', '教师按首个收录方向归类。主持课题按课题页面和研究期限去重，共同主持只计一次。', 'ar-note'),
       link('查阅《' + catalogue.title + '》', catalogue.url));
 
     const sectors = page('从应用场景寻找研究机会',
@@ -15902,7 +15906,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
 
     const research = page('企业合作、资助与市场时机',
-      '本页汇总 ' + market.pi.length + ' 项教师主持或共同主持的课题，与首页的 ' + works.length + ' 条课题与成果分开统计。');
+      '本页根据 ' + market.pi.length + ' 项教师主持或共同主持的课题，统计企业合作与公开资助。');
     const funding = market.hkd >= 1e8
       ? (market.hkd / 1e8).toFixed(2) + ' 亿'
       : (market.hkd / 1e4).toFixed(2) + ' 万';
@@ -16015,20 +16019,22 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const contributors=people.filter(p=>linkedPeople.has(p.id));
   const colors=['#6559eb','#387cef','#229ecb','#12aa9f','#8380db','#4eaf98','#c2894b','#ab76cd'];
 
-  // One primary discipline and one proposed application per work. Adjacent
-  // branches share a lane to keep the ribbon crossings easy to follow.
-  function flow(showWorks){
+  const fieldOrder=['disc-ai','disc-perception','disc-theory','disc-systems',
+    'disc-data','disc-finance','disc-materials','disc-climate'];
+  const fields=groups.map((g,i)=>({
+    id:g.id,title:g.shortTitle,color:colors[i],
+    items:works.filter(n=>byDirection.get(n.primaryDirectionId)?.group===g)
+  })).sort((a,b)=>fieldOrder.indexOf(a.id)-fieldOrder.indexOf(b.id));
+
+  // Both ends and the ribbons use the same subset. The full view and print
+  // report use all fields, even if a different group is open on screen.
+  function flow(showWorks,selection=fields){
     const chart=node('div','mk-flow');
-    const fieldOrder=['disc-ai','disc-perception','disc-theory','disc-systems',
-      'disc-data','disc-finance','disc-materials','disc-climate'];
-    const ordered=[...groups].sort((a,b)=>fieldOrder.indexOf(a.id)-fieldOrder.indexOf(b.id));
-    const left=ordered.map(g=>({
-      title:g.shortTitle,color:colors[groups.indexOf(g)],
-      items:works.filter(n=>byDirection.get(n.primaryDirectionId)?.group===g)
-    }));
+    const left=selection.map(field=>({...field}));
+    const items=left.flatMap(field=>field.items);
     const right=m.sectors.map(sector=>({
-      title:sector.title,items:works.filter(n=>sector.ids.includes(n.id))
-    }));
+      title:sector.title,items:items.filter(n=>sector.ids.includes(n.id))
+    })).filter(sector=>sector.items.length);
     // Order application labels by the mean position of their incoming links.
     function centre(group){
       const positions=group.items.map(work=>left.findIndex(field=>field.items.includes(work)));
@@ -16037,7 +16043,10 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     right.sort((a,b)=>centre(a)-centre(b));
     const svg=document.createElementNS(svgNS,'svg');
     const height=280;
-    const unit=158/Math.max(1,works.length);
+    // Reserve space between adjacent ribbons, including when new records arrive.
+    const laneHeight=height/Math.max(left.length,right.length,1);
+    const largestGroup=Math.max(1,...left.map(g=>g.items.length),...right.map(g=>g.items.length));
+    const unit=Math.min(5.4,laneHeight*.7/largestGroup);
     svg.setAttribute('viewBox','0 0 400 '+height);
     svg.setAttribute('preserveAspectRatio','none');
     svg.setAttribute('aria-hidden','true');
@@ -16047,13 +16056,12 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     function side(data,key){
       const wrap=node('div','mk-endpoints mk-'+key);
-      const gap=(height-works.length*unit)/Math.max(1,data.length-1);
-      let y=0;
-      for(const group of data){
+      const step=height/data.length;
+      for(const [index,group] of data.entries()){
         const size=group.items.length*unit;
-        group.y=y;
+        group.y=(index+.5)*step-size/2;
         const mark=showWorks?button('',()=>showWorks(group.title,group.items),'mk-point'):node('span','mk-point');
-        mark.style.top=(y+size/2)/height*100+'%';
+        mark.style.top=(index+.5)*step/height*100+'%';
         mark.style.setProperty('--ink',group.color||'#738ba5');
         mark.style.setProperty('--size',size/height);
         mark.append(node('span','',group.title),node('b','',String(group.items.length)));
@@ -16062,7 +16070,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           mark.onmouseleave=mark.onblur=()=>highlight();
         }
         wrap.append(mark);
-        y+=size+gap;
       }
       return wrap;
     }
@@ -16093,9 +16100,14 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     return chart;
   }
-  function build({brief,dialog,showWork,showPerson,showTeachers,showWorks,actions,onChartChange}){
+  function build({brief,dialog,showWork,showPerson,showDirections,showTeachers,showWorks,actions,onChartChange}){
     const date='2026-12-17';
     let chartKey='';
+    const fieldsPerPage=4;
+    const pageCount=Math.ceil(fields.length/fieldsPerPage);
+    const params=new URLSearchParams(location.hash.slice(1));
+    const requestedPage=Number(params.get('group'))-1;
+    let groupIndex=Number.isInteger(requestedPage)&&requestedPage>=0&&requestedPage<pageCount ? requestedPage : 0;
     function piDialog(mode,direction=null,scope=null){
       const scopedTitle=scope && (mode===1?scope.label+' · 企业合作课题':'单项资助 '+scope.label+' 万港元');
       const d=dialog(scopedTitle||direction?.title||'教师主持的科研项目',
@@ -16127,6 +16139,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         const term=search.value.toLowerCase().trim();
         const [,list,note]=choices[mode];
         report.textContent=note;
+        if(mode===1&&!direction&&!scope){
+          report.append(button('教师企业经历 · '+m.priorRoles.size+' 位',rolesDialog,'iv-link'));
+        }
         [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
         const selected=list.filter(f=>[
           names(f),...allOwners(f).map(id=>records.get(id).nameEn),
@@ -16225,7 +16240,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     function definitions(){
       const d=dialog('统计口径与资料范围','资料更新至 '+date);
       for(const [title,note] of [
-        ['收录范围','香港科技大学 CSE 及关联院系的 '+people.length+' 位教师、'+directions.length+' 个研究方向。其中 '+contributors.length+' 位教师与所收录的课题或成果有明确关联。每项成果在流向图上按主学科和一种潜在应用计入一次。产业分组和访谈问题由本图归纳。'],
+        ['收录范围','香港科技大学 CSE 及关联院系的 '+people.length+' 位教师、'+directions.length+' 个研究方向。其中 '+contributors.length+' 位教师与图谱精选的成果有关联。每项成果在流向图上按主学科和一种潜在应用计入一次。产业分组和访谈问题由本图归纳。'],
         ['主持项目与企业合作','原知识库 52 张近三年 PI 表共 '+m.pi.reduce((s,f)=>s+allOwners(f).length,0)+' 条记录，以项目链接及起止日期去重，收录 '+m.pi.length+' 项。企业合作统计具名企业资助或联合研究。纯捐赠、算力支持及匿名资助另列。'],
         ['资助量级','取可比的港元项目资助额，计 '+m.displayedMoney.length+' 项。项目总预算、建议金额、未披露项均不计。合研只计整项一次，不能作为教师个人所得或项目融资额。'],
         ['市场匹配与新闻声量','应用场景是待验证的市场假设。新闻指 2026 年内本期收录的 '+m.news.length+' 条新闻、公告与技术发布，按来源链接去重。采样范围有限，客户及订单需另查。'],
@@ -16235,23 +16250,24 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       source.href='https://yehongxu1.github.io/hkust-cse-research-atlas/';
       source.target='_blank';
       source.rel='noopener noreferrer';
-      d.append(source);
+      d.append(button('查看有成果关联的 '+contributors.length+' 位教师',()=>showTeachers(contributors,'有成果关联的教师'),'iv-link'),source);
       d.showModal();
     }
     function overview(){
       const head=node('section','mk-head');
       const intro=node('div','mk-intro');
+      const lead=node('p','mk-lead','覆盖 '+groups.length+' 个学科，展示代表成果与应用场景。');
+      lead.append(node('br'),'课题数含教师近三年主持及共同主持的项目。');
       intro.append(node('p','mk-kicker','香港科技大学 CSE 及关联院系 · 学生种子基金'),
-        node('h2','','科研成果与项目储备'),
-        node('p','mk-lead','覆盖 '+groups.length+' 个学科、'+directions.length+' 个研究方向。从应用场景出发，了解研究团队与技术转化进展。'));
+        node('h2','','科研成果与项目储备'),lead);
       const stats=node('div','mk-totals');
-      for(const [label,items,open] of [
-        ['收录教师',people,showTeachers],
-        ['有成果关联的教师',contributors,showTeachers],
-        ['课题与成果',works,(items,title)=>showWorks(title,items)]
+      for(const [label,value,open] of [
+        ['研究方向',directions.length,showDirections],
+        ['收录教师',people.length,()=>showTeachers(people,'收录教师')],
+        ['教师主持课题',m.pi.length,()=>piDialog(0)]
       ]){
-        const b=button('',()=>open(items,label));
-        b.append(node('strong','',String(items.length)),node('span','',label));
+        const b=button('',open);
+        b.append(node('strong','',String(value)),node('span','',label));
         stats.append(b);
       }
       const help=button('统计口径',definitions,'iv-link');
@@ -16266,10 +16282,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       const plot=node('div','mk-plot');
       const note=node('div','mk-legend');
       const views=[
-        ['','学科与应用',()=>{
-          plot.append(flow(showWorks));
-          note.append('学科 → 潜在应用领域。线宽表示课题与成果数，点击可查明细。');
-        }],
+        ['','学科与应用',applicationsChart],
         ['partners','企业合作',cooperation],
         ['funding','科研资助',funding],
         ['news','市场动态',marketNews]
@@ -16282,9 +16295,51 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         note.replaceChildren();
         view[2]();
       }
-      function caption(total,label,action){
-        const top=button('',action,'mk-chart-head');
-        top.append(node('b','',total),node('span','',label),node('small','','查看明细'),icon('forward'));
+      function fullFlow(){
+        const d=dialog('学科与潜在应用');
+        d.classList.add('mk-flow-dialog');
+        d.append(node('p','iv-note',fields.length+' 个学科 · '+works.length+' 项课题与成果。线宽表示条目数，点选可查明细。'),flow(showWorks));
+        d.showModal();
+      }
+      function applicationsChart(){
+        caption(works.length+' 项','精选课题与成果',fullFlow,'查看全图');
+        const pager=node('div','mk-pager');
+        const position=node('span');
+        position.setAttribute('aria-live','polite');
+        function pageButton(label,kind,step){
+          const b=button('',()=>{
+            groupIndex+=step;
+            render();
+            if(b.disabled)(step>0?previous:next).focus({preventScroll:true});
+            onChartChange();
+          });
+          b.setAttribute('aria-label',label);
+          b.title=label;
+          b.append(icon(kind));
+          return b;
+        }
+        const previous=pageButton('上一组学科','back',-1);
+        const next=pageButton('下一组学科','forward',1);
+        pager.append(previous,position,next);
+        note.append(pager);
+        const panel=node('div','mk-flow-stage');
+        plot.append(panel);
+        function render(){
+          const start=groupIndex*fieldsPerPage;
+          const selected=fields.slice(start,start+fieldsPerPage);
+          const size=selected.reduce((total,field)=>total+field.items.length,0);
+          panel.replaceChildren(flow(showWorks,selected));
+          position.textContent=(groupIndex+1)+' / '+pageCount+'　·　本组 '+size+' 项';
+          previous.disabled=groupIndex===0;
+          next.disabled=groupIndex===pageCount-1;
+        }
+        render();
+      }
+      function caption(total,label,action,link='查看明细'){
+        const top=node('div','mk-chart-head');
+        const details=button(link,action,'iv-link');
+        details.append(icon('forward'));
+        top.append(node('b','',total),node('span','',label),details);
         plot.append(top);
       }
       function cooperation(){
@@ -16304,8 +16359,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           chart.append(b);
         }
         plot.append(chart);
-        note.append(button('全部主持课题 '+m.pi.length+' 项',()=>piDialog(0)),
-          button('教师企业经历 '+m.priorRoles.size+' 位',rolesDialog));
+        note.append('按课题主持人的主学科归类，合作课题按项目去重。');
       }
       function columns(groups,onSelect){
         const chart=node('div','mk-columns-plot');
@@ -16333,7 +16387,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         }));
         columns(months,month=>newsDialog('',month));
         plot.lastChild.classList.add('mk-months');
-        note.append('按月统计收录报道，按来源链接去重。',button('按应用领域查看',()=>newsDialog()));
+        note.append('按月统计已收录的报道和公告，同一链接只计一次。');
       }
       for(const [key,label] of views){
         tabs.append(button(label,()=>{
@@ -16341,7 +16395,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           onChartChange();
         }));
       }
-      choose(new URLSearchParams(location.hash.slice(1)).get('chart'));
+      choose(params.get('chart'));
       panel.append(tabs,plot,note);
       head.append(intro,panel);
       return [head];
@@ -16417,7 +16471,12 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }
       part.append(node('p','mk-explanation','按首位收录主持人的主方向归类，每项课题只计一次。破折号表示尚无符合口径的金额。'),table);
     }
-    return {overview,applications,byDirection,get chart(){return chartKey;}};
+    return {overview,applications,byDirection,
+      get chartParams(){
+        if(chartKey)return '&chart='+chartKey;
+        return groupIndex?'&group='+(groupIndex+1):'';
+      }
+    };
   }
   window.MarketOverview={build,flow};
 })();
@@ -16782,7 +16841,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     part.append(coverage);
   }
   function fragment(){
-    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chart?'&chart='+home.chart:'');
+    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chartParams||'');
   }
   function syncFragment(){
     try{history.replaceState(null,'','#'+fragment());}
@@ -16811,7 +16870,14 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }else bar.append(el('span','','公开资料 · 2026-12-17'));
       page.append(bar);
     }
-    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,onChartChange:syncFragment,
+    function showDirections(){
+      const index=views.findIndex(([key])=>key==='directions');
+      select(index);
+      syncFragment();
+      tabs.children[index].focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    }
+    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,showDirections,onChartChange:syncFragment,
       showTeachers:listPeople,showWorks:listResearch,actions:pageActions()});
     page.append(...home.overview());
     const panel=el('section','iv-panel');
@@ -17463,7 +17529,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   document.addEventListener('focusin',e=>{
     if(!e.target.closest('.workspace-tools'))toolsMenu(false);
   });
-  $('rank-open').onclick=()=>window.AtlasDeals.showRanking();
   $('guide-open').onclick=()=>window.AtlasGuide.open();
   $('history-open').onclick=()=>window.AtlasGuide.open('history');
   $('play-intro').onclick=()=>{switchView('map');startIntro();};

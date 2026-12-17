@@ -595,7 +595,6 @@
   document.addEventListener('focusin',e=>{
     if(!e.target.closest('.workspace-tools'))toolsMenu(false);
   });
-  $('rank-open').onclick=()=>window.AtlasDeals.showRanking();
   $('guide-open').onclick=()=>window.AtlasGuide.open();
   $('history-open').onclick=()=>window.AtlasGuide.open('history');
   $('play-intro').onclick=()=>{switchView('map');startIntro();};

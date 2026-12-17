@@ -2,7 +2,7 @@
 
 [科研转化全景](https://clzzzz5777.github.io/hkust-cse-research-topology/#invest) · [投资人简报](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief) · [项目管理](https://clzzzz5777.github.io/hkust-cse-research-topology/#deals) · [评分排行](https://clzzzz5777.github.io/hkust-cse-research-topology/#ranking) · [学生自荐表](https://clzzzz5777.github.io/hkust-cse-research-topology/#submit)
 
-总览的三个数字分别打开收录教师、有关联成果的教师和课题与成果清单。流向图从学科连到潜在应用，点击线条可查具体条目。也可以切换到 [企业合作](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=partners)、[科研资助](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=funding) 或 [市场动态](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=news)。
+总览的三个数字分别打开 20 个研究方向、52 位收录教师和 237 项教师主持课题。流向图分两组展示 36 项精选课题与成果，每组 4 个学科，右侧数字按本组统计。点「查看全图」看全部学科，点连线查具体条目。也可以切换到 [企业合作](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=partners)、[科研资助](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=funding) 或 [市场动态](https://clzzzz5777.github.io/hkust-cse-research-topology/#brief&chart=news)。
 
 ## 从应用场景找到研究与证据
 
@@ -21,7 +21,7 @@
 ## 登记项目与安排跟进
 
 - 「项目管理 → 添加项目」只需名称即可保存。简介、负责人、日期与下一步可后补。点击「更多资料与评分」可直接进入完整编辑。
-- 在「新线索」中可按领域搜索全部课题与成果，点「登记新线索」并保存。在总览点「企业合作」下方的「全部主持课题」，可按企业、教授或题名搜索 237 项主持课题，带入来源登记。36 组成果均可登记，基金实际跟进数量只统计已保存的记录。
+- 在「新线索」中可按领域搜索全部课题与成果，点「登记新线索」并保存。在总览点「教师主持课题」，可按企业、教授或题名搜索 237 项主持课题，带入来源登记。36 组成果均可登记，基金实际跟进数量只统计已保存的记录。
 - 通过「收集项目」分享学生自荐表。团队生成项目简介并回传微信简介或 JSON 后，对接人可在同一入口预览并确认。
 - 六个阶段依次为新线索、初筛中、已约谈、深度评估、投资决策、已归档。点开项目在「跟进」中调整阶段，展开初筛或推进记录。前两阶段提供线索周报和初筛汇总。
 - 在「项目调研」按需展开团队、专利、产品、市场、估值及风险。在「投研与决策」记录访谈和里程碑。入储、拟投、实际出资各自记录依据。点击「预览调研表」可导出 Word 或打印为 PDF，返回编辑后保存。
