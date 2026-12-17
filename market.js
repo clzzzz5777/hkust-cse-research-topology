@@ -91,9 +91,11 @@
   const priorRoles = new Set(roles.map(f=>f.person));
   const eligible = f=>f.amount>0 && f.currency==='HKD' && !/^(核准)?项目总额|建议/.test(f.scope);
   const displayedMoney = pi.filter(eligible).sort((a,b)=>b.amount-a.amount);
-  const midpoint = Math.floor(displayedMoney.length/2);
-  const median = !midpoint && !displayedMoney.length?0:
-    (displayedMoney[midpoint].amount+displayedMoney[Math.floor((displayedMoney.length-1)/2)].amount)/2;
+  const fundingBands=[0,50,100,200,500].map((low,i,breaks)=>{
+    const high=breaks[i+1]??Infinity;
+    const label=i===0?'<'+high:high===Infinity?'≥'+low:low+'–'+high;
+    return {label,items:displayedMoney.filter(f=>f.amount>=low*10000 && f.amount<high*10000)};
+  });
   const hkd = displayedMoney.reduce((s,f)=>s+f.amount,0);
   function formatAmount(f) {
     if(!f.amount)return '';
@@ -152,7 +154,7 @@
   }
   const forProject=id=>scenes.get(id);
   const market={companyNames,forProject,sceneForDirection,sectors,pi,piFor,factsFor,papers,papersFor,grantsFor,
-    isFounder,isEmployment,roles,founders,priorRoles,displayedMoney,eligible,hkd,median,formatAmount,tags,news,
+    isFounder,isEmployment,roles,founders,priorRoles,displayedMoney,eligible,hkd,fundingBands,formatAmount,tags,news,
     enterprise:pi.filter(f=>f.enterprise)};
   window.MarketAtlas=market;
 })();

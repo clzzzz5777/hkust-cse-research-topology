@@ -9,14 +9,7 @@
   const research = entries.filter(n => !n.local && n.kind === 'project');
   const people = entries.filter(n => !n.local && n.kind === 'person');
   const links = window.LAYER_ATLAS.relations.filter(r => !r.local && r.type === 'person-project');
-  const linked = new Set(links.map(r => r.from));
   const market = window.MarketAtlas;
-  const caseLines = [
-    ['应急物资配送','入选香港首批低空经济监管沙盒试点','联合救援机构，比较偏远地点的送达时间与单次配送成本。'],
-    ['智能体评测','32 款软件，108 项可验证任务','由企业提供脱敏流程，测试智能体的任务完成率和单次调用成本。'],
-    ['多模态数字病理','覆盖 32 种癌症，校方手册标注 TRL 6','由医疗伙伴设计跨院验证，先明确数据使用范围及评测标准。'],
-    ['隐私计算','2024 年在香港注册，2025 年获奖','与数据使用方确认合规边界，比较加密计算与原系统的处理成本。']
-  ];
   const glyphs = [
     '<g transform="rotate(-25 16 16)"><path d="M11 11l10 10M21 11 11 21"/><rect x="13" y="12" width="6" height="8" rx="2" fill="currentColor"/><circle cx="8" cy="8" r="5"/><circle cx="24" cy="8" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="8" cy="24" r="5"/></g>',
     '<rect x="4" y="5" width="24" height="22" rx="5"/><path d="M4 11h24M9 16l4 4-4 3m8-1 4 0M9 8h.2m3 0h.2"/>',
@@ -26,6 +19,8 @@
   let snapshot = null;
   let brief = false;
   let returnToInvest = false;
+  let pageTab = '';
+  let home;
   const el = (tag, name, text) => {
     const result = document.createElement(tag);
     if (name) result.className = name;
@@ -62,7 +57,9 @@
     d.setAttribute('aria-label',title);
     const close=button('',()=>d.close(),'iv-dismiss','close');
     close.setAttribute('aria-label','关闭');
-    d.append(close,el('small','iv-kicker',kicker),el('h2','',title));
+    d.append(close);
+    if(kicker)d.append(el('small','iv-kicker',kicker));
+    d.append(el('h2','',title));
     d.onclose=()=>d.remove();
     d.onclick=e=>{
       const r=d.getBoundingClientRect();
@@ -74,9 +71,15 @@
   function paragraph(d,title,content){
     d.append(el('h3','',title),el('p','',content));
   }
+  function workDialog(title,description){
+    const d=dialog(title);
+    d.classList.add('iv-work');
+    d.append(el('p','iv-description',description));
+    return d;
+  }
   function inspect(item){
     const isPatent=!!item.stage;
-    const d=dialog(item.title,item.stage||item.type);
+    const d=isPatent?dialog(item.title,item.stage):workDialog(item.title,item.description);
     const researcher=records.get(item.personId);
     d.append(el('p','',item.summary));
     if(isPatent){
@@ -90,7 +93,7 @@
         facts.append(el('dt','',name),el('dd','',item.checks[i]));
       });
       d.append(facts);
-      paragraph(d,'建议验证场景',caseLines[results.indexOf(item)][2]);
+      paragraph(d,'应用场景追问',item.question);
     }
     paragraph(d,'下次访谈建议',item.next);
     if(isPatent)d.append(el('p','iv-note','当前权属、许可可得性及项目采用情况待核验。'));
@@ -126,11 +129,11 @@
   function showWork(id){
     const n=records.get(id);
     const info=market.forProject(id);
-    const d=dialog(n.title,n.category+' · '+info.scene);
+    const example=results.find(x=>x.id===id);
+    const d=workDialog(n.title,example?.description||n.category+' · '+info.scene);
     d.classList.add('mk-popup');
     d.append(el('p','',n.summary||n.subtitle||'待补充'));
     const actions=el('div','iv-actions');
-    const example=results.find(x=>x.id===id);
     if(!brief){
       const tracked=window.AtlasDeals.linkedDeal(window.DealStore.list(),n);
       actions.append(button(tracked?'查看跟进记录':'登记新线索',()=>ui().track(id),'iv-primary','deals'));
@@ -198,24 +201,23 @@
       },'iv-primary','present'));
     }else{
       actions.append(button('打印 / 存为 PDF',()=>window.print(),'iv-primary','present'),
-        button('复制公开链接',()=>copy('https://clzzzz5777.github.io/hkust-cse-research-topology/#brief','已复制公开简报链接'),'iv-soft','copy'));
+        button('复制公开链接',()=>copy('https://clzzzz5777.github.io/hkust-cse-research-topology/#'+fragment(),'已复制公开简报链接'),'iv-soft','copy'));
     }
     return actions;
   }
   function cases(part){
     const grid=el('div','iv-grid');
     for(const [i,item] of results.entries()){
-      const b=button('',()=>inspect(item),'iv-card');
-      const meta=el('div','iv-meta');
+      const card=button('',()=>inspect(item),'iv-card');
+      const title=el('div','iv-meta');
       const arrow=el('span');
       ui().icon(arrow,'forward');
-      meta.append(symbol(i),el('span','',item.type),arrow);
-      const person=records.get(item.personId);
-      b.append(meta,el('h3','',item.title),el('small','',person.title+' · '+caseLines[i][0]),
-        el('p','',item.summary),el('strong','',caseLines[i][1]));
-      grid.append(b);
+      title.append(symbol(i),el('h3','',item.title),arrow);
+      card.append(title,el('p','iv-description',item.description),el('p','iv-summary-text',item.summary),
+        el('small','',item.credit),el('strong','',item.highlight));
+      grid.append(card);
     }
-    part.append(grid,el('p','iv-note','选列有试点记录、开放工具、技术转移材料或公司登记的案例。点击查看团队角色、证明文件和待核验事项。'));
+    part.append(grid);
   }
   function band(title,note){
     const bar=el('div','iv-band');
@@ -267,55 +269,98 @@
     }
     d.showModal();
   }
-  function researchProgress(part){
-    if(snapshot){
-      const hasData=Object.values(snapshot.stages).some(n=>n>0);
-      const weekly='本周新增 '+snapshot.weekNew+' 项，另有 '+snapshot.weekUpdated+' 项更新。';
-      const bar=band('投研跟进 · '+(brief?'匿名汇总':'本机记录'),hasData?weekly:'本机暂无项目记录。登记线索后，各阶段会显示实际项目数。');
-      if(!brief)bar.append(button('进入项目管理',()=>toStage('新线索'),'iv-primary','deals'));
-      part.append(bar);
-      metrics(part,Object.entries(snapshot.stages),!brief);
-    }else if(!brief)part.append(el('p','iv-note',window.DealStore.error));
-    const lead=band('从科研成果发现项目','从团队与课题出发，访谈学生对创业的投入、成果使用权和第一批潜在客户。');
-    lead.append(button('浏览 '+research.length+' 条课题与成果',()=>listResearch(),'iv-soft','box'));
-    part.append(lead);
-    if(!brief&&snapshot){
-      const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
-      const summary=band('评分排行','已评完 '+scores.length+' 项，其中 '+scores.filter(n=>n>=75).length+' 项达到 75 分。可按总分、科研技术、产业或团队转化查看。');
-      summary.append(button('查看 75 分及以上',()=>window.AtlasDeals.showRanking(75),'iv-soft','invest'));
-      part.append(summary);
+  function publicProgress(part){
+    const intro=band('公开进展与下一步','根据公开记录整理。基金接洽和投资情况暂未披露。');
+    intro.append(button('查看 '+research.length+' 组课题与成果',()=>listResearch(),'iv-soft','box'));
+    const events=el('div','iv-events iv-milestones');
+    const header=el('div','iv-columns');
+    for(const label of ['项目与成果','已公开的进展','建议向团队了解']){
+      header.append(el('span','',label));
     }
+    events.append(header);
+    for(const item of results){
+      const b=button('',()=>inspect(item),'iv-row');
+      const arrow=el('span');
+      ui().icon(arrow,'forward');
+      b.append(el('strong','',item.title),el('small','',item.highlight),
+        el('small','iv-question',item.question),arrow);
+      events.append(b);
+    }
+    part.append(intro,events);
   }
-  function decisions(part){
+  function previewProgress(){
+    const {professors,partners,reviewedStudents,validated,reserved,proposed,paused,rejected,invested}=snapshot.summary;
+    const d=dialog('匿名进展','仅含汇总数字');
+    const text=[
+      '学生种子基金 · '+snapshot.date,
+      '本周新增 '+snapshot.weekNew+' 项，另有 '+snapshot.weekUpdated+' 项更新。',
+      '联系教授 '+professors+' 位，其中确认合作 '+partners+' 位。',
+      '已核实学生身份 '+reviewedStudents+' 项，技术已验证 '+validated+' 项，已入储 '+reserved+' 项。',
+      '决策结果（含归档） · 拟投 '+proposed+' 项，已投资 '+invested+' 项，暂缓 '+paused+' 项，不投 '+rejected+' 项。'
+    ].join('\n');
+    d.append(el('p','iv-summary',text),button('复制摘要',async()=>{
+      await copy(text,'已复制摘要');
+      d.close();
+    },'iv-primary','copy'));
+    d.showModal();
+  }
+  function projectProgress(part){
     if(!snapshot){
-      if(!brief){part.append(el('p','iv-note',window.DealStore.error));return;}
-      part.append(band('目前暂无公开披露的投资记录','企业创办、获奖和试点可以说明科研转化进度。基金投资需要独立的决策记录和出资凭证。'));
-      const events=el('div','iv-events');
-      row(events,'研究基础','核对研究人员、论文、技术原型和知识产权。',()=>listPeople(people.filter(p=>linked.has(p.id)),'有成果关联的教师'));
-      row(events,'团队与试点','核对团队角色、试点目标与执行情况。',()=>listResearch('试点探索',research.filter(n=>n.id==='aero')));
-      row(events,'企业主体','核对注册主体、人员关系及成果使用权。',()=>listResearch('企业创办',research.filter(n=>n.category?.includes('企业'))));
-      part.append(events);
+      if(brief)publicProgress(part);
+      else part.append(el('p','iv-note',window.DealStore.error));
       return;
     }
-    const {professors,partners,reviewedStudents,validated,reserved,incubating,proposed,paused,rejected,invested}=snapshot.summary;
-    const bar=band('投资决策 · '+(brief?'匿名汇总':'本机记录'),'按项目最新决策统计，包含已归档项目。已投资单独统计，须有日期及出资依据。');
-    if(!brief)bar.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-primary','deals'));
-    part.append(bar);
-    metrics(part,[['暂缓',paused],['不投',rejected],['拟投',proposed],['已投资',invested]]);
-    const checks=band('项目团队与技术进展','已联系教授按人去重，其余按在跟项目统计。各项分别统计，已归档项目除外。');
+    const {stages,weekNew,weekUpdated,summary}=snapshot;
+    const total=Object.values(stages).reduce((sum,n)=>sum+n,0);
+    const active=total-stages['已归档'];
+    const weekly='本周新增 '+weekNew+' 项，另有 '+weekUpdated+' 项更新。';
+    const heading=band('项目跟进'+(brief?' · 匿名汇总':''),
+      total?'当前跟进 '+active+' 项。'+weekly:'本机还没有登记项目。');
     if(!brief){
       const actions=el('div','iv-actions');
-      if(reserved)actions.append(button('查看入储项目',listReserves,'iv-soft','box'));
-      actions.append(button('预览匿名进展',()=>{
-        const d=dialog('匿名进展','仅含汇总数字');
-        const text='学生种子基金 · '+snapshot.date+'\n本周新增 '+snapshot.weekNew+' 项，更新 '+snapshot.weekUpdated+' 项。\n联系教授 '+professors+' 位，其中确认合作 '+partners+' 位。\n已核实学生身份 '+reviewedStudents+' 项，技术已验证 '+validated+' 项，已入储 '+reserved+' 项。\n投资决策（含归档） · 暂缓 '+paused+' 项，不投 '+rejected+' 项，拟投 '+proposed+' 项，已投资 '+invested+' 项。';
-        d.append(el('p','iv-summary',text),button('复制摘要',async()=>{await copy(text,'已复制摘要');d.close();},'iv-primary','copy'));
-        d.showModal();
-      },'iv-soft','copy'));
-      checks.append(actions);
+      if(total)actions.append(button('预览匿名进展',previewProgress,'iv-link','copy'));
+      actions.append(button('进入项目管理',()=>toStage(total?'':'新线索'),'iv-primary','deals'));
+      heading.append(actions);
     }
-    part.append(checks);
-    metrics(part,[['已联系教授',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
+    part.append(heading);
+    if(!total){
+      if(!brief){
+        const start=el('div','iv-events');
+        row(start,'从课题中选取','查看 '+research.length+' 组课题与成果，在详情中登记线索。',()=>listResearch());
+        row(start,'收集学生项目','打开自荐表，接收学生团队回传的项目简介。',()=>window.AtlasDeals.collect());
+        part.append(start);
+      }
+      return;
+    }
+    metrics(part,Object.entries(stages),!brief);
+    if(!brief){
+      const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
+      const high=scores.filter(n=>n>=75).length;
+      const jump=button('',()=>window.AtlasDeals.showRanking(high?75:0),'iv-rank');
+      const arrow=el('span');
+      ui().icon(arrow,'forward');
+      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'),arrow);
+      part.append(jump);
+    }
+    const {professors,partners,reviewedStudents,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;
+    const decisions=band('决策结果','按每个项目的最新结论统计，含已归档项目。');
+    if(!brief)decisions.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-link','deals'));
+    part.append(decisions);
+    metrics(part,[['拟投',proposed],['已投资',invested],['暂缓',paused],['不投',rejected]]);
+    const coverage=el('details','iv-coverage');
+    coverage.append(el('summary','','团队联系、技术验证与项目储备'));
+    const note=band('在跟项目','已联系教师按人去重，其余按项目统计。');
+    if(!brief&&reserved)note.append(button('查看入储项目',listReserves,'iv-soft','box'));
+    coverage.append(note);
+    metrics(coverage,[['已联系教师',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
+    part.append(coverage);
+  }
+  function fragment(){
+    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chart?'&chart='+home.chart:'');
+  }
+  function syncFragment(){
+    try{history.replaceState(null,'','#'+fragment());}
+    catch{ /* Some offline previews restrict changes to the URL. */ }
   }
   function open(mode){
     brief=mode==='brief';
@@ -340,21 +385,31 @@
       }else bar.append(el('span','','公开资料 · 2026-12-17'));
       page.append(bar);
     }
-    const home=window.MarketOverview.build({brief,dialog,showWork,showPerson,
+    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,onChartChange:syncFragment,
       showTeachers:listPeople,showWorks:listResearch,actions:pageActions()});
     page.append(...home.overview());
     const panel=el('section','iv-panel');
     const tabs=el('div','iv-tabs');
     const body=el('div','iv-section');
-    const views=[['产业应用',home.applications],['研究方向',home.byDirection],['转化案例',cases],['投研进展',researchProgress],['投资进展',decisions]];
-    let selected=0;
+    const views=[
+      ['cases','转化案例',cases],
+      ['applications','产业应用',home.applications],
+      ['directions','研究方向',home.byDirection],
+      ['progress','项目进展',projectProgress]
+    ];
+    const requested=new URLSearchParams(location.hash.slice(1)).get('tab');
+    let selected=Math.max(0,views.findIndex(([key])=>key===requested));
     function select(i){
       selected=i;
+      pageTab=i===0?'':views[i][0];
       Array.from(tabs.children).forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
       body.replaceChildren();
-      views[i][1](body);
+      views[i][2](body);
     }
-    views.forEach(([name],i)=>tabs.append(button(name,()=>select(i))));
+    views.forEach(([,name],i)=>tabs.append(button(name,()=>{
+      select(i);
+      syncFragment();
+    })));
     panel.append(tabs,body);
     const footer=el('footer','iv-campus');
     footer.append(el('strong','','公开数据 · 2026-12-17'),
@@ -376,8 +431,9 @@
     root.hidden=true;
     root.replaceChildren();
     snapshot=null;
+    home=null;
     if(brief)returnToInvest=false;
     brief=false;
   }
-  window.AtlasInvestment={open,close,inspect};
+  window.AtlasInvestment={open,close,inspect,fragment};
 })();

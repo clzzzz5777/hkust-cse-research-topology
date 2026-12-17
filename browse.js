@@ -38,51 +38,15 @@
       icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + glyphs[n.id] + '</svg>';
       button.append(icon);
     }
-    const title = element('span', '', 'nav-caption');
+    const title = element('span', '', 'branch-caption');
     title.append(element('strong', (n.local?'本机 · ':'')+n.title));
     if (hint) title.append(element('small', hint));
     button.append(title);
-    if (!options.current && n.kind !== 'discipline') button.append(element('span', '', 'nav-next'));
+    if (!options.current) button.append(element('span', '', 'nav-next'));
     button.onclick = () => open(n.id);
     button.onpointerenter = e => { if (e.pointerType !== 'touch') graph.setHoverDirection(n.id); };
     button.onpointerleave = () => graph.setHoverDirection(null);
     return button;
-  }
-  const comparison = element('div', '', 'distribution');
-  const switcher = element('div', '', 'distribution-switch');
-  switcher.setAttribute('role','group');
-  switcher.setAttribute('aria-label','按收录类型比较各学科占比');
-  for (const [kind, metric] of graph.distributions) {
-    const button = element('button', metric.name);
-    button.dataset.metric = kind;
-    button.onclick = () => graph.setDistribution(kind);
-    switcher.append(button);
-  }
-  const summary = element('p');
-  summary.setAttribute('aria-live', 'polite');
-  comparison.append(switcher, summary);
-  root.before(comparison);
-  function drawDistribution(kind) {
-    const metric = graph.distributions.get(kind);
-    for (const button of switcher.children) {
-      button.setAttribute('aria-pressed', String(button.dataset.metric === kind));
-    }
-    const scope = metric.local ? '（含补录）' : '';
-    summary.textContent = '共 ' + metric.total + ' ' + metric.unit + scope + ' · ' + metric.rule;
-    for (const group of groups) {
-      const share = metric.shares.get(group.id);
-      const entry = row(group);
-      const line = element('small', '', 'distribution-line');
-      const quantity = share.count + ' ' + metric.unit;
-      const track = element('span', '', 'distribution-track');
-      const fill = element('span');
-      fill.style.width = share.percentage + '%';
-      track.append(fill);
-      line.append(element('span', quantity), track, element('span', share.text));
-      entry.querySelector('.nav-caption').append(line);
-      entry.setAttribute('aria-label', group.title + '，' + metric.name + quantity + '，占 ' + share.text);
-      root.append(entry);
-    }
   }
   function addList(label, ids, selected, emptyText) {
     const h = element('h3', label);
@@ -102,10 +66,9 @@
     root.replaceChildren();
     root.scrollTop = 0;
     root.classList.toggle('overview', !group);
-    heading.textContent = !group ? '学科收录占比' : dir ? '方向概览' : '研究方向';
-    comparison.hidden = !!group;
+    heading.textContent = !group ? '学科导航' : dir ? '方向概览' : '研究方向';
     if (!group) {
-      drawDistribution(s.distribution);
+      for (const discipline of groups) root.append(row(discipline));
       return;
     }
     root.style.setProperty('--group', group.color);
@@ -144,7 +107,7 @@
   }
   let route;
   function refresh(s) {
-    const next = [s.disciplineId,s.sectionId,s.directionId,s.selectedId,s.cross,s.distribution].join('/');
+    const next = [s.disciplineId,s.sectionId,s.directionId,s.selectedId,s.cross].join('/');
     if (route === next) return;
     route = next;
     draw(s);
@@ -152,7 +115,7 @@
   window.AtlasBrowse = {
     snapshot: () => ({scroll: root.scrollTop}),
     restore: snap => { root.scrollTop = snap.scroll; },
-    focusSearch: () => (comparison.hidden ? root.querySelector('button') : switcher.querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true})
+    focusSearch: () => root.querySelector('button')?.focus({preventScroll:true})
   };
   refresh(graph.getState());
   window.addEventListener('atlaschange', e => refresh(e.detail));

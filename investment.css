@@ -27,6 +27,10 @@ body[data-view=brief] #investment {top:0}
 .iv-events .iv-row>span:first-child {display:grid;grid-template-columns:135px 1fr;align-items:center;gap:10px;flex:1;line-height:1.55}
 .iv-events .iv-row small {color:#515155;font-size:14px}
 .iv-events .iv-row [data-icon] {color:#86868b}
+.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr 20px;gap:15px}
+.iv-milestones .iv-columns {color:#73737b;font-size:13px;padding:12px 0;border-bottom:1px solid #ebebed}
+.iv-milestones .iv-row small {line-height:1.65}
+.iv-milestones .iv-row:hover small {color:#0061b8}
 .iv-kicker {font-size:14px;color:#0063c9;font-weight:550;letter-spacing:.04em;display:block}
 .iv-stats {gap:6%;margin:26px 0}
 .iv-stats>* {display:grid;gap:3px;padding:0;text-align:left;color:#69696e;white-space:nowrap;font-size:13px}
@@ -45,19 +49,29 @@ body[data-view=brief] #investment {top:0}
 .iv-tabs button[aria-pressed=true] {font-weight:600;color:#151517}
 .iv-tabs button[aria-pressed=true]:after {content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#1d1d1f;border-radius:3px}
 .iv-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 14px}
-.iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
+.iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
 button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f12}
-.iv-meta {gap:12px;font-size:14px;color:#53535b;width:100%;margin-bottom:9px}
+.iv-meta {gap:10px;width:100%}
 .iv-meta>span:last-child {margin-left:auto;color:#98989e}
-.iv-symbol {display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
-.iv-symbol svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iv-symbol {display:grid;flex:none;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
+.iv-symbol svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .iv-color-1 {background:linear-gradient(146deg,#f1eaff,#e8e5ff);color:#6753d5}
 .iv-color-2 {background:linear-gradient(146deg,#daf8f5,#d8f2ef);color:#00897c}
-.iv-color-3 {background:#edf2ff;color:#435fc0}
-.iv-card h3 {font-size:23px;letter-spacing:-.025em;font-weight:600;line-height:1.25}
-.iv-card small {color:#66666e;font-size:13px}
-.iv-card p {color:#45454a;font-size:15px;line-height:1.65;padding:7px 0 12px}
-.iv-card strong {margin-top:auto;display:block;border-top:1px solid #efeff1;padding-top:14px;width:100%;font-size:13px;font-weight:500;color:#0664c3;line-height:1.55}
+.iv-color-3 {color:#a2600b;background:#fff1db}
+.iv-card h3 {font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.25}
+.iv-card .iv-description,.iv-dialog .iv-description {color:#394c62;font-size:15px;font-weight:540;line-height:1.55}
+.iv-dialog.iv-work h2 {margin-bottom:5px}
+.iv-dialog .iv-description {margin-bottom:15px}
+.iv-card .iv-summary-text {font-size:14px;line-height:1.7;color:#475361}
+.iv-card small {color:#667283;font-size:13px;line-height:1.6;margin-top:auto}
+.iv-card strong {display:block;border-top:1px solid #e9edf3;padding-top:12px;width:100%;font-size:13px;font-weight:520;color:#0664c3;line-height:1.55}
+.iv-rank {display:flex;width:100%;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:#eaf2fe;color:#1859a2;font-size:14px;text-align:left}
+.iv-rank b {font-weight:560}
+.iv-rank:hover {background:#e3edff}
+.iv-rank span:last-child {margin-left:auto}
+.iv-coverage {padding:12px 0;color:#445467;font-size:14px}
+.iv-coverage summary {cursor:pointer}
+.iv-coverage summary:hover {color:#06c}
 .iv-note,.iv-dialog .iv-note {font-size:13px;line-height:1.65;color:#707078}
 .iv-campus {gap:18px;line-height:1.6;color:#616166;font-size:13px;border-top:1px solid #e3e3e8;padding:16px 0 0;margin-top:22px}
 .iv-campus strong {white-space:nowrap;color:#29292f;font-weight:550}
@@ -110,6 +124,12 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-band {flex-direction:column;align-items:flex-start}
   .iv-band .iv-actions {gap:6px}
   .iv-events {padding:2px 16px}
+  .iv-milestones .iv-columns {display:none}
+  .iv-milestones .iv-row {grid-template-columns:1fr 18px;gap:5px}
+  .iv-milestones .iv-row small {grid-column:1/-1}
+  .iv-milestones [data-icon] {grid-column:2;grid-row:1}
+  .iv-milestones .iv-row .iv-question {color:#245f94}
+  .iv-question::before {content:'建议追问　'}
   .iv-events .iv-row>span:first-child {grid-template-columns:1fr;gap:4px}
   .iv-band .iv-note {font-size:13px}
   .iv-bar {height:50px}
@@ -138,16 +158,9 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-checks {margin:16px 0 0;display:grid;grid-template-columns:88px 1fr;background:#f5f6f8;border-radius:14px;gap:7px;padding:16px;font-size:14px}
 .iv-checks dt {color:#63636a}
 .iv-checks dd {margin:0}
-.iv-progress:has(>:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.iv-stats.iv-progress:has(>:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
 .iv-progress button:hover {color:#06c}
 .iv-tabs button {font-weight:550}
-.iv-card .iv-meta {margin-bottom:6px}
-.iv-card h3 {font-size:21px}
-.iv-card p {padding:3px 0 8px;line-height:1.65;font-size:14px}
-.iv-card strong {padding-top:11px}
-.iv-card .iv-symbol {width:35px;height:35px;border-radius:10px}
-.iv-symbol svg {width:23px;height:23px}
-.iv-color-3 {color:#a2600b;background:#fff1db}
 .iv-page .iv-campus {margin-top:14px}
 .iv-bar .iv-return {padding:6px 0}
 .iv-bar .iv-return svg {width:16px;height:16px}

@@ -172,7 +172,9 @@
       else tab.removeAttribute('aria-current');
     }
     if(sync){
-      const fragment = {people:'catalog=people', projects:'catalog=projects',map:'atlas'}[view]||view;
+      const fragment = view==='invest'||view==='brief'
+        ? window.AtlasInvestment.fragment()
+        : {people:'catalog=people', projects:'catalog=projects',map:'atlas'}[view]||view;
       if (location.hash!=='#'+fragment) {
         try { history.replaceState(null,'','#'+fragment); }
         catch { location.hash=fragment; }
@@ -439,7 +441,7 @@
     studentButton.hidden=!studentProject||!!state.disciplineId||!!state.all;
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let hint='点选学科深入探索';
+    let hint='点选学科查看研究方向 · 学术权重待评估';
     if(state.all){
       hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
@@ -644,7 +646,6 @@
     if(state.cross)params.set('cross','1');
     if(state.all)params.set('all','1');
     if(state.top)params.set('top','1');
-    if(state.distribution && state.distribution!=='project')params.set('distribution',state.distribution);
     const url=new URL(location.href);
     url.hash=params.toString()||'atlas';
     return url.href;
@@ -681,7 +682,6 @@
     }
     switchView('map',false);
     scene().home();
-    scene().setDistribution(params.get('distribution')||'project');
     scene().setCross(params.get('cross')==='1');
     if(n && n.kind!=='domain')scene().go(n.id);
     else if(params.get('all')==='1')scene().setAll(true);

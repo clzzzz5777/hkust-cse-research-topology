@@ -24,38 +24,29 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const person=children(d.id,'indexed-person').filter(n=>!n.local || n.directionIds[0]===d.id);
     const project=children(d.id,'primary');
     branches.set(d.id,{direction:[d],person,project});
-    cells.set(d.id,{weight:Math.max(2,person.length,1.2*project.length)});
   }
 
-  // Every discipline owns one contiguous sector on *all* tracks. Reserve room for
-  // small discipline labels, then allocate the rest by the more crowded child ring.
+  // Discipline and direction anchors are independent of the size of the current catalogue.
+  // Lay the outer rings out in the same direction order within each fixed arc.
   const fields=[...groups,...directions.filter(d=>!grouped.has(d.id)).map(d=>({directionIds:[d.id],sections:[]}))];
-  const totalWeight=directions.reduce((sum,d)=>sum+cells.get(d.id).weight,0);
-  let cursor=0;
+  const arc=TAU/fields.length;
   for(const [i,field] of fields.entries()){
-    const weight=field.directionIds.reduce((sum,id)=>sum+cells.get(id).weight,0);
-    const width=TAU*(.4/fields.length+.6*weight/totalWeight);
-    if(i===0)cursor=.08-width/2;
-    field.angle=cursor+width/2;
-    for(const id of field.directionIds){
-      const cell=cells.get(id);
-      cell.span=width*cell.weight/weight;
-      cell.start=cursor;
-      cell.angle=cursor+cell.span/2;
-      cursor+=cell.span;
-      if(field.id)cell.group=field;
-      // Stagger the two rings so that a direction's project link does not look
-      // like a continuation of its faculty link for a one-person branch.
-      for(const kind of ['person','project']){
-        const members=branches.get(id)[kind];
-        const phase=kind==='person' ? .4 : .6;
-        members.forEach((n,j)=>slots[kind].set(n.id,cell.start+cell.span*(j+phase)/members.length));
-      }
-    }
+    field.angle=.08+i*arc;
+    const start=field.angle-arc/2;
+    const step=arc/field.directionIds.length;
+    field.directionIds.forEach((id,j)=>{
+      cells.set(id,{angle:start+step*(j+.5),group:field.id?field:null});
+    });
     for(const sub of field.sections){
       const first=cells.get(sub.directionIds[0]),last=cells.get(sub.directionIds.at(-1));
-      sub.angle=(first.start+last.start+last.span)/2;
+      sub.angle=(first.angle+last.angle)/2;
       for(const id of sub.directionIds)cells.get(id).section=sub;
+    }
+    for(const kind of ['person','project']){
+      const members=field.directionIds.flatMap(id=>branches.get(id)[kind]);
+      // Stagger people and outputs to keep their links distinct on sparse branches.
+      const phase=kind==='person' ? .4 : .6;
+      members.forEach((n,j)=>slots[kind].set(n.id,start+arc*(j+phase)/members.length));
     }
   }
 
@@ -72,16 +63,17 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const centre=cell.angle+(person?-1:1)*(.23-.09*span);
     members.forEach((n,i)=>local.set(n.id,centre-span/2+i*step));
     const neighbours=[];
+    const anchor=(slots[kind].get(members[0].id)+slots[kind].get(members.at(-1).id))/2;
     for(const [id,angle] of slots[kind]){
       if(local.has(id))continue;
-      const delta=Math.atan2(Math.sin(angle-cell.angle),Math.cos(angle-cell.angle));
+      const delta=Math.atan2(Math.sin(angle-anchor),Math.cos(angle-anchor));
       neighbours.push({id,angle,delta});
     }
     neighbours.sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta));
     const gap=person ? .065 : .085;
     let left=centre-span/2,right=centre+span/2;
     for(const {id,angle,delta} of neighbours){
-      const base=cell.angle+delta;
+      const base=anchor+delta;
       if(delta<0)left=Math.min(base,left-gap);
       else right=Math.max(base,right+gap);
       local.set(id,angle+((delta<0?left:right)-base));
@@ -262,9 +254,12 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           const rosterContext=selected&&modeKind&&modeMatches(n)&&!active;
           const muted=selected?!active&&!rosterContext&&(!scope.has(n.id)||!!modeKind):modeKind?!modeTarget : focused&&!scope.has(n.id);
           if(isStudent)orbitalGuide.satellites.push({id:n.id,from:polar(angle,track.project),to:point,color:appearance(kind,n.id),active,muted});
-          const r=(kind==='direction'?6.2:kind==='person'?4.85:isStudent?7.1:5.1)*ringScale+(modeTarget&&!selected?.id?1:0);
+          const baseSize=(kind==='direction'?6.2:kind==='person'?4.85:isStudent?7.1:5.1)*ringScale;
+          const highlightedSize=baseSize+(modeTarget&&!selected?1:0)+(active?(kind==='direction'?1.3:1):0);
+          // On compact screens keep the tightly spaced faculty ring legible until a branch opens.
+          const r=kind==='person'&&!state.directionId&&!selected ? Math.min(highlightedSize,radius*vertical/66) : highlightedSize;
           const color=kind==='direction'&&cell.group?cell.group.color:appearance(kind,n.id);
-          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
+          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:r*100/w,color,muted,active,
             opacity:rosterContext ? .60 : 1,studentProject:isStudent});
           const label=labelFor(n,members.length);
           if(label)tags.push({id:n.id,n,...label,align:nameAlignment(kind,angle),maxW:narrow?110:kind==='project'?192:162,

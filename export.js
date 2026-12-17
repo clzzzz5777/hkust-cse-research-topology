@@ -371,7 +371,7 @@
       paragraph(document.getElementById("cross")?.checked?"含跨方向归类":"",w<510?11:12,"#b3c2ce");
     }else{
       paragraph("图例",w<510?14:16,"#dce4eb",550);
-      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。",
+      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。学科等距排列，学术权重待评估。",
         w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);

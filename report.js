@@ -39,6 +39,19 @@
     return stats;
   }
 
+  function fundingChart(bands) {
+    const plot = element('div', null, 'ar-funding');
+    const peak = Math.max(1, ...bands.map(band => band.items.length));
+    for (const {label, items} of bands) {
+      const column = element('div');
+      const bar = element('i');
+      bar.style.height = (items.length / peak * 12) + 'mm';
+      column.append(element('strong', items.length + ' 项'), bar, element('span', label));
+      plot.append(column);
+    }
+    return plot;
+  }
+
   function build({snapshot = null} = {}) {
     const {groups, entries, records} = window.AtlasIndex;
     const {results} = window.TransferData;
@@ -64,27 +77,25 @@
       return body;
     }
 
-    const overview = page('科研转化总览',
-      '本期覆盖香港科技大学计算机科学及工程学系和部分关联院系。收录的 ' + teachers.length +
-      ' 位教师中，有 ' + contributors.size + ' 位与下表所列的课题或成果存在可查的关联。');
+    const directionCount = new Set(groups.flatMap(g => g.directionIds)).size;
+    const overview = page('科研成果与项目储备',
+      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科、' + directionCount + ' 个研究方向。');
     overview.append(figures([
-      ['学科大类', groups.length], ['研究方向', new Set(groups.flatMap(g => g.directionIds)).size],
-      ['收录教师', teachers.length], ['课题与成果选编', works.length]
+      ['收录教师', teachers.length], ['有成果关联的教师', contributors.size], ['课题与成果', works.length]
     ]));
     const groupRows = groups.map(group => [
       group.title,
       group.directionIds.map(id => records.get(id).title).join('、'),
-      teachers.filter(person => group.directionIds.includes(person.directionIds[0])).length,
-      works.filter(work => group.directionIds.includes(work.primaryDirectionId)).length
+      teachers.filter(person => group.directionIds.includes(person.directionIds[0])).length
     ]);
-    const disciplines = table(['学科', '研究方向', '教师', '选编条目'], groupRows);
+    const disciplines = table(['学科', '研究方向', '教师'], groupRows);
     disciplines.className = 'ar-disciplines';
     const catalogue = window.ATLAS_TAXONOMY.source;
-    overview.append(element('h2', '各学科覆盖范围'), disciplines,
-      element('h2', '统计口径'),
-      element('p', '教师按首个收录方向统计，成果按主方向统计。跨方向的同一条目只计一次。具体关联包括作者、创办人、导师和资料提及等角色。'),
-      element('p', '另从原目录提取 ' + market.pi.length + ' 项教师主持或共同主持的研究课题，用于分析企业合作和资助。两组资料可能重合，分别统计。', 'ar-note'),
-      link('查阅原始目录《' + catalogue.title + '》', catalogue.url));
+    overview.append(element('h2', '从学科到应用场景'), window.MarketOverview.flow(),
+      element('p', '连线越宽，收录的课题与成果越多。每项按主方向和一种潜在应用归类。', 'ar-note'),
+      disciplines,
+      element('p', '教师按首个收录方向归类。成果关联包括作者、创办人、导师等角色。', 'ar-note'),
+      link('查阅《' + catalogue.title + '》', catalogue.url));
 
     const sectors = page('从应用场景寻找研究机会',
       '把 ' + works.length + ' 条课题与成果按潜在用途归入 ' + market.sectors.length +
@@ -109,9 +120,8 @@
       '选取有公开资料可追溯的案例，分别核对团队角色、技术验证和产业应用情况。点击各项来源可查阅原文。');
     for (const item of results) {
       const block = element('article');
-      const heading = element('h2', item.title);
-      heading.append(element('span', market.forProject(item.id)?.scene || item.type));
-      block.append(heading, element('p', item.team), element('p', item.summary + item.proof));
+      block.append(element('h2', item.title), element('p', item.description + '　·　' + item.credit, 'ar-description'),
+        element('p', item.summary + item.proof));
       const next = element('p', null, 'ar-next');
       next.append(element('b', '下一步　'), item.next);
       const sources = element('div', null, 'ar-links');
@@ -121,24 +131,27 @@
     }
 
     const research = page('企业合作、资助与市场时机',
-      '教师与企业围绕什么问题共同研究？课题有多少资源支持？哪些行业事件值得跟进？以下数据均可回到课题或公告查证。');
-    const median = market.displayedMoney.length ? (market.median / 10000).toFixed(1) + ' 万' : '待补充';
+      '本页汇总 ' + market.pi.length + ' 项教师主持或共同主持的课题，与首页的 ' + works.length + ' 条课题与成果分开统计。');
+    const funding = market.hkd >= 1e8
+      ? (market.hkd / 1e8).toFixed(2) + ' 亿'
+      : (market.hkd / 1e4).toFixed(2) + ' 万';
     research.append(figures([
-      ['企业合作课题', market.enterprise.length + ' 项'], ['资助中位数（港元）', median],
+      ['企业合作课题', market.enterprise.length + ' 项'], ['公开资助合计（港元）', market.displayedMoney.length ? funding : '待补充'],
       ['有创办经历的教师', market.founders.size + ' 位'], ['2026 年收录动态', market.news.length + ' 条']
     ]));
     const industry = market.displayedMoney.find(row => row.enterprise);
-    const share = (100 * market.enterprise.length / market.pi.length).toFixed(1);
-    research.append(element('h2', '企业参与了哪些课题'),
-      element('p', '原库教师项目表按课题页面和期限去重后共 ' + market.pi.length + ' 项。列明企业资助或参与联合研究的课题占 ' + share + '%。合作记录可用于寻找行业需求，合同收入需另查。'));
+    research.append(element('h2', '企业合作课题'),
+      element('p', '按课题页面和期限去重，统计明确列出企业资助方或联合研究方的课题。'));
     if (industry) {
       const example = element('p', '例如，' + records.get(industry.person).title + '的', 'ar-note');
       example.append(link('《' + industry.title + '》', industry.url), '列明' + industry.org + '。' +
         industry.scope + '为 ' + market.formatAmount(industry) + '。');
       research.append(example);
     }
-    research.append(element('h2', '资助规模如何计算'),
-      element('p', '中位数取自 ' + market.displayedMoney.length + ' 项已披露港元资助金额的课题。多人合作按整项统计一次，未披露金额、仅列项目总额或建议金额的记录均排除在计算之外。'));
+    research.append(element('h2', '单项资助金额分布（万港元）'),
+      fundingChart(market.fundingBands),
+      element('p', '共 ' + market.displayedMoney.length + ' 项课题披露港元资助，合计 ' + market.hkd.toLocaleString('zh-CN') +
+        ' 港元。各档含下限、未含上限。共同主持按整项计算一次，剔除项目总预算和建议金额。', 'ar-note'));
     const founder = market.roles.find(item => item.person === 'person-jiaya-jia' && market.isFounder(item));
     if (founder) {
       const story = element('p', records.get(founder.person).title + ' · ');
@@ -150,7 +163,7 @@
       table(['发布日期', '应用领域', '动态及来源'], news.map(item => [item.date, item.sector, link(item.title, item.url)])),
       element('p', '动态按本期收录的公开报道链接去重。同一事件可能有多篇报道。判断进入时机还需核对客户采购周期、竞品进展与试点反馈。', 'ar-note'));
 
-    const decisions = page('投研与投资进展',
+    const decisions = page('项目进展',
       snapshot ? '本页按本机登记的跟进阶段与决策结果匿名汇总。决策统计包含已归档项目。'
         : '本期公开资料暂未披露基金投资结果。团队从研究资料和外部征集发掘线索，完成初筛、约谈与评估后再提交投决会。');
     if (snapshot) {

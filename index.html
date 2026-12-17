@@ -6,23 +6,23 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="从全景拓扑和三维星图探索港科大 CSE 及关联院系的研究方向、教师、项目和成果，核对资料来源。">
 <title>香港科技大学 CSE 研究脉络拓扑图</title>
-<link rel="stylesheet" href="shell.css?v=atlas-market-1217"><link rel="stylesheet" href="browse.css?v=atlas-market-1217"><link rel="stylesheet" href="directory.css?v=atlas-market-1217"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-market-1217">
-<link rel="stylesheet" href="topology.css?v=atlas-market-1217">
-<link rel="stylesheet" href="editor.css?v=atlas-market-1217">
-<link rel="stylesheet" href="deals.css?v=atlas-market-1217">
-<link rel="stylesheet" href="intake.css?v=atlas-market-1217">
-<link rel="stylesheet" href="investment.css?v=atlas-market-1217">
-<link rel="stylesheet" href="workspace.css?v=atlas-market-1217">
-<link rel="stylesheet" href="market.css?v=atlas-market-1217">
-<link rel="stylesheet" href="guide.css?v=atlas-market-1217">
-<link rel="stylesheet" href="scoring.css?v=atlas-market-1217">
-<link rel="stylesheet" href="report.css?v=atlas-market-1217">
-<link rel="stylesheet" href="memo.css?v=atlas-market-1217">
+<link rel="stylesheet" href="shell.css?v=atlas-charts-1217d"><link rel="stylesheet" href="browse.css?v=atlas-charts-1217d"><link rel="stylesheet" href="directory.css?v=atlas-charts-1217d"><link id="scene-css" rel="stylesheet" href="scene.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="topology.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="editor.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="deals.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="intake.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="investment.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="workspace.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="market.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="guide.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="scoring.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="report.css?v=atlas-charts-1217d">
+<link rel="stylesheet" href="memo.css?v=atlas-charts-1217d">
 </head>
 <body data-view="map">
 <script>
-if(['#submit','#brief'].includes(location.hash)) document.body.dataset.view=location.hash.slice(1);
-if(!location.hash || location.hash==='#invest') document.body.dataset.view='invest';
+const initialView=location.hash.slice(1).split('&')[0]||'invest';
+if(['submit','brief','invest'].includes(initialView)) document.body.dataset.view=initialView;
 </script>
 <div id="atlas-shell">
 <header class="mast">
@@ -44,7 +44,7 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
       <button data-view="people">教授名录</button>
       <button data-view="projects">项目与成果</button>
       <button data-view="topology">全景图谱</button>
-      <button data-view="map">3D 分布</button>
+      <button data-view="map">3D 星图</button>
     </div>
   </nav>
   <div class="mast-actions">
@@ -147,24 +147,24 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
 <section id="about" role="dialog" aria-modal="true" aria-label="收录范围与来源" class="floating about" hidden><div class="popover-heading"><h2>收录范围与来源</h2><button class="symbol-button" data-dismiss="about" aria-label="关闭"><span data-icon="close"></span></button></div><div id="about-content"></div></section>
 <div id="toast" role="status" hidden></div>
 </div>
-<script src="atlas-data.js?v=atlas-market-1217"></script><script src="orbit-applications.js?v=atlas-market-1217"></script><script src="taxonomy.js?v=atlas-market-1217"></script><script src="records.js?v=atlas-market-1217"></script><script src="transfer-data.js?v=atlas-market-1217"></script>
-<script src="industry-vision.js?v=atlas-market-1217"></script>
-<script src="industry-data.js?v=atlas-market-1217"></script>
-<script src="industry-other.js?v=atlas-market-1217"></script>
-<script src="pi-index.js?v=atlas-market-1217"></script>
-<script src="research-papers.js?v=atlas-market-1217"></script>
-<script src="market.js?v=atlas-market-1217"></script>
-<script src="evidence.js?v=atlas-market-1217"></script>
-<script src="atlas-index.js?v=atlas-market-1217"></script><script src="sky.js?v=atlas-market-1217"></script><script src="engine.js?v=atlas-market-1217"></script><script src="export.js?v=atlas-market-1217"></script><script src="layout.js?v=atlas-market-1217"></script><script src="scene.js?v=atlas-market-1217"></script><script src="directory.js?v=atlas-market-1217"></script><script src="editor.js?v=atlas-market-1217"></script><script src="topology.js?v=atlas-market-1217"></script><script src="scoring.js?v=atlas-market-1217"></script>
-<script src="deal-store.js?v=atlas-market-1217"></script>
-<script src="intake.js?v=atlas-market-1217"></script>
-<script src="memo-docx.js?v=atlas-market-1217"></script>
-<script src="memo.js?v=atlas-market-1217"></script>
-<script src="deals.js?v=atlas-market-1217"></script>
-<script src="guide.js?v=atlas-market-1217"></script>
-<script src="report.js?v=atlas-market-1217"></script>
-<script src="market-overview.js?v=atlas-market-1217"></script>
-<script src="investment.js?v=atlas-market-1217"></script>
-<script src="shell.js?v=atlas-market-1217"></script>
-<script src="browse.js?v=atlas-market-1217"></script>
+<script src="atlas-data.js?v=atlas-charts-1217d"></script><script src="orbit-applications.js?v=atlas-charts-1217d"></script><script src="taxonomy.js?v=atlas-charts-1217d"></script><script src="records.js?v=atlas-charts-1217d"></script><script src="transfer-data.js?v=atlas-charts-1217d"></script>
+<script src="industry-vision.js?v=atlas-charts-1217d"></script>
+<script src="industry-data.js?v=atlas-charts-1217d"></script>
+<script src="industry-other.js?v=atlas-charts-1217d"></script>
+<script src="pi-index.js?v=atlas-charts-1217d"></script>
+<script src="research-papers.js?v=atlas-charts-1217d"></script>
+<script src="market.js?v=atlas-charts-1217d"></script>
+<script src="evidence.js?v=atlas-charts-1217d"></script>
+<script src="atlas-index.js?v=atlas-charts-1217d"></script><script src="sky.js?v=atlas-charts-1217d"></script><script src="engine.js?v=atlas-charts-1217d"></script><script src="export.js?v=atlas-charts-1217d"></script><script src="layout.js?v=atlas-charts-1217d"></script><script src="scene.js?v=atlas-charts-1217d"></script><script src="directory.js?v=atlas-charts-1217d"></script><script src="editor.js?v=atlas-charts-1217d"></script><script src="topology.js?v=atlas-charts-1217d"></script><script src="scoring.js?v=atlas-charts-1217d"></script>
+<script src="deal-store.js?v=atlas-charts-1217d"></script>
+<script src="intake.js?v=atlas-charts-1217d"></script>
+<script src="memo-docx.js?v=atlas-charts-1217d"></script>
+<script src="memo.js?v=atlas-charts-1217d"></script>
+<script src="deals.js?v=atlas-charts-1217d"></script>
+<script src="guide.js?v=atlas-charts-1217d"></script>
+<script src="report.js?v=atlas-charts-1217d"></script>
+<script src="market-overview.js?v=atlas-charts-1217d"></script>
+<script src="investment.js?v=atlas-charts-1217d"></script>
+<script src="shell.js?v=atlas-charts-1217d"></script>
+<script src="browse.js?v=atlas-charts-1217d"></script>
 </body></html>

@@ -100,6 +100,10 @@ window.TransferData = {
           "https://seng.hkust.edu.hk/news/20251125/uav-based-emergency-rescue-system-delivers-vital-medical-aid-remote-areas"
         ],
         [
+          "ACM MobiCom · 2025 演示论文",
+          "https://doi.org/10.1145/3680207.3765585"
+        ],
+        [
           "港科大工学院 · 2026 日内瓦发明展",
           "https://seng.hkust.edu.hk/news/20260331/hkust-innovations-shine-international-exhibition-inventions-geneva"
         ]
@@ -108,9 +112,12 @@ window.TransferData = {
         "师生共同参与",
         "待核验",
         "待核验",
-        "待核验"
+        "ACM MobiCom 演示论文，2025"
       ],
-      "type": "试点探索"
+      "description": "无人机急救配送试点",
+      "credit": "李默牵头，港科大师生共同参与",
+      "highlight": "入选香港首批低空经济监管沙盒试点",
+      "question": "在相同救援地点，无人机能节省多少时间？单次配送成本是多少？"
     },
     {
       "id": "tool",
@@ -140,7 +147,10 @@ window.TransferData = {
         "待核验",
         "ICLR 2026"
       ],
-      "type": "工具与原型"
+      "description": "开源 AI 智能体评测工具",
+      "credit": "何俊贤担任论文通讯作者",
+      "highlight": "覆盖 32 款软件、108 项可验证任务",
+      "question": "换成企业的日常任务后，智能体能独立完成多少？每次成本多少？"
     },
     {
       "id": "mstar",
@@ -166,7 +176,10 @@ window.TransferData = {
         "待核验",
         "Nature Communications，2025"
       ],
-      "type": "工具与原型"
+      "description": "多模态病理分析模型",
+      "credit": "陈浩团队",
+      "highlight": "覆盖 32 种癌症，校方手册标注 TRL 6",
+      "question": "用其他医院的切片测试，模型表现是否稳定？数据能否获准使用？"
     },
     {
       "id": "privacy",
@@ -196,7 +209,10 @@ window.TransferData = {
           "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-shuai-main"
         ]
       ],
-      "type": "企业创办"
+      "description": "面向金融机构的隐私计算企业",
+      "credit": "王帅与其指导的博士毕业生共同创办",
+      "highlight": "获 2025 香港 ICT 奖金融科技组铜奖",
+      "question": "哪些金融机构试用过？相同数据量下，加密计算会增加多少成本？"
     }
   ]
 };

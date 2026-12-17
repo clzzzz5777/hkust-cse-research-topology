@@ -44,8 +44,14 @@
 .ar-sheet th {color:#475d77;background:#f1f5fa;font-weight:550;white-space:nowrap}
 .ar-sheet td:first-child {font-weight:560;white-space:nowrap}
 .ar-sheet td:not(:first-child) {color:#37465b}
-.ar-disciplines td:nth-last-child(-n+2) {text-align:center}
-.ar-sheet .ar-disciplines td {padding-block:2.1mm}
+.ar-sheet:first-child .ar-figures {grid-template-columns:repeat(3,1fr);padding:4mm 0;background:transparent}
+.ar-sheet:first-child .ar-figures strong {font-size:27pt}
+.ar-sheet:first-child .ar-figures div:first-child {padding-left:0}
+.ar-sheet:first-child h2 {margin:3mm 0}
+.ar-sheet:first-child p.ar-note {margin:2.5mm 0}
+.ar-sheet:first-child p+a {margin-top:0;font-size:9.5pt}
+.ar-sheet .ar-disciplines :is(td,th) {padding:1.2mm 2mm;font-size:9.5pt}
+.ar-disciplines tr>:last-child {text-align:center}
 .ar-scenes {table-layout:fixed}
 .ar-scenes th:first-child {width:39mm}
 .ar-scenes th:nth-child(2) {width:34mm}
@@ -54,8 +60,8 @@
 .ar-sheet .ar-scenes td:first-child {white-space:normal}
 .ar-scenes small {display:block;color:#62738c;font-size:8.7pt;font-weight:400}
 .ar-sheet article {padding:3mm 0;border-top:1px solid #d5dfeb;font-size:9.5pt;line-height:1.48}
-.ar-sheet article h2 {display:flex;align-items:center;gap:3mm;margin:0 0 1mm;font-size:13pt}
-.ar-sheet article h2 span {font-weight:530;color:#155aab;font-size:9.5pt}
+.ar-sheet article h2 {margin:0 0 1mm;font-size:13pt}
+.ar-sheet article .ar-description {font-weight:530;color:#395272;font-size:9.5pt}
 .ar-sheet article p+p {margin-top:.75mm}
 .ar-next b {color:#152c48;font-weight:560}
 .ar-links {display:flex;gap:1mm 4mm;flex-wrap:wrap;margin-top:1mm;font-size:8.8pt}
@@ -63,6 +69,11 @@
 .ar-sheet:nth-child(4) tr > :nth-child(2) {white-space:nowrap}
 .ar-sheet:nth-child(4) .ar-figures div {padding-left:4.5mm}
 .ar-sheet:nth-child(4) .ar-figures strong {font-size:17pt}
+.ar-funding {display:flex;align-items:end;text-align:center;line-height:1.4}
+.ar-funding div {flex:1}
+.ar-funding strong {font-size:10pt;font-weight:550}
+.ar-funding i {display:block;width:40%;margin:1mm auto 0;border-radius:1mm 1mm 0 0;background:#5388d7}
+.ar-funding span {display:block;border-top:1px solid #bfccdd;padding-top:1mm;color:#475d77;font-size:9.5pt}
 .ar-sheet:nth-child(n+4) h2 {margin:4mm 0 2mm}
 .ar-sheet:nth-child(n+4) p.ar-note {margin:2mm 0}
 .ar-sheet:nth-child(5) td {padding-block:1.6mm}

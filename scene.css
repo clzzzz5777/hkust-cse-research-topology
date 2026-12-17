@@ -82,36 +82,11 @@
 #labels .tag-overview-direction .tag-title {font-size:14px;font-weight:400;color:color-mix(in srgb,var(--accent) 42%,#b8c8df)}
 #labels .orbit-hover .tag-title {color:white}
 
-/* Distribution controls stay in the existing academic navigation rail. */
-#direction-index .distribution {flex:none;margin:12px 17px 0}
-.distribution-switch {display:grid;grid-template-columns:1fr 1fr 1.72fr;padding:3px;border-radius:10px;background:#091627}
-.distribution-switch button {padding:6px 2px;color:#a5bbd4;border-radius:7px;font-size:13px;line-height:1.4;white-space:nowrap}
-.distribution-switch button:hover {color:white}
-.distribution-switch button[aria-pressed=true] {background:#253f61;color:#eaf3ff;font-weight:550}
-.distribution p {margin:9px 1px 0;color:#a3b8ce;font-size:12px;line-height:1.5}
-#browse-root.overview {justify-content:flex-start}
-#browse-root .nav-entry.discipline {gap:10px}
-#browse-root .nav-entry.discipline .nav-symbol {width:32px;height:32px}
-.nav-caption .distribution-line {display:grid;grid-template-columns:3.2em 1fr 3.5em;align-items:center;gap:5px;color:#a9c0d9;font-variant-numeric:tabular-nums}
-.distribution-line span:last-child {text-align:right}
-.distribution-track,.distribution-track span {display:block;height:4px;border-radius:4px}
-.distribution-track {background:#273c55}
-.distribution-track span {background:var(--tone)}
-#labels .tag-discipline .tag-line,#labels .distribution-total {
-  color:color-mix(in srgb,var(--accent,#a2c7f0) 68%,#e2edfc);
-  font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0;margin-top:1px
-}
-#labels .compact .distribution-total {font-size:10px}
-#labels .compact-share .tag-title {font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-height:790px) {
-  #direction-index .distribution {margin-top:6px}
-  .distribution p {margin-top:5px}
   #browse-root .nav-entry.discipline {min-height:47px;padding:4px 9px}
-  #browse-root .nav-caption {gap:2px}
   #browse-root.overview {padding-block:6px}
 }
 @media(max-height:500px) {
   #direction-index .index-heading {padding-block:1px}
   #direction-index .index-foot {padding-block:3px}
-  #direction-index .distribution {margin-top:2px}
 }

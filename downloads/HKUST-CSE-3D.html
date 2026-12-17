@@ -382,10 +382,10 @@ button:not(:disabled):active {filter:brightness(1.15)}
 .nav-entry:active {background:#203856}
 .nav-symbol {flex:none;display:grid;place-items:center;width:35px;height:35px;border-radius:10px;color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,#0d192a)}
 .nav-symbol svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.nav-caption {flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.nav-caption strong,.nav-caption small {overflow-wrap:anywhere}
-.nav-caption strong {font-size:15px;font-weight:500;line-height:1.4}
-.nav-caption small {color:#91a7c2;font-size:12px;line-height:1.4}
+.branch-caption {flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.branch-caption strong,.branch-caption small {overflow-wrap:anywhere}
+.branch-caption strong {font-size:15px;font-weight:500;line-height:1.4}
+.branch-caption small {color:#91a7c2;font-size:12px;line-height:1.4}
 .nav-next,.nav-home:before {content:"";display:inline-block;width:7px;height:7px;border:solid #71849f;border-width:1.4px 1.4px 0 0;transform:rotate(45deg);flex:none;margin-right:3px}
 .nav-home:before {margin-right:8px;transform:rotate(225deg)}
 .nav-home {color:#b3c5da;font-size:13px;text-align:left;align-self:flex-start;padding:8px 10px}
@@ -398,7 +398,7 @@ button:not(:disabled):active {filter:brightness(1.15)}
 @media(min-width:821px) and (max-height:740px){
   .index-heading,.index-foot {padding:8px 0}
   .nav-entry.discipline {padding:4px 10px;min-height:51px}
-  .nav-caption {gap:2px}
+  .branch-caption {gap:2px}
 }
 @media(max-width:820px){
   #direction-index {position:absolute;top:0;left:0;bottom:0;width:min(320px,86vw);margin:0;max-height:100%;border-radius:0 16px 16px 0;background:#0e1b2e;box-shadow:0 8px 36px #0206129e}
@@ -991,38 +991,13 @@ button:not(:disabled):active {filter:brightness(1.15)}
 #labels .tag-overview-direction .tag-title {font-size:14px;font-weight:400;color:color-mix(in srgb,var(--accent) 42%,#b8c8df)}
 #labels .orbit-hover .tag-title {color:white}
 
-/* Distribution controls stay in the existing academic navigation rail. */
-#direction-index .distribution {flex:none;margin:12px 17px 0}
-.distribution-switch {display:grid;grid-template-columns:1fr 1fr 1.72fr;padding:3px;border-radius:10px;background:#091627}
-.distribution-switch button {padding:6px 2px;color:#a5bbd4;border-radius:7px;font-size:13px;line-height:1.4;white-space:nowrap}
-.distribution-switch button:hover {color:white}
-.distribution-switch button[aria-pressed=true] {background:#253f61;color:#eaf3ff;font-weight:550}
-.distribution p {margin:9px 1px 0;color:#a3b8ce;font-size:12px;line-height:1.5}
-#browse-root.overview {justify-content:flex-start}
-#browse-root .nav-entry.discipline {gap:10px}
-#browse-root .nav-entry.discipline .nav-symbol {width:32px;height:32px}
-.nav-caption .distribution-line {display:grid;grid-template-columns:3.2em 1fr 3.5em;align-items:center;gap:5px;color:#a9c0d9;font-variant-numeric:tabular-nums}
-.distribution-line span:last-child {text-align:right}
-.distribution-track,.distribution-track span {display:block;height:4px;border-radius:4px}
-.distribution-track {background:#273c55}
-.distribution-track span {background:var(--tone)}
-#labels .tag-discipline .tag-line,#labels .distribution-total {
-  color:color-mix(in srgb,var(--accent,#a2c7f0) 68%,#e2edfc);
-  font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0;margin-top:1px
-}
-#labels .compact .distribution-total {font-size:10px}
-#labels .compact-share .tag-title {font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-height:790px) {
-  #direction-index .distribution {margin-top:6px}
-  .distribution p {margin-top:5px}
   #browse-root .nav-entry.discipline {min-height:47px;padding:4px 9px}
-  #browse-root .nav-caption {gap:2px}
   #browse-root.overview {padding-block:6px}
 }
 @media(max-height:500px) {
   #direction-index .index-heading {padding-block:1px}
   #direction-index .index-foot {padding-block:3px}
-  #direction-index .distribution {margin-top:2px}
 }
 
 </style>
@@ -2138,6 +2113,10 @@ body[data-view=brief] #investment {top:0}
 .iv-events .iv-row>span:first-child {display:grid;grid-template-columns:135px 1fr;align-items:center;gap:10px;flex:1;line-height:1.55}
 .iv-events .iv-row small {color:#515155;font-size:14px}
 .iv-events .iv-row [data-icon] {color:#86868b}
+.iv-milestones :is(.iv-columns,.iv-row) {display:grid;grid-template-columns:1fr 2.4fr 3.3fr 20px;gap:15px}
+.iv-milestones .iv-columns {color:#73737b;font-size:13px;padding:12px 0;border-bottom:1px solid #ebebed}
+.iv-milestones .iv-row small {line-height:1.65}
+.iv-milestones .iv-row:hover small {color:#0061b8}
 .iv-kicker {font-size:14px;color:#0063c9;font-weight:550;letter-spacing:.04em;display:block}
 .iv-stats {gap:6%;margin:26px 0}
 .iv-stats>* {display:grid;gap:3px;padding:0;text-align:left;color:#69696e;white-space:nowrap;font-size:13px}
@@ -2156,19 +2135,29 @@ body[data-view=brief] #investment {top:0}
 .iv-tabs button[aria-pressed=true] {font-weight:600;color:#151517}
 .iv-tabs button[aria-pressed=true]:after {content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#1d1d1f;border-radius:3px}
 .iv-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 14px}
-.iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
+.iv-card {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 25px;text-align:left;background:white;box-shadow:0 2px 6px #18192805,0 8px 24px #18192804;border:1px solid #10102f08;border-radius:22px;transition:box-shadow .18s,transform .18s;overflow-wrap:anywhere}
 button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f12}
-.iv-meta {gap:12px;font-size:14px;color:#53535b;width:100%;margin-bottom:9px}
+.iv-meta {gap:10px;width:100%}
 .iv-meta>span:last-child {margin-left:auto;color:#98989e}
-.iv-symbol {display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
-.iv-symbol svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iv-symbol {display:grid;flex:none;place-items:center;width:35px;height:35px;border-radius:10px;background:linear-gradient(146deg,#e5f4ff,#daecff);color:#0071df}
+.iv-symbol svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .iv-color-1 {background:linear-gradient(146deg,#f1eaff,#e8e5ff);color:#6753d5}
 .iv-color-2 {background:linear-gradient(146deg,#daf8f5,#d8f2ef);color:#00897c}
-.iv-color-3 {background:#edf2ff;color:#435fc0}
-.iv-card h3 {font-size:23px;letter-spacing:-.025em;font-weight:600;line-height:1.25}
-.iv-card small {color:#66666e;font-size:13px}
-.iv-card p {color:#45454a;font-size:15px;line-height:1.65;padding:7px 0 12px}
-.iv-card strong {margin-top:auto;display:block;border-top:1px solid #efeff1;padding-top:14px;width:100%;font-size:13px;font-weight:500;color:#0664c3;line-height:1.55}
+.iv-color-3 {color:#a2600b;background:#fff1db}
+.iv-card h3 {font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.25}
+.iv-card .iv-description,.iv-dialog .iv-description {color:#394c62;font-size:15px;font-weight:540;line-height:1.55}
+.iv-dialog.iv-work h2 {margin-bottom:5px}
+.iv-dialog .iv-description {margin-bottom:15px}
+.iv-card .iv-summary-text {font-size:14px;line-height:1.7;color:#475361}
+.iv-card small {color:#667283;font-size:13px;line-height:1.6;margin-top:auto}
+.iv-card strong {display:block;border-top:1px solid #e9edf3;padding-top:12px;width:100%;font-size:13px;font-weight:520;color:#0664c3;line-height:1.55}
+.iv-rank {display:flex;width:100%;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:#eaf2fe;color:#1859a2;font-size:14px;text-align:left}
+.iv-rank b {font-weight:560}
+.iv-rank:hover {background:#e3edff}
+.iv-rank span:last-child {margin-left:auto}
+.iv-coverage {padding:12px 0;color:#445467;font-size:14px}
+.iv-coverage summary {cursor:pointer}
+.iv-coverage summary:hover {color:#06c}
 .iv-note,.iv-dialog .iv-note {font-size:13px;line-height:1.65;color:#707078}
 .iv-campus {gap:18px;line-height:1.6;color:#616166;font-size:13px;border-top:1px solid #e3e3e8;padding:16px 0 0;margin-top:22px}
 .iv-campus strong {white-space:nowrap;color:#29292f;font-weight:550}
@@ -2221,6 +2210,12 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-band {flex-direction:column;align-items:flex-start}
   .iv-band .iv-actions {gap:6px}
   .iv-events {padding:2px 16px}
+  .iv-milestones .iv-columns {display:none}
+  .iv-milestones .iv-row {grid-template-columns:1fr 18px;gap:5px}
+  .iv-milestones .iv-row small {grid-column:1/-1}
+  .iv-milestones [data-icon] {grid-column:2;grid-row:1}
+  .iv-milestones .iv-row .iv-question {color:#245f94}
+  .iv-question::before {content:'建议追问　'}
   .iv-events .iv-row>span:first-child {grid-template-columns:1fr;gap:4px}
   .iv-band .iv-note {font-size:13px}
   .iv-bar {height:50px}
@@ -2249,16 +2244,9 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .iv-checks {margin:16px 0 0;display:grid;grid-template-columns:88px 1fr;background:#f5f6f8;border-radius:14px;gap:7px;padding:16px;font-size:14px}
 .iv-checks dt {color:#63636a}
 .iv-checks dd {margin:0}
-.iv-progress:has(>:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.iv-stats.iv-progress:has(>:nth-child(4):last-child) {grid-template-columns:repeat(4,minmax(0,1fr))}
 .iv-progress button:hover {color:#06c}
 .iv-tabs button {font-weight:550}
-.iv-card .iv-meta {margin-bottom:6px}
-.iv-card h3 {font-size:21px}
-.iv-card p {padding:3px 0 8px;line-height:1.65;font-size:14px}
-.iv-card strong {padding-top:11px}
-.iv-card .iv-symbol {width:35px;height:35px;border-radius:10px}
-.iv-symbol svg {width:23px;height:23px}
-.iv-color-3 {color:#a2600b;background:#fff1db}
 .iv-page .iv-campus {margin-top:14px}
 .iv-bar .iv-return {padding:6px 0}
 .iv-bar .iv-return svg {width:16px;height:16px}
@@ -2356,42 +2344,122 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 #rank-open:hover {background:var(--line)}
 .mast #tools-list #manage {width:100%;justify-content:flex-start;gap:11px;padding:0 12px;border-radius:10px;color:inherit;height:41px}
 .mast #tools-list #manage [data-icon] {display:inline-flex}
-#investment {background:linear-gradient(180deg,#fff 0,#f6f8fb 370px,#f6f8fb);color:#17212f}
+#investment {background:linear-gradient(180deg,#fff 0,#fff 300px,#f6f8fb 530px);color:#17212f}
 .iv-page {max-width:1240px;width:min(92%,1240px)}
-.mk-head,.mk-caption,.mk-metric,.mk-label,.mk-signal,.mk-team,.mk-proof,.mk-who,
-.mk-filters,.mk-options,.e-refs,.mk-sectors button {display:flex;align-items:center}
-.mk-head {padding:clamp(21px,3.8vh,45px) 0 24px;justify-content:space-between;gap:15px}
-.mk-intro h2 {font-size:clamp(27px,2.4vw,35px);letter-spacing:-.035em;line-height:1.3;font-weight:650}
-.mk-caption {gap:0;margin-top:8px;color:#626d7d;flex-wrap:wrap;font-size:14px;line-height:1.4}
-.mk-caption button {padding:0 0 0 12px;margin-left:12px;border-left:1px solid #d5dce5;line-height:1.06}
-.mk-caption button:hover,.mk-team button:hover,.mk-title:hover b,.mk-scene:hover {color:#0467d4}
-.mk-head .iv-actions {gap:15px}
-.mk-head .iv-link {color:#566275}
-.mk-head .iv-primary,.mk-head .iv-soft {min-height:37px;padding:0 16px}
-.mk-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.mk-metric {
-  position:relative;justify-content:space-between;gap:3px;border-radius:18px;text-align:left;
-  padding:18px 20px;border:1px solid #e5e8ee;background:white;box-shadow:0 3px 9px #1d2e4c04;
-  transition:box-shadow .15s,border-color .15s;--tone:#287be9;--tint:#e8f1ff
+.mk-signal,.mk-team,.mk-proof,.mk-who,.mk-filters,.mk-options,.e-refs,.mk-sectors button {display:flex;align-items:center}
+.mk-team button:hover,.mk-title:hover b,.mk-scene:hover {color:#0467d4}
+.mk-signal svg {width:14px;height:14px;color:#8490a0}
+.mk-head {
+  display:grid;grid-template-columns:40% minmax(0,1fr);gap:5%;align-items:center;
+  padding:clamp(26px,4vh,52px) 0 clamp(26px,4vh,48px);font-variant-numeric:tabular-nums
 }
-.mk-metric:hover {box-shadow:0 5px 18px #3849670e;border-color:#b9cde7}
-.mk-metric:nth-child(2) {--tone:#7365d8;--tint:#edebff}
-.mk-metric:nth-child(3) {--tone:#10998c;--tint:#d9f5ef}
-.mk-metric:nth-child(4) {--tone:#ad7022;--tint:#fdf4e2}
-.mk-metric-copy {display:grid;gap:5px}
-.mk-label {font-size:14px;color:#455165;font-weight:520;gap:5px}
-.mk-label svg,.mk-signal svg {width:14px;height:14px;color:#8490a0}
-.mk-metric-copy>b {font-size:33px;line-height:1.2;letter-spacing:-.035em;font-weight:620;font-variant-numeric:tabular-nums}
-.mk-metric-copy>b small {font-size:14px;color:#455165;font-weight:450;margin-left:6px;letter-spacing:0}
-.mk-note {font-size:12px;color:#697587;line-height:1.5}
-.mk-donut,.mk-people,.mk-bars {display:flex;flex-shrink:0;height:51px;align-items:center;justify-content:center;position:absolute;right:20px;top:calc(50% - 26px)}
-.mk-donut,.mk-people {width:51px;border-radius:50%;color:var(--tone);background:var(--tint)}
-.mk-donut {background:conic-gradient(var(--tone) var(--share),var(--tint) 0)}
-.mk-donut span {border-radius:50%;background:white;font-size:12px;font-weight:550;width:39px;line-height:39px;text-align:center}
-.mk-people svg {width:26px;height:26px}
-.mk-bars {height:42px;top:calc(50% - 21px);align-items:end;gap:3px;width:65px}
-.mk-bars i {flex:1;max-width:10px;border-radius:3px 3px 1px 1px;background:linear-gradient(var(--tone),color-mix(in srgb,var(--tone) 55%,white))}
-.mk-bars .mk-zero {background:#cdd8dc}
+.mk-kicker {font-size:15px;font-weight:580;line-height:1.45;color:#0d65be}
+.mk-intro h2 {font-size:clamp(31px,3.2vw,46px);letter-spacing:-.035em;line-height:1.26;font-weight:660;margin:12px 0 17px;color:#111b29}
+.mk-intro .mk-lead {max-width:27em;font-size:clamp(15px,1.22vw,18px);line-height:1.75;color:#5c6776}
+.mk-totals {display:flex;margin:30px 0 29px}
+.mk-totals button {display:grid;gap:6px;padding:0 7% 0 0;text-align:left;white-space:nowrap;color:#17212f}
+.mk-totals button+button {border-left:1px solid #dfe3ea;padding-left:7%}
+.mk-totals button:last-child {padding-right:0}
+.mk-totals strong {font-size:clamp(35px,3.15vw,46px);letter-spacing:-.042em;line-height:1.08;font-weight:565}
+.mk-totals span {font-size:clamp(14px,1.05vw,16px);color:#5d6879}
+.mk-totals button:hover :is(strong,span) {color:#0966ce}
+.mk-head .iv-actions {gap:13px}
+.mk-head .iv-link {color:#526176;margin-left:5px}
+.mk-head .iv-primary,.mk-head .iv-soft {min-height:40px;padding:0 17px}
+.mk-head button:focus-visible {outline:2px solid #0071e3;outline-offset:2px}
+.mk-chart-tabs {display:flex;align-items:center;width:fit-content;max-width:100%;margin:0 auto;background:#eef1f5;border-radius:12px;padding:3px;gap:2px}
+.mk-chart-tabs button {padding:0 20px;height:32px;font-size:14px;font-weight:510;white-space:nowrap;color:#596577;border-radius:9px}
+.mk-chart-tabs button:hover {color:#1767bd}
+.mk-chart-tabs button[aria-pressed=true] {background:white;color:#165eb7;font-weight:600;box-shadow:0 1px 4px #13233d1e,0 0 0 .5px #203d6820}
+.mk-plot {display:flex;flex-direction:column;height:clamp(240px,28.5vh,285px);margin:25px 0 16px}
+.mk-legend {display:flex;align-items:center;justify-content:center;gap:0 18px;min-height:22px;flex-wrap:wrap;font-size:13px;line-height:1.65;color:#687588;text-align:center}
+.mk-legend button {color:#1766bc;padding:0}
+.mk-legend button:hover {text-decoration:underline}
+.mk-flow {
+  position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 166px;
+  grid-template-rows:minmax(0,1fr);height:100%;margin:0 auto;width:100%;color:#364153
+}
+.ar-sheet .mk-flow {height:275px;flex-shrink:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.mk-flow>svg {width:100%;height:100%;min-width:0;overflow:visible}
+.mk-flow path {opacity:.52;transition:opacity .14s}
+.mk-plot path {cursor:pointer}
+.mk-endpoints {position:relative}
+.mk-point {
+  position:absolute;right:0;display:flex;align-items:center;gap:8px;transform:translateY(-50%);
+  height:calc(100% * var(--size));padding:0 12px 0 0;white-space:nowrap;font-size:14px;line-height:1.2;font-weight:515
+}
+.mk-point b {font-size:14px;font-weight:590;color:#5e697a}
+.mk-point:before {content:'';position:absolute;height:100%;width:6px;right:0;background:var(--ink);border-radius:2px}
+.mk-point:after {content:'';position:absolute;inset:50% 0 auto 0;height:28px;transform:translateY(-50%)}
+.mk-to .mk-point {right:auto;left:0;padding:0 0 0 12px}
+.mk-to .mk-point:before {left:0}
+.mk-plot .mk-point:is(:hover,:focus-visible) {color:#0064c9}
+.mk-chart-head {display:flex;gap:9px;align-items:center;min-height:34px;width:100%;font-size:14px;color:#435267;padding:0 0 6px}
+.mk-chart-head b {font-size:23px;letter-spacing:-.02em;color:#17212f;font-weight:590}
+.mk-chart-head small {margin-left:auto;font-size:13px;color:#1063b4}
+.mk-chart-head:hover b {color:#0864c9}
+.mk-chart-head svg {width:14px;height:14px;color:#1063b4}
+.mk-horizontal {display:grid;flex:1}
+.mk-horizontal button {display:grid;grid-template-columns:6em 1fr 2em;align-items:center;gap:12px;text-align:left;padding:0;font-size:14px}
+.mk-horizontal b {font-weight:560;text-align:right}
+.mk-horizontal i {height:16px;opacity:.78;border-radius:0 5px 5px 0}
+.mk-horizontal button:hover i {opacity:1}
+.mk-horizontal button:hover,.mk-columns-plot button:hover {color:#0761c6}
+.mk-columns-plot {display:flex;flex:1;min-height:0;align-items:stretch}
+.mk-columns-plot button {display:flex;flex:1;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 26px;position:relative;font-size:14px}
+.mk-columns-plot b {font-weight:570;margin-bottom:6px}
+.mk-columns-plot i {width:47%;border-radius:5px 5px 0 0;background:linear-gradient(#7266db,#a5a2f4);min-height:2px}
+.mk-columns-plot button:hover i {background:#5857d3}
+.mk-columns-plot span {position:absolute;bottom:0;width:100%;height:26px;border-top:1px solid #dfe5ec;padding-top:7px;color:#536074;font-size:13px;white-space:nowrap}
+.mk-months i {background:linear-gradient(#10a191,#66ccc4)}
+.mk-months button:hover i {background:#087f73}
+.mk-months button:disabled {opacity:.65}
+.mk-months button:disabled i {background:#d6dde4}
+@media screen and (max-width:1160px){
+  .mk-head {gap:3%;grid-template-columns:41% minmax(0,1fr)}
+  .mk-totals button {padding-right:5%}
+  .mk-totals button+button {padding-left:5%}
+  .mk-head .iv-actions {gap:8px}
+  .mk-head .iv-primary,.mk-head .iv-soft {padding:0 12px;font-size:13px;min-height:36px}
+  .mk-chart-tabs button {padding:0 14px}
+  .mk-plot .mk-flow {grid-template-columns:97px minmax(0,1fr) 148px}
+  .mk-plot .mk-point,.mk-point b {font-size:13px;gap:5px}
+}
+@media screen and (max-width:920px){
+  .iv-page {max-width:700px}
+  .mk-head {display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:22px 0}
+  .mk-kicker {font-size:14px}
+  .mk-intro h2 {font-size:32px;margin:8px 0 10px}
+  .mk-intro .mk-lead {max-width:100%;font-size:15px;line-height:1.55}
+  .mk-totals {margin:20px 0}
+  .mk-plot {height:245px;margin:20px 0 14px}
+}
+@media screen and (max-width:570px){
+  .mk-kicker {font-size:13px}
+  .mk-intro h2 {font-size:clamp(27px,7.8vw,34px)}
+  .mk-intro .mk-lead {font-size:14px}
+  .mk-totals strong {font-size:33px}
+  .mk-totals span {font-size:13px}
+  .mk-totals button {padding-right:6%}
+  .mk-totals button+button {padding-left:6%}
+  .mk-head .iv-actions {gap:8px}
+  .mk-head .iv-primary,.mk-head .iv-soft {font-size:12px;min-height:34px;padding:0 11px;gap:5px}
+  .mk-head .iv-link {font-size:12px;margin:0}
+  .mk-head .iv-actions svg {width:14px;height:14px}
+  .mk-chart-tabs {width:100%}
+  .mk-chart-tabs button {font-size:clamp(12px,3.3vw,14px);flex:1;padding:0 5px}
+  .mk-plot .mk-flow {grid-template-columns:88px minmax(0,1fr) 127px}
+  .mk-plot .mk-point,.mk-plot .mk-point b {font-size:12px;gap:4px}
+  .mk-plot .mk-point {padding-right:9px}
+  .mk-plot .mk-to .mk-point {padding:0 0 0 9px}
+  .mk-point:before {width:4px}
+  .mk-legend {font-size:12px;gap:0 10px}
+  .mk-chart-head {font-size:12px;gap:4px;flex-wrap:wrap;line-height:1.25}
+  .mk-chart-head b {font-size:17px}
+  .mk-chart-head small {font-size:12px}
+  .mk-columns-plot span {font-size:11px}
+  .mk-columns-plot button {font-size:13px}
+}
 .iv-panel .iv-tabs {border-bottom:0;gap:30px}
 .iv-panel .iv-tabs button {padding:6px 0 11px;font-size:16px;font-weight:480;color:#5c6776}
 .iv-panel .iv-tabs button[aria-pressed=true] {font-weight:610;color:#0966ce}
@@ -2470,35 +2538,19 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .e-refs a.e-link {color:#0865bf;font-size:13px;text-decoration:none;line-height:1.7}
 .e-refs a.e-link:hover {text-decoration:underline}
 @media(max-width:1180px){
-  .mk-metric {padding:16px 14px}
-  .mk-people,.mk-bars,.mk-donut {right:13px;scale:.86;transform-origin:right}
   .mk-app {grid-template-columns:198px minmax(0,1fr)}
   .mk-sectors {padding:11px 9px}
   .mk-main {padding:6px 14px}
   .mk-work {gap:10px;grid-template-columns:1.15fr 2.85fr .9fr 1.37fr}
   .mk-direction {gap:10px}
-  .mk-metrics {gap:10px}
-  .mk-note {font-size:11.5px}
 }
 @media(max-width:1040px){
-  .mk-metric-copy>b {font-size:28px}
-  .mk-metric-copy>b small {font-size:12px}
-  .mk-metric .mk-bars {width:45px;gap:2px}
-  .mk-metric .mk-donut,.mk-metric .mk-people,.mk-metric .mk-bars {scale:.72}
-  .mk-label {font-size:13px}
-  .mk-note {font-size:11px}
   .mk-work {grid-template-columns:1.1fr 2.7fr .9fr .89fr}
   .mk-team button {font-size:13px}
 }
 @media(max-width:980px){
   #rank-open span:nth-child(2) {display:none}
   .mast-actions #rank-open {width:32px;padding:0}
-  .mk-metrics {grid-template-columns:repeat(2,1fr);margin-bottom:13px}
-  .mk-metric {padding:13px 17px}
-  .mk-metric .mk-bars {width:63px;gap:3px}
-  .mk-metric .mk-donut,.mk-metric .mk-people,.mk-metric .mk-bars {scale:.91}
-  .mk-note {font-size:12px}
-  .mk-head {flex-wrap:wrap;padding:20px 0 16px}
   .mk-app {display:block}
   .mk-sectors {border-right:0;border-bottom:1px solid #eaedf2;overflow:auto;flex-direction:row;scrollbar-width:thin}
   .mk-sectors button {height:39px}
@@ -2506,12 +2558,6 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 }
 @media(max-width:720px){
   .iv-page {width:93%}
-  .mk-caption {font-size:12px;gap:5px 0}
-  .mk-caption button {padding:0 0 0 7px;margin-left:7px}
-  .mk-head {gap:10px}
-  .mk-head .iv-actions {gap:12px}
-  .mk-head .iv-primary,.mk-head .iv-soft {padding:0 12px;font-size:13px;min-height:33px}
-  .mk-head .iv-link {font-size:12px}
   .mk-main {padding:0 13px}
   .mk-signal {gap:8px;flex-wrap:wrap;font-size:13px}
   .mk-signal small {display:none}
@@ -2533,23 +2579,7 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
   .iv-panel .iv-tabs button {font-size:14px}
 }
 @media(max-width:570px){
-  .mk-metric .mk-bars,.mk-metric .mk-people,.mk-metric .mk-donut {display:none}
-  .mk-metrics {gap:8px}
-  .mk-metric {padding:11px;border-radius:13px}
-  .mk-metric-copy {gap:3px}
-  .mk-metric-copy>b {font-size:25px}
-  .mk-metric-copy>b small {font-size:12px}
-  .mk-note {font-size:11px;text-wrap:balance}
-  .mk-label {font-size:12px;gap:2px}
-  .mk-intro {width:100%}
-  .mk-caption>span {display:none}
-  .mk-caption button:first-of-type {border-left:0;margin:0;padding:0}
   .mk-app {border-radius:14px}
-  .mk-head {padding:16px 0 13px}
-  .mk-head .iv-actions {gap:11px}
-  .mk-head .iv-primary,.mk-head .iv-soft {font-size:12px;padding:0 10px;gap:4px}
-  .mk-head .iv-actions svg {width:14px;height:14px}
-  .mk-head .iv-link {color:#0966ce}
   .iv-panel .iv-tabs {gap:15px}
   .iv-panel .iv-tabs button {font-size:13px}
   .e-totals b {font-size:15px}
@@ -2764,8 +2794,14 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .ar-sheet th {color:#475d77;background:#f1f5fa;font-weight:550;white-space:nowrap}
 .ar-sheet td:first-child {font-weight:560;white-space:nowrap}
 .ar-sheet td:not(:first-child) {color:#37465b}
-.ar-disciplines td:nth-last-child(-n+2) {text-align:center}
-.ar-sheet .ar-disciplines td {padding-block:2.1mm}
+.ar-sheet:first-child .ar-figures {grid-template-columns:repeat(3,1fr);padding:4mm 0;background:transparent}
+.ar-sheet:first-child .ar-figures strong {font-size:27pt}
+.ar-sheet:first-child .ar-figures div:first-child {padding-left:0}
+.ar-sheet:first-child h2 {margin:3mm 0}
+.ar-sheet:first-child p.ar-note {margin:2.5mm 0}
+.ar-sheet:first-child p+a {margin-top:0;font-size:9.5pt}
+.ar-sheet .ar-disciplines :is(td,th) {padding:1.2mm 2mm;font-size:9.5pt}
+.ar-disciplines tr>:last-child {text-align:center}
 .ar-scenes {table-layout:fixed}
 .ar-scenes th:first-child {width:39mm}
 .ar-scenes th:nth-child(2) {width:34mm}
@@ -2774,8 +2810,8 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .ar-sheet .ar-scenes td:first-child {white-space:normal}
 .ar-scenes small {display:block;color:#62738c;font-size:8.7pt;font-weight:400}
 .ar-sheet article {padding:3mm 0;border-top:1px solid #d5dfeb;font-size:9.5pt;line-height:1.48}
-.ar-sheet article h2 {display:flex;align-items:center;gap:3mm;margin:0 0 1mm;font-size:13pt}
-.ar-sheet article h2 span {font-weight:530;color:#155aab;font-size:9.5pt}
+.ar-sheet article h2 {margin:0 0 1mm;font-size:13pt}
+.ar-sheet article .ar-description {font-weight:530;color:#395272;font-size:9.5pt}
 .ar-sheet article p+p {margin-top:.75mm}
 .ar-next b {color:#152c48;font-weight:560}
 .ar-links {display:flex;gap:1mm 4mm;flex-wrap:wrap;margin-top:1mm;font-size:8.8pt}
@@ -2783,6 +2819,11 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 .ar-sheet:nth-child(4) tr > :nth-child(2) {white-space:nowrap}
 .ar-sheet:nth-child(4) .ar-figures div {padding-left:4.5mm}
 .ar-sheet:nth-child(4) .ar-figures strong {font-size:17pt}
+.ar-funding {display:flex;align-items:end;text-align:center;line-height:1.4}
+.ar-funding div {flex:1}
+.ar-funding strong {font-size:10pt;font-weight:550}
+.ar-funding i {display:block;width:40%;margin:1mm auto 0;border-radius:1mm 1mm 0 0;background:#5388d7}
+.ar-funding span {display:block;border-top:1px solid #bfccdd;padding-top:1mm;color:#475d77;font-size:9.5pt}
 .ar-sheet:nth-child(n+4) h2 {margin:4mm 0 2mm}
 .ar-sheet:nth-child(n+4) p.ar-note {margin:2mm 0}
 .ar-sheet:nth-child(5) td {padding-block:1.6mm}
@@ -2869,8 +2910,8 @@ button.iv-card:hover {transform:translateY(-2px);box-shadow:0 10px 30px #151c3f1
 </head>
 <body data-view="map">
 <script>
-if(['#submit','#brief'].includes(location.hash)) document.body.dataset.view=location.hash.slice(1);
-if(!location.hash || location.hash==='#invest') document.body.dataset.view='invest';
+const initialView=location.hash.slice(1).split('&')[0]||'invest';
+if(['submit','brief','invest'].includes(initialView)) document.body.dataset.view=initialView;
 </script>
 <div id="atlas-shell">
 <header class="mast">
@@ -2892,7 +2933,7 @@ if(!location.hash || location.hash==='#invest') document.body.dataset.view='inve
       <button data-view="people">教授名录</button>
       <button data-view="projects">项目与成果</button>
       <button data-view="topology">全景图谱</button>
-      <button data-view="map">3D 分布</button>
+      <button data-view="map">3D 星图</button>
     </div>
   </nav>
   <div class="mast-actions">
@@ -4372,6 +4413,10 @@ window.TransferData = {
           "https://seng.hkust.edu.hk/news/20251125/uav-based-emergency-rescue-system-delivers-vital-medical-aid-remote-areas"
         ],
         [
+          "ACM MobiCom · 2025 演示论文",
+          "https://doi.org/10.1145/3680207.3765585"
+        ],
+        [
           "港科大工学院 · 2026 日内瓦发明展",
           "https://seng.hkust.edu.hk/news/20260331/hkust-innovations-shine-international-exhibition-inventions-geneva"
         ]
@@ -4380,9 +4425,12 @@ window.TransferData = {
         "师生共同参与",
         "待核验",
         "待核验",
-        "待核验"
+        "ACM MobiCom 演示论文，2025"
       ],
-      "type": "试点探索"
+      "description": "无人机急救配送试点",
+      "credit": "李默牵头，港科大师生共同参与",
+      "highlight": "入选香港首批低空经济监管沙盒试点",
+      "question": "在相同救援地点，无人机能节省多少时间？单次配送成本是多少？"
     },
     {
       "id": "tool",
@@ -4412,7 +4460,10 @@ window.TransferData = {
         "待核验",
         "ICLR 2026"
       ],
-      "type": "工具与原型"
+      "description": "开源 AI 智能体评测工具",
+      "credit": "何俊贤担任论文通讯作者",
+      "highlight": "覆盖 32 款软件、108 项可验证任务",
+      "question": "换成企业的日常任务后，智能体能独立完成多少？每次成本多少？"
     },
     {
       "id": "mstar",
@@ -4438,7 +4489,10 @@ window.TransferData = {
         "待核验",
         "Nature Communications，2025"
       ],
-      "type": "工具与原型"
+      "description": "多模态病理分析模型",
+      "credit": "陈浩团队",
+      "highlight": "覆盖 32 种癌症，校方手册标注 TRL 6",
+      "question": "用其他医院的切片测试，模型表现是否稳定？数据能否获准使用？"
     },
     {
       "id": "privacy",
@@ -4468,7 +4522,10 @@ window.TransferData = {
           "https://yehongxu1.github.io/hkust-cse-research-atlas/#page-shuai-main"
         ]
       ],
-      "type": "企业创办"
+      "description": "面向金融机构的隐私计算企业",
+      "credit": "王帅与其指导的博士毕业生共同创办",
+      "highlight": "获 2025 香港 ICT 奖金融科技组铜奖",
+      "question": "哪些金融机构试用过？相同数据量下，加密计算会增加多少成本？"
     }
   ]
 };
@@ -9040,9 +9097,11 @@ window.ResearchPapers = [
   const priorRoles = new Set(roles.map(f=>f.person));
   const eligible = f=>f.amount>0 && f.currency==='HKD' && !/^(核准)?项目总额|建议/.test(f.scope);
   const displayedMoney = pi.filter(eligible).sort((a,b)=>b.amount-a.amount);
-  const midpoint = Math.floor(displayedMoney.length/2);
-  const median = !midpoint && !displayedMoney.length?0:
-    (displayedMoney[midpoint].amount+displayedMoney[Math.floor((displayedMoney.length-1)/2)].amount)/2;
+  const fundingBands=[0,50,100,200,500].map((low,i,breaks)=>{
+    const high=breaks[i+1]??Infinity;
+    const label=i===0?'<'+high:high===Infinity?'≥'+low:low+'–'+high;
+    return {label,items:displayedMoney.filter(f=>f.amount>=low*10000 && f.amount<high*10000)};
+  });
   const hkd = displayedMoney.reduce((s,f)=>s+f.amount,0);
   function formatAmount(f) {
     if(!f.amount)return '';
@@ -9101,7 +9160,7 @@ window.ResearchPapers = [
   }
   const forProject=id=>scenes.get(id);
   const market={companyNames,forProject,sceneForDirection,sectors,pi,piFor,factsFor,papers,papersFor,grantsFor,
-    isFounder,isEmployment,roles,founders,priorRoles,displayedMoney,eligible,hkd,median,formatAmount,tags,news,
+    isFounder,isEmployment,roles,founders,priorRoles,displayedMoney,eligible,hkd,fundingBands,formatAmount,tags,news,
     enterprise:pi.filter(f=>f.enterprise)};
   window.MarketAtlas=market;
 })();
@@ -10276,7 +10335,7 @@ window.ResearchPapers = [
       paragraph(document.getElementById("cross")?.checked?"含跨方向归类":"",w<510?11:12,"#b3c2ce");
     }else{
       paragraph("图例",w<510?14:16,"#dce4eb",550);
-      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。",
+      paragraph("从中心向外依次是学科、研究方向、教授和课题成果。学科等距排列，学术权重待评估。",
         w<510?11.5:12.5,"#b6c8d4");
       y+=5;keyRows(glyphs);keyRows(relations);
       const sources=citations(options.detail);
@@ -10426,38 +10485,29 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const person=children(d.id,'indexed-person').filter(n=>!n.local || n.directionIds[0]===d.id);
     const project=children(d.id,'primary');
     branches.set(d.id,{direction:[d],person,project});
-    cells.set(d.id,{weight:Math.max(2,person.length,1.2*project.length)});
   }
 
-  // Every discipline owns one contiguous sector on *all* tracks. Reserve room for
-  // small discipline labels, then allocate the rest by the more crowded child ring.
+  // Discipline and direction anchors are independent of the size of the current catalogue.
+  // Lay the outer rings out in the same direction order within each fixed arc.
   const fields=[...groups,...directions.filter(d=>!grouped.has(d.id)).map(d=>({directionIds:[d.id],sections:[]}))];
-  const totalWeight=directions.reduce((sum,d)=>sum+cells.get(d.id).weight,0);
-  let cursor=0;
+  const arc=TAU/fields.length;
   for(const [i,field] of fields.entries()){
-    const weight=field.directionIds.reduce((sum,id)=>sum+cells.get(id).weight,0);
-    const width=TAU*(.4/fields.length+.6*weight/totalWeight);
-    if(i===0)cursor=.08-width/2;
-    field.angle=cursor+width/2;
-    for(const id of field.directionIds){
-      const cell=cells.get(id);
-      cell.span=width*cell.weight/weight;
-      cell.start=cursor;
-      cell.angle=cursor+cell.span/2;
-      cursor+=cell.span;
-      if(field.id)cell.group=field;
-      // Stagger the two rings so that a direction's project link does not look
-      // like a continuation of its faculty link for a one-person branch.
-      for(const kind of ['person','project']){
-        const members=branches.get(id)[kind];
-        const phase=kind==='person' ? .4 : .6;
-        members.forEach((n,j)=>slots[kind].set(n.id,cell.start+cell.span*(j+phase)/members.length));
-      }
-    }
+    field.angle=.08+i*arc;
+    const start=field.angle-arc/2;
+    const step=arc/field.directionIds.length;
+    field.directionIds.forEach((id,j)=>{
+      cells.set(id,{angle:start+step*(j+.5),group:field.id?field:null});
+    });
     for(const sub of field.sections){
       const first=cells.get(sub.directionIds[0]),last=cells.get(sub.directionIds.at(-1));
-      sub.angle=(first.start+last.start+last.span)/2;
+      sub.angle=(first.angle+last.angle)/2;
       for(const id of sub.directionIds)cells.get(id).section=sub;
+    }
+    for(const kind of ['person','project']){
+      const members=field.directionIds.flatMap(id=>branches.get(id)[kind]);
+      // Stagger people and outputs to keep their links distinct on sparse branches.
+      const phase=kind==='person' ? .4 : .6;
+      members.forEach((n,j)=>slots[kind].set(n.id,start+arc*(j+phase)/members.length));
     }
   }
 
@@ -10474,16 +10524,17 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     const centre=cell.angle+(person?-1:1)*(.23-.09*span);
     members.forEach((n,i)=>local.set(n.id,centre-span/2+i*step));
     const neighbours=[];
+    const anchor=(slots[kind].get(members[0].id)+slots[kind].get(members.at(-1).id))/2;
     for(const [id,angle] of slots[kind]){
       if(local.has(id))continue;
-      const delta=Math.atan2(Math.sin(angle-cell.angle),Math.cos(angle-cell.angle));
+      const delta=Math.atan2(Math.sin(angle-anchor),Math.cos(angle-anchor));
       neighbours.push({id,angle,delta});
     }
     neighbours.sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta));
     const gap=person ? .065 : .085;
     let left=centre-span/2,right=centre+span/2;
     for(const {id,angle,delta} of neighbours){
-      const base=cell.angle+delta;
+      const base=anchor+delta;
       if(delta<0)left=Math.min(base,left-gap);
       else right=Math.max(base,right+gap);
       local.set(id,angle+((delta<0?left:right)-base));
@@ -10664,9 +10715,12 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           const rosterContext=selected&&modeKind&&modeMatches(n)&&!active;
           const muted=selected?!active&&!rosterContext&&(!scope.has(n.id)||!!modeKind):modeKind?!modeTarget : focused&&!scope.has(n.id);
           if(isStudent)orbitalGuide.satellites.push({id:n.id,from:polar(angle,track.project),to:point,color:appearance(kind,n.id),active,muted});
-          const r=(kind==='direction'?6.2:kind==='person'?4.85:isStudent?7.1:5.1)*ringScale+(modeTarget&&!selected?.id?1:0);
+          const baseSize=(kind==='direction'?6.2:kind==='person'?4.85:isStudent?7.1:5.1)*ringScale;
+          const highlightedSize=baseSize+(modeTarget&&!selected?1:0)+(active?(kind==='direction'?1.3:1):0);
+          // On compact screens keep the tightly spaced faculty ring legible until a branch opens.
+          const r=kind==='person'&&!state.directionId&&!selected ? Math.min(highlightedSize,radius*vertical/66) : highlightedSize;
           const color=kind==='direction'&&cell.group?cell.group.color:appearance(kind,n.id);
-          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:(r+(active?(kind==='direction'?1.3:1):0))*100/w,color,muted,active,
+          position.set(n.id,{id:n.id,kind,parentId:leaf?d.id:parent,orbitAngle:angle,orbitRadius:ratio,...point,size:r*100/w,color,muted,active,
             opacity:rosterContext ? .60 : 1,studentProject:isStudent});
           const label=labelFor(n,members.length);
           if(label)tags.push({id:n.id,n,...label,align:nameAlignment(kind,angle),maxW:narrow?110:kind==='project'?192:162,
@@ -10746,37 +10800,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const domainOf = dir => parents(dir, 'contains')[0];
   const directionOf = id => parents(id, 'primary','indexed-person')[0] || parents(id,'secondary')[0] || nodes.get(nodes.get(id)?.directionIds?.[0]);
   const directionColors=new Map(directions.map(n=>[n.id,catalog.byDirection.get(n.id).group.color]));
-  // Count each catalogue record once. Secondary topics and the angular spacing
-  // reserved for labels have no bearing on the distribution.
-  function distributionFor(name,unit,rule,items){
-    const counts=new Map(catalog.groups.map(g=>[g.id,0]));
-    for(const item of items){
-      const direction=item.kind==='direction'?item.id:item.primaryDirectionId||item.directionIds[0];
-      const group=catalog.byDirection.get(direction)?.group;
-      if(group)counts.set(group.id,counts.get(group.id)+1);
-    }
-    const total=items.length;
-    const shares=new Map();
-    for(const [id,count] of counts){
-      const percentage=total?count*100/total:0;
-      shares.set(id,{count,percentage,text:parseFloat(percentage.toFixed(1))+'%'});
-    }
-    return {name,unit,rule,shares,total,local:items.some(n=>n.local)};
-  }
-  const distributions=new Map([
-    ['direction',distributionFor('方向','个','每个方向计一次',directions)],
-    ['person',distributionFor('教师','位','按首个收录方向统计',people)],
-    ['project',distributionFor('课题与成果','组','按成果主方向统计',projects)]
-  ]);
-  let distribution='project';
-  function setDistribution(kind){
-    if(!distributions.has(kind)||kind===distribution)return;
-    manual();
-    distribution=kind;
-    writeTags();
-    requestFrame();
-    signal();
-  }
   const baseCam = () => ({yaw:0,pitch:1.10,zoom:1,panX:0,panY:0});
   const blank = () => ({browseMode:'discipline',disciplineId:null,sectionId:null,domainId:null,directionId:null,selectedId:null,all:false,cross:false,top:false});
   let visibleResultIds=null,arrangedResultIds=null,filterFrame=0;
@@ -10792,7 +10815,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const mix=(a,b,t)=>a+(b-a)*t, lerpPos=(a,b,t)=>({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t),z:mix(a.z,b.z,t)});
   const title=n=>n?.shortTitle||n?.title||'';
   const snap=(view='map')=>({view,state:{...state},camera:{...camera},browse:window.AtlasBrowse?.snapshot?.()});
-  const apiState=()=>({...state,distribution,spin:spinning,canBack:previous.length>0,renderer:engine.mode});
+  const apiState=()=>({...state,spin:spinning,canBack:previous.length>0,renderer:engine.mode});
   function event(name,detail){window.dispatchEvent(new CustomEvent(name,{detail}));}
   function manual(){if(spinning)setSpin(false);event('atlasmanual',{});}
   function currentBox(){
@@ -10851,19 +10874,11 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function writeTags(){
     labels.replaceChildren(); overlay.replaceChildren(); leaderGroup=document.createElementNS(svgNS,'g');overlay.append(leaderGroup);
     tagList=[];
-    const overview=!state.disciplineId&&!state.domainId&&!state.all&&state.browseMode==='discipline';
-    const metric=distributions.get(distribution);
     if(layout.orbitalGuide){
       const el=document.createElement('button');
       el.type='button';el.className='orbit-title';el.setAttribute('aria-label','HKUST-CSE · 返回星盘全景');
       const titleEl=document.createElement('span');titleEl.className='hub-name';titleEl.textContent='HKUST-CSE';
       el.append(titleEl);labels.append(el);
-      if(overview){
-        const total=document.createElement('span');
-        total.className='tag-line distribution-total';
-        total.textContent=metric.name+' · '+metric.total+' '+metric.unit;
-        el.append(total);
-      }
       el.classList.toggle('compact',box.width<560||box.height<365);
       allowLabelDrag(el);el.onclick=()=>{manual();home()};
       tagList.push({id:'__hub__',style:'hub',align:'below',anchor:layout.orbitalGuide.center,element:el,priority:200});
@@ -10883,16 +10898,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }
       el.append(head);
       const lines=(state.directionId||state.domainId||state.sectionId||state.disciplineId)?describe(t.n,t.style):[];
-      if(overview&&t.style==='discipline'){
-        const share=metric.shares.get(t.id);
-        const quantity=share.count+' '+metric.unit;
-        el.setAttribute('aria-label',t.n.title+'，'+metric.name+quantity+'，占 '+share.text);
-        if(box.width<640||box.height<480){
-          el.classList.add('compact-share');
-          head.textContent+=' '+share.text;
-        }
-        else lines.push(quantity+' · '+share.text);
-      }
       if(t.style==='cluster'&&t.note&&t.note!=='compact')lines.push(t.note);
       for(let i=0;i<lines.length;i++){
         const s=document.createElement('span');s.className='tag-line tag-line-'+i;
@@ -11281,7 +11286,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     zoomBy(Math.exp(-e.deltaY*.0012),e.clientX-rect.left,e.clientY-rect.top);
   },{passive:false});
   const api={go,back,home,zoomBy,closeDetail,resetCamera,setAll,setCross,setTop,setSpin,setDetailWidth,selectDiscipline,selectSection,setBrowseMode,setVisibleResults,exportPNG,getState:apiState,
-    distributions,setDistribution,
     getCamera:()=>({...camera}),getRenderer:()=>engine.mode,getDomainColor:id=>appearance('domain',id),
     getDirectionColor:id=>appearance('direction',id),setHoverDirection};
   window.AtlasScene=api;
@@ -15511,11 +15515,11 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       id: 'start', label: '系统导航', heading: '从应用场景找到研究团队',
       intro: '投资人可从「总览」查看应用、代表成果及公开依据。团队可从同一条成果登记线索，再到「项目管理」安排跟进。',
       rows: [
-        ['总览', '在「科研转化全景」切换产业应用、研究方向、转化案例、投研进展和投资进展。例如，点「低空经济与机器人」，再查 AeroRelief 的急救配送场景、团队和来源。'],
+        ['总览', '点击大数字查看名单。点学科与应用之间的连线查看成果，或切换「企业合作」「科研资助」「市场动态」，再点图表查看明细。下方可选择转化案例、产业应用、研究方向和项目进展。'],
         ['教授名录', '用姓名、企业、方向或专利检索，筛选企业创办、任职、合作等经历。点「导出 CSV」保存当前筛选结果和资料出处。'],
         ['项目与成果', '按应用领域、学科或证据标签筛选。打开条目查看研究问题、潜在应用、关联人员与原始资料。'],
         ['全景图谱', '按学科、研究方向逐层展开。点「数据库与数据管理」下的 GEM，查看作者角色、关联依据和论文来源。'],
-        ['3D 分布', '切换方向、教师或成果，比较各学科的收录占比。拖动旋转、滚轮缩放、右键平移，双指可缩放。'],
+        ['3D 星图', '从学科进入研究方向，点选教师和成果查看资料。拖动旋转、滚轮缩放、右键平移，双指可缩放。'],
         ['搜索', '按 ⌘ K 或 Ctrl K，输入方向、教授、技术、项目或专利号。内部跟进记录请在项目管理中查找。'],
         ['项目管理', '在「项目跟进」登记或接收学生自荐。在「评分排行」按分数和阶段筛选，点项目查看评分依据。'],
         ['帮助', '在「资料维护」补录教授、项目和研究成果。帮助菜单还提供收录范围、使用说明、更新记录、全屏和星图开场。']
@@ -15533,9 +15537,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         ['资助量级', '仅汇总主持项目中已披露的港元金额。未披露金额的记录不计入合计。核对具体口径时，请查看该笔资助的来源及范围。'],
         ['前沿时机', '新闻声量按本期收录的 2026 年年初至更新日的报道计数。结合报道日期、应用试点和潜在客户需求判断进入市场的时机。'],
         ['转化案例', '查看试点、开放验证、技术转移或公司登记的依据，并核对每位成员的实际角色。'],
-        ['投研进展', '按团队已登记项目统计初筛、约谈和评估情况。基金储备另记入储依据。'],
-        ['投资进展', '决策结果包括暂缓、不投、拟投和已投资。已投资按实际投资依据统计，含已归档项目。'],
-        ['3D 占比', '分母为全图同类条目数，含本机补录。教师按首个收录方向、成果按主方向归类。']
+        ['项目进展', '跟进阶段显示项目当前走到哪一步。决策结果按每项最新结论汇总，包含已归档项目。投资人简报默认列出每项成果的公开进展和访谈问题。'],
+        ['星图布局', '各学科等距排列。资料仍在补充，学术权重待评估。']
       ]
     },
     {
@@ -15591,7 +15594,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       id: 'history', label: '更新记录', heading: '公开版本记录',
       intro: '下列日期按版本发布顺序排列。条目与关系分别计数，补充已有成果的证据时只计更新。',
       rows: [
-        [version + ' 本版', '首页增加产业应用与研究方向对照。补充企业经历、企业合作、资助、论文和新闻依据。简化线索登记，新增评分排行与教授名录导出。'],
+        [version + ' 本版', '总览恢复教师与成果大数字，增加学科与应用、企业合作、科研资助、市场动态四张可切换图表。合并项目进展，调整案例说明和星图学科间距。'],
+        ['2026.12.17  c33900e', '首页增加产业应用与研究方向对照。补充企业经历、企业合作、资助、论文和新闻依据。简化线索登记，新增评分排行与教授名录导出。'],
         ['2026.12.15  f065f93', '增加科研转化总览、项目调研、项目评分、使用说明与本机更新统计。'],
         ['2026.12.15  5d4bd33', '调整概览与简报，补充技术验证依据和入储记录。公开教师与成果数量持平。'],
         ['2026.12.15  36a141b', '补充 3 组专利资料和 3 条已有成果的案例依据，上线投资人简报、学生自荐与项目管理。'],
@@ -15806,6 +15810,19 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     return stats;
   }
 
+  function fundingChart(bands) {
+    const plot = element('div', null, 'ar-funding');
+    const peak = Math.max(1, ...bands.map(band => band.items.length));
+    for (const {label, items} of bands) {
+      const column = element('div');
+      const bar = element('i');
+      bar.style.height = (items.length / peak * 12) + 'mm';
+      column.append(element('strong', items.length + ' 项'), bar, element('span', label));
+      plot.append(column);
+    }
+    return plot;
+  }
+
   function build({snapshot = null} = {}) {
     const {groups, entries, records} = window.AtlasIndex;
     const {results} = window.TransferData;
@@ -15831,27 +15848,25 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       return body;
     }
 
-    const overview = page('科研转化总览',
-      '本期覆盖香港科技大学计算机科学及工程学系和部分关联院系。收录的 ' + teachers.length +
-      ' 位教师中，有 ' + contributors.size + ' 位与下表所列的课题或成果存在可查的关联。');
+    const directionCount = new Set(groups.flatMap(g => g.directionIds)).size;
+    const overview = page('科研成果与项目储备',
+      '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科、' + directionCount + ' 个研究方向。');
     overview.append(figures([
-      ['学科大类', groups.length], ['研究方向', new Set(groups.flatMap(g => g.directionIds)).size],
-      ['收录教师', teachers.length], ['课题与成果选编', works.length]
+      ['收录教师', teachers.length], ['有成果关联的教师', contributors.size], ['课题与成果', works.length]
     ]));
     const groupRows = groups.map(group => [
       group.title,
       group.directionIds.map(id => records.get(id).title).join('、'),
-      teachers.filter(person => group.directionIds.includes(person.directionIds[0])).length,
-      works.filter(work => group.directionIds.includes(work.primaryDirectionId)).length
+      teachers.filter(person => group.directionIds.includes(person.directionIds[0])).length
     ]);
-    const disciplines = table(['学科', '研究方向', '教师', '选编条目'], groupRows);
+    const disciplines = table(['学科', '研究方向', '教师'], groupRows);
     disciplines.className = 'ar-disciplines';
     const catalogue = window.ATLAS_TAXONOMY.source;
-    overview.append(element('h2', '各学科覆盖范围'), disciplines,
-      element('h2', '统计口径'),
-      element('p', '教师按首个收录方向统计，成果按主方向统计。跨方向的同一条目只计一次。具体关联包括作者、创办人、导师和资料提及等角色。'),
-      element('p', '另从原目录提取 ' + market.pi.length + ' 项教师主持或共同主持的研究课题，用于分析企业合作和资助。两组资料可能重合，分别统计。', 'ar-note'),
-      link('查阅原始目录《' + catalogue.title + '》', catalogue.url));
+    overview.append(element('h2', '从学科到应用场景'), window.MarketOverview.flow(),
+      element('p', '连线越宽，收录的课题与成果越多。每项按主方向和一种潜在应用归类。', 'ar-note'),
+      disciplines,
+      element('p', '教师按首个收录方向归类。成果关联包括作者、创办人、导师等角色。', 'ar-note'),
+      link('查阅《' + catalogue.title + '》', catalogue.url));
 
     const sectors = page('从应用场景寻找研究机会',
       '把 ' + works.length + ' 条课题与成果按潜在用途归入 ' + market.sectors.length +
@@ -15876,9 +15891,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       '选取有公开资料可追溯的案例，分别核对团队角色、技术验证和产业应用情况。点击各项来源可查阅原文。');
     for (const item of results) {
       const block = element('article');
-      const heading = element('h2', item.title);
-      heading.append(element('span', market.forProject(item.id)?.scene || item.type));
-      block.append(heading, element('p', item.team), element('p', item.summary + item.proof));
+      block.append(element('h2', item.title), element('p', item.description + '　·　' + item.credit, 'ar-description'),
+        element('p', item.summary + item.proof));
       const next = element('p', null, 'ar-next');
       next.append(element('b', '下一步　'), item.next);
       const sources = element('div', null, 'ar-links');
@@ -15888,24 +15902,27 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
 
     const research = page('企业合作、资助与市场时机',
-      '教师与企业围绕什么问题共同研究？课题有多少资源支持？哪些行业事件值得跟进？以下数据均可回到课题或公告查证。');
-    const median = market.displayedMoney.length ? (market.median / 10000).toFixed(1) + ' 万' : '待补充';
+      '本页汇总 ' + market.pi.length + ' 项教师主持或共同主持的课题，与首页的 ' + works.length + ' 条课题与成果分开统计。');
+    const funding = market.hkd >= 1e8
+      ? (market.hkd / 1e8).toFixed(2) + ' 亿'
+      : (market.hkd / 1e4).toFixed(2) + ' 万';
     research.append(figures([
-      ['企业合作课题', market.enterprise.length + ' 项'], ['资助中位数（港元）', median],
+      ['企业合作课题', market.enterprise.length + ' 项'], ['公开资助合计（港元）', market.displayedMoney.length ? funding : '待补充'],
       ['有创办经历的教师', market.founders.size + ' 位'], ['2026 年收录动态', market.news.length + ' 条']
     ]));
     const industry = market.displayedMoney.find(row => row.enterprise);
-    const share = (100 * market.enterprise.length / market.pi.length).toFixed(1);
-    research.append(element('h2', '企业参与了哪些课题'),
-      element('p', '原库教师项目表按课题页面和期限去重后共 ' + market.pi.length + ' 项。列明企业资助或参与联合研究的课题占 ' + share + '%。合作记录可用于寻找行业需求，合同收入需另查。'));
+    research.append(element('h2', '企业合作课题'),
+      element('p', '按课题页面和期限去重，统计明确列出企业资助方或联合研究方的课题。'));
     if (industry) {
       const example = element('p', '例如，' + records.get(industry.person).title + '的', 'ar-note');
       example.append(link('《' + industry.title + '》', industry.url), '列明' + industry.org + '。' +
         industry.scope + '为 ' + market.formatAmount(industry) + '。');
       research.append(example);
     }
-    research.append(element('h2', '资助规模如何计算'),
-      element('p', '中位数取自 ' + market.displayedMoney.length + ' 项已披露港元资助金额的课题。多人合作按整项统计一次，未披露金额、仅列项目总额或建议金额的记录均排除在计算之外。'));
+    research.append(element('h2', '单项资助金额分布（万港元）'),
+      fundingChart(market.fundingBands),
+      element('p', '共 ' + market.displayedMoney.length + ' 项课题披露港元资助，合计 ' + market.hkd.toLocaleString('zh-CN') +
+        ' 港元。各档含下限、未含上限。共同主持按整项计算一次，剔除项目总预算和建议金额。', 'ar-note'));
     const founder = market.roles.find(item => item.person === 'person-jiaya-jia' && market.isFounder(item));
     if (founder) {
       const story = element('p', records.get(founder.person).title + ' · ');
@@ -15917,7 +15934,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       table(['发布日期', '应用领域', '动态及来源'], news.map(item => [item.date, item.sector, link(item.title, item.url)])),
       element('p', '动态按本期收录的公开报道链接去重。同一事件可能有多篇报道。判断进入时机还需核对客户采购周期、竞品进展与试点反馈。', 'ar-note'));
 
-    const decisions = page('投研与投资进展',
+    const decisions = page('项目进展',
       snapshot ? '本页按本机登记的跟进阶段与决策结果匿名汇总。决策统计包含已归档项目。'
         : '本期公开资料暂未披露基金投资结果。团队从研究资料和外部征集发掘线索，完成初筛、约谈与评估后再提交投决会。');
     if (snapshot) {
@@ -15991,23 +16008,98 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     svg.append(path);
     return svg;
   }
-  function bars(values,caption){
-    const chart=node('span','mk-bars');
-    chart.title=caption;
-    chart.setAttribute('aria-label',caption);
-    const high=Math.max(1,...values);
-    values.forEach(n=>{
-      const col=node('i');
-      col.style.height=n?(100*n/high)+'%':'2px';
-      if(!n)col.className='mk-zero';
-      chart.append(col);
-    });
+  const {groups,byDirection}=window.AtlasIndex;
+  const linkedPeople=new Set(window.LAYER_ATLAS.relations
+    .filter(r=>r.type==='person-project'&&!r.local)
+    .map(r=>r.from));
+  const contributors=people.filter(p=>linkedPeople.has(p.id));
+  const colors=['#6559eb','#387cef','#229ecb','#12aa9f','#8380db','#4eaf98','#c2894b','#ab76cd'];
+
+  // One primary discipline and one proposed application per work. Adjacent
+  // branches share a lane to keep the ribbon crossings easy to follow.
+  function flow(showWorks){
+    const chart=node('div','mk-flow');
+    const fieldOrder=['disc-ai','disc-perception','disc-theory','disc-systems',
+      'disc-data','disc-finance','disc-materials','disc-climate'];
+    const ordered=[...groups].sort((a,b)=>fieldOrder.indexOf(a.id)-fieldOrder.indexOf(b.id));
+    const left=ordered.map(g=>({
+      title:g.shortTitle,color:colors[groups.indexOf(g)],
+      items:works.filter(n=>byDirection.get(n.primaryDirectionId)?.group===g)
+    }));
+    const right=m.sectors.map(sector=>({
+      title:sector.title,items:works.filter(n=>sector.ids.includes(n.id))
+    }));
+    // Order application labels by the mean position of their incoming links.
+    function centre(group){
+      const positions=group.items.map(work=>left.findIndex(field=>field.items.includes(work)));
+      return positions.reduce((sum,i)=>sum+i,0)/Math.max(1,positions.length);
+    }
+    right.sort((a,b)=>centre(a)-centre(b));
+    const svg=document.createElementNS(svgNS,'svg');
+    const height=280;
+    const unit=158/Math.max(1,works.length);
+    svg.setAttribute('viewBox','0 0 400 '+height);
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('aria-hidden','true');
+    const ribbons=[];
+    function highlight(test){
+      for(const link of ribbons)link.path.style.opacity=test?(test(link)?'0.88':'0.09'):'';
+    }
+    function side(data,key){
+      const wrap=node('div','mk-endpoints mk-'+key);
+      const gap=(height-works.length*unit)/Math.max(1,data.length-1);
+      let y=0;
+      for(const group of data){
+        const size=group.items.length*unit;
+        group.y=y;
+        const mark=showWorks?button('',()=>showWorks(group.title,group.items),'mk-point'):node('span','mk-point');
+        mark.style.top=(y+size/2)/height*100+'%';
+        mark.style.setProperty('--ink',group.color||'#738ba5');
+        mark.style.setProperty('--size',size/height);
+        mark.append(node('span','',group.title),node('b','',String(group.items.length)));
+        if(showWorks){
+          mark.onmouseenter=mark.onfocus=()=>highlight(link=>link[key]===group);
+          mark.onmouseleave=mark.onblur=()=>highlight();
+        }
+        wrap.append(mark);
+        y+=size+gap;
+      }
+      return wrap;
+    }
+    chart.append(side(left,'from'),svg,side(right,'to'));
+    for(const from of left){
+      for(const to of right){
+        const items=from.items.filter(n=>to.items.includes(n));
+        if(!items.length)continue;
+        const path=document.createElementNS(svgNS,'path');
+        const h=items.length*unit;
+        const y=from.y,z=to.y;
+        path.setAttribute('d',`M0 ${y} C175 ${y} 225 ${z} 400 ${z} v${h} C225 ${z+h} 175 ${y+h} 0 ${y+h}Z`);
+        path.setAttribute('fill',from.color);
+        if(showWorks){
+          const title=from.title+' → '+to.title;
+          const hint=document.createElementNS(svgNS,'title');
+          hint.textContent=title+' · '+items.length+' 项';
+          path.append(hint);
+          path.onclick=()=>showWorks(title,items);
+          path.onmouseenter=()=>highlight(link=>link.path===path);
+          path.onmouseleave=()=>highlight();
+        }
+        svg.append(path);
+        ribbons.push({path,from,to});
+        from.y+=h;
+        to.y+=h;
+      }
+    }
     return chart;
   }
-  function build({brief,dialog,showWork,showPerson,showTeachers,showWorks,actions}){
+  function build({brief,dialog,showWork,showPerson,showTeachers,showWorks,actions,onChartChange}){
     const date='2026-12-17';
-    function piDialog(mode,direction=null){
-      const d=dialog(direction?.title||'教师主持的科研项目',direction?'按首位收录主持人的主方向统计':'课题索引 · 按项目去重');
+    let chartKey='';
+    function piDialog(mode,direction=null,scope=null){
+      const scopedTitle=scope && (mode===1?scope.label+' · 企业合作课题':'单项资助 '+scope.label+' 万港元');
+      const d=dialog(scopedTitle||direction?.title||'教师主持的科研项目',
+        (direction || (scope && mode===1))?'按首位收录主持人的主方向统计':'课题索引 · 按项目去重');
       d.classList.add('mk-popup');
       const controls=node('div','mk-filters');
       const tabs=node('div','mk-options');
@@ -16018,14 +16110,13 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       search.setAttribute('aria-label',search.placeholder);
       const count=node('span','mk-count');
       const results=node('div','mk-items');
-      const pool=direction?m.pi.filter(f=>records.get(f.person).directionIds[0]===direction.id):m.pi;
+      const pool=direction?m.pi.filter(f=>records.get(f.person).directionIds[0]===direction.id):(scope?.items||m.pi);
       const enterprise=pool.filter(f=>f.enterprise);
       const money=pool.filter(m.eligible).sort((a,b)=>b.amount-a.amount);
       const large=money.filter(f=>f.amount>=1000000);
       const total=money.reduce((sum,f)=>sum+f.amount,0);
       const partners=new Set(enterprise.flatMap(allOwners)).size;
-      const amountNote=direction?'本方向共 '+total.toLocaleString('zh-CN')+' 港元。':
-        '合计 '+m.hkd.toLocaleString('zh-CN')+' 港元，中位数 '+m.median.toLocaleString('zh-CN')+' 港元。';
+      const amountNote='合计 '+total.toLocaleString('zh-CN')+' 港元。';
       const choices=[
         ['全部',pool,'来自近三年项目表，含执行期跨年的项目。相同项目链接及期间合并，共同主持只算一次。'],
         ['企业合作',enterprise,'原库明确列出企业资助或研究合作方的课题，涉及 '+partners+' 位教师。其他材料中的补充合作独立放在教授档案。'],
@@ -16070,17 +16161,19 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       choices.forEach(([label,list],i)=>tabs.append(button(label+' '+list.length,()=>{mode=i;render();})));
       search.oninput=render;
       controls.append(search,count);
-      d.append(tabs,report,controls,results);
+      if(!scope)d.append(tabs);
+      d.append(report,controls,results);
       render();
       d.showModal();
     }
-    function newsDialog(initial=''){
-      const d=dialog('市场匹配与前沿时机','2026.01.01 – 2026.12.17');
+    function newsDialog(initial='',month=null){
+      const feed=month?month.items:m.news;
+      const d=dialog('市场匹配与前沿时机',month?'2026 年 '+month.label:'2026.01.01 – 2026.12.17');
       d.classList.add('mk-popup');
       d.append(node('p','mk-desc','新闻声量按收录的公开报道、公告与技术发布链接去重。按应用领域归类，反映样本内关注度。行业动向与具体团队进展分别标明。'));
       const options=node('div','mk-options');
       const list=node('div','mk-items');
-      const all=['',...m.sectors.map(s=>s.title)];
+      const all=['',...m.sectors.map(s=>s.title).filter(name=>feed.some(f=>f.sector===name)||initial===name)];
       function filter(name){
         [...options.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(all[i]===name)));
         list.replaceChildren();
@@ -16094,7 +16187,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
           }
           list.append(prompts);
         }
-        for(const f of m.news.filter(v=>!name||v.sector===name)){
+        for(const f of feed.filter(v=>!name||v.sector===name)){
           const card=m.detail(f,(f.person?'团队动态':'行业动向')+' · '+f.sector);
           if(f.project)card.append(button('查看 '+records.get(f.project).title,()=>showWork(f.project,d),'iv-link'));
           else if(f.person)card.append(button('查看 '+records.get(f.person).title,()=>showPerson(f.person,d),'iv-link'));
@@ -16102,7 +16195,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         }
       }
       for(const name of all){
-        const size=m.news.filter(v=>!name||v.sector===name).length;
+        const size=feed.filter(v=>!name||v.sector===name).length;
         options.append(button((name||'全部')+' '+size,()=>filter(name)));
       }
       d.append(options,list);
@@ -16132,7 +16225,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     function definitions(){
       const d=dialog('统计口径与资料范围','资料更新至 '+date);
       for(const [title,note] of [
-        ['收录范围','香港科技大学 CSE 及关联院系的 '+people.length+' 位教师、'+directions.length+' 个研究方向。产业分组与访谈问题由本图归纳。'],
+        ['收录范围','香港科技大学 CSE 及关联院系的 '+people.length+' 位教师、'+directions.length+' 个研究方向。其中 '+contributors.length+' 位教师与所收录的课题或成果有明确关联。每项成果在流向图上按主学科和一种潜在应用计入一次。产业分组和访谈问题由本图归纳。'],
         ['主持项目与企业合作','原知识库 52 张近三年 PI 表共 '+m.pi.reduce((s,f)=>s+allOwners(f).length,0)+' 条记录，以项目链接及起止日期去重，收录 '+m.pi.length+' 项。企业合作统计具名企业资助或联合研究。纯捐赠、算力支持及匿名资助另列。'],
         ['资助量级','取可比的港元项目资助额，计 '+m.displayedMoney.length+' 项。项目总预算、建议金额、未披露项均不计。合研只计整项一次，不能作为教师个人所得或项目融资额。'],
         ['市场匹配与新闻声量','应用场景是待验证的市场假设。新闻指 2026 年内本期收录的 '+m.news.length+' 条新闻、公告与技术发布，按来源链接去重。采样范围有限，客户及订单需另查。'],
@@ -16146,46 +16239,112 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       d.showModal();
     }
     function overview(){
-      const head=node('div','mk-head');
+      const head=node('section','mk-head');
       const intro=node('div','mk-intro');
-      intro.append(node('h2','','科研转化全景'));
-      const stats=node('div','mk-caption');
-      stats.append(node('span','','香港科技大学 · 学生种子基金'));
-      for(const [label,action] of [
-        [people.length+' 位教师',showTeachers],
-        [m.pi.length+' 项主持课题',()=>piDialog(0)],
-        [works.length+' 组课题与成果',showWorks]
-      ])stats.append(button(label,()=>action()));
-      intro.append(stats);
+      intro.append(node('p','mk-kicker','香港科技大学 CSE 及关联院系 · 学生种子基金'),
+        node('h2','','科研成果与项目储备'),
+        node('p','mk-lead','覆盖 '+groups.length+' 个学科、'+directions.length+' 个研究方向。从应用场景出发，了解研究团队与技术转化进展。'));
+      const stats=node('div','mk-totals');
+      for(const [label,items,open] of [
+        ['收录教师',people,showTeachers],
+        ['有成果关联的教师',contributors,showTeachers],
+        ['课题与成果',works,(items,title)=>showWorks(title,items)]
+      ]){
+        const b=button('',()=>open(items,label));
+        b.append(node('strong','',String(items.length)),node('span','',label));
+        stats.append(b);
+      }
       const help=button('统计口径',definitions,'iv-link');
       help.prepend(icon('info'));
-      actions.prepend(help);
-      head.append(intro,actions);
-      const layout=node('div','mk-metrics');
-      function metric(label,value,unit,caption,chart,action){
-        const b=button('',action,'mk-metric');
-        const heading=node('span','mk-label',label);
-        heading.append(icon('forward'));
-        const number=node('b','',String(value));
-        number.append(node('small','',unit));
-        const text=node('div','mk-metric-copy');
-        text.append(heading,number,node('span','mk-note',caption));
-        b.append(text,chart);
-        layout.append(b);
+      actions.append(help);
+      intro.append(stats,actions);
+
+      const panel=node('div','mk-charts');
+      const tabs=node('div','mk-chart-tabs');
+      tabs.setAttribute('role','group');
+      tabs.setAttribute('aria-label','总览图表');
+      const plot=node('div','mk-plot');
+      const note=node('div','mk-legend');
+      const views=[
+        ['','学科与应用',()=>{
+          plot.append(flow(showWorks));
+          note.append('学科 → 潜在应用领域。线宽表示课题与成果数，点击可查明细。');
+        }],
+        ['partners','企业合作',cooperation],
+        ['funding','科研资助',funding],
+        ['news','市场动态',marketNews]
+      ];
+      function choose(key){
+        const view=views.find(v=>v[0]===key)||views[0];
+        chartKey=view[0];
+        [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(views[i]===view)));
+        plot.replaceChildren();
+        note.replaceChildren();
+        view[2]();
       }
-      const circle=node('span','mk-donut');
-      const pct=100*m.enterprise.length/m.pi.length;
-      circle.style.setProperty('--share',pct+'%');
-      circle.append(node('span','',pct.toFixed(0)+'%'));
-      circle.title='占收录的 '+m.pi.length+' 项主持课题的比例';
-      metric('企业合作课题',m.enterprise.length,'项','涉及 '+ownerCount+' 位教师 · 具名合作方',circle,()=>piDialog(1));
-      const buckets=[0,50,100,200,500].map((start,i,ns)=>m.displayedMoney.filter(p=>p.amount>=start*1e4&&p.amount<(ns[i+1]??Infinity)*1e4).length);
-      metric('资助量级 · 单项中位数',wan(m.median),'万港元',m.displayedMoney.length+' 项 · 共约 '+headline(m.hkd),bars(buckets,'资助分档（万港元） <50、50–100、100–200、200–500、≥500 各 '+buckets.join('、')+' 项'),()=>piDialog(2));
-      const volume=Array.from({length:12},(_,i)=>m.news.filter(f=>Number(f.date.slice(5,7))===i+1).length);
-      metric('市场匹配与前沿时机',m.news.length,'条动态','2026 年新闻与公告样本',bars(volume,'1 至 12 月收录量 '+volume.join('、')),()=>newsDialog());
-      metric('教师企业经历',m.priorRoles.size,'位','其中 '+m.founders.size+' 位创办过企业',node('span','mk-people'),rolesDialog);
-      layout.lastChild.lastChild.append(icon('people'));
-      return [head,layout];
+      function caption(total,label,action){
+        const top=button('',action,'mk-chart-head');
+        top.append(node('b','',total),node('span','',label),node('small','','查看明细'),icon('forward'));
+        plot.append(top);
+      }
+      function cooperation(){
+        caption(m.enterprise.length+' 项','企业合作课题，涉及 '+ownerCount+' 位教师',()=>piDialog(1));
+        const fields=groups.map((g,i)=>({
+          label:g.shortTitle,color:colors[i],
+          items:m.enterprise.filter(f=>g.directionIds.includes(records.get(f.person).directionIds[0]))
+        })).filter(f=>f.items.length).sort((a,b)=>b.items.length-a.items.length);
+        const chart=node('div','mk-horizontal');
+        const high=Math.max(1,...fields.map(f=>f.items.length));
+        for(const field of fields){
+          const b=button('',()=>piDialog(1,null,field));
+          const bar=node('i');
+          bar.style.width=100*field.items.length/high+'%';
+          bar.style.background=field.color;
+          b.append(node('span','',field.label),bar,node('b','',String(field.items.length)));
+          chart.append(b);
+        }
+        plot.append(chart);
+        note.append(button('全部主持课题 '+m.pi.length+' 项',()=>piDialog(0)),
+          button('教师企业经历 '+m.priorRoles.size+' 位',rolesDialog));
+      }
+      function columns(groups,onSelect){
+        const chart=node('div','mk-columns-plot');
+        const largest=Math.max(1,...groups.map(g=>g.items.length));
+        for(const group of groups){
+          const b=button('',()=>onSelect(group));
+          b.disabled=!group.items.length;
+          const value=node('b','',String(group.items.length));
+          const col=node('i');
+          col.style.height=(group.items.length/largest*76)+'%';
+          b.append(value,col,node('span','',group.label));
+          chart.append(b);
+        }
+        plot.append(chart);
+      }
+      function funding(){
+        caption('约 '+headline(m.hkd),m.displayedMoney.length+' 项课题披露的资助合计',()=>piDialog(2));
+        columns(m.fundingBands,group=>piDialog(2,null,group));
+        note.append('横轴为单项资助（万港元），各档含下限。柱顶为课题数。');
+      }
+      function marketNews(){
+        caption(m.news.length+' 条','2026 年收录的新闻与公告',()=>newsDialog());
+        const months=Array.from({length:12},(_,index)=>({
+          label:index+1+'月',items:m.news.filter(f=>Number(f.date.slice(5,7))===index+1)
+        }));
+        columns(months,month=>newsDialog('',month));
+        plot.lastChild.classList.add('mk-months');
+        note.append('按月统计收录报道，按来源链接去重。',button('按应用领域查看',()=>newsDialog()));
+      }
+      for(const [key,label] of views){
+        tabs.append(button(label,()=>{
+          choose(key);
+          onChartChange();
+        }));
+      }
+      choose(new URLSearchParams(location.hash.slice(1)).get('chart'));
+      panel.append(tabs,plot,note);
+      head.append(intro,panel);
+      return [head];
     }
     function applications(part){
       const app=node('section','mk-app');
@@ -16258,9 +16417,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }
       part.append(node('p','mk-explanation','按首位收录主持人的主方向归类，每项课题只计一次。破折号表示尚无符合口径的金额。'),table);
     }
-    return {overview,applications,byDirection,piDialog,newsDialog};
+    return {overview,applications,byDirection,get chart(){return chartKey;}};
   }
-  window.MarketOverview={build};
+  window.MarketOverview={build,flow};
 })();
 
 </script>
@@ -16276,14 +16435,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   const research = entries.filter(n => !n.local && n.kind === 'project');
   const people = entries.filter(n => !n.local && n.kind === 'person');
   const links = window.LAYER_ATLAS.relations.filter(r => !r.local && r.type === 'person-project');
-  const linked = new Set(links.map(r => r.from));
   const market = window.MarketAtlas;
-  const caseLines = [
-    ['应急物资配送','入选香港首批低空经济监管沙盒试点','联合救援机构，比较偏远地点的送达时间与单次配送成本。'],
-    ['智能体评测','32 款软件，108 项可验证任务','由企业提供脱敏流程，测试智能体的任务完成率和单次调用成本。'],
-    ['多模态数字病理','覆盖 32 种癌症，校方手册标注 TRL 6','由医疗伙伴设计跨院验证，先明确数据使用范围及评测标准。'],
-    ['隐私计算','2024 年在香港注册，2025 年获奖','与数据使用方确认合规边界，比较加密计算与原系统的处理成本。']
-  ];
   const glyphs = [
     '<g transform="rotate(-25 16 16)"><path d="M11 11l10 10M21 11 11 21"/><rect x="13" y="12" width="6" height="8" rx="2" fill="currentColor"/><circle cx="8" cy="8" r="5"/><circle cx="24" cy="8" r="5"/><circle cx="24" cy="24" r="5"/><circle cx="8" cy="24" r="5"/></g>',
     '<rect x="4" y="5" width="24" height="22" rx="5"/><path d="M4 11h24M9 16l4 4-4 3m8-1 4 0M9 8h.2m3 0h.2"/>',
@@ -16293,6 +16445,8 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   let snapshot = null;
   let brief = false;
   let returnToInvest = false;
+  let pageTab = '';
+  let home;
   const el = (tag, name, text) => {
     const result = document.createElement(tag);
     if (name) result.className = name;
@@ -16329,7 +16483,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     d.setAttribute('aria-label',title);
     const close=button('',()=>d.close(),'iv-dismiss','close');
     close.setAttribute('aria-label','关闭');
-    d.append(close,el('small','iv-kicker',kicker),el('h2','',title));
+    d.append(close);
+    if(kicker)d.append(el('small','iv-kicker',kicker));
+    d.append(el('h2','',title));
     d.onclose=()=>d.remove();
     d.onclick=e=>{
       const r=d.getBoundingClientRect();
@@ -16341,9 +16497,15 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function paragraph(d,title,content){
     d.append(el('h3','',title),el('p','',content));
   }
+  function workDialog(title,description){
+    const d=dialog(title);
+    d.classList.add('iv-work');
+    d.append(el('p','iv-description',description));
+    return d;
+  }
   function inspect(item){
     const isPatent=!!item.stage;
-    const d=dialog(item.title,item.stage||item.type);
+    const d=isPatent?dialog(item.title,item.stage):workDialog(item.title,item.description);
     const researcher=records.get(item.personId);
     d.append(el('p','',item.summary));
     if(isPatent){
@@ -16357,7 +16519,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
         facts.append(el('dt','',name),el('dd','',item.checks[i]));
       });
       d.append(facts);
-      paragraph(d,'建议验证场景',caseLines[results.indexOf(item)][2]);
+      paragraph(d,'应用场景追问',item.question);
     }
     paragraph(d,'下次访谈建议',item.next);
     if(isPatent)d.append(el('p','iv-note','当前权属、许可可得性及项目采用情况待核验。'));
@@ -16393,11 +16555,11 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   function showWork(id){
     const n=records.get(id);
     const info=market.forProject(id);
-    const d=dialog(n.title,n.category+' · '+info.scene);
+    const example=results.find(x=>x.id===id);
+    const d=workDialog(n.title,example?.description||n.category+' · '+info.scene);
     d.classList.add('mk-popup');
     d.append(el('p','',n.summary||n.subtitle||'待补充'));
     const actions=el('div','iv-actions');
-    const example=results.find(x=>x.id===id);
     if(!brief){
       const tracked=window.AtlasDeals.linkedDeal(window.DealStore.list(),n);
       actions.append(button(tracked?'查看跟进记录':'登记新线索',()=>ui().track(id),'iv-primary','deals'));
@@ -16465,24 +16627,23 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       },'iv-primary','present'));
     }else{
       actions.append(button('打印 / 存为 PDF',()=>window.print(),'iv-primary','present'),
-        button('复制公开链接',()=>copy('https://clzzzz5777.github.io/hkust-cse-research-topology/#brief','已复制公开简报链接'),'iv-soft','copy'));
+        button('复制公开链接',()=>copy('https://clzzzz5777.github.io/hkust-cse-research-topology/#'+fragment(),'已复制公开简报链接'),'iv-soft','copy'));
     }
     return actions;
   }
   function cases(part){
     const grid=el('div','iv-grid');
     for(const [i,item] of results.entries()){
-      const b=button('',()=>inspect(item),'iv-card');
-      const meta=el('div','iv-meta');
+      const card=button('',()=>inspect(item),'iv-card');
+      const title=el('div','iv-meta');
       const arrow=el('span');
       ui().icon(arrow,'forward');
-      meta.append(symbol(i),el('span','',item.type),arrow);
-      const person=records.get(item.personId);
-      b.append(meta,el('h3','',item.title),el('small','',person.title+' · '+caseLines[i][0]),
-        el('p','',item.summary),el('strong','',caseLines[i][1]));
-      grid.append(b);
+      title.append(symbol(i),el('h3','',item.title),arrow);
+      card.append(title,el('p','iv-description',item.description),el('p','iv-summary-text',item.summary),
+        el('small','',item.credit),el('strong','',item.highlight));
+      grid.append(card);
     }
-    part.append(grid,el('p','iv-note','选列有试点记录、开放工具、技术转移材料或公司登记的案例。点击查看团队角色、证明文件和待核验事项。'));
+    part.append(grid);
   }
   function band(title,note){
     const bar=el('div','iv-band');
@@ -16534,55 +16695,98 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     d.showModal();
   }
-  function researchProgress(part){
-    if(snapshot){
-      const hasData=Object.values(snapshot.stages).some(n=>n>0);
-      const weekly='本周新增 '+snapshot.weekNew+' 项，另有 '+snapshot.weekUpdated+' 项更新。';
-      const bar=band('投研跟进 · '+(brief?'匿名汇总':'本机记录'),hasData?weekly:'本机暂无项目记录。登记线索后，各阶段会显示实际项目数。');
-      if(!brief)bar.append(button('进入项目管理',()=>toStage('新线索'),'iv-primary','deals'));
-      part.append(bar);
-      metrics(part,Object.entries(snapshot.stages),!brief);
-    }else if(!brief)part.append(el('p','iv-note',window.DealStore.error));
-    const lead=band('从科研成果发现项目','从团队与课题出发，访谈学生对创业的投入、成果使用权和第一批潜在客户。');
-    lead.append(button('浏览 '+research.length+' 条课题与成果',()=>listResearch(),'iv-soft','box'));
-    part.append(lead);
-    if(!brief&&snapshot){
-      const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
-      const summary=band('评分排行','已评完 '+scores.length+' 项，其中 '+scores.filter(n=>n>=75).length+' 项达到 75 分。可按总分、科研技术、产业或团队转化查看。');
-      summary.append(button('查看 75 分及以上',()=>window.AtlasDeals.showRanking(75),'iv-soft','invest'));
-      part.append(summary);
+  function publicProgress(part){
+    const intro=band('公开进展与下一步','根据公开记录整理。基金接洽和投资情况暂未披露。');
+    intro.append(button('查看 '+research.length+' 组课题与成果',()=>listResearch(),'iv-soft','box'));
+    const events=el('div','iv-events iv-milestones');
+    const header=el('div','iv-columns');
+    for(const label of ['项目与成果','已公开的进展','建议向团队了解']){
+      header.append(el('span','',label));
     }
+    events.append(header);
+    for(const item of results){
+      const b=button('',()=>inspect(item),'iv-row');
+      const arrow=el('span');
+      ui().icon(arrow,'forward');
+      b.append(el('strong','',item.title),el('small','',item.highlight),
+        el('small','iv-question',item.question),arrow);
+      events.append(b);
+    }
+    part.append(intro,events);
   }
-  function decisions(part){
+  function previewProgress(){
+    const {professors,partners,reviewedStudents,validated,reserved,proposed,paused,rejected,invested}=snapshot.summary;
+    const d=dialog('匿名进展','仅含汇总数字');
+    const text=[
+      '学生种子基金 · '+snapshot.date,
+      '本周新增 '+snapshot.weekNew+' 项，另有 '+snapshot.weekUpdated+' 项更新。',
+      '联系教授 '+professors+' 位，其中确认合作 '+partners+' 位。',
+      '已核实学生身份 '+reviewedStudents+' 项，技术已验证 '+validated+' 项，已入储 '+reserved+' 项。',
+      '决策结果（含归档） · 拟投 '+proposed+' 项，已投资 '+invested+' 项，暂缓 '+paused+' 项，不投 '+rejected+' 项。'
+    ].join('\n');
+    d.append(el('p','iv-summary',text),button('复制摘要',async()=>{
+      await copy(text,'已复制摘要');
+      d.close();
+    },'iv-primary','copy'));
+    d.showModal();
+  }
+  function projectProgress(part){
     if(!snapshot){
-      if(!brief){part.append(el('p','iv-note',window.DealStore.error));return;}
-      part.append(band('目前暂无公开披露的投资记录','企业创办、获奖和试点可以说明科研转化进度。基金投资需要独立的决策记录和出资凭证。'));
-      const events=el('div','iv-events');
-      row(events,'研究基础','核对研究人员、论文、技术原型和知识产权。',()=>listPeople(people.filter(p=>linked.has(p.id)),'有成果关联的教师'));
-      row(events,'团队与试点','核对团队角色、试点目标与执行情况。',()=>listResearch('试点探索',research.filter(n=>n.id==='aero')));
-      row(events,'企业主体','核对注册主体、人员关系及成果使用权。',()=>listResearch('企业创办',research.filter(n=>n.category?.includes('企业'))));
-      part.append(events);
+      if(brief)publicProgress(part);
+      else part.append(el('p','iv-note',window.DealStore.error));
       return;
     }
-    const {professors,partners,reviewedStudents,validated,reserved,incubating,proposed,paused,rejected,invested}=snapshot.summary;
-    const bar=band('投资决策 · '+(brief?'匿名汇总':'本机记录'),'按项目最新决策统计，包含已归档项目。已投资单独统计，须有日期及出资依据。');
-    if(!brief)bar.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-primary','deals'));
-    part.append(bar);
-    metrics(part,[['暂缓',paused],['不投',rejected],['拟投',proposed],['已投资',invested]]);
-    const checks=band('项目团队与技术进展','已联系教授按人去重，其余按在跟项目统计。各项分别统计，已归档项目除外。');
+    const {stages,weekNew,weekUpdated,summary}=snapshot;
+    const total=Object.values(stages).reduce((sum,n)=>sum+n,0);
+    const active=total-stages['已归档'];
+    const weekly='本周新增 '+weekNew+' 项，另有 '+weekUpdated+' 项更新。';
+    const heading=band('项目跟进'+(brief?' · 匿名汇总':''),
+      total?'当前跟进 '+active+' 项。'+weekly:'本机还没有登记项目。');
     if(!brief){
       const actions=el('div','iv-actions');
-      if(reserved)actions.append(button('查看入储项目',listReserves,'iv-soft','box'));
-      actions.append(button('预览匿名进展',()=>{
-        const d=dialog('匿名进展','仅含汇总数字');
-        const text='学生种子基金 · '+snapshot.date+'\n本周新增 '+snapshot.weekNew+' 项，更新 '+snapshot.weekUpdated+' 项。\n联系教授 '+professors+' 位，其中确认合作 '+partners+' 位。\n已核实学生身份 '+reviewedStudents+' 项，技术已验证 '+validated+' 项，已入储 '+reserved+' 项。\n投资决策（含归档） · 暂缓 '+paused+' 项，不投 '+rejected+' 项，拟投 '+proposed+' 项，已投资 '+invested+' 项。';
-        d.append(el('p','iv-summary',text),button('复制摘要',async()=>{await copy(text,'已复制摘要');d.close();},'iv-primary','copy'));
-        d.showModal();
-      },'iv-soft','copy'));
-      checks.append(actions);
+      if(total)actions.append(button('预览匿名进展',previewProgress,'iv-link','copy'));
+      actions.append(button('进入项目管理',()=>toStage(total?'':'新线索'),'iv-primary','deals'));
+      heading.append(actions);
     }
-    part.append(checks);
-    metrics(part,[['已联系教授',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
+    part.append(heading);
+    if(!total){
+      if(!brief){
+        const start=el('div','iv-events');
+        row(start,'从课题中选取','查看 '+research.length+' 组课题与成果，在详情中登记线索。',()=>listResearch());
+        row(start,'收集学生项目','打开自荐表，接收学生团队回传的项目简介。',()=>window.AtlasDeals.collect());
+        part.append(start);
+      }
+      return;
+    }
+    metrics(part,Object.entries(stages),!brief);
+    if(!brief){
+      const scores=window.DealStore.list().map(d=>window.AtlasScoring.read(d.reviewCard).result.total).filter(Number.isFinite);
+      const high=scores.filter(n=>n>=75).length;
+      const jump=button('',()=>window.AtlasDeals.showRanking(high?75:0),'iv-rank');
+      const arrow=el('span');
+      ui().icon(arrow,'forward');
+      jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'),arrow);
+      part.append(jump);
+    }
+    const {professors,partners,reviewedStudents,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;
+    const decisions=band('决策结果','按每个项目的最新结论统计，含已归档项目。');
+    if(!brief)decisions.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-link','deals'));
+    part.append(decisions);
+    metrics(part,[['拟投',proposed],['已投资',invested],['暂缓',paused],['不投',rejected]]);
+    const coverage=el('details','iv-coverage');
+    coverage.append(el('summary','','团队联系、技术验证与项目储备'));
+    const note=band('在跟项目','已联系教师按人去重，其余按项目统计。');
+    if(!brief&&reserved)note.append(button('查看入储项目',listReserves,'iv-soft','box'));
+    coverage.append(note);
+    metrics(coverage,[['已联系教师',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
+    part.append(coverage);
+  }
+  function fragment(){
+    return (brief?'brief':'invest')+(pageTab?'&tab='+pageTab:'')+(home?.chart?'&chart='+home.chart:'');
+  }
+  function syncFragment(){
+    try{history.replaceState(null,'','#'+fragment());}
+    catch{ /* Some offline previews restrict changes to the URL. */ }
   }
   function open(mode){
     brief=mode==='brief';
@@ -16607,21 +16811,31 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       }else bar.append(el('span','','公开资料 · 2026-12-17'));
       page.append(bar);
     }
-    const home=window.MarketOverview.build({brief,dialog,showWork,showPerson,
+    home=window.MarketOverview.build({brief,dialog,showWork,showPerson,onChartChange:syncFragment,
       showTeachers:listPeople,showWorks:listResearch,actions:pageActions()});
     page.append(...home.overview());
     const panel=el('section','iv-panel');
     const tabs=el('div','iv-tabs');
     const body=el('div','iv-section');
-    const views=[['产业应用',home.applications],['研究方向',home.byDirection],['转化案例',cases],['投研进展',researchProgress],['投资进展',decisions]];
-    let selected=0;
+    const views=[
+      ['cases','转化案例',cases],
+      ['applications','产业应用',home.applications],
+      ['directions','研究方向',home.byDirection],
+      ['progress','项目进展',projectProgress]
+    ];
+    const requested=new URLSearchParams(location.hash.slice(1)).get('tab');
+    let selected=Math.max(0,views.findIndex(([key])=>key===requested));
     function select(i){
       selected=i;
+      pageTab=i===0?'':views[i][0];
       Array.from(tabs.children).forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
       body.replaceChildren();
-      views[i][1](body);
+      views[i][2](body);
     }
-    views.forEach(([name],i)=>tabs.append(button(name,()=>select(i))));
+    views.forEach(([,name],i)=>tabs.append(button(name,()=>{
+      select(i);
+      syncFragment();
+    })));
     panel.append(tabs,body);
     const footer=el('footer','iv-campus');
     footer.append(el('strong','','公开数据 · 2026-12-17'),
@@ -16643,10 +16857,11 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     root.hidden=true;
     root.replaceChildren();
     snapshot=null;
+    home=null;
     if(brief)returnToInvest=false;
     brief=false;
   }
-  window.AtlasInvestment={open,close,inspect};
+  window.AtlasInvestment={open,close,inspect,fragment};
 })();
 
 </script>
@@ -16825,7 +17040,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       else tab.removeAttribute('aria-current');
     }
     if(sync){
-      const fragment = {people:'catalog=people', projects:'catalog=projects',map:'atlas'}[view]||view;
+      const fragment = view==='invest'||view==='brief'
+        ? window.AtlasInvestment.fragment()
+        : {people:'catalog=people', projects:'catalog=projects',map:'atlas'}[view]||view;
       if (location.hash!=='#'+fragment) {
         try { history.replaceState(null,'','#'+fragment); }
         catch { location.hash=fragment; }
@@ -17092,7 +17309,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     studentButton.hidden=!studentProject||!!state.disciplineId||!!state.all;
     key.hidden=!!state.selectedId;
     if(key.hidden)return;
-    let hint='点选学科深入探索';
+    let hint='点选学科查看研究方向 · 学术权重待评估';
     if(state.all){
       hint='点选节点，查看它的归属与资料';
     }else if(state.browseMode==='people' || state.browseMode==='projects'){
@@ -17297,7 +17514,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     if(state.cross)params.set('cross','1');
     if(state.all)params.set('all','1');
     if(state.top)params.set('top','1');
-    if(state.distribution && state.distribution!=='project')params.set('distribution',state.distribution);
     const url=new URL(location.href);
     url.hash=params.toString()||'atlas';
     return url.href;
@@ -17334,7 +17550,6 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     }
     switchView('map',false);
     scene().home();
-    scene().setDistribution(params.get('distribution')||'project');
     scene().setCross(params.get('cross')==='1');
     if(n && n.kind!=='domain')scene().go(n.id);
     else if(params.get('all')==='1')scene().setAll(true);
@@ -17475,51 +17690,15 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
       icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">' + glyphs[n.id] + '</svg>';
       button.append(icon);
     }
-    const title = element('span', '', 'nav-caption');
+    const title = element('span', '', 'branch-caption');
     title.append(element('strong', (n.local?'本机 · ':'')+n.title));
     if (hint) title.append(element('small', hint));
     button.append(title);
-    if (!options.current && n.kind !== 'discipline') button.append(element('span', '', 'nav-next'));
+    if (!options.current) button.append(element('span', '', 'nav-next'));
     button.onclick = () => open(n.id);
     button.onpointerenter = e => { if (e.pointerType !== 'touch') graph.setHoverDirection(n.id); };
     button.onpointerleave = () => graph.setHoverDirection(null);
     return button;
-  }
-  const comparison = element('div', '', 'distribution');
-  const switcher = element('div', '', 'distribution-switch');
-  switcher.setAttribute('role','group');
-  switcher.setAttribute('aria-label','按收录类型比较各学科占比');
-  for (const [kind, metric] of graph.distributions) {
-    const button = element('button', metric.name);
-    button.dataset.metric = kind;
-    button.onclick = () => graph.setDistribution(kind);
-    switcher.append(button);
-  }
-  const summary = element('p');
-  summary.setAttribute('aria-live', 'polite');
-  comparison.append(switcher, summary);
-  root.before(comparison);
-  function drawDistribution(kind) {
-    const metric = graph.distributions.get(kind);
-    for (const button of switcher.children) {
-      button.setAttribute('aria-pressed', String(button.dataset.metric === kind));
-    }
-    const scope = metric.local ? '（含补录）' : '';
-    summary.textContent = '共 ' + metric.total + ' ' + metric.unit + scope + ' · ' + metric.rule;
-    for (const group of groups) {
-      const share = metric.shares.get(group.id);
-      const entry = row(group);
-      const line = element('small', '', 'distribution-line');
-      const quantity = share.count + ' ' + metric.unit;
-      const track = element('span', '', 'distribution-track');
-      const fill = element('span');
-      fill.style.width = share.percentage + '%';
-      track.append(fill);
-      line.append(element('span', quantity), track, element('span', share.text));
-      entry.querySelector('.nav-caption').append(line);
-      entry.setAttribute('aria-label', group.title + '，' + metric.name + quantity + '，占 ' + share.text);
-      root.append(entry);
-    }
   }
   function addList(label, ids, selected, emptyText) {
     const h = element('h3', label);
@@ -17539,10 +17718,9 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
     root.replaceChildren();
     root.scrollTop = 0;
     root.classList.toggle('overview', !group);
-    heading.textContent = !group ? '学科收录占比' : dir ? '方向概览' : '研究方向';
-    comparison.hidden = !!group;
+    heading.textContent = !group ? '学科导航' : dir ? '方向概览' : '研究方向';
     if (!group) {
-      drawDistribution(s.distribution);
+      for (const discipline of groups) root.append(row(discipline));
       return;
     }
     root.style.setProperty('--group', group.color);
@@ -17581,7 +17759,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   }
   let route;
   function refresh(s) {
-    const next = [s.disciplineId,s.sectionId,s.directionId,s.selectedId,s.cross,s.distribution].join('/');
+    const next = [s.disciplineId,s.sectionId,s.directionId,s.selectedId,s.cross].join('/');
     if (route === next) return;
     route = next;
     draw(s);
@@ -17589,7 +17767,7 @@ window.createAtlasLayout = function ({engine,nodes,children,parents,related,link
   window.AtlasBrowse = {
     snapshot: () => ({scroll: root.scrollTop}),
     restore: snap => { root.scrollTop = snap.scroll; },
-    focusSearch: () => (comparison.hidden ? root.querySelector('button') : switcher.querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true})
+    focusSearch: () => root.querySelector('button')?.focus({preventScroll:true})
   };
   refresh(graph.getState());
   window.addEventListener('atlaschange', e => refresh(e.detail));
