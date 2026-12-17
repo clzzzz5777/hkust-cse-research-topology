@@ -411,6 +411,11 @@
       toggleProof();
       return reference;
     });
+    field('seedRound','融资轮次',{items:store.seedRounds});
+    field('seedSource','融资轮次依据',{rows:2,placeholder:'如团队确认日期、融资计划或 BP 页码'});
+    field('trialLevel','外部试用',{items:store.trialLevels});
+    field('trialSource','外部试用依据',{rows:2,placeholder:'如试用单位、日期和具体反馈，区分试点入选与实际试用'});
+    hint('轮次和外部试用均需依据。学生身份与技术验证在「项目调研」中填写。');
     function refreshReferences(){
       const project=controls.projectId.value;
       const checks=window.TransferData.results.find(row=>row.id===project)?.checks;
@@ -589,6 +594,8 @@
       }catch(e){
         const missing=store.screening.find(item=>e.message.startsWith('请填写'+item.label));
         if(missing)return problem(missing.evidence,e.message);
+        if(e.message.includes('融资轮次'))return problem('seedSource',e.message);
+        if(e.message.includes('外部试用'))return problem('trialSource',e.message);
         if(e.message.includes('评分日期'))return problem('reviewDate',e.message);
         if(e.message.includes('项目评分')){
           reveal();
@@ -830,6 +837,7 @@
       for(const d of group){
         lines.push(d.title+'（'+d.origin+'）');
         lines.push(store.screening.map(field=>field.label+' '+d[field.key]).join(' / '));
+        lines.push('融资轮次 '+d.seedRound+' / 外部试用 '+d.trialLevel+' / 学生身份 '+d.studentStatus+' / 技术 '+d.validationStatus);
         const score=window.AtlasScoring?.summary(d.reviewCard);
         lines.push('项目评分 '+(score||'待评')+' / BP '+d.bpStatus);
       }

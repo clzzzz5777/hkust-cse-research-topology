@@ -1,0 +1,23 @@
+.iv-seed-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:17px 0 12px}
+.iv-seed-group,.iv-seed-private{background:white;border-radius:19px;border:1px solid #dfe6ef;padding:21px 25px;min-width:0;font-variant-numeric:tabular-nums}
+.iv-seed-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.iv-seed-head h3{font-size:18px;line-height:1.45;font-weight:600;color:#17283f}
+.iv-seed-head small{color:#596a81;font-size:13px}
+.iv-seed-bar{width:100%;display:grid;grid-template-columns:8.6em minmax(40px,1fr) 2.8em;align-items:center;text-align:left;gap:14px;padding:0;min-height:38px;font-size:14px;line-height:1.45;color:#34465b}
+.iv-seed-bar b{color:#144f96;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.iv-seed-bar b:after{content:'›';font-size:18px;font-weight:400;color:#8296af}
+.iv-seed-bar i{background:#edf2f9;border-radius:3px;height:11px;overflow:hidden}
+.iv-seed-bar i:before {content:'';display:block;border-radius:inherit;width:var(--reach);height:100%;background:linear-gradient(90deg,#2269c5,#629eec)}
+.iv-seed-group:nth-child(2) .iv-seed-bar i:before{background:linear-gradient(90deg,#4c58b7,#9486df)}
+.iv-seed-bar:hover,.iv-seed-bar:focus-visible,.iv-seed-checks button:hover{color:#0066ce;background:#f5f9ff}
+.iv-seed-caveat{font-size:13px;color:#586a80;line-height:1.75}
+.iv-seed-checks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0}
+.iv-seed-checks>*{display:grid;gap:6px;text-align:left;background:#f4f7fc;border-radius:9px;padding:13px;color:#475d77;font-size:13px}
+.iv-seed-checks b{font-size:24px;font-weight:590;color:#1e579b}
+.iv-seed-private{margin:18px 0}
+.iv-seed-private .iv-link{margin-top:12px}
+.iv-seed-method{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.iv-seed-method button{font-size:13px;color:#075fb8;white-space:nowrap;padding:3px 0}
+.iv-seed-group button:focus-visible,.iv-seed-method button:focus-visible{outline:2px solid #357dda;outline-offset:2px}
+@media(max-width:1000px){.iv-seed-group,.iv-seed-private{padding:17px}.iv-seed-bar{gap:9px;font-size:13px}.iv-seed-head h3{font-size:16px}.iv-seed-checks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:770px){.iv-seed-pair{grid-template-columns:minmax(0,1fr);gap:12px}.iv-seed-head{flex-wrap:wrap;gap:4px}.iv-seed-bar{grid-template-columns:8em minmax(33px,1fr) 2.6em}.iv-seed-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-panel .iv-tabs{flex-wrap:wrap;gap:4px 17px}.iv-seed-method{gap:4px}}

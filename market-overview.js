@@ -279,10 +279,10 @@
     function overview(){
       const head=node('section','mk-head');
       const intro=node('div','mk-intro');
-      const lead=node('p','mk-lead','覆盖 '+groups.length+' 个学科，展示代表成果与应用场景。');
+      const lead=node('p','mk-lead','从 '+groups.length+' 个学科的研究团队，追踪成果与应用。');
       lead.append(node('br'),'课题数含教师近三年主持及共同主持的项目。');
       intro.append(node('p','mk-kicker','香港科技大学 CSE 及关联院系 · 学生种子基金'),
-        node('h2','','科研成果与项目储备'),lead);
+        node('h2','','教授资源与项目线索'),lead);
       const stats=node('div','mk-totals');
       for(const [label,value,open] of [
         ['研究方向',directions.length,showDirections],

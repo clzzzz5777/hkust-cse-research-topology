@@ -46,7 +46,10 @@
   const bpStatuses = Object.freeze(['待补充', '待索取', '已收到', '已审阅']);
   const contactStatuses = Object.freeze(['待核验', '待联系', '已联系', '已确认合作']);
   const reserveStatuses = Object.freeze(['未确认', '已确认入储', '已确认孵化']);
+  const seedRounds=Object.freeze(['待核验','种子轮','种子前轮','天使轮','其他轮次','尚未启动融资']);
+  const trialLevels=Object.freeze(['待核验','尚无外部试用','试用中','已有外部试用反馈']);
   const choices = {
+    seedRound:seedRounds, trialLevel:trialLevels,
     stage: stages, origin: origins, decision: decisions,
     ...Object.fromEntries(screening.map(item => [item.key, item.options])),
     priority: priorities, studentStatus: studentStatuses, ipStatus: ipStatuses,
@@ -57,6 +60,7 @@
     ...Object.fromEntries(researchFields.map(item => [item.key, 4000])),
     roundValuation: 300, presenter: 100, reviewer: 100, reviewDate: 10,
     ...Object.fromEntries(screening.map(item => [item.evidence, 1000])),
+    seedSource: 1000, trialSource: 1000,
     interview: 3000, assessment: 3000, decisionEvidence: 1500, reviewCard: 16000,
     title: 100, summary: 1200, team: 400, contact: 240, source: 240, owner: 80,
     nextStep: 500, studentInfo: 500, teamStage: 200, needs: 1000, evidence: 1500,
@@ -67,6 +71,7 @@
   const descriptions = {
     ...Object.fromEntries(researchFields.map(item => [item.key, item.label])),
     ...Object.fromEntries(screening.map(item => [item.evidence, item.label + '依据'])),
+    seedSource:'融资轮次依据', trialSource:'外部试用依据',
     interview: '访谈记录', assessment: '投研评估', decisionEvidence: '决策依据', reviewCard: '项目评分',
     title: '项目名称', summary: '项目简介', team: '团队', contact: '联系方式', source: '来源',
     owner: '负责人', nextStep: '下一步', studentInfo: '学生身份', teamStage: '项目阶段',
@@ -153,6 +158,8 @@
         requireValue(data[item.evidence], '请填写' + item.label + '的信息来源。');
       }
     }
+    if (data.seedRound !== '待核验') requireValue(data.seedSource, '请填写融资轮次依据。');
+    if (data.trialLevel !== '待核验') requireValue(data.trialSource, '请填写外部试用依据。');
     if (data.reviewCard) window.AtlasScoring?.validate(data.reviewCard);
     if (data.decision !== '待决策') {
       requireValue(data.stage === '投资决策' || data.stage === '已归档',
@@ -354,7 +361,7 @@
   }
 
   window.DealStore = Object.freeze({
-    stages, origins, decisions, screening, researchFields, priorities, studentStatuses, validationStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
+    seedRounds, trialLevels, stages, origins, decisions, screening, researchFields, priorities, studentStatuses, validationStatuses, ipStatuses, bpStatuses, contactStatuses, reserveStatuses,
     limits, maxBytes, error, validateText: text,
     list: () => clone(rows),
     get(id) { const match = rows.find(row => row.id === id); return match && clone(match); },
