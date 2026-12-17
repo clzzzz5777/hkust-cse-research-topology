@@ -255,7 +255,7 @@
       ipStatus:granted?'已授权':'待核验', patentNo:patent.id,
       rightsHolder:patent.institution, patentUrl:url, patentEvidence:evidence.join('\n'),
       evidence:patent.proof, evidenceUrl:url,
-      notes:'当前权属、许可条件、学生团队与创业意向待核验。'
+      notes:'当前权属、许可条件、项目团队与创业意向待核验。'
     });
   }
 
@@ -379,7 +379,7 @@
     field('summary','一句话介绍',{wide:true,rows:2,placeholder:'帮谁解决什么问题？'});
     field('owner','负责人',{placeholder:'谁来推进'});
     field('dueDate','下次跟进',{type:'date'});
-    field('nextStep','下一步',{wide:true,placeholder:'如约谈学生团队，了解原型测试进展'});
+    field('nextStep','下一步',{wide:true,placeholder:'如约谈项目团队，了解原型测试进展'});
     const expand=button('更多资料与评分','link',()=>{
       reveal();
       controls.stage.focus();
@@ -411,11 +411,6 @@
       toggleProof();
       return reference;
     });
-    field('seedRound','融资轮次',{items:store.seedRounds});
-    field('seedSource','融资轮次依据',{rows:2,placeholder:'如团队确认日期、融资计划或 BP 页码'});
-    field('trialLevel','外部试用',{items:store.trialLevels});
-    field('trialSource','外部试用依据',{rows:2,placeholder:'如试用单位、日期和具体反馈，区分试点入选与实际试用'});
-    hint('轮次和外部试用均需依据。学生身份与技术验证在「项目调研」中填写。');
     function refreshReferences(){
       const project=controls.projectId.value;
       const checks=window.TransferData.results.find(row=>row.id===project)?.checks;
@@ -442,9 +437,8 @@
     field('teamStage','技术成熟度',{placeholder:'如原型测试、试点验证'});
     field('funding','融资需求');
     field('needs','所需孵化资源',{wide:true,rows:2,placeholder:'如临床场景、算力、市场验证伙伴'});
-    field('studentInfo','学生背景',{placeholder:'院系、学籍与项目角色'});
-    field('studentStatus','学生身份',{items:store.studentStatuses});
-    field('studentEvidence','学生身份依据',{wide:true,placeholder:'如学校证明、学生证或团队访谈记录'});
+    field('studentInfo','核心成员与分工',{wide:true,placeholder:'项目负责人、技术负责人及各自职责'});
+    // Previous eligibility information remains in storage on partial edits.
     group('关联成果与教授');
     field('projectId','关联图谱成果',{items:projects,prompt:'未关联'});
     field('directionId','研究方向',{items:directions,prompt:'待梳理'});
@@ -594,8 +588,6 @@
       }catch(e){
         const missing=store.screening.find(item=>e.message.startsWith('请填写'+item.label));
         if(missing)return problem(missing.evidence,e.message);
-        if(e.message.includes('融资轮次'))return problem('seedSource',e.message);
-        if(e.message.includes('外部试用'))return problem('trialSource',e.message);
         if(e.message.includes('评分日期'))return problem('reviewDate',e.message);
         if(e.message.includes('项目评分')){
           reveal();
@@ -608,7 +600,6 @@
         }
         else if(/教授|合作依据/.test(e.message))return problem(input.personId?'contactEvidence':'personId',e.message);
         else if(e.message.includes('专利'))return problem(input.patentNo?'patentEvidence':'patentNo',e.message);
-        else if(e.message.includes('学生'))return problem('studentEvidence',e.message);
         else if(e.message.includes('技术验证'))return problem('evidence',e.message);
         else if(/入储|孵化/.test(e.message))return problem('reserveEvidence',e.message);
         else if(/关联|已有跟进/.test(e.message))return problem('projectId',e.message);
@@ -837,7 +828,6 @@
       for(const d of group){
         lines.push(d.title+'（'+d.origin+'）');
         lines.push(store.screening.map(field=>field.label+' '+d[field.key]).join(' / '));
-        lines.push('融资轮次 '+d.seedRound+' / 外部试用 '+d.trialLevel+' / 学生身份 '+d.studentStatus+' / 技术 '+d.validationStatus);
         const score=window.AtlasScoring?.summary(d.reviewCard);
         lines.push('项目评分 '+(score||'待评')+' / BP '+d.bpStatus);
       }
@@ -869,7 +859,7 @@
   }
 
   const stageGuide={
-    '新线索':'可从图谱登记、手动添加或接收学生自荐。',
+    '新线索':'可从图谱登记、手动添加或接收项目自荐。',
     '初筛中':'点开项目，在「跟进」下补充初筛资料，汇总后讨论约谈名单。',
     '已约谈':'在「投研与决策」记录访谈要点，核对 BP、团队意愿与待补材料，再进入深度评估。',
     '深度评估':'补充技术验证、知识产权与市场依据，完成项目评分和评估意见后提交投资决策。',
@@ -901,7 +891,7 @@
     const tasks={
       '待分配负责人':d=>!d.owner,
       '待定下一步':d=>!d.nextStep,
-      '待核学生身份':d=>d.studentStatus==='待核验',
+      '待核团队构成':d=>d.teamType==='待核验',
       '待索取 BP':d=>d.bpStatus==='待索取',
       '待核知识产权':d=>d.ipStatus==='待核验',
       '已确认入储或孵化':d=>d.reserveStatus!=='未确认'

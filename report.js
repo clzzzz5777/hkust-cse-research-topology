@@ -64,10 +64,10 @@
       const index = report.childElementCount + 1;
       const sheet = element('section', null, 'ar-sheet');
       const head = element('header');
-      head.append(element('b', 'HKUST CSE　学生种子基金研究'), element('span', '投资人简报'));
+      head.append(element('b', 'HKUST CSE　种子基金研究'), element('span', '投资人简报'));
       const foot = element('footer');
       const date = '资料版本　2026-12-17' + (snapshot ? '　　 本机匿名统计日　' + snapshot.date : '');
-      foot.append(element('span', date), element('b', index + ' / 6'));
+      foot.append(element('span', date), element('b', index + ' / 5'));
       const body = element('div');
       body.append(element('h1', title), element('p', lead, 'ar-lead'));
       sheet.append(head, body, foot);
@@ -76,7 +76,7 @@
     }
 
     const directionCount = new Set(groups.flatMap(g => g.directionIds)).size;
-    const overview = page('教授资源与项目线索',
+    const overview = page('科研成果与项目储备',
       '本期覆盖香港科技大学 CSE 及关联院系的 ' + groups.length + ' 个学科。');
     overview.append(figures([
       ['研究方向', directionCount], ['收录教师', teachers.length], ['教师主持课题', market.pi.length]
@@ -95,19 +95,6 @@
       element('p', '教师按首个收录方向归类。主持课题按课题页面和研究期限去重，共同主持只计一次。', 'ar-note'),
       link('查阅《' + catalogue.title + '》', catalogue.url));
 
-    const seeds=page('教授与项目线索','根据教师公开经历和成果进展确定首轮走访对象。各行可重叠，不能相加推算种子轮项目数。');
-    for(const group of window.SeedResearch.publicGroups()){
-      seeds.append(element('h2',group.label+' · '+group.base.length+group.unit),
-        table(['线索','数量','统计依据'],group.rows.map(([label,items,reason])=>[label,items.length+group.unit,reason])));
-    }
-    seeds.append(element('h2','走访时优先核实'),
-      element('p','先向教授确认项目负责人，再向团队核实学生身份、融资轮次、技术验证与外部试用。试点入选不等于已有客户，论文署名也不能确认商业授权。'));
-    if(snapshot?.seed){
-      const {values,unknown}=snapshot.seed;
-      seeds.append(element('h2','种子轮项目核验 · 本机匿名汇总'),
-        element('p',values[0][1]?values.map(([k,v])=>k+' '+v+' 项').join('　'):'本机暂无在跟记录，暂不统计。'),
-        element('p','在跟项目为未归档的待决策或拟投记录，其中 '+unknown+' 项轮次待核。学生、技术与试用三项仅统计核实为种子轮的项目。','ar-note'));
-    }
     const sectors = page('从应用场景寻找研究机会',
       '把 ' + works.length + ' 条课题与成果按潜在用途归入 ' + market.sectors.length +
       ' 个产业领域。每个领域选一条研究或企业案例，列出约谈团队和潜在客户时最值得问的问题。');

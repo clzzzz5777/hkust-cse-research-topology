@@ -11,7 +11,7 @@
   const origins = Object.freeze(['外部征集', '资料库发掘']);
   const decisions = Object.freeze(['待决策', '暂缓', '不投', '拟投', '已投资']);
   const screening = Object.freeze([
-    {key:'teamType', label:'团队构成', options:['待核验','师生共同参与','学生独立团队','其他团队'], evidence:'teamEvidence', hint:'成员名单、各自角色及核实日期'},
+    {key:'teamType', label:'团队构成', options:['待核验','科研团队','创业团队','企业团队','联合团队','师生共同参与','学生独立团队','其他团队'], evidence:'teamEvidence', hint:'成员名单、各自角色及核实日期'},
     {key:'grantStatus', label:'政府资助', options:['待核验','申请中','已获资助','确认未获资助'], evidence:'grantEvidence', hint:'计划名称、获批公告或核实记录'},
     {key:'companyStatus', label:'公司注册', options:['待核验','筹备中','已注册','确认未注册'], evidence:'companyEvidence', hint:'公司全称、注册号或核实记录'},
     {key:'publicationStatus', label:'论文发表', options:['待核验','预印本','已录用','已发表','确认未发表'], evidence:'publicationEvidence', hint:'论文题名、期刊或会议、链接或核实记录'}
@@ -74,7 +74,7 @@
     seedSource:'融资轮次依据', trialSource:'外部试用依据',
     interview: '访谈记录', assessment: '投研评估', decisionEvidence: '决策依据', reviewCard: '项目评分',
     title: '项目名称', summary: '项目简介', team: '团队', contact: '联系方式', source: '来源',
-    owner: '负责人', nextStep: '下一步', studentInfo: '学生身份', teamStage: '项目阶段',
+    owner: '负责人', nextStep: '下一步', studentInfo: '核心成员与分工', teamStage: '项目阶段',
     needs: '资源需求', evidence: '验证依据', evidenceUrl: '证据链接', bpUrl: 'BP 链接',
     patentUrl: '专利链接', funding: '融资情况', patentNo: '专利号', rightsHolder: '权属人',
     milestone: '孵化条件', notes: '备注', contactEvidence: '教授联系依据',

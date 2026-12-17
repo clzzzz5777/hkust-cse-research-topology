@@ -359,7 +359,7 @@
     toolbar.append(actions);
     const entries = el('div',null,'entries');
     entries.append(addEntry('person','添加教授','登记所属机构、研究方向和代表成果'),
-      addEntry('project','添加项目或成果','收录学生项目、论文、工具和企业线索'));
+      addEntry('project','添加项目或成果','收录项目、论文、工具和企业线索'));
     page.append(entries);
     const section = el('section',null,'list');
     const filters = el('div',null,'filters');

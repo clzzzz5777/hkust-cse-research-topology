@@ -267,7 +267,7 @@
         ['主持项目与企业合作','原知识库 52 张近三年 PI 表共 '+m.pi.reduce((s,f)=>s+allOwners(f).length,0)+' 条记录，以项目链接及起止日期去重，收录 '+m.pi.length+' 项。企业合作统计具名企业资助或联合研究。纯捐赠、算力支持及匿名资助另列。'],
         ['资助量级','取可比的港元项目资助额，计 '+m.displayedMoney.length+' 项。项目总预算、建议金额、未披露项均不计。合研只计整项一次，不能作为教师个人所得或项目融资额。'],
         ['市场匹配与新闻声量','应用场景是待验证的市场假设。新闻指 2026 年内本期收录的 '+m.news.length+' 条新闻、公告与技术发布，按来源链接去重。采样范围有限，客户及订单需另查。'],
-        ['课题与成果','图谱精选 '+works.length+' 条研究主题、工具、学生项目与企业案例，和 PI 资助项目的统计单位不同。'+m.papers.filter(f=>f.direct).length+' 条有直接对应论文，另 '+m.papers.filter(f=>!f.direct).length+' 条有相关方向或团队论文。各类依据可同时成立。']
+        ['课题与成果','图谱精选 '+works.length+' 条研究主题、工具、团队项目与企业案例，和 PI 资助项目的统计单位不同。'+m.papers.filter(f=>f.direct).length+' 条有直接对应论文，另 '+m.papers.filter(f=>!f.direct).length+' 条有相关方向或团队论文。各类依据可同时成立。']
       ])d.append(node('h3','',title),node('p','',note));
       const source=node('a','iv-source','原始目录 · HKUST CSE 研究脉络 ↗');
       source.href='https://yehongxu1.github.io/hkust-cse-research-atlas/';
@@ -279,10 +279,10 @@
     function overview(){
       const head=node('section','mk-head');
       const intro=node('div','mk-intro');
-      const lead=node('p','mk-lead','从 '+groups.length+' 个学科的研究团队，追踪成果与应用。');
+      const lead=node('p','mk-lead','覆盖 '+groups.length+' 个学科，展示代表成果与应用场景。');
       lead.append(node('br'),'课题数含教师近三年主持及共同主持的项目。');
-      intro.append(node('p','mk-kicker','香港科技大学 CSE 及关联院系 · 学生种子基金'),
-        node('h2','','教授资源与项目线索'),lead);
+      intro.append(node('p','mk-kicker','香港科技大学 CSE 及关联院系 · 种子基金'),
+        node('h2','','科研成果与项目储备'),lead);
       const stats=node('div','mk-totals');
       for(const [label,value,open] of [
         ['研究方向',directions.length,showDirections],

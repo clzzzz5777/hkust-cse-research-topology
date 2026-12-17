@@ -26,10 +26,6 @@
       const status=data[item.key]&&data[item.key]!=='待核验'?data[item.key]:missing;
       return [item.label,status+(data[item.evidence]?'　'+data[item.evidence]:'')];
     })});
-    blocks.push({heading:'融资轮次与外部试用',rows:[
-      ['融资轮次',answer('seedRound')],['轮次依据',answer('seedSource')],
-      ['外部试用',answer('trialLevel')],['试用依据',answer('trialSource')]
-    ]});
     const scoreRows=[...template.criteria,...template.bonuses].map((item,i)=>{
       const track=i<4?'科研技术':i<6?'产业':i<9?'团队转化':'加分项';
       const {points,reason,counterEvidence}=scores[i];

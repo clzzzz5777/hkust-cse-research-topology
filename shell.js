@@ -73,7 +73,7 @@
   const studentProject=entries.find(n=>n.kind==='project'&&n.category==='学生团队项目');
   const studentButton=$('featured-student');
   if(studentProject){
-    studentButton.textContent='学生项目 · '+studentProject.shortTitle;
+    studentButton.textContent='项目示例 · '+studentProject.shortTitle;
     studentButton.onclick=()=>openObject(studentProject.id);
   }
   const scopeStats=$('scope-stats');
@@ -146,7 +146,7 @@
     }
     activeView = view;
     document.body.dataset.view=view;
-    const pageName={brief:'科研转化全景 · 投资人简报',submit:'学生项目自荐',deals:'项目管理',invest:'科研转化全景'}[view];
+    const pageName={brief:'科研转化全景 · 投资人简报',submit:'项目自荐',deals:'项目管理',invest:'科研转化全景'}[view];
     document.title=pageName?pageName+' | HKUST CSE':'香港科技大学 CSE 研究脉络拓扑图';
     $('atlas-main').inert = view !== 'map';
     $('atlas-main').setAttribute('aria-hidden',String(view!=='map'));

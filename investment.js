@@ -240,7 +240,6 @@
       weekNew:rows.filter(d=>recent(d.createdAt)).length,
       weekUpdated:rows.filter(d=>!recent(d.createdAt)&&recent(d.updatedAt)).length,
       summary:store.summary(),
-      seed:window.SeedResearch.anonymous(rows),
       date:now.toLocaleDateString('sv-SE')
     };
   }
@@ -290,13 +289,13 @@
     part.append(intro,events);
   }
   function previewProgress(){
-    const {professors,partners,reviewedStudents,validated,reserved,proposed,paused,rejected,invested}=snapshot.summary;
+    const {professors,partners,validated,reserved,proposed,paused,rejected,invested}=snapshot.summary;
     const d=dialog('匿名进展','仅含汇总数字');
     const text=[
-      '学生种子基金 · '+snapshot.date,
+      '种子基金 · '+snapshot.date,
       '本周新增 '+snapshot.weekNew+' 项，另有 '+snapshot.weekUpdated+' 项更新。',
       '联系教授 '+professors+' 位，其中确认合作 '+partners+' 位。',
-      '已核实学生身份 '+reviewedStudents+' 项，技术已验证 '+validated+' 项，已入储 '+reserved+' 项。',
+      '技术已验证 '+validated+' 项，已入储 '+reserved+' 项。',
       '决策结果（含归档） · 拟投 '+proposed+' 项，已投资 '+invested+' 项，暂缓 '+paused+' 项，不投 '+rejected+' 项。'
     ].join('\n');
     d.append(el('p','iv-summary',text),button('复制摘要',async()=>{
@@ -305,90 +304,7 @@
     },'iv-primary','copy'));
     d.showModal();
   }
-  function seedResources(part){
-    const pair=el('div','iv-seed-pair');
-    for(const [i,g] of window.SeedResearch.publicGroups().entries()){
-      const card=el('section','iv-seed-group');
-      const head=el('div','iv-seed-head');
-      head.append(el('h3','',g.label),el('small','',i?'精选成果 '+g.base.length+' 组':'收录教师 '+g.base.length+' 位'));
-      card.append(head);
-      const max=Math.max(1,...g.rows.map(r=>r[1].length));
-      for(const [label,items,definition] of g.rows){
-        const b=button('',()=>{
-          const d=dialog(label+' · '+items.length+g.unit,i?'精选课题与成果':'教师公开资料');
-          d.append(el('p','',definition+'。'));
-          for(const item of items){
-            let detail;
-            if(i){
-              const scene=market.forProject(item.id)?.scene||item.subtitle;
-              const names=item.personIds.map(id=>records.get(id)?.title).filter(Boolean);
-              detail=scene+' · '+(names.join('、')||'关联教师待核');
-            }else if(label==='主持企业合作课题'){
-              const found=market.piFor(item.id).filter(f=>f.enterprise);
-              detail=found.length+' 项 · '+found[0].title;
-            }else if(label==='关联精选成果'){
-              detail=research.filter(w=>w.personIds.includes(item.id)).map(w=>w.title).join('、');
-            }else{
-              const match=label==='曾创办企业'?market.isFounder:market.isEmployment;
-              detail=market.factsFor(item.id).filter(match).map(f=>f.org+' · '+f.title).join('、');
-            }
-            row(d,item.title,detail,()=>i?showWork(item.id):showPerson(item.id));
-          }
-          d.showModal();
-        },'iv-seed-bar');
-        b.setAttribute('aria-label',label+'，'+items.length+g.unit+'，查看明细');
-        b.title=definition;
-        const track=el('i');
-        track.style.setProperty('--reach',(100*items.length/max)+'%');
-        track.setAttribute('aria-hidden','true');
-        b.append(el('span','',label),track,el('b','',String(items.length)));
-        card.append(b);
-      }
-      pair.append(card);
-    }
-    const note=el('div','iv-seed-method');
-    note.append(el('p','iv-seed-caveat','点击横条查看明细。两图分别按人数、成果组数统计，各项可能重叠。公开资料不能确认融资轮次。'),
-      button('查看统计口径 →',()=>{
-        const d=dialog('教授与项目线索','统计口径');
-        for(const g of window.SeedResearch.publicGroups()){
-          d.append(el('h3','',g.label));
-          for(const [label,items,definition] of g.rows)d.append(el('p','',label+'（'+items.length+g.unit+'）　'+definition+'。'));
-        }
-        d.append(el('p','','两图各自以最长横条为标尺。企业经历不代表已与基金合作。学生参与记录不能确认当前学籍、创业意愿或融资轮次。'));
-        d.showModal();
-      }));
-    part.append(pair,note);
-  }
-  function seedProgress(part){
-    if(!snapshot)return;
-    const card=el('section','iv-seed-private');
-    const head=el('div','iv-seed-head');
-    head.append(el('h3','','种子轮项目核验'),el('small','',brief?'匿名汇总':'仅本机 · 项目管理记录'));
-    const {values,unknown}=snapshot.seed;
-    card.append(head);
-    if(!values[0][1]){
-      card.append(el('p','iv-seed-caveat','当前没有在跟记录，暂不统计种子轮项目。登记项目后，在「跟进 → 初筛」中填写融资轮次并补充依据。'));
-    }else{
-      const checks=el('div','iv-seed-checks');
-      values.forEach(([label,value],i)=>{
-        const b=(!brief&&value)?button('',()=>{
-          const d=dialog(label,'仅本机 · 项目明细');
-          const items=window.SeedResearch.counts(window.DealStore.list()).groups[i][1];
-          for(const item of items)row(d,item.title,[item.seedRound,item.stage,item.nextStep||'下一步待补充'].join(' · '),()=>{
-            d.close();ui().switchView('deals');window.AtlasDeals.openRecord(item.id);
-          });
-          d.showModal();
-        }):el('div');
-        b.append(el('b','',String(value)),el('span','',label));
-        checks.append(b);
-      });
-      card.append(checks,el('p','iv-seed-caveat','在跟项目只含未归档的待决策或拟投记录，其中 '+unknown+' 项轮次待核。核验的三项依据为港科大学生身份、技术验证和外部试用反馈，均仅统计已核实种子轮的记录。依据齐备不代表通过投决。'));
-    }
-    if(!brief)card.append(button('进入项目管理 →',()=>toStage(''),'iv-link'));
-    part.append(card);
-  }
   function projectProgress(part){
-    seedProgress(part);
     if(!snapshot){
       if(brief)publicProgress(part);
       else part.append(el('p','iv-note',window.DealStore.error));
@@ -411,7 +327,7 @@
       if(!brief){
         const start=el('div','iv-events');
         row(start,'从课题中选取','查看 '+research.length+' 组课题与成果，在详情中登记线索。',()=>listResearch());
-        row(start,'收集学生项目','打开自荐表，接收学生团队回传的项目简介。',()=>window.AtlasDeals.collect());
+        row(start,'收集项目','打开自荐表，接收项目团队回传的项目简介。',()=>window.AtlasDeals.collect());
         part.append(start);
       }
       return;
@@ -426,7 +342,7 @@
       jump.append(el('b','','评分排行'),el('span','','已评 '+scores.length+' 项，75 分及以上 '+high+' 项'),arrow);
       part.append(jump);
     }
-    const {professors,partners,reviewedStudents,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;
+    const {professors,partners,validated,reserved,incubating,proposed,paused,rejected,invested}=summary;
     const decisions=band('决策结果','按每个项目的最新结论统计，含已归档项目。');
     if(!brief)decisions.append(button('查看决策阶段',()=>toStage('投资决策'),'iv-link','deals'));
     part.append(decisions);
@@ -436,7 +352,7 @@
     const note=band('在跟项目','已联系教师按人去重，其余按项目统计。');
     if(!brief&&reserved)note.append(button('查看入储项目',listReserves,'iv-soft','box'));
     coverage.append(note);
-    metrics(coverage,[['已联系教师',professors],['其中确认合作',partners],['已核实学生身份',reviewedStudents],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
+    metrics(coverage,[['已联系教师',professors],['其中确认合作',partners],['技术已验证',validated],['已入储项目',reserved],['其中确认孵化',incubating]]);
     part.append(coverage);
   }
   function fragment(){
@@ -483,7 +399,6 @@
     const tabs=el('div','iv-tabs');
     const body=el('div','iv-section');
     const views=[
-      ['seed','教授与项目线索',seedResources],
       ['cases','转化案例',cases],
       ['applications','产业应用',home.applications],
       ['directions','研究方向',home.byDirection],

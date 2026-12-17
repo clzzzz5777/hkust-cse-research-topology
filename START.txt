@@ -4,7 +4,7 @@
 常用入口
 科研转化全景    https://clzzzz5777.github.io/hkust-cse-research-topology/#invest
 投资人简报      https://clzzzz5777.github.io/hkust-cse-research-topology/#brief
-学生自荐表      https://clzzzz5777.github.io/hkust-cse-research-topology/#submit
+项目自荐表      https://clzzzz5777.github.io/hkust-cse-research-topology/#submit
 项目管理        https://clzzzz5777.github.io/hkust-cse-research-topology/#deals
 评分排行        https://clzzzz5777.github.io/hkust-cse-research-topology/#ranking
 
@@ -21,7 +21,7 @@
 
 跟进项目
 1. 在「项目管理」点「添加项目」，只需填写名称。也可从课题与成果点「登记新线索」。简介、负责人、跟进日期和下一步都可后补。
-2. 收集学生自荐时，在「收集项目」复制链接发给学生团队。团队回传简介或 JSON 后，在同一入口预览、确认。
+2. 收集项目时，在「收集项目」复制链接发给项目团队。团队回传简介或 JSON 后，在同一入口预览、确认。
 3. 打开已保存项目，在「跟进」调整阶段、展开初筛或回看推进记录。「新线索」可生成线索周报，「初筛中」可生成初筛汇总。
 4. 在「项目调研」按需展开团队、专利、市场或估值等分组。在「投研与决策」记录约谈、里程碑、投资意见与决定。点「预览调研表」可导出 Word 或打印 PDF，返回编辑后保存。
 

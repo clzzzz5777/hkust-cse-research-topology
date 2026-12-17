@@ -7,9 +7,9 @@
   const store = window.DealStore;
   if (!root || !index || !store) return;
 
-  const publicLink = 'https://clzzzz5777.github.io/hkust-cse-research-topology/#submit';
+  const publicLink = 'https://clzzzz5777.github.io/hkust-cse-research-topology/?v=overview1217h#submit';
   const format = 'hkust-cse.project-intake';
-  const heading = '学生项目自荐 · HKUST CSE';
+  const heading = '项目自荐 · HKUST CSE';
   const maxSize = 128 * 1024;
   const sections = [
     {
@@ -25,8 +25,8 @@
     {
       title:'团队与联系', icon:'people',
       fields:[
-        {key:'team', label:'团队与院校', required:true, hint:'团队名称、学校与院系'},
-        {key:'studentInfo', label:'学生身份', required:true, hint:'学生成员的专业、年级和项目分工'},
+        {key:'team', label:'团队或机构名称', required:true, hint:'课题组、创业团队或企业名称'},
+        {key:'studentInfo', label:'核心成员与分工', hint:'选填，如项目负责人、技术负责人及各自职责'},
         {key:'contact', label:'联系人与联系方式', wide:true, required:true, hint:'姓名及微信号、邮箱或电话'}
       ]
     },
@@ -45,6 +45,9 @@
   ];
   const fields = sections.flatMap(section => section.fields);
   const byLabel = new Map(fields.map(field => [field.label, field]));
+  // Keep text submitted through the previous form readable.
+  byLabel.set('团队与院校',byLabel.get('团队或机构名称'));
+  byLabel.set('学生身份',byLabel.get('核心成员与分工'));
   const directions = new Map([...index.byDirection.keys()].map(id => [index.records.get(id).title, id]));
   const paths = {
     briefcase:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12q9 4 18 0M12 13v3"/>',
@@ -131,12 +134,12 @@
       catch { throw new Error('文件内容不完整，请重新选择团队生成的 JSON 文件。'); }
       if (doc.format !== format || doc.version !== 1 ||
           Object.keys(doc).some(key => !['format','version','project'].includes(key))) {
-        throw new Error('请选择学生项目自荐页生成的 JSON 文件。');
+        throw new Error('请选择项目自荐页生成的 JSON 文件。');
       }
       return validate(doc.project);
     }
     const [first,...lines] = text.split(/\r?\n/);
-    if (first !== heading) throw new Error('请从「' + heading + '」一行开始粘贴完整简介。');
+    if (first !== heading && first !== '学生项目自荐 · HKUST CSE') throw new Error('请从「' + heading + '」一行开始粘贴完整简介。');
     const project = {};
     let last;
     for (const line of lines) {
@@ -174,7 +177,7 @@
     const data = JSON.stringify({format,version:1,project},null,2);
     const a = el('a');
     a.href = URL.createObjectURL(new Blob([data],{type:'application/json'}));
-    a.download = '学生自荐-' + project.title.replace(/[\\/:*?"<>|]/g,'-').slice(0,50) + '.json';
+    a.download = '项目自荐-' + project.title.replace(/[\\/:*?"<>|]/g,'-').slice(0,50) + '.json';
     document.body.append(a);
     a.click();
     a.remove();
@@ -227,7 +230,7 @@
     page.append(top,form,preview);
     root.replaceChildren(page);
     root.scrollTop = 0;
-    form.append(el('h1','title','学生项目自荐'),el('p','intro','填写后生成项目简介，复制文字或下载文件，再通过微信或邮件发给对接人。'));
+    form.append(el('h1','title','项目自荐'),el('p','intro','填写后生成项目简介，复制文字或下载文件，再通过微信或邮件发给对接人。'));
     for (const section of sections) {
       const card = el(section.optional?'details':'section','card');
       const title = el(section.optional?'summary':'h2','section-title',section.title);
@@ -303,7 +306,7 @@
     const link = el('input','url');
     link.value = publicLink;
     link.readOnly = true;
-    link.setAttribute('aria-label','学生项目自荐链接');
+    link.setAttribute('aria-label','项目自荐链接');
     const direct = el('div','line');
     const copied = feedback();
     direct.append(link,button('复制链接','secondary',()=>copy(link,copied,'已复制自荐链接，可直接发给团队。'),'copy'));
@@ -313,7 +316,7 @@
       window.AtlasUI.switchView('submit');
     },'open');
     const shareHead = el('div','line');
-    shareHead.append(el('h3','','邀请学生团队'),view);
+    shareHead.append(el('h3','','邀请项目团队'),view);
     share.append(shareHead,el('p','hint','将链接发给团队，请他们把生成的微信简介或 JSON 文件回传给你。'),direct,copied(''));
     const inbox = el('section','inbox');
     const paste = el('textarea');
@@ -332,7 +335,7 @@
     const confirm = button('确认加入跟进','primary',()=>{
       let saved;
       try {
-        saved = store.save({...current,source:'学生自荐'},'收到团队自荐，待核验');
+        saved = store.save({...current,source:'项目自荐'},'收到团队自荐，待核验');
       } catch (problem) { error(problem.message,true); return; }
       dialog.close();
       onSuccess?.(saved);
@@ -349,7 +352,7 @@
       }
       share.hidden = inbox.hidden = true;
       review.hidden = false;
-      review.replaceChildren(el('h3','','核对团队自述'),el('p','hint','确认后，项目仅加入本机跟进清单。学生身份、专利和验证资料需另行核验。'),list);
+      review.replaceChildren(el('h3','','核对团队自述'),el('p','hint','确认后，项目仅加入本机跟进清单。团队信息、专利和验证资料需另行核验。'),list);
       actions.replaceChildren(button('返回修改','secondary',reset,'back'),confirm);
       body.scrollTop = 0;
       confirm.focus({preventScroll:true});
