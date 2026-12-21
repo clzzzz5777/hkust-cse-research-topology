@@ -78,6 +78,40 @@ footer{position:absolute;bottom:17px;left:22px;right:22px;pointer-events:none;ju
 @media(max-width:850px){header .title small,header .brand{display:none}header{gap:1px;padding:0 8px}}
 @media(max-width:740px){#find{width:min(36vw,205px);flex-shrink:1;min-width:45px}header button{padding:8px 6px}#atlas-return{padding:8px 5px;font-size:13px}}
 @media(max-width:520px){header .title{display:none}header>.grow{display:none}#find{flex:1;min-width:46px}}
+#manageBtn{background:#eff5ff;color:#2055aa;gap:5px}
+#manageBtn:hover{background:#e1edff}
+#menu{max-height:calc(100dvh - 80px);overflow-y:auto}
+#body .mini{font-size:13px;color:#2258b1;padding:7px 9px}
+#body .move{padding:4px 6px;color:#476488;font-size:17px;font-weight:500;line-height:1.4}
+#body .move:disabled{opacity:.21}
+#body .stageTabs{border-bottom:1px solid var(--rule);padding-bottom:14px;gap:6px}
+#body .stageTabs button{font-size:14px;white-space:normal;overflow-wrap:anywhere;padding:7px 12px}
+#body .stageTabs button.on{background:#2159c2;color:white}
+#body .stageTabs small{font-size:11px;opacity:.8}
+#body .phaseHead{margin-top:16px}
+#body .scope{font-size:12px;color:var(--sub);padding:4px 8px 15px}
+#body .levelGroup{border-top:1px solid var(--rule);padding:10px 0}
+#body .levelGroup .flex{gap:4px}
+#body .itemName{flex:1;justify-content:flex-start;text-align:left;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:7px 6px}
+#body .code{border-radius:50%;font-size:13px;width:31px;height:31px;padding:0}
+#body .subLevels{margin:6px 0 5px 15px;border-left:2px solid #e7effa;padding-left:15px}
+#body .branchLine .itemName{font-size:13px;font-weight:500;color:#34577d}
+#body .fine{border-top:1px solid var(--rule);padding-top:13px}
+#body .addLine{margin-bottom:18px}
+#body .wires{padding:11px 12px;background:#f6f9ff;border-radius:12px;margin:0 0 15px}
+#body summary{cursor:pointer;font-weight:600;font-size:14px}
+#body .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:7px;margin:10px 0 14px}
+#body .choices label{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;overflow-wrap:anywhere;font-size:13px}
+#body input[type=checkbox]{width:16px;height:16px;flex-shrink:0;accent-color:#2159c2;margin:0}
+#body .retained{color:#006c59;background:#ecf8f3;padding:12px;border-radius:12px;font-size:13px}
+#body .setup .note{margin-top:0}
+#drawer .action button{padding:8px 10px}
+#drawer .action .danger{background:#fff2f4}
+@media(max-width:1180px){header{gap:3px;padding:0 12px}header button{padding:8px}#find{width:min(20vw,245px)}}
+@media(max-width:960px){header .title small,header .brand{display:none}header .title{font-size:15px}header .title .desktop{display:none}header .title .compact{display:block}}
+@media(max-width:820px){header .title{display:none}#find{width:22vw}header button{padding:7px 5px}#manageBtn{font-size:13px}}
+@media(max-width:620px){#find{width:auto;flex:1}#manageBtn .icon{display:none}#manageBtn{padding:8px 7px}#find #hits{position:fixed;top:56px}#body{padding:15px}#drawer .action{gap:4px;padding:12px 10px}#drawer .action button{font-size:13px;padding:7px}#body .move{padding:5px 8px}#body .phaseHead{gap:2px}}
+@media(max-width:430px){header [data-c=capital] .icon,#q+i{display:none}header{padding:0 4px}#find{margin:0 2px}#find>.icon{display:none}#q{padding-left:7px}#body .subLevels{margin-left:6px;padding-left:6px}#body .levelGroup .flex{gap:0}}
 </style></head><body>
 <header>
 <a hidden id="atlas-return" href="./#invest" aria-label="返回管理系统总览" title="返回管理系统总览"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span>返回</span>总览</a>
@@ -85,7 +119,8 @@ footer{position:absolute;bottom:17px;left:22px;right:22px;pointer-events:none;ju
 <div class="grow"></div>
 <div id="find"><i data-i="search"></i><input id="q" placeholder="搜索课题、教授、企业或产品" aria-label="搜索画布" autocomplete="off"><div id="hits" class="pop" hidden></div></div>
 <button data-c="capital" title="按估值、融资和对照关系查找"><i data-i="trend"></i>估值<span class="desktop">与融资</span></button>
-<button data-c="edit" id="edit" title="切换编辑模式"><i data-i="pen"></i><span class="desktop">编辑</span></button>
+<button id="manageBtn" data-c="manage" aria-label="管理产业链结构" title="管理阶段、一级环节和技术分支"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15M6 12h15M6 18h15M2.5 6h.5M2.5 12h.5M2.5 18h.5"/></svg><span class="desktop">管理结构</span><span class="compact">结构</span></button>
+<button data-c="edit" aria-label="编辑节点" id="edit" title="切换编辑模式"><i data-i="pen"></i><span class="desktop">编辑</span></button>
 <button data-c="save" class="primary desktop"><i data-i="save"></i>保存副本</button>
 <button data-c="menu" aria-label="更多操作"><i data-i="dots"></i></button><div id="menu" class="pop" hidden></div>
 </header>
@@ -117,7 +152,7 @@ function parts(n){
  switch(n.k){
  case 'stage':{
   hit();
-  word(42,92,225,'0'+(1+n.j),121,c,1);
+  word(42,92,225,String(n.number||1+n.j).padStart(2,'0'),121,c,1);
   word(301,92,353,f[0],140,ink,1);
   word(686,96,1266,f[1],105,c,1);
   stripe(1850,90,w-1963,6,b);circle(w-100,93,16,c);
@@ -138,7 +173,7 @@ function parts(n){
  case 'out':{
   hit();
   ctr(76,n.name||n.port,128,ink,1,w-20);
-  ctr(233,f[0]+'  →  '+f[1],83,c,1,w-38);
+  ctr(233,f.filter(Boolean).join('  →  '),83,c,1,w-38);
   break}
  case 'flow':
   hit();word(26,45,888,n.port+'    '+(n.name||'')+'    /    环节说明',34,c,1);
@@ -180,6 +215,18 @@ function edgePath(e,idx){
  let points,sw=4,col=st,arrow=false,sz=52,offset=0,dashed=0;
  let curve='line',labelPos=null;
  switch(e.r){
+ case 'route':{
+  let dir=xx<x?-1:1,lane=e.lane;
+  if(lane){
+   let side=lane>0?1:-1,delta=dir*Math.min(245,Math.abs(xx-x)/5);
+   points=[[x+dir*78,y+side*80],[x+delta*.56,lane],[x+delta,lane],[xx-delta,lane],[xx-delta*.56,lane],[xx-dir*78,yy+side*80]];
+   curve='span';labelPos=[(x+xx)/2,lane];sw=11;col=l
+  }else{
+   points=[[x+dir*120,y],[(x+xx)/2,y],[(x+xx)/2,yy],[xx-dir*120,yy]];
+   curve='c';sw=16;col=c
+  }
+  arrow=true;sz=69;break
+ }
  case 'right':case 'train':{
   const t=e.r==='train',x0=x+120,x1=xx-(t?106:e.a==='C'?95:120),y0=y,y1=yy+(t?48:e.a==='C'?-64:0);
   const k=(x1-x0)*.46;
@@ -274,6 +321,68 @@ function ordered(state){const z=r=>({right:5,train:5,device:6,bridge:6,infer:6,d
 
 const palette=['#245cbf','#7651be','#008378'],mgreen='#00785F',mblue='#1259ac',gold='#965810';
 const dsOf=(M,k)=>Object.values(M.more).filter(t=>t.k===k),bsOf=(M,k)=>M.nodes.filter(n=>n.k==='branch'&&n.port===k),hsOf=M=>M.nodes.filter(n=>n.k==='hub');
+// The short codes identify stable objects. Display order is independent of those codes.
+const stages=d=>d.nodes.filter(n=>n.k==='stage');
+const section=(d,h)=>h.stage||stages(d).find(s=>s.j===h.j)?.id;
+const hubsIn=(d,p)=>hsOf(d).filter(h=>section(d,h)===p);
+const linksOf=d=>d.edges.filter(e=>!['branch','tether','out'].includes(e.r));
+function rangeOf(d){
+ if(!d.arranged)return {x:-346,y:-2310,w:9820,h:4205};
+ let ns=d.nodes,L=Math.min(...ns.map(left)),T=Math.min(...ns.map(topY)),R=Math.max(...ns.map(n=>left(n)+n.w)),B=Math.max(1530,...ns.map(n=>topY(n)+n.h));
+ return {x:L-85,y:T-90,w:R-L+170,h:B-T+210}
+}
+function drawPic(h,x,y,w){
+ let p=h.pic;
+ if(/^[A-I]$/.test(p))return '<use x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" href="#im'+p+'"/>';
+ let [c,light,line]=C[h.j];
+ return '<g transform="translate('+x+' '+y+') scale('+(w/100)+')"><circle cx="50" cy="50" r="46" fill="'+light+'"/><g stroke="'+c+'" stroke-width="2.3" stroke-linejoin="round"><path d="M16 60L50 41L84 60L50 80Z" fill="'+line+'"/><path d="M16 49L50 30L84 49L50 69Z" fill="white"/><path d="M16 38L50 19L84 38L50 58Z" fill="'+light+'"/></g><path d="M34 38L50 29L66 38L50 47Z" fill="'+c+'"/></g>'
+}
+function reorganize(d){
+ // Only reflow on a membership/order change. Keep drag offsets made on the new layout.
+ const old=byId(d),ls=linksOf(d),es=[],ns=[],row=stages(d),all=[],links=new Map(d.edges.map(e=>[e.a+'_'+e.b,e]));
+ const add=(a,b,r,j)=>{let e=links.get(a+'_'+b);es.push({id:e?.id||'wire_'+a+'_'+b,a,b,r,j,t:e?.t||''})};
+ function put(n,fields){
+  const mx=n.baseX==null?0:n.x-n.baseX,my=n.baseY==null?0:n.y-n.baseY;
+  const v=Object.assign(n,fields,{baseX:fields.x,baseY:fields.y,x:fields.x+mx,y:fields.y+my});ns.push(v);return v
+ }
+ const size=h=>Math.max(0,bsOf(d,h.id).length-4)*170;
+ let order=row.flatMap(st=>hubsIn(d,st.id));
+ const upper=Math.max(0,...order.filter((_,i)=>!(i%2)).map(size));
+ let start=0;
+ row.forEach((st,i)=>{
+  let list=hubsIn(d,st.id),j=i%C.length,span=Math.max(2200,list.length*1120);
+  put(st,{x:start+span/2,y:-2130-upper,w:span-78,h:190,j,number:i+1});
+  list.forEach((n,k)=>all.push({n,j,stage:st.id,x:start+span/2+1120*(k-(list.length-1)/2)}));
+  start+=span
+ });
+ all.forEach(({n,j,stage,x},i)=>{
+  let sign=i%2?1:-1,id=n.id,branches=bsOf(d,id),y=sign*158,r=sign*(1370+size(n)/2);
+  put(n,{stage,j,sign,x,y,w:282,h:286,art:id+'art',port:id});
+  let art=old[id+'art']||{id:id+'art',k:'art',port:id,f:[n.f[0]]};
+  let out=old[id+'out']||{id:id+'out',k:'out',port:id,f:['','']};
+  put(art,{x:x-(branches.length?349:0),y:r,w:595,h:595,j,pic:n.pic});
+  put(out,{x,y:sign*787,w:1554,h:322,sign,j,hub:id});
+  add(id,out.id,'out',j);add(out.id,art.id,'tether',j);
+  branches.forEach((b,l)=>{
+   put(b,{x:x+347+(l%2)*47,y:r+170*(l-(branches.length-1)*.5),w:680,h:142,facing:-1,j});
+   add(art.id,b.id,'branch',j)
+  })
+ });
+ let ix=Object.fromEntries(ns.filter(x=>x.k==='hub').map(n=>[n.id,n]));
+ let tracks=[[],[]];
+ for(let e of ls){
+  let u=ix[e.a],v=ix[e.b];if(!u||!v)continue;
+  let x1=Math.min(u.x,v.x),x2=Math.max(u.x,v.x),lane=0;
+  if(x2-x1>1450){
+   let side=e.r==='bridge'?0:e.r==='device'||e.r==='infer'?1:u.sign<0?0:1;
+   let t=tracks[side],l=0;while(t[l]?.some(([a,b])=>x1<b&&x2>a))l++;(t[l]??=[]).push([x1,x2]);
+   lane=(side?1:-1)*(377+Math.min(3,l)*53)
+  }
+  es.push({...e,r:'route',lane,j:u.j})
+ }
+ d.nodes=ns;d.edges=es;d.arranged=true;d.version=3
+}
+
 const recommended=['A03','B06','C08','D02','E05','F04','G01','H02','I04'];
 const uJoined=(a,b)=>[a,b].filter(Boolean).join('   ·   ');
 const nStats=t=>[t.uni.length+' 条校内研究',t.peers.length+' 项产业参照'].join('   /   ');
@@ -290,27 +399,28 @@ function tap(a,x,y,w,h,html,hint='',move=''){
 }
 const POS=(M,id)=>M.off[id]||[0,0];
 function detailSVG(M,k,id,edit=false){
- const idx=byId(M),hub=idx[k],bs=bsOf(M,k),ds=dsOf(M,k),t=M.more[id]||ds[0],fork=hub.x+(idx[k].x-4500)*.45,x0=fork-871,up=hub.sign<0,br=idx[t.b];
+ const idx=byId(M),hub=idx[k],bs=bsOf(M,k),ds=dsOf(M,k),t=M.more[id]||ds[0],fork=hub.x+(hub.x-(M.arranged?rangeOf(M).w/2:4500))*.45,x0=fork-871,up=hub.sign<0,br=idx[t.b];
  const co=C[hub.j][0],lc=C[hub.j][2],pale='#dbe5ef',cols=['#198768','#3173bc'];
  const uh=u=>u.f[4]||u.f[5]?94:75,mh=z=>z.dt||z.val||z.raise?96:73;
  let h1=Math.max(69,t.uni.reduce((a,u)=>a+uh(u),0)),h2=Math.max(64,t.peers.reduce((a,u)=>a+mh(u),0));
  let rv=bs.map(b=>({b,dd:ds.filter(z=>z.b===b.id)}));let nr=rv.reduce((a,r)=>a+Math.max(1,r.dd.length),0),space=(bs.length-1)*16;
- let h=Math.max(840,105+nr*61+space+129,207+h1+h2+168),y0=up?-3620-h:3250;
+ let h=Math.max(840,105+nr*61+space+129,207+h1+h2+168),y0=up?Math.min(-3620,rangeOf(M).y-810)-h:Math.max(3250,rangeOf(M).y+rangeOf(M).h+810);
  let back='',front='',cX=112,cy=112+(h-260)*.49,dh=Math.min(82,(h-259-space)/nr),yy=110+(h-247-dh*nr-space)/2;
  const off=(id,x,y)=>[x+POS(M,id)[0],y+POS(M,id)[1]];
  const [ax,ay]=off('root'+k,cX,cy);
- const hdr=TXT(32,38,k+'    '+hub.f[0],32,ink,1,408)+TXT(448,39,hub.f[1]+'    →    '+idx[k+'out'].f.join('    →    '),21,co,1,1050);
+ const hdr=TXT(32,38,k+'    '+hub.f[0],32,ink,1,408)+TXT(448,39,[hub.f[1],...idx[k+'out'].f].filter(Boolean).join('    →    '),21,co,1,1050);
  front+=tap('flow:'+k,18,7,1497,60,hdr,'查看上游输入和下游用途');
  front+=tap('fold:'+k,1540,12,181,48,TXT(1630,36,'收起此环节  −',19,grey,1,165,'middle'),'收起此环节');
  back+=LN(30,81,1714,81,pale,1.8);
- front+=tap('flow:'+k,ax-100,ay-119,204,238,'<use href="#im'+k+'" x="'+(ax-80)+'" y="'+(ay-103)+'" width="157" height="157"/>'+TXT(ax,ay+67,hub.f[0],22,ink,1,197,'middle')+TXT(ax,ay+100,ds.length+' 个方向',18,co,1,195,'middle'),'查看环节说明','root'+k);
+ front+=tap('flow:'+k,ax-100,ay-119,204,238,drawPic(hub,ax-80,ay-103,157)+TXT(ax,ay+67,hub.f[0],22,ink,1,197,'middle')+TXT(ax,ay+100,ds.length+' 个方向',18,co,1,195,'middle'),'查看环节说明','root'+k);
  let aX,aY;
  for(let {b,dd} of rv){
   let len=Math.max(dd.length,1);let [bx,by]=off('grp'+b.id,234,yy+dh*len/2);
   back+=ARC(ax+82,ay,bx-9,by,lc,2.4);
   let act=t.b===b.id;let g=DOT(bx,by,6,act?co:lc)+TXT(bx+16,by,b.f[0],21.6,act?co:ink,1,154);
   front+=tap('grp:'+b.id,bx-8,by-21,185,42,g,b.f[0],'grp'+b.id);
-  dd.forEach((d,j)=>{
+  if(!dd.length)front+=tap('addIn:'+b.id,442,by-24,260,48,TXT(463,by,'＋ 新增方向',20,co,1),'在'+b.f[0]+'新增方向');
+   dd.forEach((d,j)=>{
    let [x,y]=off(d.id,456,yy+dh*(j+.5)),sel=d===t;
    if(sel){aX=x+253;aY=y}
    back+=ARC(bx+174,by,x-11,y,sel?co:lc,sel?2.8:1.45);
@@ -369,7 +479,7 @@ function overview(M,opens,edit){
  let index=byId(M);syncNames(M);let s=ordered(M).map(z=>showEdge(z,index)).join('');
  for(let n of M.nodes){
   let rt=showNode(n,{});
-  if(n.k==='art')rt='<g data-node="'+n.id+'"><use x="'+left(n)+'" y="'+topY(n)+'" width="'+n.w+'" height="'+n.h+'" href="#im'+n.port+'"/></g>';
+  if(n.k==='art')rt='<g data-node="'+n.id+'">'+drawPic(index[n.port],left(n),topY(n),n.w)+'</g>';
   if(n.k==='hub'){
    let x=n.x+114,y=n.y-94,co=C[n.j][0];
    rt+=tap((opens[n.id]?'fold:':'hub:')+n.id,x-57,y-57,114,114,DOT(x,y,51,'white',co,5.5)+LN(x-22,y,x+22,y,co,8)+(opens[n.id]?'':LN(x,y-22,x,y+22,co,8)),(opens[n.id]?'收起':'展开')+n.f[0])
@@ -396,41 +506,71 @@ document.querySelectorAll('[data-i]').forEach(t=>t.outerHTML=I(t.dataset.i));
 const btn=(cmd,l,cl='')=>'<button class="'+cl+'" data-c="'+S(cmd)+'">'+l+'</button>';
 const key='ai-invest-workbench:'+seed.id+location.pathname,svg=$('map'),world=$('world'),field=$('field'),drawer=$('drawer'),Q=$('q');
 svg.insertAdjacentHTML('afterbegin','<defs>'+Object.entries(seed.images).map(([k,s])=>'<symbol viewBox="0 0 100 100" id="im'+k+'"><image x="0" y="0" width="100" height="100" href="'+s+'"/></symbol>').join('')+'</defs>');
-let M=clone(seed.map),idx,opens={},frame={},focus='',mode=false,un=[],re=[],timer,raf,s=1,dx=0,dy=0,baseS=.14,tab='val',marketK='',order='date',recent=false,localOK=true,form=null,serial=0;
+let savedInvalid=null;let M=clone(seed.map),idx,opens={},frame={},focus='',mode=false,un=[],re=[],timer,raf,s=1,dx=0,dy=0,baseS=.14,tab='val',marketK='',order='date',recent=false,localOK=true,form=null,serial=0;
 const uid=()=>('n'+Date.now().toString(36)+(serial++).toString(36));
 const topics=()=>Object.values(M.more),allU=()=>topics().flatMap(t=>t.uni),allP=()=>topics().flatMap(t=>t.peers);
 const personCount=()=>new Set(allU().flatMap(u=>u.f[1].replace(/团队|等/g,'').split('、')).filter(Boolean)).size;
-const homeBox={x:-346,y:-2310,w:9820,h:4205};
+let homeBox={x:-346,y:-2310,w:9820,h:4205};
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3100)}
 function one(id){for(let t of topics()){let q=t.uni.find(v=>v.id===id)||t.peers.find(v=>v.id===id);if(q)return [q,t]}return []}
 function valid(d){
- if(!d||d.version!==2||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||!d.off||!Array.isArray(d.notes))return false;
+ if(!d||![2,3].includes(d.version)||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||!d.off||!Array.isArray(d.notes))return false;
  if(JSON.stringify(d).length>3500000||JSON.stringify(d).includes('"__proto__"'))return false;
  const id=x=>typeof x==='string'&&/^[A-Za-z][a-zA-Z0-9_]{0,54}$/.test(x)&&!(x in Object.prototype),ok=a=>Array.isArray(a)&&a.every(v=>typeof v==='string'),finite=v=>Number.isFinite(v)&&Math.abs(v)<1e8,seen=new Set(),keep=a=>{if(!id(a)||seen.has(a))throw Error();seen.add(a)};
  try{
- let orig=byId(seed.map);
- for(let n of d.nodes){keep(n.id);if(!orig[n.id]||!ok(n.f)||n.k!==orig[n.id].k||n.port!==orig[n.id].port)return false;let x=n.x,y=n.y,f=n.f,flow=n.flow;if(!finite(x)||!finite(y)||n.k==='hub'&&!ok(flow))return false;Object.keys(n).forEach(k=>{if(!Object.hasOwn(orig[n.id],k))delete n[k]});Object.assign(n,orig[n.id],{f,x,y});if(n.k==='hub')n.flow=flow}
- if(d.nodes.length!==seed.map.nodes.length||d.edges.length!==seed.map.edges.length)return false;
- d.edges=d.edges.map((e,i)=>({...seed.map.edges[i],t:String(e.t||'')}));
+ let orig=byId(d);
+ if(!stages(d).length||!d.more||Object.getPrototypeOf(d.more)===null||Array.isArray(d.more))return false;
+ let allowed=['id','k','x','y','w','h','baseX','baseY','port','art','pic','name','f','j','sign','facing','flow','stage','number','hub','target'];
+ for(let n of d.nodes){
+  keep(n.id);
+  if(!['stage','hub','art','out','branch'].includes(n.k)||!ok(n.f)||!n.f.length||!Number.isInteger(n.j)||!C[n.j]||![n.x,n.y,n.w,n.h].every(finite)||n.w<=0||n.h<=0)return false;
+  if(n.baseX!=null&&(!finite(n.baseX)||!finite(n.baseY)))return false;
+  if(n.k==='stage'){
+   if(n.f.length<2||n.number!=null&&!Number.isInteger(n.number))return false
+  }else{
+   if(!id(n.port)||orig[n.port]?.k!=='hub')return false;
+   if(n.k==='hub'&&(!/^[A-Z]{1,5}$/.test(n.id)||n.port!==n.id||!ok(n.flow)||n.flow.length<3||n.f.length<2||!id(section(d,n))||orig[section(d,n)]?.k!=='stage'||orig[n.id+'art']?.k!=='art'||orig[n.id+'out']?.k!=='out'||!['',...'ABCDEFGHI'].includes(n.pic)))return false;
+   if((n.k==='art'||n.k==='out')&&n.id!==n.port+n.k)return false;
+   if(n.k==='out'&&n.f.length<2)return false;
+   if(['hub','out'].includes(n.k)&&![-1,1].includes(n.sign)||n.k==='branch'&&![-1,1].includes(n.facing))return false
+  }
+  for(let key of Object.keys(n))if(!allowed.includes(key))delete n[key]
+ }
+ if(d.version===2&&(!hsOf(d).length||!d.nodes.some(n=>n.k==='branch')))return false;
+ const uniqueLinks=new Set();
+ for(let e of d.edges){
+  keep(e.id);
+  if(!id(e.a)||!id(e.b)||e.a===e.b||!orig[e.a]||!orig[e.b]||typeof e.t!=='string'||!Number.isInteger(e.j)||!C[e.j]||!['route','branch','out','tether','bridge','infer','device','right','train'].includes(e.r)||!finite(e.lane??0))return false;
+  let pair=e.a+'_'+e.b,expected={branch:'art-branch',out:'hub-out',tether:'out-art'}[e.r]||'hub-hub';
+  if(uniqueLinks.has(pair)||orig[e.a].k+'-'+orig[e.b].k!==expected)return false;uniqueLinks.add(pair)
+ }
  for(let [k,t] of Object.entries(d.more)){
-  keep(k);if(k!==t.id||!orig[t.k]||!orig[t.b]||orig[t.b].port!==t.k||orig[t.b].k!=='branch'||!ok([t.name,t.k,t.b,t.buyer,t.q,t.metric,t.front,t.adv]))return false;
+  keep(k);if(!Array.isArray(t.uni)||!Array.isArray(t.peers)||k!==t.id||!orig[t.k]||!orig[t.b]||orig[t.b].port!==t.k||orig[t.b].k!=='branch'||!ok([t.name,t.k,t.b,t.buyer,t.q,t.metric,t.front,t.adv]))return false;
   for(let u of t.uni){keep(u.id);if(!ok(u.f)||u.f.length<4||!ok([u.url,u.fu]))return false}
   for(let a of t.peers){keep(a.id);if(!ok([a.name,a.prod,a.scope,a.note,a.url,a.fu,a.dt,a.round,a.val,a.raise])||!Object.hasOwn(cls,a.scope))return false}
  }
- for(let b of d.nodes.filter(n=>n.k==='branch'))if(!dsOf(d,b.port).find(t=>t.b===b.id))return false;
+
  for(let [id,ar] of Object.entries(d.off))if(!Array.isArray(ar)||ar.length!==2||!ar.every(finite))return false;
  for(let n of d.notes){keep(n.id);if(!ok(n.f)||!finite(n.x)||!finite(n.y)||!finite(n.w||1))return false}
  return true
  }catch{return false}
 }
-try{let a=JSON.parse(localStorage.getItem(key));if(a&&valid(a))M=a}catch{localOK=false}
+try{let a=JSON.parse(localStorage.getItem(key));if(a&&valid(a))M=a;else if(a){savedInvalid=localStorage.getItem(key);localOK=false;toast('当前浏览器内有不兼容的旧数据，请先备份再编辑。')}}catch{localOK=false}
 const recordUndo=old=>{un.push(old);if(un.length>45)un.shift();re=[]};
-function persist(){try{localStorage.setItem(key,JSON.stringify(M));localOK=true}catch{localOK=false;toast('浏览器未允许本地存储，请保存 HTML 副本。')}}
+function persist(){try{if(savedInvalid){localStorage.setItem(key+':previous:'+Date.now(),savedInvalid);savedInvalid=null}localStorage.setItem(key,JSON.stringify(M));localOK=true}catch{localOK=false;toast('浏览器未允许本地存储，请保存 HTML 副本。')}}
 function change(fn,fit=false){let prev=clone(M);fn();recordUndo(prev);refresh();persist();if(fit)center()}
 function step(back){let a=back?un:re,b=back?re:un;if(!a.length)return;b.push(M);M=a.pop();close();refresh();persist();center()}
 function refresh(){
- idx=byId(M);frame={};let str='';
- for(let [k,d]of Object.entries(opens)){if(!M.more[d])opens[k]=d=dsOf(M,k)[0].id;frame[k]=detailSVG(M,k,d,mode);str+=frame[k].html}
+ idx=byId(M);homeBox=rangeOf(M);frame={};let str='';
+ for(let [k,d]of Object.entries(opens)){
+  let ds=dsOf(M,k);
+  if(!idx[k]||!ds.length){delete opens[k];continue}
+  if(M.more[d]?.k!==k)opens[k]=d=ds[0].id;
+  frame[k]=detailSVG(M,k,d,mode);str+=frame[k].html
+ }
+ if(!opens[focus])focus='';
+ sharePath(opens[focus]);
+ if(marketK&&!idx[marketK])marketK='';
  world.innerHTML=str+overview(M,opens,mode);toolbar()
 }
 function toolbar(){
@@ -445,13 +585,13 @@ function toolbar(){
  if(aside)out+=btn('foldAll','收起全部 '+aside);out+=btn('directory','环节目录');
  }
  $('crumb').innerHTML=out;
- $('tip').innerHTML=mode?'编辑中　单击修改节点，拖动调整位置。按 Esc 结束编辑。':t?'<b>点击左侧切换方向</b>　点击研究或公司看原始资料。估值对应披露时点，不代表课题价值。':'<b>点击环节或分支展开</b>　拖动画布平移，滚轮缩放。可从「模型能力」开始。';
- $('menu').innerHTML=btn('save','保存 HTML 副本')+btn('directory','全部方向')+btn('people','校内研究索引')+btn('capital','估值与融资')+btn('all','适应已展开的画布')+btn('foldAll','收起所有环节')+btn('noteNew','添加画布备注')+btn('json','导出编辑数据')+btn('load','导入编辑数据')+btn('reset','恢复初始内容')+btn('help','读图与资料说明');
+ $('tip').innerHTML=mode?'编辑中　点名称修改，拖动调整位置。「管理结构」可增删和排序。':t?'<b>点击左侧切换方向</b>　点击研究或公司看原始资料。估值对应披露时点，不代表课题价值。':'<b>点击环节或分支展开</b>　拖动画布平移，滚轮缩放。点「管理结构」可增删一级环节。';
+ $('menu').innerHTML=btn('manage','管理产业链结构')+btn('save','保存 HTML 副本')+btn('directory','全部方向')+btn('people','校内研究索引')+btn('capital','估值与融资')+btn('all','适应已展开的画布')+btn('foldAll','收起所有环节')+btn('noteNew','添加画布备注')+btn('json','导出编辑数据')+btn('load','导入编辑数据')+btn('reset','恢复初始内容')+btn('help','读图与资料说明');
 }
 function view(v,x,y){s=v;dx=x;dy=y;world.setAttribute('transform','translate('+dx+' '+dy+') scale('+s+')');$('scale').textContent=Math.round(100*s/baseS)+'%'}
 function boxfit(box,anim=true){
  cancelAnimationFrame(raf);let w=field.clientWidth,h=field.clientHeight,bw=w-28,bh=h-122;
- baseS=Math.min(bw/homeBox.w,bh/homeBox.h);let z=Math.max(.021,Math.min(bw/box.w,bh/box.h)),x=w/2-(box.x+box.w/2)*z,y=h/2-6-(box.y+box.h/2)*z;
+ baseS=Math.min(bw/homeBox.w,bh/homeBox.h);let z=Math.max(.0005,Math.min(bw/box.w,bh/box.h)),x=w/2-(box.x+box.w/2)*z,y=h/2-6-(box.y+box.h/2)*z;
  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches)return view(z,x,y);
  let ts=performance.now(),v=s,a=dx,b=dy;function loop(now){let f=1-Math.pow(1-Math.max(0,Math.min(1,(now-ts)/300)),3);view(v+(z-v)*f,a+(x-a)*f,b+(y-b)*f);if(f<1)raf=requestAnimationFrame(loop)}
  raf=requestAnimationFrame(loop)
@@ -462,20 +602,25 @@ function center(animate=true){
    if(tiny)return boxfit({...f,x:f.x+788,w:947},animate);
    return boxfit(f,animate)
  }
- if(tiny)return boxfit({...homeBox,w:3600},animate);
+ if(tiny)return boxfit({...homeBox,w:Math.min(3600,homeBox.w)},animate);
  boxfit(homeBox,animate)
 }
 function union(){
  const b=[homeBox,...Object.values(frame),...M.notes.map(n=>({x:n.x-28,y:n.y-66,w:714,h:200})),...M.nodes.map(n=>({x:left(n),y:topY(n),w:n.w,h:n.h}))];
  const x=Math.min(...b.map(t=>t.x)),y=Math.min(...b.map(t=>t.y));boxfit({x:x-50,y:y-60,w:Math.max(...b.map(t=>t.x+t.w))-x+100,h:Math.max(...b.map(t=>t.y+t.h))-y+120})
 }
-function zoom(f,x=field.clientWidth/2,y=field.clientHeight/2){cancelAnimationFrame(raf);let a=Math.max(.017,Math.min(4,s*f));view(a,x-(x-dx)*a/s,y-(y-dy)*a/s)}
+function zoom(f,x=field.clientWidth/2,y=field.clientHeight/2){cancelAnimationFrame(raf);let a=Math.max(.0005,Math.min(4,s*f));view(a,x-(x-dx)*a/s,y-(y-dy)*a/s)}
 function close(){drawer.hidden=true;form=null;$('hits').hidden=true;$('menu').hidden=true}
 function choose(k,d,freeze=false){
- close();Q.value='';Q.blur();focus=k;
- let guess=recommended.find(z=>z[0]===k);opens[k]=d||opens[k]||(M.more[guess]?guess:dsOf(M,k)[0].id);sharePath(opens[k]);refresh();if(!freeze)center()
+ close();Q.value='';Q.blur();
+ if(!idx[k])return top();
+ let group=dsOf(M,k);
+ if(!group.length)return flow(k);
+ focus=k;
+ let guess=group.find(t=>recommended.includes(t.id)&&t.id[0]===k)||group[0];
+ opens[k]=M.more[d]?.k===k?d:M.more[opens[k]]?.k===k?opens[k]:guess.id;sharePath(opens[k]);refresh();if(!freeze)center()
 }
-function chooseB(b){let k=idx[b].port;let group=dsOf(M,k).filter(t=>t.b===b),d=group.find(t=>recommended.includes(t.id))||group.find(t=>t.uni.length)||group[0];choose(k,d.id)}
+function chooseB(b){let k=idx[b].port,group=dsOf(M,k).filter(t=>t.b===b),d=group.find(t=>recommended.includes(t.id))||group.find(t=>t.uni.length)||group[0];if(!d)return dirList(b);choose(k,d.id)}
 function top(fold=false){close();Q.value='';if(fold)opens={};focus='';sharePath('');refresh();center()}
 function panel(tt,body,action='',wide=false){
  $('hits').hidden=true;$('menu').hidden=true;form=null;
@@ -498,8 +643,198 @@ function info(t){
  h+=btn('addP:'+t.id,'＋ 添加产业参照')+'<h3>调研问题</h3><p>'+S(t.q)+'</p><p>对照指标　'+S(t.metric)+'</p><p class="note">学术前沿性　'+S(t.front||'待调研')+'<br>独创优势　'+S(t.adv||'待调研')+'</p><p class="note">潜在客户和对照指标是调研建议。并列不表示合作、交易或已证实的性能优势。</p>';
  panel(idx[t.k].f[0]+' / '+idx[t.b].f[0],h,btn('dir:'+t.id,'定位画布')+btn('editD:'+t.id,'编辑方向','primary'),true)
 }
-function flow(k){let n=idx[k],h='<h2>'+S(n.f[0])+'</h2>'+n.flow.map((s,i)=>'<h3>'+['上游输入','本环节工作','下游用途'][i]+'</h3><p>'+S(s)+'</p>').join('');for(let b of bsOf(M,k)){h+='<h3>'+S(b.f[0])+'</h3>';for(let d of dsOf(M,k).filter(q=>q.b===b.id))h+=row('dir:'+d.id,S(d.name),nStats(d))}
- panel('产业链环节 '+k,h,btn('editN:'+k,'编辑环节')+btn('hub:'+k,'在画布展开','primary'))
+const levels={stage:'阶段',hub:'一级环节',branch:'技术分支'};
+const nParent=n=>n.k==='hub'?section(M,n):n.k==='branch'?n.port:'';
+const siblings=n=>n.k==='stage'?stages(M):n.k==='hub'?hubsIn(M,nParent(n)):bsOf(M,n.port);
+const under=n=>n.k==='stage'?hubsIn(M,n.id):n.k==='hub'?bsOf(M,n.id):topics().filter(t=>t.b===n.id);
+const option=(value,label,active)=>'<option value="'+S(value)+'"'+(active?' selected':'')+'>'+S(label)+'</option>';
+const options=(list,active)=>list.map(a=>option(a.id,(a.k==='hub'?a.id+' · ':a.k==='branch'?idx[a.port].f[0]+' / ':'')+a.f[0],a.id===active)).join('');
+const selectBox=(label,id,markup)=>'<label>'+label+'<select id="'+id+'">'+markup+'</select></label>';
+const inputBox=(label,id,v='',ph='',large=false)=>'<label>'+label+(large?'<textarea rows="2" maxlength="240" id="'+id+'" placeholder="'+S(ph)+'">'+S(v)+'</textarea>':'<input id="'+id+'" maxlength="90" value="'+S(v)+'" placeholder="'+S(ph)+'">')+'</label>';
+const raw=id=>$(id).value.trim();
+function orderButtons(n){
+ const group=siblings(n),i=group.indexOf(n);
+ return [-1,1].map((d,j)=>'<button class="move" '+(group[i+d]?'':'disabled ')+'data-c="'+(j?'later:':'earlier:')+n.id+'" aria-label="'+(j?'下移':'上移')+S(n.f[0])+'" title="'+(j?'下移':'上移')+'">'+(j?'↓':'↑')+'</button>').join('')
+}
+function manage(target='',openId='',scroll=null){
+ let st=stages(M),ref=idx[target]||idx[focus],active=st.find(s=>s.id===(ref?.k==='stage'?ref.id:ref?.k==='hub'?nParent(ref):ref?.k==='branch'?nParent(idx[ref.port]):''))||st[0];
+ let expanded=openId||((ref?.k==='hub'?ref.id:ref?.port)||'');
+ let list=hubsIn(M,active.id);
+ let h='<div class="setup"><p class="note">选择阶段，再调整一级环节和技术分支。点名称可改名、移动归属或删除。上下箭头调整排列顺序。</p>';
+ h+='<div class="tabs stageTabs">'+st.map((s,i)=>btn('manage:'+s.id,S(s.f[0])+' <small>'+hubsIn(M,s.id).length+'</small>',s===active?'on':'')).join('')+btn('newS','＋ 新增阶段','mini')+'</div>';
+ h+='<div class="flex phaseHead">'+btn('struct:'+active.id,'编辑阶段','mini')+orderButtons(active)+'<div class="grow"></div>'+btn('newH:'+active.id,'＋ 新增一级环节','primary')+'</div>';
+ h+='<div class="scope">'+S(active.f[1]||active.f[0])+'</div>';
+ if(!list.length)h+='<p class="note">这个阶段还没有一级环节。可以直接新增，也可以在其他阶段编辑一级环节，修改它的所属阶段。</p>';
+ for(let a of list){
+  const b=bsOf(M,a.id),ds=dsOf(M,a.id),show=expanded===a.id;
+  h+='<div class="levelGroup"><div class="flex master"><button class="code" title="在画布中查看" data-c="hub:'+a.id+'" style="color:'+C[a.j][0]+';background:'+C[a.j][1]+'">'+a.id+'</button>'+btn('struct:'+a.id,S(a.f[0]),'itemName')+orderButtons(a)+btn('manage:'+(show?active.id:a.id),b.length+' 分支 '+(show?'−':'＋'),show?'mini on':'mini')+'</div>';
+  if(show){
+   h+='<div class="subLevels">';
+   for(let z of b)h+='<div class="flex branchLine">'+btn('struct:'+z.id,S(z.f[0]),'itemName')+orderButtons(z)+btn('dirList:'+z.id,under(z).length+' 方向 ›','mini')+'</div>';
+   h+='<div class="flex">'+btn('newB:'+a.id,'＋ 新增分支','mini')+'<div class="grow"></div>'+btn('hub:'+a.id,ds.length?'查看画布':'查看环节','mini')+'</div></div>'
+  }
+  h+='</div>'
+ }
+ h+='</div><div class="note fine">修改仅保存在本机浏览器。需要分享或备份时，请保存 HTML 副本。</div>';
+ panel('产业链结构',h,btn('structureUndo:'+active.id,'撤销','secondary')+'<div class="grow"></div>'+btn('save','保存副本')+btn('close','完成','primary'),true);
+ if(scroll!=null)$('body').scrollTop=scroll;
+ else if(expanded)$('body').querySelector?.('[data-c="struct:'+expanded+'"]')?.scrollIntoView?.({block:'nearest'})
+}
+function dirList(id){
+ let a=idx[id],list=under(a),h='<p class="note">'+S(idx[a.port].f[0]+' / '+a.f[0])+'</p>';
+ for(let t of list)h+='<div class="flex">'+row('dir:'+t.id,S(t.name),nStats(t))+btn('editD:'+t.id,'编辑','mini')+'</div>';
+ if(!list.length)h+='<p class="note">这里还没有技术方向。添加后可继续录入课题和企业产品。</p>';
+ panel('技术方向',h,btn('manage:'+id,'返回结构')+btn('addIn:'+id,'＋ 新增方向','primary'))
+}
+function codeForHub(){
+ let keys=new Set([...hsOf(M).map(n=>n.id),...'ABCDEFGHI']);
+ for(let i=10;;i++){
+  let c='',q=i;while(q>0){q--;c=String.fromCharCode(65+q%26)+c;q=Math.floor(q/26)}
+  if(!keys.has(c))return c
+ }
+}
+function structEdit(kind,id='',parent=''){
+ const n=idx[id],fresh=!n,par=n?nParent(n):parent,labels=levels[kind],vals=n?.f||[],flow=n?.flow||[],out=idx[id+'out']?.f||[];
+ let h='',cmd=btn('manage:'+(id||parent),'取消')+btn('commitStruct',fresh?'确认新增':'保存修改','primary');
+ if(!fresh)cmd=btn('askDrop:'+id,'删除'+labels,'danger')+'<div class="grow"></div>'+cmd;
+ h+=inputBox(labels+'名称','v0',vals[0],{stage:'例如，基础设施',hub:'例如，人工智能安全',branch:'例如，多模态评测'}[kind]);
+ if(kind==='stage'){
+  h+=inputBox('范围','v1',vals[1],'这一阶段包括哪些工作');
+  if(n)h+=btn('newH:'+id,'＋ 新增一级环节','on')
+ }
+ if(kind==='hub'){
+  h+=selectBox('所属阶段','parentId',options(stages(M),par));
+  if(fresh)h+=inputBox('首个技术分支（可选）','firstB','','可稍后再添加')+inputBox('首个技术方向（可选）','firstD','','填写后可直接添加研究和公司');
+  else h+='<div class="flex addLine">'+btn('newB:'+id,'＋ 新增技术分支','on')+btn('manage:'+id,'管理已有分支','mini')+'</div>';
+  h+=inputBox('环节作用','v1',vals[1],'简述核心能力');
+  let peers=hsOf(M).filter(a=>a.id!==id);
+  if(peers.length){
+   h+='<details class="wires" '+(fresh?'open':'')+'><summary>上下游连线</summary><p class="note">勾选与此环节直接相连的节点。调整顺序不会改变实际供需关系。</p>';
+   for(let dir of ['up','down']){
+    h+='<b>'+(dir==='up'?'上游供给方':'下游接收方')+'</b><div class="choices">';
+    for(let a of peers){
+     let on=linksOf(M).some(e=>dir==='up'?e.a===a.id&&e.b===id:e.a===id&&e.b===a.id);
+     h+='<label><input type="checkbox" id="'+dir+'_'+a.id+'" '+(on?'checked':'')+'>'+S(a.id+' '+a.f[0])+'</label>'
+    }
+    h+='</div>'
+   }
+   h+='</details>'
+  }
+  const art=['通用图示','芯片','集群','数据','训练','模型','推理','应用开发','行业应用','机器人'];
+  h+=selectBox('环节配图','pickPic',['',...'ABCDEFGHI'].map((q,i)=>option(q,art[i],q===(n?.pic||''))).join(''));
+  h+=inputBox('交付物','res0',out[0])+inputBox('接收方或用途','res1',out[1]);
+  for(let i=0;i<3;i++)h+=inputBox(['上游输入','本环节工作','下游用途'][i],'flow'+i,flow[i],'',true)
+ }
+ if(kind==='branch'){
+  h+=selectBox('所属一级环节','parentId',options(hsOf(M),par));
+  if(fresh)h+=inputBox('首个技术方向（可选）','firstD','','例如，视频生成');
+  else h+='<div class="flex addLine">'+btn('addIn:'+id,'＋ 在这里增加方向','on')+btn('dirList:'+id,'查看已有方向','mini')+'</div>'
+ }
+ if(n)h+='<p class="note">如需调整顺序，请到「产业链结构」中点击名称旁的上下箭头。</p>';
+ panel((fresh?'新增':'编辑')+labels,h,cmd);form={kind:'structure',level:kind,id,parent:par};$('v0').focus()
+}
+function setBranch(b,h){
+ b.port=h;
+ for(let t of topics())if(t.b===b.id)t.k=h
+}
+function attachBranch(h,name,dir=''){
+ let id=uid(),n={k:'branch',id,port:h,f:[name]};M.nodes.push(n);
+ if(dir){let key=uid();M.more[key]={id:key,b:id,k:h,name:dir,metric:'',q:'',buyer:'',adv:'',front:'',uni:[],peers:[]}}
+ return n
+}
+function editStructure(changeFn,layout,after){
+ let prev=clone(M);
+ try{
+  if(layout&&!M.arranged){
+   let ref=byId(seed.map);
+   for(let a of M.nodes)if(ref[a.id]&&a.baseX==null){
+    a.baseX=ref[a.id].x;a.baseY=ref[a.id].y
+   }
+  }
+  for(let h of hsOf(M))h.stage=section(M,h);
+  M.version=3;changeFn();
+  if(layout)reorganize(M);
+  if(!valid(clone(M)))throw Error('invalid structure')
+ }catch(e){M=prev;refresh();toast('未能保存，原有内容已保留。请检查名称和归属。');return}
+ recordUndo(prev);close();Q.value='';if(layout){focus='';opens={};sharePath('')}
+ refresh();persist();if(layout)center();if(localOK)toast('结构已保存到本机，可撤销。');after?.()
+}
+function commitStruct(){
+ const {id,level:kind,parent}=form,n=idx[id],fresh=!n,title=raw('v0'),par=kind==='stage'?'':raw('parentId');
+ if(!title)return toast('请填写'+levels[kind]+'名称。');
+ const family=kind==='stage'?stages(M):kind==='hub'?hubsIn(M,par):bsOf(M,par);
+ if(family.some(q=>q.id!==id&&q.f[0]===title))return toast('同一级已有该名称，请换一个名称。');
+ let key=id||(kind==='hub'?codeForHub():uid()),reflow=fresh||par!==parent;
+ let changeLinks=false,newLinks=[];
+ if(kind==='hub'){
+  if(fresh&&raw('firstD')&&!raw('firstB'))return toast('请为首个技术方向填写所属分支。');
+  let oldLinks=linksOf(M).filter(e=>e.a===key||e.b===key);
+  for(let h of hsOf(M).filter(a=>a.id!==key)){
+   for(let dir of ['up','down'])if($(dir+'_'+h.id)?.checked){
+    let [a,b]=dir==='up'?[h.id,key]:[key,h.id];
+    newLinks.push(oldLinks.find(e=>e.a===a&&e.b===b)||{id:uid(),a,b,t:'',r:'route',lane:0,j:0})
+   }
+  }
+  changeLinks=oldLinks.length!==newLinks.length||newLinks.some(e=>!oldLinks.includes(e));
+  if(changeLinks&&oldLinks.some(e=>!newLinks.includes(e))&&!confirm('将移除取消勾选的上下游连线及其文字。课题和企业记录会保留，继续保存？'))return;
+  reflow=reflow||changeLinks
+ }
+ editStructure(()=>{
+  if(kind==='stage'){
+   let a=n||{id:key,k:kind};a.f=[title,raw('v1')];if(fresh)M.nodes.push(a)
+  }else if(kind==='hub'){
+   let a=n||{id:key,k:kind,port:key};Object.assign(a,{stage:par,pic:raw('pickPic'),f:[title,raw('v1')],flow:[0,1,2].map(i=>raw('flow'+i))});
+   let out=idx[key+'out']||{id:key+'out',port:key,k:'out'};out.f=[raw('res0'),raw('res1')];
+   if(fresh){
+    M.nodes.push(a,out);
+    if(raw('firstB'))attachBranch(key,raw('firstB'),raw('firstD'))
+   }
+   if(changeLinks){let original=new Set(linksOf(M));M.edges=M.edges.filter(e=>!original.has(e)||e.a!==key&&e.b!==key);M.edges.push(...newLinks)}
+  }else if(fresh)key=attachBranch(par,title,raw('firstD')).id;
+  else{n.f=[title];setBranch(n,par)}
+ },reflow,()=>manage(key))
+}
+function shiftNode(id,d){
+ let n=idx[id],group=siblings(n),to=group[group.indexOf(n)+d];if(!to)return;
+ let pos=$('body').scrollTop;
+ editStructure(()=>{let i=M.nodes.indexOf(n),j=M.nodes.indexOf(to);[M.nodes[i],M.nodes[j]]=[to,n]},true,()=>manage(id,'',pos))
+}
+function askDrop(id){
+ let n=idx[id],level=n.k,list=under(n),pool=M.nodes.filter(a=>a.k===level&&a.id!==id);
+ let affected=topics().filter(t=>level==='branch'?t.b===id:level==='hub'?t.k===id:section(M,idx[t.k])===id);
+ let u=affected.reduce((v,t)=>v+t.uni.length,0),p=affected.reduce((v,t)=>v+t.peers.length,0);
+ let h='<h2>'+S(n.f[0])+'</h2>',action=btn('struct:'+id,'返回');
+ if(!pool.length&&(list.length||level==='stage'))h+='<p>请先新增一个'+levels[level]+(list.length?'，用来接收现有下级内容。':'，画布需要保留至少一个阶段。')+'</p>';
+ else{
+  h+='<p>仅移除这个'+levels[level]+'和它的说明'+(level==='hub'?'、配图及相连的供需连线':'')+'。可使用撤销恢复。'+(level==='hub'?'请核对其他节点中手写的上下游说明。':'')+'</p>';
+  if(list.length){
+   h+='<p class="retained">下属的 '+affected.length+' 个方向、'+u+' 条校内研究和 '+p+' 项产业参照都会保留。</p>';
+   h+=selectBox('将 '+list.length+' 个'+({stage:'一级环节',hub:'技术分支',branch:'技术方向'}[level])+'移至','transfer',option('','请选择接收位置',true)+options(pool,''))
+  }
+  action+=btn('dropNow:'+id,list.length?'转移并删除':'确认删除','danger')
+ }
+ panel('删除'+levels[level],h,action);form={kind:'drop',id}
+}
+function dropNow(id){
+ let n=idx[id],list=under(n),dest=list.length?idx[raw('transfer')]:null;
+ if(list.length&&(!dest||dest.k!==n.k||dest===n))return toast('请选择接收下级内容的位置。');
+ if(n.k==='stage'&&stages(M).length<2)return;
+ let landing=dest?.id||nParent(n);
+ editStructure(()=>{
+  for(let a of list){
+   if(n.k==='stage')a.stage=dest.id;
+   else if(n.k==='hub')setBranch(a,dest.id);
+   else{a.b=dest.id;a.k=dest.port}
+  }
+  M.nodes=M.nodes.filter(a=>a.id!==id&&!(n.k==='hub'&&a.port===id));
+  M.edges=M.edges.filter(e=>e.a!==id&&e.b!==id);
+  delete M.off['grp'+id];delete M.off['root'+id];if(marketK===id)marketK=''
+ },true,()=>manage(landing))
+}
+
+function flow(k){let n=idx[k],h='<h2>'+S(n.f[0])+'</h2>'+n.flow.map((s,i)=>!s?'':'<h3>'+['上游输入','本环节工作','下游用途'][i]+'</h3><p>'+S(s)+'</p>').join('');for(let b of bsOf(M,k)){h+='<h3>'+S(b.f[0])+'</h3>'+btn('addIn:'+b.id,'＋ 新增方向','mini');for(let d of dsOf(M,k).filter(q=>q.b===b.id))h+=row('dir:'+d.id,S(d.name),nStats(d))}
+ h+=btn('newB:'+k,'＋ 新增技术分支','on');
+ panel('产业链环节 '+k,h,btn('manage:'+k,'管理结构')+btn('editN:'+k,'编辑环节')+(dsOf(M,k).length?btn('hub:'+k,'在画布展开','primary'):''))
 }
 function capital(){
  let a=topics().filter(t=>!marketK||t.k===marketK).flatMap(t=>t.peers.map(p=>({p,t}))).filter(({p})=>!recent||p.dt.startsWith('2026')).filter(({p})=>({val:p.val,both:p.val&&p.scope==='同类',same:p.scope==='同类',fund:p.raise&&!p.val,all:true})[tab]);
@@ -525,6 +860,7 @@ function search(s){
  let items=[],z=s.trim().toLowerCase().replace(/\s/g,'');
  let hit=(...f)=>f.join(' ').toLowerCase().replace(/\s/g,'').includes(z);
  for(let n of hsOf(M))if(hit(n.f[0]))items.push(row('hub:'+n.id,S(n.f[0]),'产业环节'));
+ for(let b of M.nodes.filter(n=>n.k==='branch'))if(hit(b.f[0]))items.push(row('dirList:'+b.id,S(b.f[0]),S(idx[b.port].f[0]+' · 技术分支')));
  for(let t of topics()){
  let rel=idx[t.k].f[0]+' / '+t.name;
  if(hit(t.name,idx[t.b].f[0],t.id))items.push(row('dir:'+t.id,S(t.name),S(idx[t.k].f[0]+'   ·   '+nStats(t))));
@@ -542,12 +878,12 @@ function directory(people=false){
  for(let n of Array.from(g.keys()).sort((a,b)=>a.localeCompare(b,'zh-CN'))){h+='<h3>'+S(n)+'</h3>';for(let {t,u} of g.get(n))h+=row('dir:'+t.id,S(u.f[2]),S(u.f[0]+'　·　'+idx[t.k].f[0]+' / '+t.name))}
  }else for(let n of hsOf(M)){
  h+='<h3>'+btn('hub:'+n.id,S(n.id+'　'+n.f[0]))+'</h3>';
- for(let t of dsOf(M,n.id))h+=row('dir:'+t.id,S(t.name),S(nStats(t)))
+ for(let b of bsOf(M,n.id))for(let t of under(b))h+=row('dir:'+t.id,S(t.name),S(b.f[0]+' · '+nStats(t)))
  }
  panel(people?'校内研究索引':'产业链目录',h,btn(people?'directory':'people',people?'产业链目录':'教师索引')+btn('close','关闭','primary'))
 }
 function guide(){
- panel('读图与资料说明','<h2>先看产业链，再比较具体任务</h2><p>点击示意图、环节名称或技术分支，画布会展开并定位。点击左侧不同方向切换右侧内容，点击企业或教师查看依据。可同时展开多个环节，再点底部适应画布图标查看。</p><h3>如何判断可比性</h3><p>同类任务表示可以设计相近的输入与输出测试，不代表产品完全等价。相邻环节只比较其中一段能力。技术基准可能是开源工具、历史方案或研究机构。关联机构不作为独立竞品。市场样本表示校内尚待匹配。</p>'+desc+'<p>金色标记表示方向中有带来源的公司估值。整家公司包含渠道、团队、服务和其他产品。判断课题商业价值时，还需核对知识产权、成熟度、客户采购与收入。资金标签中的“融资”为该来源列出的轮次或区间，不代表估值。</p><h3>数据范围</h3><p>原画布的校内条目按课题、论文、技术、方向与成果分别保留。部分名称为中文简写，资助与原题以链接资料为准。本次重点更新产业参照，资料整理至 2026 年 12 月 21 日。潜在客户、可比性和待验证问题为调研判断。</p><h3>编辑与保存</h3><p>单击「编辑」后，点选文字修改内容，拖动节点调整位置。右击可直接编辑。点击技术分支可增加方向，点加号补充成果和企业。拖动画布平移，滚轮或双指缩放。Esc 返回，按 Ctrl / ⌘ + Z 撤销。</p><p>编辑会尝试保存在当前浏览器。跨设备或发给同事时请保存 HTML 副本。JSON 只保存研究数据与布局，可导回本版画布。</p>',btn('close','知道了','primary'))
+ panel('读图与资料说明','<h2>先看产业链，再比较具体任务</h2><p>点击示意图、环节名称或技术分支，画布会展开并定位。点击左侧不同方向切换右侧内容，点击企业或教师查看依据。可同时展开多个环节，再点底部适应画布图标查看。</p><h3>如何判断可比性</h3><p>同类任务表示可以设计相近的输入与输出测试，不代表产品完全等价。相邻环节只比较其中一段能力。技术基准可能是开源工具、历史方案或研究机构。关联机构不作为独立竞品。市场样本表示校内尚待匹配。</p>'+desc+'<p>金色标记表示方向中有带来源的公司估值。整家公司包含渠道、团队、服务和其他产品。判断课题商业价值时，还需核对知识产权、成熟度、客户采购与收入。资金标签中的“融资”为该来源列出的轮次或区间，不代表估值。</p><h3>数据范围</h3><p>原画布的校内条目按课题、论文、技术、方向与成果分别保留。部分名称为中文简写，资助与原题以链接资料为准。本次重点更新产业参照，资料整理至 2026 年 12 月 21 日。潜在客户、可比性和待验证问题为调研判断。</p><h3>管理产业链结构</h3><p>点顶部「管理结构」，选择阶段，新增一级环节。点名称可改名、修改归属及上下游连线，点环节右侧的分支数量可添加技术分支。上下箭头控制排列顺序，字母是固定标识。新增或移动节点时，主图自动排版。删除有下级内容的节点前，需要选择接收位置，课题与企业会一起移过去。变更连接或删除后，请核对手写说明中的引用。</p><h3>编辑与保存</h3><p>单击「编辑」后，点选名称或配图修改内容，拖动节点调整位置。右击可直接编辑。点击技术分支可增加方向，点加号补充成果和企业。拖动画布平移，滚轮或双指缩放。Esc 返回，按 Ctrl / ⌘ + Z 撤销。</p><p>编辑会尝试保存在当前浏览器。跨设备或发给同事时请保存 HTML 副本。JSON 保存产业链结构、研究数据与布局，可导回本版画布。</p>',btn('close','知道了','primary'))
 }
 const forms={U:['研究类型','教师或团队','研究名称','研究内容','资助来源','项目起止时间','资料网址','资助网址'],P:['公司或机构','具体产品或技术','比较关系','同类能力、差异和证据边界','产品或技术网址','估值（含币种）','融资金额（含币种）','交易或披露时间','轮次或交易口径','交易披露网址'],D:['方向名称','潜在客户','对照指标','待验证问题','学术前沿性','独创优势'],hub:['环节名称','环节作用','上游输入','本环节工作','下游用途'],stage:['阶段名称','范围'],branch:['分支名称'],out:['交付物','接收方或用途'],edge:['连线说明'],note:['标题','备注']};
 function editor(type,id,newOne=false){
@@ -559,21 +895,19 @@ function editor(type,id,newOne=false){
   vals=kind==='U'?(z?[...Array.from({length:6},(_,i)=>z.f[i]||''),z.url,z.fu]:['课题']):(z?[z.name,z.prod,z.scope,z.note,z.url,z.val,z.raise,z.dt,z.round,z.fu]:['','','相邻']);
   if(kind==='P')extra=desc
  }else if(type==='D'){
-  t=M.more[id];kind='D';vals=newOne?[]:[t.name,t.buyer,t.metric,t.q,t.front,t.adv];title='技术方向';
-  extra='<p class="note">所属分支　'+S(idx[t.b].f[0])+'</p>'
+  t=M.more[id]||{k:idx[id].port,b:id};kind='D';vals=newOne?[]:[t.name,t.buyer,t.metric,t.q,t.front,t.adv];title='技术方向';
+  extra=selectBox('所属环节 / 技术分支','toBranch',options(M.nodes.filter(n=>n.k==='branch'),t.b))
  }else{
   n=idx[id]||M.edges.find(e=>e.id===id)||M.notes.find(o=>o.id===id);
-  if(n?.k==='art')n=idx[n.port],id=n.id;kind=n?.k||'edge';title=kind==='edge'?'连线':'节点';
-  vals=kind==='hub'?[...n.f,...n.flow]:kind==='edge'?[n.t]:n.f;
-  if(kind==='branch'){
-   let a=topics().find(t=>t.b===n.id);extra='<div class="note">'+btn('addD:'+a.id,'＋ 在这里增加方向','on')+'</div>'
-  }
+  if(n?.k==='art'||n?.k==='out')n=idx[n.port],id=n.id;
+  if(levels[n?.k])return structEdit(n.k,id);
+  kind=n?.k||'edge';title=kind==='edge'?'连线':'节点';vals=kind==='edge'?[n.t]:n.f;
  }
  let h=extra+forms[kind].map((lab,i)=>{
  let v=vals[i]||'',op=kind==='P'&&i===2?Object.keys(cls):null;
  let tag=op?'<select id="v'+i+'">'+op.map(q=>'<option value="'+q+'" '+(q===v?'selected':'')+'>'+cls[q]+'</option>').join('')+'</select>':(/问题|内容|差异|工作|上游|下游|优势|前沿性/.test(lab)?'<textarea rows="3" maxlength="240" id="v'+i+'">'+S(v)+'</textarea>':'<input maxlength="'+(lab.includes('网址')?1900:90)+'" id="v'+i+'" value="'+S(v)+'">');
  return '<label>'+lab+tag+'</label>'}).join('');
- if(!newOne&&(['U','P','note'].includes(kind)||kind==='D'&&topics().filter(a=>a.b===t.b).length>1))end=btn('remove','删除','danger')+'<div class="grow"></div>';
+ if(!newOne&&(['U','P','note'].includes(kind)||kind==='D'))end=btn('remove','删除','danger')+'<div class="grow"></div>';
  panel((newOne?'添加':'编辑')+title,h,end+btn('close','取消')+btn('submit','保存修改','primary'));form={type,id,newOne,z,t,n,kind};$('v0')?.focus()
 }
 function submit(){
@@ -587,18 +921,19 @@ function submit(){
  if(newOne)(kind==='U'?t.uni:t.peers).push(v);else Object.assign(z,v);
  focus=t.k;opens[focus]=t.id
  }else if(kind==='D'){
- let d=newOne?uid():t.id;
- M.more[d]={...newOne?{id:d,k:t.k,b:t.b,uni:[],peers:[]}:t,name:f[0],buyer:f[1],metric:f[2],q:f[3],front:f[4],adv:f[5]};focus=t.k;opens[focus]=d
+ let d=newOne?uid():t.id,br=idx[raw('toBranch')]||idx[t.b];M.version=3;
+ M.more[d]={...newOne?{id:d,k:t.k,b:t.b,uni:[],peers:[]}:t,k:br.port,b:br.id,name:f[0],buyer:f[1],metric:f[2],q:f[3],front:f[4],adv:f[5]};focus=br.port;opens[focus]=d
  }else if(kind==='note'&&newOne)M.notes.push({id,k:'note',f,...form.extra});else if(kind==='edge')n.t=f[0];
  else if(kind==='hub'){n.f=f.slice(0,2);n.flow=f.slice(2)}
  else n.f=f;
  recordUndo(prev);close();refresh();persist();if(t)center();if(localOK)toast('修改已保存到本机。可另存 HTML 副本。')
 }
 function remove(){
+ if(form?.kind==='D'&&(form.t.uni.length||form.t.peers.length))return toast('请先转移或删除该方向中的研究和产业记录。');
  if(!form||!confirm('删除当前记录？可用撤销恢复。'))return;
  const {id,z,t,kind}=form;close();change(()=>{
  if(kind==='note')M.notes=M.notes.filter(q=>q.id!==id);
- else if(kind==='D'){delete M.more[id];opens[t.k]=topics().find(a=>a.b===t.b).id}
+ else if(kind==='D'){M.version=3;delete M.more[id];opens[t.k]=dsOf(M,t.k)[0]?.id}
  else if(kind==='U')t.uni=t.uni.filter(a=>a.id!==id);else if(kind==='P')t.peers=t.peers.filter(a=>a.id!==id)
  },true)
 }
@@ -613,8 +948,20 @@ function click(a,ctx=false){
  if(!a)return;let [k,v]=a.split(':'),edit=mode||ctx;
  $('hits').hidden=true;if(k!=='menu')$('menu').hidden=true;
  switch(k){
- case 'node':{let n=idx[v];if(edit)return editor('N',v);if(n.k==='stage')return choose('ADG'[n.j]);if(n.k==='branch')return chooseB(v);return choose(n.port)}
+ case 'node':{let n=idx[v];if(edit)return editor('N',v);if(n.k==='stage'){let h=hubsIn(M,n.id)[0];return h?choose(h.id):manage(n.id)}if(n.k==='branch')return chooseB(v);return choose(n.port)}
  case 'edge':if(edit)return editor('N',v);else {let e=M.edges.find(e=>e.id===v),w=idx[e.b];if(w?.k==='branch')return chooseB(w.id);if(w?.port)return choose(w.port)}break;
+ case 'manage':return manage(v);
+ case 'newS':return structEdit('stage');
+ case 'newH':return structEdit('hub','',v);
+ case 'newB':return structEdit('branch','',v);
+ case 'struct':return structEdit(idx[v].k,v);
+ case 'dirList':return dirList(v);
+ case 'addIn':return editor('D',v,true);
+ case 'commitStruct':return commitStruct();
+ case 'askDrop':return askDrop(v);
+ case 'dropNow':return dropNow(v);
+ case 'structureUndo':if(!un.length)return toast('还没有可撤销的修改。');step(true);return manage(v);
+ case 'earlier':case 'later':return shiftNode(v,k==='earlier'?-1:1);
  case 'hub':return choose(v);
  case 'grp':return edit?editor('N',v):chooseB(v);
  case 'dir':return ctx?editor('D',v):choose(M.more[v].k,v);
@@ -624,7 +971,7 @@ function click(a,ctx=false){
  case 'addD':case 'addU':case 'addP':return editor(k.slice(-1),v,true);
  case 'flow':return ctx?editor('N',v):flow(v);
  case 'info':return ctx?editor('D',v):info(M.more[v]);
- case 'next':case 'prev':return choose('ABCDEFGHI'[('ABCDEFGHI'.indexOf(focus)+(k==='next'?1:8))%9]);
+ case 'next':case 'prev':{let arr=hsOf(M).filter(n=>dsOf(M,n.id).length),len=arr.length;if(len)return choose(arr[(arr.findIndex(n=>n.id===focus)+(k==='next'?1:len-1))%len].id);return manage()}
  case 'fold':delete opens[v];return top();
  case 'foldAll':return top(true);
  case 'recent':recent=!recent;return capital();case 'capital':tab='val';recent=false;marketK='';order='date';return capital();
@@ -650,7 +997,7 @@ function click(a,ctx=false){
  case 'note':return editor('N',v);
  }
 }
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>8000000)throw Error();let a=JSON.parse(await f.text());if(!valid(a))throw Error();if(confirm('载入此版本的数据和布局？可以撤销。')){top(true);change(()=>M=a);toast('已导入')}}catch{toast('请导入本版画布导出的有效 JSON。')}e.target.value=''};
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>8000000)throw Error();let a=JSON.parse(await f.text());if(!valid(a))throw Error();if(confirm('载入此版本的数据和布局？可以撤销。')){top(true);change(()=>M=a,true);toast('已导入')}}catch{toast('请导入本版画布导出的有效 JSON。')}e.target.value=''};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-c]');if(b)click(b.dataset.c);else if(!e.target.closest('#menu'))$('menu').hidden=true;if(!e.target.closest('#find'))$('hits').hidden=true});
 document.addEventListener('change',e=>{if(e.target.id==='order'){order=e.target.value;capital()}if(e.target.id==='filter'){marketK=e.target.value;capital()}});
 Q.oninput=()=>search(Q.value);Q.onfocus=()=>search(Q.value);Q.onkeydown=e=>{if(e.key==='Enter'&&!$('hits').hidden)$('hits').querySelector('button')?.click()};
@@ -714,5 +1061,4 @@ window.addEventListener('resize',()=>center(false));
 if(onSite)window.addEventListener('hashchange',routeFromURL);
 routeFromURL();
 })();
-
 </script></body></html>
