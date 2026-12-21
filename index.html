@@ -18,6 +18,18 @@
 <link rel="stylesheet" href="scoring.css?v=atlas-overview-1217h">
 <link rel="stylesheet" href="report.css?v=atlas-overview-1217h">
 <link rel="stylesheet" href="memo.css?v=atlas-overview-1217h">
+
+<style>
+#workspace-tabs #ai-industry{font-size:14px;font-weight:550;padding:0 11px;height:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:#0063bd;background:#edf5ff;border-radius:20px;text-decoration:none}
+#workspace-tabs #ai-industry:hover{background:#deedff}
+body[data-view=map] #workspace-tabs #ai-industry{color:#b4dcff;background:#183151}
+@media(max-width:1260px){#workspace-tabs #ai-industry{padding:0 7px}#workspace-tabs .nav-caption{display:none}}
+@media(min-width:821px) and (max-width:1070px){.mast-actions #search-open span:nth-child(2),.mast-actions #tools-open span:nth-child(2){display:none}.mast-actions #search-open,.mast-actions #tools-open{padding:0;width:32px}#workspace-tabs .retrieval,#workspace-tabs{gap:2px}}
+@media(max-width:940px){#workspace-tabs #ai-industry{font-size:13px;padding:0 5px}}
+@media(max-width:820px){#workspace-tabs{min-width:0;overflow-x:auto;scrollbar-width:none}#workspace-tabs>*{flex-shrink:0}#workspace-tabs #ai-industry{height:32px;font-size:clamp(12px,3.45vw,14px)}}
+@media(max-width:455px){#workspace-tabs #ai-industry .ai-prefix{display:none}#workspace-tabs button{padding:0 3px}#workspace-tabs .retrieval::before{display:none}}
+@media(max-width:370px){#workspace-tabs button,#workspace-tabs #ai-industry{font-size:12px;padding:0 2.5px}}
+</style>
 </head>
 <body data-view="map">
 <script>
@@ -40,6 +52,7 @@ if(['submit','brief','invest'].includes(initialView)) document.body.dataset.view
   </button>
   <nav id="workspace-tabs" aria-label="总览与资料检索">
     <button data-view="invest">总览</button>
+    <a id="ai-industry" href="./industry.html" aria-label="AI 产业链投研画布"><span class="ai-prefix">AI&nbsp;</span>产业链</a>
     <div class="retrieval" role="group" aria-label="资料检索">
       <span class="nav-caption">资料检索</span>
       <button data-view="people">教授名录</button>
