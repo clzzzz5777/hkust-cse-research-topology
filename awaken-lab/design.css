@@ -346,7 +346,7 @@ html,body,.phone,.stage{background:#040615}
  .ticket .relight{padding-top:6px}
 }
 
-/* Anonymous connection, pairing, and manual handoff */
+/* Trial connection and pairing */
 .lab .menuDemo{display:none}
 .lab .room.demoSwitch[aria-pressed=true]{color:#6df6ff;border-color:#6df6ff80;background:#12284c}
 .lab .room.connection,.lab .settings:focus-within button{opacity:1}
@@ -369,9 +369,6 @@ html,body,.phone,.stage{background:#040615}
 .labPhone .notice{margin:20px 0 14px;line-height:1.55;font-size:.84rem;color:#b7c3dd}
 .labPhone .submit{min-height:50px;font-size:1.05rem}
 .labPhone .cancel{font-size:.92rem;line-height:1.7;margin:17px auto;color:#bbcff5}
-.labPhone .backup{padding:12px;background:#141e45;border:1px solid #95b9ff45;border-radius:4px;margin:10px 0 15px;color:#dbf4ff}
-.labPhone .backup b{font:600 1.3rem monospace;color:var(--cyan);letter-spacing:.08em;padding-left:7px}
-.labPhone .backup p{margin-top:4px;font-size:.87rem;color:#bac7df;line-height:1.65}
 .openLab{display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:28px}
 .boot{position:fixed;inset:0;display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;background:#090e32;color:#dae4ff;gap:16px;padding:22px;font-size:1rem;line-height:1.55}
 .boot img{width:min(56vw,288px)}
@@ -425,13 +422,19 @@ html,body,.phone,.stage{background:#040615}
 .identityInputs label{flex:1;min-width:0;font-size:.97rem;font-weight:500}
 .identityInputs input{margin-top:9px;height:47px}
 .identityInputs small,.labPhone legend small{margin-left:8px;font-weight:400;font-size:.79rem;color:#abbadb}
+.labPhone .avatarHint,.labPhone .rejoinNote{margin:10px 0 0;color:#b1bfd9;font-size:.82rem;line-height:1.55}
+.labPhone .rejoinNote{padding:10px 12px;border-left:2px solid var(--cyan);background:#0f2245}
+.labPhone .identityInputs[data-missing=avatar] button.avPick,.labPhone input[aria-invalid=true]{border-color:#ffc9b8}
+.labPhone .error{line-height:1.45}
 .labPhone legend small{font-variant-numeric:tabular-nums;color:var(--cyan)}
 .labPhone .topicLimit{color:#ffcc98;font-size:.85rem;margin-top:9px}
 .labPhone .shareOptions{margin-top:23px;padding:14px;border:1px solid #96b1f14d;background:linear-gradient(100deg,#0c183bba,#0a0f2bba);border-radius:5px}
 .shareOptions strong{font-size:.95rem;font-weight:500;color:var(--cyan)}
-.shareOptions .publicChoice{font-size:.88rem;align-items:center;gap:9px;margin-top:11px}
-.shareOptions .publicChoice input{margin:0}
+.labPhone .publicChoice{font-size:.92rem;line-height:1.52;align-items:flex-start;gap:10px;margin:0 0 12px;padding:8px 0}
+.labPhone .publicChoice input{margin:1px 0 0;width:20px;height:20px;cursor:pointer}
+.labPhone .publicChoice input[aria-invalid=true]{outline:1px solid #ffc9b8;outline-offset:2px}
 .shareOptions p{font-size:.835rem;line-height:1.55;margin:7px 0 0;color:#c1cee4}
+.shareOptions .tapHint{display:inline-block;color:#a5b9d9;margin:0 0 0 8px;font-size:.76rem}
 .labPhone .sampleWindow{display:block;position:relative;width:90px;flex:none;box-shadow:0 0 20px #579bff2b}
 .labPhone .sampleWindow svg{position:absolute;bottom:4px;right:4px;color:#fff;background:#060d2abe;width:19px;height:19px;padding:3px}
 .labPhone .sampleWindow canvas,.labPhone .artOverlay canvas{width:100%;height:auto;display:block;aspect-ratio:700/824}
@@ -449,9 +452,16 @@ html,body,.phone,.stage{background:#040615}
 @media(max-width:380px){
  .labPhone .shareOptions{gap:11px;padding:12px 9px}
  .labPhone .sampleWindow{width:74px}
- .shareOptions .publicChoice{font-size:.82rem;gap:6px}
+ .labPhone .publicChoice{font-size:.87rem;gap:8px}
  .labPhone .ticket .minihead{font-size:.8rem}
- .labPhone .backup b{font-size:1.09rem}
+}
+
+/* The public-key fingerprint makes v3 QR codes slightly denser. */
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .lab .codeGraphic{min-width:180px;width:clamp(180px,min(15vw,23vh),345px)}
+}
+@media(max-height:520px) and (orientation:landscape) and (min-width:761px){
+ .lab .codeGraphic{min-width:160px;width:160px}
 }
 
 input.avFile{display:none}button.avPick{position:relative;isolation:isolate;overflow:hidden;width:78px;height:78px;flex:0 0 78px;align-self:flex-start;display:inline-flex;flex-direction:column;gap:6px;color:var(--cyan);border:1px solid #72faff80;border-radius:4px;background:radial-gradient(#72faff20 .7px,transparent 1px) 0 0 / 5px 5px,#101d3c;box-shadow:inset 0 0 17px #54e4ff0a;font-size:.79rem;font-weight:500;line-height:1.2}.avPick:not(.hasPhoto):before,.avPick:not(.hasPhoto):after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--cyan);pointer-events:none}.avPick:not(.hasPhoto):before{left:4px;top:4px;border-width:2px 0 0 2px}.avPick:not(.hasPhoto):after{right:4px;bottom:4px;border-width:0 2px 2px 0}.avPick.hasPhoto{border-color:var(--cyan)}.avPick.hasPhoto img{display:block;width:100%;height:100%;object-fit:cover}.avPick.hasPhoto span{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:5px 0;gap:5px;color:#fff;background:#060c21be;font-size:.73rem}.avShade{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:#010419d9;backdrop-filter:blur(6px);overscroll-behavior:contain}.avEditor{width:min(100%,412px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:12px 20px 20px;outline:none;border:1px solid #b2ccff61;border-radius:6px;color:var(--fg);background:linear-gradient(145deg,#111e47,#090d24 57%);box-shadow:0 24px 68px #0008}.avTitle,.avTitle h2,.avActions,.avZoom{display:flex;align-items:center}.avTitle{justify-content:space-between;margin:0 -10px 12px 0}.avTitle h2{font-weight:550;gap:9px;font-size:1.08rem;letter-spacing:.04em}.avTitle h2 svg{color:var(--cyan)}.avTitle button,.avZoom button{height:44px;width:44px;flex:none}.avFrame{position:relative;width:min(100%,48vh);width:min(100%,48dvh);margin:auto;background:#02030c}.avFrame canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none}.avFrame canvas:active{cursor:grabbing}.avFrame canvas:focus-visible{outline:2px solid white;outline-offset:2px}.avFrame:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #72faffbd;background:linear-gradient(to right,transparent calc(100% - 1px),#fff3 0) 0 0/33.333% 100%,linear-gradient(to bottom,transparent calc(100% - 1px),#fff3 0) 0 0/100% 33.333%}.avZoom{margin:7px -8px 1px}.avZoom button{color:var(--cyan)}.avZoom button:disabled{opacity:.34;cursor:default}.avZoom input[type=range]{min-width:0;flex:1;display:block;margin:0;padding:0;border:none;height:44px;background:transparent;accent-color:var(--cyan);cursor:pointer}.avHint,.avError{text-align:center;color:#b8cae8;font-size:.86rem;line-height:1.6}.avError{margin-top:12px;color:#ffcbbb}.avActions{margin-top:18px;gap:10px}.avActions button{min-height:44px;gap:6px;flex:1;font-size:.9rem;border:1px solid #aacbff44;border-radius:4px}.avActions .avDelete{color:#ffc6c8}.avActions .avSave{background:var(--cyan);border-color:var(--cyan);color:#06112b;flex:1.38;font-weight:600}.avEditor button:active,.avPick:active{filter:brightness(.84)}@media(max-width:360px){.avEditor{padding:8px 12px 14px}.avActions{gap:6px}.avActions button{font-size:.84rem}}
